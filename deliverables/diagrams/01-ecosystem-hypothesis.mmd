@@ -1,0 +1,16 @@
+flowchart TB
+  U[Student learning need]
+  U -.-> L[Library and reading room]
+  U -.-> W[Common workspace and group rooms]
+  U -.-> H[Hostel study]
+  U -.-> R[Dedicated research labs]
+  U -.-> C[Exam overflow classrooms]
+  U -.-> D[Digital research or virtual study]
+  L -.-> P[Library operations and catalogue]
+  W -.-> F[Facilities and scheduling]
+  C -.-> F
+  D -.-> I[IT and resource access]
+  P -.-> I
+  F -.-> S[Security and housekeeping]
+  classDef tentative stroke-dasharray: 5 5;
+  class U,L,W,H,R,C,D,P,F,I,S tentative;
