@@ -9,6 +9,12 @@ Updated: 2026-11-24 | Stage: 1 | State: source intake complete; stage gate PARTI
 - Setup report written — [deliverables/01-setup-report.md](../deliverables/01-setup-report.md); field plan — [research/04-field-execution-plan.md](../research/04-field-execution-plan.md).
 - Public IIITH baseline (library FAQ/rules/infrastructure) previously read; no workspace hours, room booking, overflow or ILL process established.
 
+- 2026-11-24: Option 16 brief text and reports R-11..R-16 recorded; problem-space narrowing drafted ([01b](../deliverables/01b-problem-space-narrowing.md)); DEC-006 proposed.
+
+- 2026-11-26: Direction changed to library-only (DEC-010). Library documents (SRC-19) read; end-to-end library map, contradiction register C-1..C-11 and fragmentation candidates FR-01..FR-07 in [02-library-ecosystem-map](../deliverables/02-library-ecosystem-map.md); remaining library-office questions in [research/11](../research/11-library-office-remaining-questions.md).
+
+- 2026-11-27: Brochure added (SRC-21). Draft as-is blueprint v0 from documents (frontstage/backstage/support, 3 lines, handoffs H1-H9) and student survey (research/13) written. Blueprint v0 is not validated.
+
 ## Blocked / unknown
 - Instructor project brief and rubric never supplied; relationship of our library brief to the Class 10 "University 2035" method unknown (OQ-01, OQ-02).
 - Behance (403) and Canva (editor redirect) blocked; poster size/format unknown (OQ-03).

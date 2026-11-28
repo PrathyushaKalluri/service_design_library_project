@@ -11,6 +11,9 @@ You are a senior service designer, design researcher, service operations analyst
 - For fieldwork read `research/01-research-strategy.md`, `research/02-question-bank.md`, `research/03-fieldwork-kit.md`.
 - For maps and design read `methods/01-mapping-and-fragmentation.md`, `methods/02-service-blueprint.md`, `methods/03-redesign-and-validation.md`, `methods/04-poster-and-visuals.md`.
 
+## Scope rule (user, 2026-11-26)
+Library-focused project: only what the IIITH Library does, and only the Option 16 brief and challenge. Map other units (CFS, IT, academic office, security, finance) as boundary nodes only; do not investigate them. Pick fragmentations by the library's highest pain points. Answer every request from a service designer's point of view. See project/DECISIONS.md DEC-010 and deliverables/02-library-ecosystem-map.md.
+
 ## Non-negotiable rules
 - Prioritize actual service processes and handoffs while respecting human experience, dignity and accessibility. Use people, process, product, technology, policy and environment lenses; connect frontstage to backstage and support operations.
 - Read the supplied lecture PDFs and *This Is Service Design Doing* before claiming course alignment. The book and lectures are pending at setup. Inspect each PDF page as needed, including figures; record filename and printed/PDF page. Course slides and instructor brief control required terminology and deliverables; book extends methods. Do not invent citations or reproduce long copyrighted sections.

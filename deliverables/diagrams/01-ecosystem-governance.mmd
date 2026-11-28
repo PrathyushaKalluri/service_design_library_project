@@ -1,0 +1,53 @@
+flowchart TB
+  subgraph L1[Institution and policy - owners UNKNOWN]
+    P[Institute leadership, academic office, library committee?]
+  end
+  subgraph L2[Library management]
+    M[Librarian]
+  end
+  subgraph L3[Frontline - what students meet]
+    S1[S1 Entry and access]
+    S2[S2 Find and lend physical books]
+    S4[S4 Special collections]
+    S6[S6 Digital resources and computers]
+    S7[S7 Study places]
+    S9[S9 Information and help]
+  end
+  subgraph L4[Enabling support - mostly invisible]
+    S3[S3 Acquisition and vendors]
+    S8[S8 Facilities and environment]
+    IT[IT: LIBSYS10, RFID, network, VPN]
+    SEC[Security]
+    PR[Procurement and finance]
+  end
+  subgraph L5[External]
+    PUB[Publishers and e-resource providers]
+    VEN[Book vendors]
+    OTH[Other libraries and visitors: ILL unknown]
+    REP[Student representatives?]
+  end
+  ST((Student goal))
+  ST --> S9
+  ST --> S1
+  ST --> S2
+  ST --> S6
+  ST --> S7
+  S1 -.-> SEC
+  S2 -.-> IT
+  S6 -.-> IT
+  S6 -.-> PUB
+  S2 -.-> S3
+  S3 -.-> PR
+  S3 -.-> VEN
+  S7 -.-> S8
+  S4 -.-> M
+  S5[S5 External access: ILL, visitors] -.-> OTH
+  ST -.-> S5
+  P -.-> M
+  M -.-> S1
+  M -.-> S2
+  M -.-> S3
+  M -.-> S9
+  REP -.-> P
+  classDef unk stroke-dasharray: 5 5
+  class P,S5,OTH,REP,S8,SEC,PR,VEN unk

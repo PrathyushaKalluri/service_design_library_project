@@ -1,0 +1,22 @@
+flowchart LR
+  B1[B1 Need arises] --> B2[B2 Learn what exists: website, FAQ, OPAC]
+  B2 --> B3{B3 Which channel?}
+  B3 -->|Physical book| D1[D1 Enter with ID]
+  B3 -->|Study seat| D1
+  B3 -->|Digital| D4[D4 e-resources via campus network or VPN]
+  D1 --> D2a[D2a OPAC search, call number, shelf]
+  D2a -->|Found| D3[D3 Issue at counter 10-8]
+  D2a -->|On loan| R[Reserve via OPAC, 24h pickup]
+  D2a -->|Not held| REQ[Purchase request: LAC approval, 4-8 weeks]
+  D2a -.->|Not held anywhere| ILL[ILL: no service found]
+  D1 --> D5[D5 Theses and reference: read in library, photocopy]
+  D1 --> D6[D6 Seat in library or 54-seat reading room]
+  D6 -.->|Group work| OUT[Group areas outside library: boundary]
+  D3 --> A1[A1 Return or renew in hours; fines]
+  R --> D3
+  REQ -.->|Notification unknown| D2a
+  D4 -.->|Login or VPN fails: support unknown| B2
+  D6 --> A2[A2 Leave at closing; forgotten items to security]
+  A1 --> A3[A3 No-dues at exit]
+  classDef unk stroke-dasharray: 5 5
+  class ILL,OUT unk

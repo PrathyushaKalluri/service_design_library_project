@@ -19,3 +19,6 @@ research/private/**
 *.zip
 *.key
 *.pem
+
+# Library source captures stay local (PDFs already ignored)
+sources/library/**

@@ -1,0 +1,52 @@
+flowchart TB
+  subgraph PE[Physical evidence]
+    pe1[Website, FAQ, brochure] --- pe2[ID, register, property counter] --- pe3[OPAC, call number, racks] --- pe4[Counter, card, biometric] --- pe5[Seats, signs, desktops, VPN page] --- pe6[Email, request form] --- pe7[Overdue email, payment link] --- pe8[Lost and found]
+  end
+  subgraph CA[Customer actions]
+    c1[Learn rules and hours] --> c2[Enter: ID, register, deposit bag] --> c3[Search OPAC or ask] --> c4[Issue or reserve] --> c5[Study, use e-resources, read theses] --> c6[Request book or paper] --> c7[Return, renew, pay fine] --> c8[Leave]
+  end
+  LOI[== LINE OF INTERACTION ==]
+  subgraph FS[Frontstage actions]
+    f1[No direct frontstage: self-service web]
+    f2[Gate or property counter staff]
+    f3[Reference desk and helpers]
+    f4[Circulation staff issue]
+    f5[Mostly none: signs only]
+    f6[Staff reply to email]
+    f7[Circulation staff return]
+    f8[Security returns items]
+  end
+  LOV[== LINE OF VISIBILITY ==]
+  subgraph BS[Backstage actions]
+    b1[Update website and notices: owner unknown]
+    b4[LIBSYS entry plus paper card]
+    b5[No seat process found]
+    b6[Acquisition, LAC list, order, accession, catalogue, RFID 14 days]
+    b6b[Download papers from subscriptions]
+    b7[Overdue notices, fines, no-dues]
+  end
+  LII[== LINE OF INTERNAL INTERACTION ==]
+  subgraph SP[Support processes]
+    s1[LIBSYS10 and RFID]
+    s2[Biometric system]
+    s3[Network, Wi-Fi, VPN: IT boundary]
+    s4[Library Advisory Committee]
+    s5[Finance and payment gateway]
+    s6[Vendors, publishers, eSS Consortium]
+    s7[Security, CFS: boundary]
+  end
+  c1 -.-> f1 -.-> b1
+  c2 --> f2 -.-> s7
+  c3 --> f3
+  c4 --> f4 --> b4 --> s1
+  b4 -.-> s2
+  c5 -.-> f5 -.-> b5
+  c5 -.-> s3
+  c6 --> f6 --> b6 --> s4
+  b6 --> s5
+  b6 --> s6
+  f6 --> b6b --> s6
+  c7 --> f7 --> b7 --> s5
+  c8 -.-> f8 -.-> s7
+  classDef gap stroke-dasharray: 5 5
+  class f1,f5,b1,b5 gap
