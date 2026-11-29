@@ -1,0 +1,321 @@
+% =====================================================================
+% Stage 6: Ideate the service architecture
+% =====================================================================
+\chapter{Ideate the service architecture}
+\label{ch:ideate}
+\stageprogress{6}
+
+\begin{objectivebox}
+\textbf{Course objective (Class 10, Stage 6).} Design interconnected services and service propositions, not isolated
+fixes (lectures, slide 31).\par\smallskip
+\textbf{What we did.} We generated 36 ideas from the How Might We questions, from benchmarks and from IIITH research.
+We placed them on an idea portfolio, compared the strongest ones in a decision matrix against our design principles,
+combined the winners into five service propositions, and drew the service architecture that connects them.
+\end{objectivebox}
+
+\section{Idea generation}
+
+We used four sources of ideas, each a method from the course book.
+\begin{itemize}
+\item \textbf{How Might We trigger questions.} Each of the nine questions in Table~\ref{tab:hmw} was the prompt for a
+  round of ideas (method card ``How might we\ldots? trigger questions'').
+\item \textbf{Brainstorming without limits.} We first wrote ``moonshot'' ideas with no limit on cost, then pulled each
+  one back to something the library could start (method card ``Brainstorming'').
+\item \textbf{Ideas from analogies.} The benchmark gave us mechanisms that work elsewhere, such as IIT Delhi's
+  one-hour seat rule or Strathclyde's ``You said, we did'' log (method card ``Ideation based on analogies and
+  association'').
+\item \textbf{Ideas from future-state journeys.} We walked the as-is journey stage by stage and asked what each stage
+  would look like if its failure point were gone (method card ``Ideas from future-state journey mapping'').
+\end{itemize}
+We also brought in IIITH's own research for the inclusion gap. Table~\ref{tab:ideas} lists all 36 ideas by theme. Two
+of them, a seat-booking app and sensors that track who sits where, came up naturally in the session. We kept them on
+the list so the reasons for rejecting them are recorded.
+
+\begin{longtable}{@{}lL{7.4cm}L{2.6cm}L{2.6cm}@{}}
+\caption{The 36 ideas we generated}
+\label{tab:ideas}\\
+\toprule
+\textbf{ID} & \textbf{Idea} & \textbf{Lens} & \textbf{Answers} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Idea} & \textbf{Lens} & \textbf{Answers} \\
+\midrule\endhead
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{A. A library open when students are}} \\
+I01 & Night stewards: paid student assistants at the desk after 8 PM & People & HMW7 \\
+I02 & Exam Mode: hours, seat rule and notices switch together before end-semester exams & Process, information & HMW1, HMW5 \\
+I03 & Holds lockers by the entrance, open round the clock & Physical, technology & HMW7 \\
+I04 & Book drops at the entrance and in hostels & Physical & HMW7 \\
+I05 & Self-service kiosk to issue, renew and return with the ID card and RFID & Technology & HMW7 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{B. The door}} \\
+I06 & One tap of the ID card at the gate; laptop registered once and logged on the same tap & Technology, process & HMW4 \\
+I07 & Numbered bag slots or lockers at the property counter & Physical & HMW4 \\
+I08 & Write down what each entry record is for and drop the ones nobody uses & Policy & HMW4 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{C. Seats}} \\
+I09 & ``Back by'' marker: the student shows a return time when stepping away & Physical & HMW5 \\
+I10 & Away limit with fixed staff rounds and a held-items shelf with a log & Process, policy & HMW5 \\
+I11 & Seat rules agreed with students at the start of each exam season & Policy, people & HMW5 \\
+I12 & Eat-and-return lounge next to the reading room for breaks and calls & Physical & HMW5, HMW6 \\
+I13 & Seat total at the door and on the hours page (counts only) & Information & HMW9 \\
+I14 & Seat-booking app & Technology & HMW5 \\
+I15 & Sensors or cameras that record who sits where & Technology & HMW9 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{D. The desk}} \\
+I16 & Power and charging point at every desk & Physical & HMW6 \\
+I17 & Write-on desk surface for working out problems & Physical & HMW6 \\
+I18 & Desk with a built-in ``back by'' marker & Physical & HMW5, HMW6 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{E. Finding}} \\
+I19 & One search across the OPAC, theses, e-journals, e-books and open access & Technology & HMW2 \\
+I20 & Shelf map and call-number guide on screen and at the racks & Information, physical & HMW2 \\
+I21 & One source for hours and rules with a named owner & Process, information & HMW1 \\
+I22 & Library Quest: a short orientation trail for first-years & People, process & HMW3 \\
+I23 & Library assistant chat that knows the subscriptions and always hands over to a person & Technology & HMW2, HMW3 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{F. Requests}} \\
+I24 & One request route for papers, inter-library loan and purchases, with a status at each step & Process, technology & HMW3 \\
+I25 & ``You asked, we bought'' shelf; the requester gets the first hold & Physical, process & HMW3 \\
+I26 & A published reply time for paper requests & Policy & HMW3 \\
+I27 & One ``read papers from anywhere'' guide written with IT, naming who helps when VPN fails & Information & HMW2 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{G. For everyone}} \\
+I28 & Course books as audiobooks and Braille-ready files through IIITH's Drishti Library & Technology, policy & HMW8 \\
+I29 & Rules and guides in Braille through IIITH's Akhar & Technology & HMW8 \\
+I30 & Library pages in Indian Sign Language through IIITH's SignPlug & Technology & HMW8 \\
+I31 & Thesis abstracts made searchable by OCR and readable in Indian languages through IIITH's OCR and translation work & Technology & HMW2, HMW8 \\
+I32 & Accessible desks and a fetch service for students who cannot reach the stacks & Physical, people & HMW8 \\
+\multicolumn{4}{@{}l}{\cellcolor{brandlight}\textbf{H. Voice and governance}} \\
+I33 & Student members on the Library Advisory Committee & Policy & HMW9 \\
+I34 & ``You said, we did'' board after each committee meeting & Information & HMW9 \\
+I35 & Library in the open: a semester page of totals (requests filled, busiest hours) & Information & HMW9 \\
+I36 & Discipline learning corners with things to handle and links into the collection & Physical & HMW2 \\
+\bottomrule
+\end{longtable}
+
+\section{Idea portfolio and selection}
+
+\subsection{Idea portfolio}
+
+An idea portfolio places ideas on two axes so a team can see which give the most value for the least effort
+(method card ``Idea portfolio''). We rated each idea for its value to students, judged against the failure points it
+fixes, and for how easily the library could deliver it with its own staff, systems and budget
+(Figure~\ref{fig:portfolio}). The positions are team judgements.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=9.6cm,y=7cm,font=\tiny]
+  \fill[changelight] (0.5,0.5) rectangle (1,1);
+  \fill[brandlight] (0,0.5) rectangle (0.5,1);
+  \fill[accentlight] (0.5,0) rectangle (1,0.5);
+  \fill[ring5] (0,0) rectangle (0.5,0.5);
+  \draw[muted] (0,0) rectangle (1,1);
+  \node[anchor=north east,font=\scriptsize\bfseries,text=change] at (0.99,0.99) {Do now};
+  \node[anchor=north west,font=\scriptsize\bfseries,text=brand] at (0.01,0.99) {Plan and invest};
+  \node[anchor=south east,font=\scriptsize\bfseries,text=accent!80!black] at (0.99,0.01) {Easy extras};
+  \node[anchor=south west,font=\scriptsize\bfseries,text=muted] at (0.01,0.01) {Drop};
+  \node[below,font=\scriptsize] at (0.5,-0.02) {easier for the library to deliver \faIcon{long-arrow-alt-right}};
+  \node[rotate=90,above,font=\scriptsize] at (-0.02,0.5) {value to students \faIcon{long-arrow-alt-right}};
+  \foreach \x/\y/\k/\c in {
+    0.62/0.90/I06/brand, 0.40/0.80/I05/brand, 0.86/0.86/I10/change, 0.93/0.78/I09/change,
+    0.74/0.78/I16/change, 0.80/0.70/I18/change, 0.88/0.92/I21/change, 0.56/0.84/I19/brand,
+    0.78/0.80/I24/change, 0.30/0.74/I28/brand, 0.66/0.62/I31/brand, 0.46/0.64/I30/brand,
+    0.92/0.60/I02/change, 0.83/0.52/I13/change, 0.95/0.42/I04/accent, 0.88/0.36/I22/accent,
+    0.72/0.30/I34/accent, 0.20/0.58/I03/brand, 0.58/0.48/I07/accent, 0.36/0.40/I01/muted,
+    0.30/0.34/I23/muted, 0.15/0.20/I14/fail, 0.10/0.10/I15/fail, 0.25/0.48/I36/muted}{
+    \node[rounded corners=2pt,fill=\c,text=white,font=\tiny\bfseries,inner sep=1.5pt] at (\x,\y) {\k};}
+\end{tikzpicture}
+\caption{Idea portfolio: value to students against ease of delivery (team judgement)}
+\label{fig:portfolio}
+\end{figure}
+
+\subsection{Decision matrix}
+
+The portfolio gave us a shortlist. To choose between the shortlisted ideas we used a decision matrix with criteria we
+agreed before scoring (method card ``Decision matrix''). Each criterion comes from a design principle or a finding.
+Table~\ref{tab:matrix} shows the result. A dot rating is a team judgement on a three-point scale, where more dots
+are better. Any idea that broke principle P6 (count, never watch) or P7 (fair to both students) was out, whatever its
+other scores.
+
+\begin{table}[H]
+\centering\small
+\caption{Decision matrix for the shortlisted ideas}
+\label{tab:matrix}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{3.9cm}cccccc>{\centering\arraybackslash}X@{}}
+\toprule
+\textbf{Idea} & \makecell{\textbf{Fixes a}\\\textbf{failure point}} & \makecell{\textbf{Library}\\\textbf{can own it}} & \makecell{\textbf{Works at}\\\textbf{exam peak}} & \makecell{\textbf{Fair and}\\\textbf{private}} & \makecell{\textbf{Low}\\\textbf{effort}} & \makecell{\textbf{Builds on}\\\textbf{what exists}} & \textbf{Decision} \\
+\midrule
+I06 One-tap entry with laptop & \rate{3} & \rate{2} & \rate{3} & \rate{3} & \rate{1} & \rate{3} & \chip{change}{IN} \\
+I05 Self-service kiosk & \rate{2} & \rate{3} & \rate{3} & \rate{3} & \rate{1} & \rate{3} & \chip{change}{IN} \\
+I19 One search & \rate{3} & \rate{2} & \rate{3} & \rate{3} & \rate{2} & \rate{2} & \chip{change}{IN} \\
+I21 One source for hours and rules & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \chip{change}{IN} \\
+I24 One request route with status & \rate{3} & \rate{3} & \rate{2} & \rate{3} & \rate{2} & \rate{3} & \chip{change}{IN} \\
+I09 + I10 Back-by marker, away limit, rounds, shelf & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \rate{2} & \rate{2} & \chip{change}{IN} \\
+I16 + I18 Powered desk with built-in marker & \rate{3} & \rate{2} & \rate{3} & \rate{3} & \rate{1} & \rate{2} & \chip{change}{IN} \\
+I13 Seat total (counts only) & \rate{2} & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \rate{2} & \chip{change}{IN} \\
+I28 to I31 IIITH accessibility research & \rate{3} & \rate{2} & \rate{2} & \rate{3} & \rate{1} & \rate{3} & \chip{change}{IN} \\
+I02 Exam Mode & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \rate{3} & \rate{2} & \chip{change}{IN} \\
+I01 Night stewards & \rate{2} & \rate{1} & \rate{2} & \rate{3} & \rate{1} & \rate{1} & \chip{accent}{LATER} \\
+I03 Holds lockers & \rate{1} & \rate{2} & \rate{2} & \rate{3} & \rate{1} & \rate{2} & \chip{accent}{LATER} \\
+I14 Seat-booking app & \rate{2} & \rate{2} & \rate{1} & \rate{0} & \rate{1} & \rate{0} & \chip{fail}{OUT} \\
+I15 Sensors that record who sits where & \rate{1} & \rate{1} & \rate{2} & \rate{0} & \rate{1} & \rate{1} & \chip{fail}{OUT} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What we deliberately did not choose}
+
+\begin{table}[H]
+\centering\small
+\caption{Ideas we rejected or reframed, and why}
+\label{tab:rejected}
+\begin{tabularx}{\textwidth}{@{}L{4cm}Y@{}}
+\toprule
+\textbf{Idea} & \textbf{Why not} \\
+\midrule
+Seat-booking app & It moves hoarding online: students book and do not come. Benchmarks show booking with penalties turns seats into property. It also fails P7, because it serves the student with a phone and a plan over the student who walks in. \\
+Cameras or seat sensors linked to people & Fails P6. Tracking who sits where would break trust in a place students use for long hours. Totals are enough. \\
+Fines for leaving items & Punishes students for a gap in the system. Items are left for many reasons, including writing an exam. \\
+A kiosk to fix a queue & There is no queue: every respondent who issued a book did so in under 5 minutes, and the library held back kiosks for this reason. We kept the kiosk and \textbf{reframed} it around service hours after 8 PM (P4). \\
+Longer opening hours & The problem is that nobody can be sure of the hours, not that they are too short. Count use first. \\
+A noise redesign & Noise is not a problem at IIITH. The silence norm with staff acting at once already works, and it became our model for the seat rule. \\
+A group room booking system & Group rooms are not a library service; they sit in other buildings run by other units. A signpost at the door is enough. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Service propositions}
+
+The winning ideas were not meant to stand alone. Class 10 asks for interconnected services (lectures, slide 31), so we
+combined them into five service propositions that follow the student's journey. Four of them are steps of a visit:
+\textbf{Tap, Find, Borrow, Stay}. The fifth, \textbf{For everyone}, runs through all four.
+
+\newcommand{\proposition}[7]{%
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=#1,boxrule=0.8pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=6pt,
+  title={#2},fonttitle=\large\bfseries,colbacktitle=#1,coltitle=white]
+{\color{#1}\textbf{Promise to the student.}} \emph{#3}\par\smallskip
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}Y@{}}
+\textbf{In front of the student} & #4 \\
+\textbf{Behind the counter} & #5 \\
+\textbf{Fixes} & #6 \\
+\textbf{Built from} & #7 \\
+\end{tabularx}
+\end{tcolorbox}}
+
+\proposition{brand}{\faIcon{id-card}\ \ TAP: one tap, one record}
+{``I walk in with one tap, and my laptop is part of it.''}
+{The student taps the ID card at the gate. The laptop, registered once against the ID card, is logged on the same tap,
+so there is no paper token. A clear sign says ``Tap. Bag to the counter. That's it.'' Bags go to numbered slots.}
+{One entry record replaces the register, the separate biometric step and the laptop token. Security and the library
+agree what the record is for and how long it is kept. Gate staff help if a tap fails.}
+{\fp{2}}
+{I06, I07, I08}
+
+\proposition{change}{\faIcon{search}\ \ FIND: one place to find anything}
+{``I search once and the library tells me where it is and how to get it.''}
+{One search covers books, theses, e-journals, e-books and open access. Each result says where the item is (floor, rack,
+shelf map), how to get it (borrow, read inside, read online, reserve) and offers ``ask the library'' if it is not
+held. The same place shows today's hours, how busy the reading room is and the rules. A ``can't find it? ask us''
+route covers paper requests, inter-library loan and purchase requests, each with a status the student can follow.}
+{One owner keeps a single source of hours, rules and guides that every page and sign draws from. Requests come through
+one route instead of personal inboxes, and staff move them through clear steps: received, checking our
+subscriptions, asking another library or ordering, ready.}
+{\fp{1}, plus the invisible request path}
+{I19, I20, I21, I24, I25, I27, I02}
+
+\proposition{accent}{\faIcon{book}\ \ BORROW: borrow, renew and return at any hour}
+{``I can borrow or return a book at 10 PM, and I can renew without carrying it in.''}
+{A self-service kiosk near the entrance issues, renews and returns books with an ID tap and the books' existing RFID
+tags, and emails a receipt. Renewal works without the physical book unless someone has reserved it. Reserved books
+wait on a pickup shelf, and the 24-hour pickup window counts only service hours.}
+{The kiosk writes straight into LIBSYS10, so the paper card and the separate biometric step at issue are no longer
+needed. Counter staff move from recording loans to helping students and handling requests.}
+{The counter-hours gap; the triple record at issue}
+{I05, I04}
+
+\proposition{brand!60!purple}{\faIcon{chair}\ \ STAY: a desk you can stay at, and step away from}
+{``I can work for hours at a desk with power, and if I step out for dinner my seat waits for me for a fair time.''}
+{Every desk has power for a laptop and phone. A marker built into the desk lets the student show when they will be
+back. A sign at the door states the away limit. A board at the door and the hours page show how many seats are in
+use. Accessible desks are marked and keep their own rule.}
+{In exam weeks, staff walk the reading room at fixed times. A desk whose return time has passed, or that holds items
+with no time at all, is freed. The items go to a held-items shelf at the desk and are logged by seat, time and
+description, never by name. A slip on the desk says where they are. The committee approves the rule and accepts
+responsibility for the shelf.}
+{\fp{3}}
+{I09, I10, I13, I16, I18, I11}
+
+\proposition{brand!70!black}{\faIcon{universal-access}\ \ FOR EVERYONE: accessible by default}
+{``The library works for me even if I read with my ears or my fingers, or best in my own language.''}
+{A student who cannot read print asks for a course book and receives it as an audiobook or a Braille-ready file. Rules
+and guides come in Braille and in Indian Sign Language on the library pages. Thesis abstracts can be searched and read
+in Indian languages. Accessible desks and a fetch service help students who cannot reach the stacks.}
+{The library partners with IIITH's own research groups: Drishti Library for audiobooks and Braille, Akhar for Braille
+conversion, SignPlug for sign language, and the OCR and translation groups for theses. Copyright rules decide which
+formats each user can receive.}
+{The inclusion gap}
+{I28, I29, I30, I31, I32}
+
+\section{Service architecture}
+
+The five propositions share one set of people, processes, technology and rules. Figure~\ref{fig:architecture} shows
+how they fit together. Two threads hold the architecture together. The \textbf{ID card} is the single key at the gate,
+at the kiosk and in the request route. The \textbf{single source of information} feeds the search, the hours page, the
+door board and the signs.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  layer/.style={rounded corners=3pt,minimum width=2.4cm,minimum height=1.05cm,align=center,font=\scriptsize\bfseries,text=white,fill=#1},
+  cell/.style={rounded corners=2pt,draw=#1,fill=white,text width=2.55cm,minimum height=1.05cm,align=center,font=\tiny,inner sep=2pt},
+  hd/.style={rounded corners=3pt,minimum width=2.75cm,minimum height=0.75cm,align=center,font=\scriptsize\bfseries,text=white,fill=#1}]
+  \node[hd=brand] at (2.9,0) {\faIcon{id-card}\ TAP};
+  \node[hd=change] at (5.85,0) {\faIcon{search}\ FIND};
+  \node[hd=accent] at (8.8,0) {\faIcon{book}\ BORROW};
+  \node[hd=brand!60!purple] at (11.75,0) {\faIcon{chair}\ STAY};
+  \foreach \y/\l/\c in {-1.15/Touchpoints/lanePE,-2.4/People/laneFS,-3.65/Processes/laneBS,-4.9/Technology/laneSP,-6.15/Rules/ring5}{
+    \node[layer=brand!70] at (0,\y) {\l};}
+  % touchpoints
+  \node[cell=brand] at (2.9,-1.15) {Gate reader, ``Tap'' sign, numbered bag slots};
+  \node[cell=change] at (5.85,-1.15) {One search, hours page, door board, request status};
+  \node[cell=accent] at (8.8,-1.15) {Kiosk, email receipt, pickup shelf};
+  \node[cell=brand!60!purple] at (11.75,-1.15) {Powered desk, back-by marker, held-items slip};
+  % people
+  \node[cell=brand] at (2.9,-2.4) {Gate staff as fallback};
+  \node[cell=change] at (5.85,-2.4) {Owner of information; staff handling requests};
+  \node[cell=accent] at (8.8,-2.4) {Counter staff move to help and requests};
+  \node[cell=brand!60!purple] at (11.75,-2.4) {Desk staff on rounds in exam weeks};
+  % processes
+  \node[cell=brand] at (2.9,-3.65) {One entry record; laptop registration once};
+  \node[cell=change] at (5.85,-3.65) {Update hours and rules at one source; request steps};
+  \node[cell=accent] at (8.8,-3.65) {Self-issue, renew, return; pickup window in service hours};
+  \node[cell=brand!60!purple] at (11.75,-3.65) {Away limit, rounds, held-items log, hourly seat total};
+  % technology
+  \node[cell=brand] at (2.9,-4.9) {ID card, RFID gate (IT, security)};
+  \node[cell=change] at (5.85,-4.9) {Search over LIBSYS10 OPAC, theses, e-resources; Help Portal};
+  \node[cell=accent] at (8.8,-4.9) {Kiosk on LIBSYS10 and existing RFID tags};
+  \node[cell=brand!60!purple] at (11.75,-4.9) {Desk power (CFS); no tracking technology};
+  % rules
+  \node[cell=brand] at (2.9,-6.15) {Purpose and retention of the entry record};
+  \node[cell=change] at (5.85,-6.15) {Named owner and ``last checked'' date};
+  \node[cell=accent] at (8.8,-6.15) {Renewal without the book unless reserved};
+  \node[cell=brand!60!purple] at (11.75,-6.15) {Approved away limit; shelf responsibility; accessible desks exempt};
+  % for everyone band
+  \draw[rounded corners=4pt,fill=brand!70!black] (1.45,-6.95) rectangle (13.2,-7.75);
+  \node[text=white,font=\tiny\bfseries,align=center,text width=11.2cm] at (7.3,-7.35) {\faIcon{universal-access}\ FOR EVERYONE, across all four: audiobooks and Braille (Drishti Library, Akhar) \textperiodcentered\ sign language on library pages (SignPlug)\\theses searchable and readable in Indian languages (OCR, translation) \textperiodcentered\ accessible desks and a fetch service};
+  % threads
+  \draw[brand,line width=1.2pt,dashed,-{Latex[length=2mm]}] (2.9,0.55) -- (2.9,0.75) -- (8.8,0.75) -- (8.8,0.4);
+  \node[font=\tiny\bfseries,text=brand,fill=white,inner sep=1pt] at (5.85,0.75) {one ID card};
+\end{tikzpicture}
+\caption{Service architecture: five propositions on one set of people, processes, technology and rules}
+\label{fig:architecture}
+\end{figure}
+
+\begin{decisionbox}
+\begin{itemize}
+\item From 36 ideas we chose ten, and combined them into \textbf{five propositions}: Tap, Find, Borrow, Stay and For
+  everyone. This matches the direction of our prototype.
+\item We kept the kiosk but \textbf{reframed} it: its value is the hours of service it adds after 8 PM and the triple
+  record it removes, not a queue.
+\item We \textbf{rejected} seat booking, tracking sensors and fines because they fail our fairness and privacy
+  principles.
+\item The ID card and one source of information became the \textbf{two threads} that connect the propositions into
+  one service.
+\end{itemize}
+\end{decisionbox}

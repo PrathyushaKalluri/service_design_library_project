@@ -1,0 +1,90 @@
+% =====================================================================
+% Reimagining the IIITH Library
+% Project documentation | PD1.402 Service Design | Option 16
+%
+% Compile:  tectonic -X compile main.tex   (or Overleaf with XeLaTeX)
+% Edit chapters in chapters/. Team names go in \teammembers below.
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+
+% ---------- project details (edit here) ----------
+\newcommand{\projecttitle}{Reimagining the IIITH Library}
+\newcommand{\projectsubtitle}{From guesswork at the door to one tap, easy finding\\and a fair desk for everyone}
+\newcommand{\valueprop}{One tap to enter, one place to find anything, self-service to borrow at any hour,
+  and a fair, powered desk to stay at, with accessible formats built in.}
+\newcommand{\teammembers}{Team member 1 \quad\textbullet\quad Team member 2 \quad\textbullet\quad Team member 3 \quad\textbullet\quad Team member 4}
+\newcommand{\faculty}{Prof. Raman Saxena}
+
+\begin{document}
+
+% =====================================================================
+% Cover
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  % top band
+  \fill[brand] (current page.north west) rectangle ([yshift=-9.2cm]current page.north east);
+  \fill[accent] ([yshift=-9.2cm]current page.north west) rectangle ([yshift=-9.55cm]current page.north east);
+  % course line
+  \node[anchor=north west,text=white,font=\small\bfseries] at ([xshift=2.2cm,yshift=-1.6cm]current page.north west)
+     {SERVICE DESIGN \textperiodcentered\ PD1.402 \textperiodcentered\ PROJECT OPTION 16};
+  % title
+  \node[anchor=north west,text=white,font=\fontsize{34}{40}\selectfont\bfseries,align=left] at ([xshift=2.2cm,yshift=-2.7cm]current page.north west)
+     {\projecttitle};
+  \node[anchor=north west,text=white,font=\Large,align=left] at ([xshift=2.2cm,yshift=-4.6cm]current page.north west)
+     {\projectsubtitle};
+  \node[anchor=north west,text=white!85!brand,font=\normalsize\itshape,align=left,text width=16cm] at ([xshift=2.2cm,yshift=-6.5cm]current page.north west)
+     {\valueprop};
+  % photo strip
+  \node[anchor=north west,inner sep=0] (p1) at ([xshift=2.2cm,yshift=-10.6cm]current page.north west)
+     {\includegraphics[width=5.4cm,height=3.6cm,keepaspectratio=false]{figures/photos/web-stacks.jpg}};
+  \node[anchor=north west,inner sep=0] (p2) at ([xshift=0.25cm]p1.north east)
+     {\includegraphics[width=5.4cm,height=3.6cm,keepaspectratio=false]{figures/photos/web-reading-room.jpg}};
+  \node[anchor=north west,inner sep=0] (p3) at ([xshift=0.25cm]p2.north east)
+     {\includegraphics[width=5.4cm,height=3.6cm,keepaspectratio=false]{figures/photos/web-entry-gates.jpg}};
+  % concept chips
+  \foreach \lbl/\ic/\x in {TAP/\faIcon{id-card}/0,FIND/\faIcon{search}/4.2,BORROW/\faIcon{book}/8.4,STAY/\faIcon{chair}/12.6}{
+    \node[anchor=north west,fill=brandlight,text=brand,rounded corners=3pt,minimum width=3.8cm,minimum height=1.1cm,font=\large\bfseries]
+      at ([xshift=2.2cm+\x cm,yshift=-15.2cm]current page.north west) {\ic\ \ \lbl};}
+  \node[anchor=north west,text=muted,font=\small] at ([xshift=2.2cm,yshift=-16.5cm]current page.north west)
+     {\faIcon{universal-access}\ \ and built for everyone, with accessible formats from IIITH's own research};
+  % document type
+  \node[anchor=north west,font=\Large\bfseries,text=ink] at ([xshift=2.2cm,yshift=-18.2cm]current page.north west)
+     {Project documentation};
+  \node[anchor=north west,font=\normalsize,text=muted,align=left,text width=16.5cm] at ([xshift=2.2cm,yshift=-19.2cm]current page.north west)
+     {The full journey of our project: from the brief, through research, mapping and analysis,
+      to the service vision, the ideas we chose and the to-be service blueprint.};
+  % team and faculty
+  \node[anchor=south west,font=\small,text=ink,align=left] at ([xshift=2.2cm,yshift=3.2cm]current page.south west)
+     {\textbf{\color{brand}Team members}\\[2pt]\teammembers};
+  \node[anchor=south west,font=\small,text=ink,align=left] at ([xshift=2.2cm,yshift=1.8cm]current page.south west)
+     {\textbf{\color{brand}Faculty}\quad\faculty};
+  \node[anchor=south east,font=\small\bfseries,text=brand,align=right] at ([xshift=-2.2cm,yshift=1.8cm]current page.south east)
+     {International Institute of Information Technology, Hyderabad};
+  \fill[brand] (current page.south west) rectangle ([yshift=0.7cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{chapters/00-front}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/00-introduction}
+\input{chapters/01-discover}
+\input{chapters/02-research}
+\input{chapters/03-map}
+\input{chapters/04-define}
+\input{chapters/05-envision}
+\input{chapters/06-ideate}
+\input{chapters/07-develop}
+
+\appendix
+\input{chapters/A-appendices}
+
+\end{document}

@@ -1,0 +1,569 @@
+% =====================================================================
+% Stage 4: Identify insights and define opportunities
+% =====================================================================
+\chapter{Identify insights and define opportunities}
+\label{ch:define}
+\stageprogress{4}
+
+\begin{objectivebox}
+\textbf{Course objective (Class 10, Stage 4).} Convert research findings into meaningful opportunities. Synthesise
+findings with affinity mapping, separate touchpoint, service and system problems, and frame the design challenge
+as How Might We questions (lectures, slides 42 to 44).\par\smallskip
+\textbf{What we did.} We clustered the research wall into themes, wrote key insights, built personas, drew the
+as-is journey and the as-is service blueprint, ranked the service fragments, chose the top three failure points,
+answered each part of the brief, and framed the problem and the How Might We questions.
+\end{objectivebox}
+
+\section{Affinity mapping}
+
+We moved every card from the research wall (Figure~\ref{fig:wall}) into groups of cards that tell the same story,
+then named each group. Eight themes came out (Figure~\ref{fig:affinity}). Seven describe friction. One describes
+what already works, which matters just as much, because a redesign should not break it.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  th/.style={rounded corners=3pt,fill=#1,minimum width=3.85cm,text width=3.6cm,align=left,font=\scriptsize,inner sep=4pt,anchor=north},
+  tt/.style={font=\scriptsize\bfseries}]
+  \node[th=faillight] at (0,0) {{\scriptsize\bfseries\color{fail}T1 ``Which answer is right?''}\\[2pt]
+    \textbullet\ Reading room ``24x7'' or ``to 3 AM''\\ \textbullet\ Students gave 3 closing times\\ \textbullet\ 8 contradictions between pages\\ \textbullet\ Rules learnt from signs and friends};
+  \node[th=faillight] at (4.15,0) {{\scriptsize\bfseries\color{fail}T2 ``I didn't know that existed''}\\[2pt]
+    \textbullet\ 6 did not know about theses\\ \textbullet\ 6 did not know they could ask for a paper\\ \textbullet\ 5 did not know about reservations\\ \textbullet\ 7 went to Google first};
+  \node[th=faillight] at (8.3,0) {{\scriptsize\bfseries\color{fail}T3 ``Four records at one door''}\\[2pt]
+    \textbullet\ Register, biometric, token, bag counter\\ \textbullet\ 7 of 11 met a delay or doubt\\ \textbullet\ Every respondent brings a laptop\\ \textbullet\ Three owners of the door};
+  \node[th=faillight] at (12.45,0) {{\scriptsize\bfseries\color{fail}T4 ``My seat, my things''}\\[2pt]
+    \textbullet\ ``Do not reserve seats'' notice\\ \textbullet\ 10 of 11 leave items when away\\ \textbullet\ 4 of 9 could not always find a seat\\ \textbullet\ Library not responsible for loss};
+  \node[th=accentlight] at (0,-3.25) {{\scriptsize\bfseries\color{accent!70!black}T5 ``Open building, closed counter''}\\[2pt]
+    \textbullet\ Counter 10 AM to 8 PM\\ \textbullet\ Building to midnight, 1 AM in exams\\ \textbullet\ Renewal needs the book in hand\\ \textbullet\ 24-hour pickup window for holds};
+  \node[th=accentlight] at (4.15,-3.25) {{\scriptsize\bfseries\color{accent!70!black}T6 ``Work nobody sees''}\\[2pt]
+    \textbullet\ Requests and papers by email\\ \textbullet\ Help Portal: 0 tickets\\ \textbullet\ Committee approval before purchase\\ \textbullet\ Repairs in other units' queues};
+  \node[th=accentlight] at (8.3,-3.25) {{\scriptsize\bfseries\color{accent!70!black}T7 ``Not for everyone yet''}\\[2pt]
+    \textbullet\ No accessible formats in any document\\ \textbullet\ Rules and guides in English only\\ \textbullet\ Theses only as English print\\ \textbullet\ IIITH research could fill this};
+  \node[th=changelight] at (12.45,-3.25) {{\scriptsize\bfseries\color{change}T8 ``It works once you reach it''}\\[2pt]
+    \textbullet\ Issue in under 5 minutes for all\\ \textbullet\ Silence norm works; noise rare\\ \textbullet\ Staff help when asked\\ \textbullet\ RFID and LIBSYS already in place};
+\end{tikzpicture}
+\caption{Affinity map: eight themes from the research wall}
+\label{fig:affinity}
+\end{figure}
+
+Class 10 shows affinity mapping as a move from a research observation to an emerging insight (lectures,
+slide 42). Table~\ref{tab:obsinsight} does the same for our themes.
+
+\begin{table}[H]
+\centering\small
+\caption{From research observation to emerging insight}
+\label{tab:obsinsight}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Research observation} & \textbf{Emerging insight} \\
+\midrule
+Library pages give two closing times; students give three & No one owns the library's information \\
+Most students did not know about theses, paper requests or reservations & Valuable services have no front door \\
+One visit is recorded by register, biometric, token and bag counter & The door is designed for records, not for the student \\
+Students leave belongings and others cannot find seats & A rule with no owner turns seats into private property \\
+Counter closes four or five hours before the building & Service hours do not match study hours \\
+Requests travel by email with no status & The backstage is invisible, even when it works well \\
+No document mentions students who cannot read print & Inclusion has no owner \\
+Issue is fast, silence holds, staff help & The core works; protect it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Key insights}
+
+A key insight explains why people act as they do, not only what they do. We wrote ours in the format of the book's
+method card ``Developing key insights'': \emph{who} wants to do \emph{what}, \emph{because} of a motivation,
+\emph{but} something gets in the way. The four below are the research highlights for poster panel 03. Two of them
+are workarounds, the informal ``jugaad'' students invent when the service leaves a gap.
+
+\begin{insightbox}{Insight 1 \textperiodcentered\ Behaviour and jugaad: the seat held by proxy}
+Students who study for long hours in exam weeks want to keep their seat through a meal or a call, because seats are
+scarce and the evening is long, \textbf{but} no rule protects a seat for them. So they leave books, a bag, a bottle
+or a laptop on it. \sv{10} do this, and 2 are away for over an hour. The students who cannot find a seat are the same
+students who hold one.\par\smallskip
+{\scriptsize\color{muted}Evidence: survey seat questions; photo of held carrels; ``do not reserve seats'' notice; the
+academic office's email about belongings in the workspace.}
+\end{insightbox}
+
+\begin{insightbox}{Insight 2 \textperiodcentered\ Physical bottleneck: the door asks four times}
+Students want to walk in and start studying, \textbf{but} the door records one visit four ways: the register, the
+biometric reader, the laptop token and the bag counter. \sv{7} met a queue or a doubt, such as which record to use,
+where to keep the bag, or a lost token. Every respondent brings a laptop, so the token step is part of almost every
+visit.\par\smallskip
+{\scriptsize\color{muted}Evidence: survey entry questions; our walkthrough; brochure code of conduct.}
+\end{insightbox}
+
+\begin{insightbox}{Insight 3 \textperiodcentered\ Jugaad: Google, friends and an email}
+Students want quick answers about resources and rules, \textbf{but} the library's information is spread across many
+pages and lists that do not agree. So they go around it. \sv{7} went to Google first, rules are learnt from signs (6)
+and friends (4), and a student who cannot open a paper emails the librarian instead of using any form.\par\smallskip
+{\scriptsize\color{muted}Evidence: survey source and rules questions; librarian interview; desk research.}
+\end{insightbox}
+
+\begin{insightbox}{Insight 4 \textperiodcentered\ Information: one question, many answers}
+Before an evening of study, students want to know when the reading room closes, \textbf{but} the library's own pages
+say ``24 x 7'' on one page and ``9 AM to 3 AM'' on two others. Students answered 3 AM (6), 24 hours (3), midnight (1)
+and ``don't know'' (1). Nobody owns one answer.\par\smallskip
+{\scriptsize\color{muted}Evidence: Working Hours page, FAQ, brochure; survey hours question.}
+\end{insightbox}
+
+\section{Touchpoint, service and system problems}
+
+Class 10 asks us to separate three levels of problem (lectures, slide 43). A touchpoint problem lives in one
+screen or sign. A service problem stops a student from finishing a task. A system problem comes from units working
+apart, with disconnected information and unclear accountability. Fixing only the touchpoint would leave the system
+problem in place, so we placed each of our findings on its level.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  lvlbox/.style={trapezium,trapezium angle=72,draw=none,minimum height=1.25cm,align=center,font=\scriptsize\bfseries,text=white},
+  ex/.style={text width=8.2cm,align=left,font=\scriptsize,anchor=west}]
+  \node[lvlbox,fill=brand,minimum width=7.6cm] (sy) at (0,0) {SYSTEM PROBLEM};
+  \node[lvlbox,fill=brand!70,minimum width=5.6cm] (se) at (0,1.3) {SERVICE PROBLEM};
+  \node[lvlbox,fill=brand!45,minimum width=3.6cm] (to) at (0,2.6) {TOUCHPOINT\\PROBLEM};
+  \node[ex] at (4.2,2.6) {The OPAC login rule is unclear; a call number is not explained; the ``Do not reserve seats'' notice is only a sign.};
+  \node[ex] at (4.2,1.3) {A student cannot plan an evening because the closing time is unclear; cannot borrow after 8 PM; cannot see where a request is; cannot keep a seat fairly through a break.};
+  \node[ex] at (4.2,0) {Information, entry, seats, repairs and requests are each owned by a different unit or by nobody. No one holds the whole visit. Seat demand and request status never reach anyone who could act.};
+\end{tikzpicture}
+\caption{Our findings on the three problem levels of Class 10}
+\label{fig:levels}
+\end{figure}
+
+\section{Personas and jobs to be done}
+
+Personas are archetypes built from research. They help a team design for real needs instead of an average user
+(\emph{This is Service Design Doing}, method card ``Creating personas''). We built four student personas and one
+provider persona. Each carries a job to be done, written in the form ``when I \ldots, I want to \ldots, so I can
+\ldots'' (method card ``Generating jobs-to-be-done insights''). The fourth student persona was built from the
+inclusion pillar of Class 10 and from the gap in the library's documents, since no respondent described this
+situation.
+
+\newcommand{\persona}[6]{%
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=#1,boxrule=0.7pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
+  title={\faIcon{user-graduate}\ \ #2},fonttitle=\bfseries,colbacktitle=#1,coltitle=white]
+\small\textbf{Goal.} #3\par\smallskip
+\textbf{Pains today.} #4\par\smallskip
+\textbf{Workaround.} #5\par\smallskip
+{\color{#1}\textbf{Job to be done.}} \emph{#6}
+\end{tcolorbox}}
+
+\persona{brand}{The exam-week regular \textperiodcentered\ M.Tech student}
+{Long, quiet hours with her own notes in the reading room, with breaks that do not cost her the seat.}
+{She is never sure until when the reading room is open. Seats look taken by bags with nobody there. When she goes for
+dinner she worries her seat will be gone.}
+{She leaves her books and bottle on the desk and hurries back.}
+{When I step away for dinner in exam week, I want my seat to wait for me for a fair time, so I can come back and keep
+working without guarding it.}
+
+\persona{accent}{The first-year explorer \textperiodcentered\ B.Tech student}
+{Find out how the library fits into his week and what it can do for him.}
+{Nobody showed him around. He learns rules when staff correct him. He has not heard of the catalogue, reservations,
+theses or paper requests.}
+{Google, seniors and the notices on the wall.}
+{When I need something to study from, I want one place that tells me what the library has and how to get it, so I can
+use what the institute already pays for.}
+
+\persona{change}{The paper hunter \textperiodcentered\ PhD scholar}
+{Get every paper and book her research needs, including the ones IIITH does not hold, and know when they will arrive.}
+{Off campus the VPN sometimes fails and she does not know whom to ask. She emails for a paper and hears nothing until it
+arrives. Inter-library loan exists but is not described anywhere.}
+{Emails the librarian; asks friends at other institutes.}
+{When I cannot open a paper, I want to ask once and see where my request is, so I can plan my writing around it.}
+
+\persona{brand!60!purple}{The listener \textperiodcentered\ student with a visual impairment}
+{Read the same course books as everyone else, at the same time as everyone else.}
+{The library offers no audiobooks, Braille or large-print formats. Its rules and guides are dense English text. Theses
+are print only.}
+{Depends on friends to read aloud or on scanning books on a phone.}
+{When a course book is set, I want it in a format I can read, so I can learn alongside my classmates.}
+
+\persona{muted}{The counter assistant \textperiodcentered\ library staff (provider persona)}
+{Serve students quickly and keep the records right.}
+{The same loan goes on a paper card, into LIBSYS and onto the biometric. Requests arrive in personal inboxes. After
+8 PM, students who come to borrow find nobody at the counter.}
+{Keeps paper and software records side by side; answers emails one by one.}
+{When a student borrows or asks for something, I want to record it once and let the system tell them the status, so I
+can spend my time helping people.}
+
+\section{As-is customer journey}
+
+We drew the as-is journey of one student across a full library visit, from planning at the hostel to leaving at
+night. The stages follow Class 8's before, during and after (lectures, slide 2), and the lanes answer the five
+questions of Lecture 1 (slide 20): what I interact with, whom I meet, what goes wrong, what is invisible, and how I
+feel. The book's method card ``Mapping journeys'' guided the layout.
+
+\subsection{Emotion curve}
+
+Figure~\ref{fig:emotion} shows how the experience rises and falls. We drew each point from the survey and our
+observation: a low point where students met doubt, a queue or a loss, and a high point where the service simply
+worked. The three lowest dips are our three failure points.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.95cm,y=0.85cm,font=\scriptsize]
+  \fill[faillight] (0.5,-2.6) rectangle (8.5,0);
+  \fill[changelight] (0.5,0) rectangle (8.5,2.6);
+  \draw[muted!60] (0.5,0) -- (8.5,0);
+  \node[anchor=west,text=change,font=\tiny\bfseries] at (0.55,2.35) {calm, in control};
+  \node[anchor=west,text=fail,font=\tiny\bfseries] at (0.55,-2.35) {anxious, losing time};
+  \foreach \x/\s in {1/Plan the visit,2/Enter,3/Find a resource,4/Find a seat,5/Study and step away,6/Borrow or return,7/Ask for what is not held,8/Leave}{
+    \node[align=center,text width=1.8cm,font=\tiny\bfseries] at (\x,-3.1) {\s};}
+  \node[font=\tiny\bfseries,text=brand] at (1,3.05) {BEFORE};
+  \node[font=\tiny\bfseries,text=brand] at (4.5,3.05) {DURING};
+  \node[font=\tiny\bfseries,text=brand] at (8,3.05) {AFTER};
+  \draw[very thick,brand,smooth,tension=0.5] plot coordinates {(1,-1.2) (2,-1.1) (3,-0.6) (4,-2.1) (5,-1.5) (6,1.7) (7,-1.0) (8,0.6)};
+  \foreach \x/\y in {1/-1.2,2/-1.1,3/-0.6,4/-2.1,5/-1.5,6/1.7,7/-1.0,8/0.6}{\fill[brand] (\x,\y) circle (2.5pt);}
+  % notes sit below each point (above for the high points); failure markers sit above
+  \foreach \x/\y/\t in {1/-1.2/{``Which closing time is right?''},2/-1.1/{Register? Biometric? Token?},3/-0.6/{Google first; racks hard to read},4/-2.1/{Seats held by bags},5/-1.5/{``Will my seat still be here?''},7/-1.0/{Email sent, no status}}{
+    \node[align=center,text width=1.6cm,font=\tiny,anchor=north,fill=faillight,inner sep=1pt] at (\x,\y-0.18) {\t};}
+  \node[align=center,text width=1.6cm,font=\tiny,anchor=south,fill=changelight,inner sep=1pt] at (6,1.88) {Issue in under 5 minutes};
+  \node[align=center,text width=1.6cm,font=\tiny,anchor=south,fill=changelight,inner sep=1pt] at (8,0.78) {Bag back, token returned};
+  \node at (1,-0.62) {\fp{1}}; \node at (2,-0.52) {\fp{2}}; \node at (3,-0.02) {\fp{1}};
+  \node at (4,-1.52) {\fp{3}}; \node at (5,-0.92) {\fp{3}};
+\end{tikzpicture}
+\caption{Emotion curve across the as-is journey, with the three failure points}
+\label{fig:emotion}
+\end{figure}
+
+\subsection{Journey map}
+Table~\ref{tab:asisjourney}, on the next landscape page, lays the same journey out lane by lane: what the student does,
+what they interact with, whom they meet, what goes wrong, what stays invisible, how they work around it and how they
+feel.
+
+\afterpage{%
+\begin{landscape}
+\begin{table}
+\centering\footnotesize
+\caption{As-is journey map: one student, one evening in the library}
+\label{tab:asisjourney}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}L{2cm}*{8}{Y}@{}}
+\toprule
+& \textbf{1 Plan the visit} & \textbf{2 Enter} & \textbf{3 Find a resource} & \textbf{4 Find a seat} & \textbf{5 Study and step away} & \textbf{6 Borrow or return} & \textbf{7 Ask for what is not held} & \textbf{8 Leave} \\
+\midrule
+\rowcolor{laneCA}\lane{Doing} & Checks when the library is open; looks for material, often on Google first & Signs the register, gives a fingerprint, leaves the bag, takes a laptop token & Searches the OPAC or asks staff; reads the call number; walks to the rack & Walks the reading room for a free carrel & Studies own notes; steps out to eat or take a call & Brings book and ID card to the counter before 8 PM; renews with the book & Emails the librarian for a paper or fills the book request form & Returns the token, collects the bag, leaves \\
+\rowcolor{lanePE}\lane{Interacts with} & Hours page, FAQ, brochure, Google, friends & Register, biometric reader, token, property counter & OPAC, racks, range labels, e-journal pages & Carrels, notices & Desk, sockets, notices & Counter, book card, biometric & Email, request form & Gate, bag counter \\
+\rowcolor{laneFS}\lane{Meets} & Nobody & Gate and security staff & Reference staff, rack helpers & Nobody & Nobody & Circulation staff & Librarian, by email & Gate staff \\
+\rowcolor{faillight}\lane{What goes wrong} & Two published closing times \fp{1} & Queue, doubt, lost token \fp{2} & Many starting points; services unknown; racks hard for 3 \fp{1} & Seats held by belongings \fp{3} & Nobody acts on held seats; worry about own seat \fp{3} & Counter closed after 8 PM; renewal needs the book & No acknowledgement or status & Items left behind go to security at closing \\
+\rowcolor{laneBS}\lane{Invisible} & No owner of the hours & Three owners of entry records & Cataloguing, Dewey numbers, licences & No seat process & No release or held-items process & LIBSYS plus paper card plus biometric & Download, ILL, committee, vendor, 5 to 7 days processing & Security's store and log \\
+\rowcolor{laneCA}\lane{Workaround} & Ask friends; go by memory & Wait; ask staff & Google; ask seniors & Go elsewhere (3), hostel (1), sit at a held seat (1) & Leave items (10 of 11) & Come back the next day & Find it elsewhere (4) & Collect items next day \\
+\rowcolor{white}\lane{Feeling} & Unsure & Slowed down & Lost & Frustrated & Anxious & Satisfied & Waiting & Relieved \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}}
+
+\section{As-is service blueprint}
+
+The journey map shows what the student goes through. The service blueprint shows what makes it happen. Class 9
+defines a blueprint as an operational diagram that links the customer's journey to the backstage actions,
+processes and infrastructure behind it, and exposes the hidden dependencies and handoffs (lectures, slide 18). We
+used the course format exactly: five layers, separated by the line of interaction, the line of visibility and the
+line of internal interaction (lectures, slides 19 to 21). Where a stage has no frontstage action we say so, as the
+telemedicine example in Class 9 does (lectures, slide 23).
+
+\begin{landscape}
+\begin{table}
+\centering\footnotesize
+\caption{As-is service blueprint, part A: before and the start of the visit}
+\label{tab:asisA}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYYY@{}}
+\toprule
+\textbf{Layer} & \textbf{1 Plan and check hours} & \textbf{2 Enter} & \textbf{3 Find a resource} & \textbf{4 Find a seat and study} \\
+\midrule
+\rowcolor{lanePE}\lane{Physical evidence} & Hours page ``Open 24 x 7''; FAQ and brochure ``9 AM to 3 AM''; Google & Signboard, glass gates, visitor's register, biometric reader, laptop token, property counter & OPAC screen, call number, rack range labels, e-journals page, theses list & 54 carrels, benches, sockets, ``Do not reserve seats'' notice \\
+\rowcolor{laneCA}\lane{Customer actions} & Reads a page or asks friends; 7 of 11 go to Google first & Writes name, gives fingerprint, deposits bag, collects laptop token & Searches OPAC or asks staff; reads call number; walks to the rack; or opens an e-journal & Walks the room for a free carrel; goes elsewhere if full \\
+\lineinteraction{5}
+\rowcolor{laneFS}\lane{Frontstage actions} & \emph{No frontstage} (self-service pages) & Gate staff take the bag and issue the token; security watches the register & Reference staff search; helpers fetch the book & \emph{No frontstage}: the notice is the only ``actor'' \\
+\linevisibility{5}
+\rowcolor{laneBS}\lane{Backstage actions} & Pages updated by different people; no owner or date on any page & Register, token log and biometric record kept separately & Accession numbers, Dewey call numbers, shelving; e-resource administration & No seat process: no count, no time limit, no round \\
+\lineinternal{5}
+\rowcolor{laneSP}\lane{Support processes} & Web hosting (IT); exam calendar (academic office) & IT biometric system; security agency & LIBSYS10 OPAC; publishers; IT network and VPN & CFS furniture, power and cleaning; classrooms opened in exams by the academic office \\
+\midrule
+\lane{Phygital handoff} & \digi\hto\phys\ page to building & \phys\hto\human\hto\digi\ register, staff, biometric & \digi\hto\human\hto\phys\ OPAC, helper, rack & \phys\ only: no handoff exists \\
+\lane{Failure point} & \fp{1} two answers, no owner & \fp{2} four records, three owners & \fp{1} many starting points, services unknown & \fp{3} held seats, no one acts \\
+\lane{Wait point} & None & Queue at register and token & Waiting for a helper & Walking the room for a seat \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}
+\centering\footnotesize
+\caption{As-is service blueprint, part B: the rest of the visit and after}
+\label{tab:asisB}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYYY@{}}
+\toprule
+\textbf{Layer} & \textbf{5 Study and step away} & \textbf{6 Borrow, renew, return} & \textbf{7 Ask for what is not held} & \textbf{8 Leave} \\
+\midrule
+\rowcolor{lanePE}\lane{Physical evidence} & Books, bag, bottle and laptop on empty carrels; ``not responsible for loss'' sign; no break space & Counter (10 AM to 8 PM), paper book card, ID card, biometric, overdue email & Book request form, library email; no page for papers or inter-library loan & Token, bag counter, exit; items left at closing go to security \\
+\rowcolor{laneCA}\lane{Customer actions} & Leaves items to hold the seat; away 15 to 60 minutes or longer & Hands over book and ID, fills card, gives fingerprint; returns or renews with the book before 8 PM & Emails the librarian or fills the form; waits & Returns token, collects bag, leaves; claims forgotten items next day \\
+\lineinteraction{5}
+\rowcolor{laneFS}\lane{Frontstage actions} & \emph{No frontstage} & Circulation staff issue, return and renew & Librarian replies by email; the book appears on the shelf & Security returns items after checking ownership \\
+\linevisibility{5}
+\rowcolor{laneBS}\lane{Backstage actions} & No release or held-items process & Loan kept in LIBSYS, on a paper card and on biometric; reservation notice when returned; overdue notice after the due date & Download from own subscriptions or borrow through the ILL network; for books: compile, check duplicates, committee list, order, accession and Dewey (5 to 7 days) & Security collects items at closing \\
+\lineinternal{5}
+\rowcolor{laneSP}\lane{Support processes} & Library rules: ``not responsible for loss'' & LIBSYS10 circulation and RFID; payment gateway and finance & Library committee; vendors; finance; other libraries & Security agency \\
+\midrule
+\lane{Phygital handoff} & \phys\ only & \phys\hto\human\hto\digi\ book, staff, LIBSYS and card & \digi\hto\human\hto\digi\ email, librarian, PDF & \phys\hto\human\ store, guard \\
+\lane{Failure point} & \fp{3} a rule with no owner & Counter closed while building open; renewal needs the book & No status from request to arrival & Next-day claim only \\
+\lane{Wait point} & Walking back early to guard the seat & Hold waits for counter hours & Committee, supply, 5 to 7 days & Next day for forgotten items \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+\subsection{What the blueprint shows}
+
+Class 9 says a blueprint exists to find single points of failure, bottlenecks and redundant manual handoffs
+(lectures, slide 22). Ours shows all three.
+\begin{itemize}
+\item \textbf{Single points of failure.} Three stages have no frontstage at all, and in two of them (finding a seat,
+  stepping away) there is no backstage either. The ``Do not reserve seats'' notice is a frontstage sign with nothing
+  behind it.
+\item \textbf{Bottlenecks.} The door and the counter's closing time are the two places where students wait or lose
+  the chance to act.
+\item \textbf{Redundant manual handoffs.} A visit is recorded four times at the door and a loan three times at the
+  counter. The work is real but adds nothing for the student.
+\end{itemize}
+Lecture 2 asks a hard question: ``did you actually design a service, or did you map a system?'' (Class 7, slide 9).
+At this point we had mapped a system. Most of the failure points start below the line of visibility, in a missing
+owner, process or flow. That told us our redesign would mostly add owners and processes behind existing touchpoints,
+and would add new touchpoints only where the student needs one.
+
+\section{Ranking the service fragments}
+
+Lecture 1 defines fragmentation as what happens when different people design different pieces of a service and
+nobody designs the whole (Lecture 1, slide 37). Working through the blueprint stage by stage, we registered
+\textbf{41 service fragments}: 12 between touchpoints the student meets, 16 between backstage providers, and 13 across
+the line of visibility. We rated each by how often students meet it and how much it costs them when they do. The
+ratings are team judgements from the evidence, not measurements.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=9.4cm,y=7.2cm,font=\tiny]
+  \fill[faillight] (0.5,0.5) rectangle (1,1);
+  \fill[accentlight] (0,0.5) rectangle (0.5,1);
+  \fill[brandlight] (0.5,0) rectangle (1,0.5);
+  \fill[ring5] (0,0) rectangle (0.5,0.5);
+  \draw[muted] (0,0) rectangle (1,1);
+  \node[anchor=north east,font=\scriptsize\bfseries,text=fail] at (0.99,0.99) {Fix first};
+  \node[anchor=north west,font=\scriptsize\bfseries,text=accent!70!black] at (0.01,0.99) {Plan recovery};
+  \node[anchor=south east,font=\scriptsize\bfseries,text=brand] at (0.99,0.01) {Quick wins};
+  \node[anchor=south west,font=\scriptsize\bfseries,text=muted] at (0.01,0.01) {Monitor};
+  \node[below,font=\scriptsize] at (0.5,-0.02) {how often students meet it \faIcon{long-arrow-alt-right}};
+  \node[rotate=90,above,font=\scriptsize] at (-0.02,0.5) {how much it costs them \faIcon{long-arrow-alt-right}};
+  \foreach \x/\y/\k/\t/\c [count=\i] in {
+    0.80/0.86/1/Seat rule with no owner/fail,
+    0.93/0.70/2/Four entry records/fail,
+    0.87/0.79/3/No owner of hours and rules/fail,
+    0.72/0.80/4/Seat demand unseen/fail,
+    0.65/0.71/5/No onboarding/fail,
+    0.45/0.76/6/Paper requests and ILL invisible/accent,
+    0.25/0.70/7/Off-campus failure has no owner/accent,
+    0.62/0.55/8/Counter closed while building open/fail,
+    0.15/0.62/9/No accessible formats/accent,
+    0.38/0.58/10/Repairs with no library loop/accent,
+    0.78/0.59/11/{No place to pause, items stay}/fail,
+    0.70/0.42/12/Many starting points for search/brand,
+    0.22/0.52/13/Purchase request silent/accent,
+    0.86/0.20/14/Loan recorded three ways/brand,
+    0.48/0.24/15/Reminder only after due date/muted}{
+    \node[circle,fill=\c,text=white,font=\tiny\bfseries,inner sep=1pt,minimum size=11pt] at (\x,\y) {\k};
+    \node[anchor=west,font=\scriptsize] at (1.05,1.02-\i*0.066) {\textcolor{\c}{\textbf{\k}}\ \ \t};}
+\end{tikzpicture}
+\caption{Service fragments by frequency and cost to students (team judgement from the evidence)}
+\label{fig:quadrant}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{The top ten service fragments}
+\label{tab:top10}
+\begin{tabularx}{\textwidth}{@{}cL{4.4cm}L{2.6cm}Y@{}}
+\toprule
+\textbf{Rank} & \textbf{Fragment} & \textbf{Where it sits} & \textbf{Why it ranks here} \\
+\midrule
+1 & A seat rule with no owner or process & Backstage to backstage & The brief's exam pain; 10 of 11 leave items; 4 of 9 could not always find a seat \\
+2 & One visit recorded four ways at the door & Frontstage to frontstage & 7 of 11 met a delay or doubt; happens on every visit \\
+3 & No owner of hours and rules & Backstage to backstage & Two published closing times; students gave three \\
+4 & The library cannot see seat demand & Across the line & Explains why the librarian sees ``everything fine'' \\
+5 & No onboarding & Across the line & Root of the awareness gap: rules learnt by correction \\
+6 & Paper requests and ILL on one inbox & Across the line & Real service, no page, form or status; 6 of 11 unaware \\
+7 & Off-campus failure falls between library and IT & Backstage to support & 5 of 11 would ask nobody or do not know whom \\
+8 & Counter closed while the building is open & Frontstage to frontstage & Four to five hours every evening with no borrowing \\
+9 & No accessible formats & Backstage to support & No service in any document for students who cannot read print \\
+10 & Repairs with no library loop & Backstage to support & Faults wait in other units' queues \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Top three failure points}
+
+From the ranking we chose the three failure points that the poster's panel 04 asks for: specific moments where poor
+backstage coordination causes visible frontstage frustration. Each card below links the two sides.
+
+\begin{failbox}{\fp{1}\ \ Seven doors, two answers: the library's information has no owner}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}Y@{}}
+\textbf{Frontstage frustration} & Students cannot be sure when the reading room closes, do not know what the library offers, and start with Google. Searching means choosing between the OPAC, the theses list, e-journal pages, the open-access list and the publications site. \\
+\textbf{Backstage cause} & No single owner of hours, rules and how-to information. Each page and list is kept separately, so they drift apart. There is no onboarding. \\
+\textbf{Handoff that breaks} & Library pages \hto\ student \\
+\textbf{Problem level} & System \\
+\textbf{Evidence} & Hours page ``24 x 7'' against FAQ and brochure ``9 AM to 3 AM''; students answered 3 AM (6), 24 hours (3), midnight (1), don't know (1); 7 went to Google first; 6 did not know about theses or paper requests; rules learnt from signs (6), friends (4), staff correction (3) \\
+\end{tabularx}
+\end{failbox}
+
+\begin{failbox}{\fp{2}\ \ One visit, four records: the door is built for records, not for the student}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}Y@{}}
+\textbf{Frontstage frustration} & Queues at the register and the laptop token, doubt about register or biometric, a full or unclear bag counter, a lost token at exit. \\
+\textbf{Backstage cause} & The same visit is recorded by the register (library), the biometric (IT system) and the laptop token (security), plus the bag counter. No one owns the whole door. \\
+\textbf{Handoff that breaks} & Student \hto\ gate staff \hto\ three separate records \\
+\textbf{Problem level} & Service, rooted in the system \\
+\textbf{Evidence} & 7 of 11 met at least one problem: queue (4), bag counter (3), register or biometric (3), lost token (1). All 11 have entered with a laptop. \\
+\end{tabularx}
+\end{failbox}
+
+\begin{failbox}{\fp{3}\ \ A rule with nobody behind it: the held seat}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}Y@{}}
+\textbf{Frontstage frustration} & In exam weeks, carrels look taken by books, bags and laptops with nobody there. Students who step away worry that their own seat will be lost. \\
+\textbf{Backstage cause} & ``Do not reserve seats'' is a notice with no time limit, no round, no release, no place for held items and no owner. The library is ``not responsible for any loss'', so students guard seats themselves. \\
+\textbf{Handoff that breaks} & Notice \hto\ nobody \\
+\textbf{Problem level} & Service, rooted in the system \\
+\textbf{Evidence} & 10 of 11 leave items when stepping away; 5 are away 15 to 60 minutes and 2 over an hour; 4 of 9 exam-time visitors could not always find a seat; photos of held carrels and the notice \\
+\end{tabularx}
+\end{failbox}
+
+\subsection*{Two more gaps the redesign must close}
+\begin{itemize}
+\item \textbf{Open building, closed counter.} The counter closes at 8 PM while the building stays open until
+  midnight, and 1 AM in exams. Renewal needs the book in hand. Borrowing itself works well, so this is a gap in
+  \emph{hours}, not in speed.
+\item \textbf{Not for everyone.} No library document describes any service for students who cannot read print, and
+  all rules and guides are in English only. Inclusion has no owner.
+\end{itemize}
+
+\section{The brief, answered part by part}
+
+With the evidence in, we returned to the eight parts of the brief from Chapter~\ref{ch:intro}
+(Figure~\ref{fig:briefparts}) and gave each a verdict. This is the step that kept us from designing for a problem
+that is not there.
+
+\begin{table}[H]
+\centering\small
+\caption{Each part of the Option 16 brief, with the verdict from our evidence}
+\label{tab:briefverdict}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{3.1cm}YL{2.3cm}@{}}
+\toprule
+\textbf{Brief part} & \textbf{Verdict} & \textbf{What the evidence says} & \textbf{What we do} \\
+\midrule
+1 Book reservations & \chip{accent}{EXISTS, HIDDEN} & Reserve on the OPAC when a book is on loan; staff inform the student on return; collect within 24 hours. 5 of 11 did not know it exists & Show it at the moment of need \\
+2 Group study rooms & \chip{muted}{NOT A LIBRARY SERVICE} & No group rooms inside the library; rooms are in other buildings, run by other units & Signpost only \\
+3 Inter-library loan & \chip{accent}{EXISTS, INVISIBLE} & Works through the library's network; no page, form or status. 6 of 11 did not know they could ask for a paper & Give it a front door and a status \\
+4 Database access & \chip{accent}{WORKS ON CAMPUS} & Opens on the campus network; off campus needs VPN. 4 did not know about VPN access; 5 have nobody to ask when it fails & One guide and one help route \\
+5 Exam room hoarding & \chip{fail}{REAL PROBLEM} & Not rooms but seats: 10 of 11 leave items; 4 of 9 could not always find a seat; notice with no owner & Core redesign \\
+6 Noise conflicts & \chip{change}{NOT A PROBLEM} & 9 of 11 rarely or never disturbed; no complaints; staff act at once. No group zone inside the library & Keep what works \\
+7 Physical archives & \chip{accent}{EXISTS, HIDDEN} & Theses reference-only, read inside; 6 of 11 did not know; four different counts & Make it findable \\
+8 Digital repositories & \chip{accent}{SCATTERED} & Five or more starting points; 7 of 11 start with Google & One place to start \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{insightbox}{The brief did not match the library clause by clause}
+The brief was written for a generic library. At IIITH one of its three challenges, noise, is not a problem. One of
+its services, group room booking, is not a library service. Another, inter-library loan, exists but cannot be seen.
+The real pain sits in seats, the door and information, plus two gaps the brief does not mention: counter hours and
+accessibility. Our redesign follows the evidence, not the wording of the brief.
+\end{insightbox}
+
+\section{Problem statement and service boundaries}
+
+\begin{keybox}{Problem statement (poster version)}
+IIITH students, most of all in exam weeks, meet a library that works at the counter but not at its edges: its pages
+disagree, one visit is recorded four ways at the door, and a seat rule has nobody behind it. Students fill the gaps
+with guesswork, queues and bags left on desks.
+\end{keybox}
+
+\textbf{Who is affected.} Every student who uses the library, and most of all the heavy users who study there for long
+hours in exam weeks. Research scholars feel the hidden request path. Students who cannot read print are not served at
+all. Library staff carry duplicate records and requests in personal inboxes.
+
+\textbf{Where the service breaks.} Not at the counter, which works, but at the edges where no one owns the whole: the
+information a student reads before coming, the door, the seat, the hours after 8 PM and the path for things the
+shelf does not hold.
+
+\textbf{Why it matters.} The institute already pays for 26,244 e-books, 5,767 e-journals and a reading room that runs
+into the night. When students cannot find, trust or keep what the library offers, that investment does not reach
+their learning, and the time lost falls in exam weeks, when it costs the most.
+
+\begin{table}[H]
+\centering\small
+\caption{Service boundaries}
+\label{tab:boundaries}
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}Y@{}}
+\toprule
+\textbf{Start trigger} & A student needs something from the library, such as a book, a paper, an e-resource or a place to study, and checks what is available and when the library is open. \\
+\textbf{End trigger} & The student leaves with what they came for: the visit ends, the book is returned or renewed, the request is closed, or the library closes and items left behind are collected. \\
+\textbf{Primary users} & Students of every programme; research scholars and faculty for requests. \\
+\textbf{Inside the scope} & All 22 services the library runs, its staff, rules, information and spaces. \\
+\textbf{Boundary units} & CFS, IT, the security agency, the academic office, finance, publishers and vendors. Mapped where the library depends on them, not redesigned. \\
+\textbf{Time window} & A normal day, with special attention to end-semester exam weeks. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{How Might We questions}
+
+How Might We questions turn a problem into an invitation to design without fixing the answer in advance
+(\emph{This is Service Design Doing}, method card ``How might we\ldots? trigger questions''; lectures, slide 44). We
+wrote them from the failure points and gaps, never from a solution we already liked. We then used laddering: asking
+``why?'' gives a broader question, and asking ``how?'' gives a narrower one (Figure~\ref{fig:ladder2}).
+
+\begin{table}[H]
+\centering\small
+\caption{How Might We questions}
+\label{tab:hmw}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule
+\textbf{ID} & \textbf{How might we \ldots} & \textbf{From} \\
+\midrule
+HMW1 & give every student one trusted answer about hours and rules, wherever they look? & \fp{1} \\
+HMW2 & let students find any book, paper, thesis or e-resource from one place, and know how to get it? & \fp{1} \\
+HMW3 & make hidden services such as reservations, paper requests and inter-library loan visible at the moment of need, with a status? & \fp{1} \\
+HMW4 & let a student in with one step, laptop included, while keeping the records the library and security need? & \fp{2} \\
+HMW5 & keep a seat fair both for the student who steps away and for the student who is looking? & \fp{3} \\
+HMW6 & make the desk a place where students can stay as long as they need, with power for their laptop? & \fp{3} \\
+HMW7 & let students borrow, renew and return when the counter is closed? & Counter hours \\
+HMW8 & make the collection usable for students who cannot read print or who read best in an Indian language? & Inclusion \\
+HMW9 & let the library see demand for seats and requests without watching anyone? & System \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  q/.style={rounded corners=3pt,text width=10.4cm,align=left,font=\scriptsize,inner sep=5pt},
+  arr/.style={-{Latex[length=2mm]},thick}]
+  \node[q,fill=brandlight] (b) at (0,2.2) {\textbf{Broader (why?)} HMW make the library work the same for every student, at any hour, without them having to guard what they need?};
+  \node[q,fill=accentlight] (m) at (0,0) {\textbf{HMW5} keep a seat fair both for the student who steps away and for the student who is looking?};
+  \node[q,fill=changelight] (n) at (0,-2.2) {\textbf{Narrower (how?)} HMW let a student show, at a glance, when they will be back, and have someone act when that time has passed?};
+  \draw[arr,brand] (m.north) -- node[right,font=\scriptsize]{why? because students guard seats when no rule protects them} (b.south);
+  \draw[arr,change] (m.south) -- node[right,font=\scriptsize]{how? a visible return time and a person who acts on it} (n.north);
+\end{tikzpicture}
+\caption{Laddering one How Might We question up and down}
+\label{fig:ladder2}
+\end{figure}
+
+\begin{decisionbox}
+\begin{itemize}
+\item We chose \textbf{three failure points}: \fp{1} information with no owner, \fp{2} four records at the door, and
+  \fp{3} a seat rule with nobody behind it. They are the poster's panel 04.
+\item We added \textbf{two gaps} the brief does not mention: counter hours and accessibility.
+\item We confirmed what \textbf{not} to redesign: noise (not a problem), group room booking (not a library service)
+  and the speed of the counter (already fast).
+\item We framed \textbf{nine How Might We questions}. Together they say the redesign must work end to end: before the
+  visit, at the door, at the shelf, at the desk, after 8 PM and for every student.
+\end{itemize}
+\end{decisionbox}

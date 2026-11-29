@@ -1,0 +1,153 @@
+% =====================================================================
+% Front matter: abstract, project at a glance, how to read
+% =====================================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+
+This document records how we studied and redesigned the IIITH Library service for Project Option 16 of the
+PD1.402 Service Design course. The brief asked us to redesign the journey of using campus library resources,
+from physical book reservations and group study rooms to inter-library loans and digital research databases,
+with friction in exam periods as the main challenge.
+
+We did not start from a solution. We first mapped the whole library as a service system. We read 24 pages of
+the library website, the 2026 Library Manual and the printed brochure. We observed and photographed the
+library, interviewed the librarian to understand the backstage, spoke to the academic office about the
+spaces around the library, and ran a student survey to understand the frontstage. We then compared IIITH with
+libraries in India and abroad, and with research groups inside IIITH.
+
+We found a library that works well at the counter and breaks at its edges. Its own pages give two different
+answers to when the reading room closes, and students gave three different answers. One visit is recorded four
+ways at the door, and 7 of 11 students met a delay or a doubt there. A notice says ``do not reserve seats'' but
+nobody stands behind it, and 10 of 11 students leave some or all of their things on the desk when they step
+away. Valuable services such as theses, paper
+requests and e-journals stay unknown to most students. Noise, which the brief named, was checked and is not a
+problem here.
+
+From these three failure points we set a service vision and design principles, generated 36 ideas and chose a
+connected concept: \textbf{Tap, Find, Borrow, Stay}. One tap to enter, one place to find anything, self-service
+to borrow at any hour and a fair, powered desk to stay at, with accessible formats built on IIITH's own
+research. The to-be service blueprint shows who delivers each change, in front of the student and behind.
+
+% =====================================================================
+\chapter*{The project at a glance}
+\addcontentsline{toc}{chapter}{The project at a glance}
+\markboth{The project at a glance}{}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\small,
+  col/.style={rounded corners=4pt,minimum width=3.85cm,align=left,text width=3.55cm,inner sep=7pt,anchor=north},
+  head/.style={rounded corners=4pt,minimum width=3.85cm,minimum height=0.9cm,font=\bfseries\small,text=white,anchor=north},
+  arr/.style={-{Latex[length=3mm]},line width=1.4pt,color=muted!60}]
+  % column heads
+  \node[head,fill=brand]  (h1) at (0,0)    {\faIcon{file-alt}\ \ THE BRIEF};
+  \node[head,fill=brand]  (h2) at (4.25,0) {\faIcon{search}\ \ WHAT WE DID};
+  \node[head,fill=fail]   (h3) at (8.5,0)  {\faIcon{exclamation-triangle}\ \ WHAT WE FOUND};
+  \node[head,fill=change] (h4) at (12.75,0){\faIcon{lightbulb}\ \ WHAT WE PROPOSE};
+  % column bodies
+  \node[col,fill=brandlight] (b1) at (0,-1.1) {%
+    \textbf{Option 16.} Redesign the journey of using campus library resources: book reservations,
+    group rooms, inter-library loans and digital databases.\\[5pt]
+    \textbf{Challenge.} Exam-period friction: room hoarding, noise between quiet and group zones, and confusing
+    access to archives and digital repositories.\\[5pt]
+    \textbf{Our scope.} Everything the IIITH Library runs. Other units appear only where the library depends
+    on them.};
+  \node[col,fill=brandlight] (b2) at (4.25,-1.1) {%
+    \faIcon{globe}\ \ 24 library web pages, the 2026 manual, the brochure\\[3pt]
+    \faIcon{camera}\ \ Field observation with photos\\[3pt]
+    \faIcon{user-tie}\ \ Librarian interview for the backstage\\[3pt]
+    \faIcon{building}\ \ Academic office conversation\\[3pt]
+    \faIcon{poll}\ \ Student survey for the frontstage, 11 responses\\[3pt]
+    \faIcon{balance-scale}\ \ Benchmarks of 20 libraries\\[3pt]
+    \faIcon{flask}\ \ 16 IIITH research groups scanned\\[3pt]
+    \faIcon{project-diagram}\ \ 22 services, 91 stakeholders and 41 service gaps mapped};
+  \node[col,fill=faillight] (b3) at (8.5,-1.1) {%
+    \fp{1}\ \textbf{Seven doors, two answers.} Information is scattered and contradicts itself. Students
+    guess the closing time and go to Google first.\\[5pt]
+    \fp{2}\ \textbf{One visit, four records.} Register, biometric, laptop token and bag counter. 7 of 11 met a
+    delay or doubt.\\[5pt]
+    \fp{3}\ \textbf{A rule with nobody behind it.} ``Do not reserve seats'' has no owner. 10 of 11 leave
+    their things on the desk when they step away.\\[5pt]
+    \textbf{Also:} the counter closes at 8 PM while the library runs to midnight, and nothing serves students
+    who cannot read print.};
+  \node[col,fill=changelight] (b4) at (12.75,-1.1) {%
+    \textbf{\faIcon{id-card}\ \ TAP.} One tap at the gate records the visit and the laptop.\\[4pt]
+    \textbf{\faIcon{search}\ \ FIND.} One search for books, theses, papers, hours and rules, with a status for every
+    request.\\[4pt]
+    \textbf{\faIcon{book}\ \ BORROW.} A self-service kiosk to issue, renew and return when the counter is closed.\\[4pt]
+    \textbf{\faIcon{chair}\ \ STAY.} A powered desk with a ``back by'' marker, a fair away limit and a held-items
+    shelf.\\[4pt]
+    \textbf{\faIcon{universal-access}\ \ FOR EVERYONE.} Audiobooks, Braille and theses in Indian languages from IIITH
+    research.};
+  \draw[arr] ([yshift=-0.45cm]h1.east) -- ([yshift=-0.45cm]h2.west);
+  \draw[arr] ([yshift=-0.45cm]h2.east) -- ([yshift=-0.45cm]h3.west);
+  \draw[arr] ([yshift=-0.45cm]h3.east) -- ([yshift=-0.45cm]h4.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{6pt}
+\begin{keybox}{The one-line problem}
+The IIITH Library works well once a student reaches the counter, but the edges of the service have no owner:
+information that disagrees with itself, a door that records one visit four ways, and a seat rule that nobody
+acts on. Students fill these gaps with guesswork, queues and bags left on desks.
+\end{keybox}
+
+\begin{keybox}{The one-line answer}
+Give every edge an owner and a simple touchpoint: \textbf{Tap} to enter, \textbf{Find} anything in one place,
+\textbf{Borrow} at any hour, \textbf{Stay} at a fair and powered desk, and make all of it work for
+\textbf{everyone}.
+\end{keybox}
+
+% =====================================================================
+\chapter*{How to read this document}
+\addcontentsline{toc}{chapter}{How to read this document}
+\markboth{How to read this document}{}
+
+The chapters follow the nine-stage service design method taught in Class 10 of the course. Each chapter is one
+stage. It opens with the course objective for that stage and a strip that shows where we are in the project.
+It closes with a green box called \emph{Decisions and what changed}, so the reader can follow how our thinking
+moved from one stage to the next. This document covers stages 1 to 7. The prototype and its validation are
+the next two stages and are presented separately.
+
+\begin{center}
+\begin{tikzpicture}[x=1.78cm,font=\scriptsize\sffamily]
+\foreach \i/\lbl in {1/Discover,2/Research,3/Map,4/Define,5/Envision,6/Ideate,7/Blueprint}{
+  \node[draw=brand,fill=brand,text=white,rounded corners=2pt,minimum width=1.62cm,minimum height=0.62cm] at (\i,0) {\textbf{\i}\ \lbl};}
+\foreach \i/\lbl in {8/Prototype,9/Validate}{
+  \node[draw=muted!50,fill=white,text=muted,rounded corners=2pt,minimum width=1.62cm,minimum height=0.62cm,dashed] at (\i,0) {\textbf{\i}\ \lbl};}
+\draw[decorate,decoration={brace,amplitude=5pt,mirror},brand] (0.55,-0.45) -- (7.45,-0.45)
+  node[midway,below=6pt,text=brand,font=\scriptsize\bfseries]{covered in this document};
+\end{tikzpicture}
+\end{center}
+
+\section*{Marks and colours}
+\begin{center}\small
+\begin{tabularx}{0.95\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Mark} & \textbf{Meaning} \\
+\midrule
+\fp{1}\ \fp{2}\ \fp{3} & The three top failure points of today's service (poster panel 04) \\
+\chg{text} & A new touchpoint, trigger or policy in the to-be service (poster panel 05) \\
+\phys\ \ \human\ \ \digi & Physical space, human staff and digital interface. \phys\hto\human\ marks a phygital handoff, where control passes from one to the other \\
+{\color{fail}\faIcon{long-arrow-alt-right}}\ red arrow & Conflicting incentives between two stakeholders (poster panel 02) \\
+\sv{6} & A count from our student survey. The survey had 11 responses, so we give counts and never percentages \\
+\rate{2} & A team rating on a three-point scale, used only when comparing ideas \\
+\colorbox{laneFS}{\strut\ frontstage\ }\ \colorbox{laneBS}{\strut\ backstage\ }\ \colorbox{laneSP}{\strut\ support\ } & Blueprint layers, using the five layers and three lines of Class 9 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Words we use}
+\begin{description}[leftmargin=0pt,itemsep=0pt,font=\bfseries\color{brand}]
+\item[Frontstage] What the student sees, touches or meets: pages, signs, counters, staff at a desk.
+\item[Backstage] Work done by library staff that the student does not see: cataloguing, records, buying books.
+\item[Support] Systems, vendors, committees and other institute units that the library staff depend on.
+\item[Fragment] A break in how the service runs: a handoff nobody owns, information that does not flow, or a
+  rule with nobody acting on it (Lecture 1, slide 37).
+\item[Failure point] A moment where a backstage gap shows up as frustration in front of the student
+  (Class 9, slides 22 and 24).
+\item[Boundary unit] An institute unit outside the library, such as Campus Facilities and Services (CFS), IT
+  or security. We map where the library depends on them but we do not redesign their work.
+\end{description}
+\clearpage

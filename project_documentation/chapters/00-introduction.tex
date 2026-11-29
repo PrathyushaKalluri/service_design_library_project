@@ -1,0 +1,254 @@
+% =====================================================================
+% Chapter 0: Introduction and framing
+% =====================================================================
+\setcounter{chapter}{-1}
+\chapter{Introduction and framing}
+\label{ch:intro}
+
+\section{Background}
+
+IIIT Hyderabad does not simply give its students classrooms, computers, books and hostels. As Lecture 1 puts
+it, the institute gives them an opportunity for learning, growth and achievement, and the library is one of the
+components of that educational service (Lecture 1, slide 34). This project looks closely at that one
+component.
+
+The IIITH Library sits at the centre of academic life. It runs on two floors with open stacks, a reading room
+for self-study, desktop computers for e-resources and a circulation counter. It also runs a large digital
+library that students can reach from their hostel rooms. Figure~\ref{fig:glance} shows its scale, taken from
+the library's own website and manual.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  tile/.style={rounded corners=4pt,minimum width=3.7cm,minimum height=2.05cm,align=center,inner sep=4pt}]
+  \foreach \x/\y/\num/\txt/\ic/\c in {
+     0/0/{49,344}/printed books/\faIcon{book}/brandlight,
+     4/0/{26,244}/e-books/\faIcon{tablet-alt}/brandlight,
+     8/0/{5,767}/e-journals/\faIcon{newspaper}/brandlight,
+     12/0/{55,827}/e-conference proceedings/\faIcon{file-alt}/brandlight,
+     0/-2.35/{1,749}/MS and PhD theses/\faIcon{graduation-cap}/accentlight,
+     4/-2.35/54/reading-room seats/\faIcon{chair}/accentlight,
+     8/-2.35/6/library staff on the team page/\faIcon{users}/accentlight,
+     12/-2.35/359/days open in a year/\faIcon{calendar-alt}/accentlight}{
+    \node[tile,fill=\c] at (\x,\y) {{\color{brand}\large\ic}\\[1pt]{\fontsize{19}{21}\selectfont\bfseries\color{brand}\num}\\[1pt]{\scriptsize\txt}};}
+\end{tikzpicture}
+\caption{The IIITH Library at a glance}
+\label{fig:glance}
+\figsource{Source: library website pages ``Library Collections'', ``Working Hours'' and ``Library Team''; Library Manual 2026 (reading room, first floor, 54 seats).}
+\end{figure}
+
+Every day this library serves undergraduate and postgraduate students, research scholars, faculty and staff.
+Its hours are long: the building is open from 9 AM to midnight on weekdays and until 1 AM in end-semester
+examinations, and the reading room runs into the night. Behind this sit a librarian, three assistant librarians,
+a library assistant and an intern, a Library Advisory Committee of faculty, the LIBSYS10 library software and
+many institute units and vendors.
+
+\section{The project brief and the service in scope}
+
+The course assigned us Project Option 16:
+
+\begin{keybox}{Project Option 16}
+\textbf{Project brief.} Redesign the multi-touchpoint service journey for utilizing campus library resources,
+from physical book reservations and group study room bookings to inter-library loans and digital research
+database access.\par\smallskip
+\textbf{The challenge.} Students face friction during exam periods with room hoarding, noise conflicts between
+quiet study zones and group discussion areas, and confusing procedures for accessing physical archives or
+digital research repositories.
+\end{keybox}
+
+The brief names many services and one clear moment of pressure, the exam period. We set our scope as
+\textbf{everything the IIITH Library does}, from the moment a student needs something from the library to the
+moment they leave with it. Other institute units, such as Campus Facilities and Services (CFS), IT, security,
+the academic office and finance, appear in our maps only where a library service depends on them. We call them
+boundary units. We map their link to the library, but we do not redesign their work.
+
+\section{Framing: from a product to a system}
+
+Lecture 1 teaches us to read any experience on four levels: product, experience, service and system (Lecture 1,
+slides 16 and 31). A product question asks \emph{what are we making}. A system question asks \emph{what enables
+the whole journey to work}. We used this ladder to frame the library before we did any research.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  lvl/.style={rounded corners=4pt,minimum height=1.25cm,text width=3.2cm,align=center,font=\small},
+  ex/.style={text width=3.35cm,align=left,font=\scriptsize,anchor=north},
+  arr/.style={-{Latex[length=2.5mm]},thick,brand}]
+  \node[lvl,fill=brand!15] (p) at (0,0)   {\textbf{PRODUCT}\\``What are we making?''};
+  \node[lvl,fill=brand!30] (e) at (4.2,0) {\textbf{EXPERIENCE}\\``How does it feel?''};
+  \node[lvl,fill=brand!50,text=white] (s) at (8.4,0) {\textbf{SERVICE}\\``How does the whole journey work?''};
+  \node[lvl,fill=brand,text=white] (y) at (12.6,0) {\textbf{SYSTEM}\\``What enables the journey?''};
+  \draw[arr] (p) -- (e); \draw[arr] (e) -- (s); \draw[arr] (s) -- (y);
+  \node[ex] at (0,-0.85)   {A book, a desk, a chair, the OPAC screen, a desktop computer.};
+  \node[ex] at (4.2,-0.85) {``I could not find a seat in exam week.'' ``Which closing time is right?''};
+  \node[ex] at (8.4,-0.85) {Plan, enter, find, borrow, study, step away, return, leave. Many touchpoints owned by different people.};
+  \node[ex] at (12.6,-0.85){Library committee, LIBSYS, purchase rules, publishers, IT network, CFS furniture, security staff.};
+\end{tikzpicture}
+\caption{The library read on the four levels of Lecture 1}
+\label{fig:ladder}
+\end{figure}
+
+A product designer could make a better chair or a nicer OPAC screen. Lecture 1 warns about exactly this. When
+students complain about a long mess queue, a pre-order app is the obvious product answer, but the queue may come
+from serving counters, kitchen capacity, staffing or the timetable (Lecture 1, slides 14 and 15). In the same way,
+a student who cannot find a seat may not need a seat-booking app. The cause may sit in a rule with no owner, in
+information that does not flow, or in a counter that closes before the building does. So we decided to study the
+library as a \emph{system} first and design products only where the system needs them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={rounded corners=3pt,minimum height=0.8cm,text width=2.75cm,align=center,font=\scriptsize\bfseries},
+  arr/.style={-{Latex[length=2mm]},thick,muted}]
+  \node[box,fill=accent,text=white] (st) at (0,0) {STUDENT};
+  \node[box,fill=brand,text=white] (lib) at (0,-1.3) {IIITH LIBRARY};
+  \node[box,fill=brand!20] (c1) at (-6,-2.8) {COUNTER AND STAFF};
+  \node[box,fill=brand!20] (c2) at (-2,-2.8) {COLLECTIONS};
+  \node[box,fill=brand!20] (c3) at (2,-2.8) {SPACES};
+  \node[box,fill=brand!20] (c4) at (6,-2.8) {SYSTEMS};
+  \node[box,fill=ring5] (d1) at (-6,-4.1) {LIBSYS10, RFID, issue cards};
+  \node[box,fill=ring5] (d2) at (-2,-4.1) {Acquisition, cataloguing, Library Advisory Committee};
+  \node[box,fill=ring5] (d3) at (2,-4.1) {Reading room, stacks, gate, bag counter};
+  \node[box,fill=ring5] (d4) at (6,-4.1) {Website, OPAC, e-journal platforms, VPN};
+  \node[box,fill=white,draw=muted!60,dashed] (e1) at (-6,-5.4) {Security staff};
+  \node[box,fill=white,draw=muted!60,dashed] (e2) at (-2,-5.4) {Vendors, publishers, finance};
+  \node[box,fill=white,draw=muted!60,dashed] (e3) at (2,-5.4) {CFS: furniture, power, cleaning};
+  \node[box,fill=white,draw=muted!60,dashed] (e4) at (6,-5.4) {IT: network, VPN, biometric};
+  \draw[arr] (st) -- (lib);
+  \foreach \c in {c1,c2,c3,c4}{\draw[arr] (lib.south) -- ++(0,-0.4) -| (\c.north);}
+  \foreach \a/\b in {c1/d1,c2/d2,c3/d3,c4/d4,d1/e1,d2/e2,d3/e3,d4/e4}{\draw[arr] (\a) -- (\b);}
+\end{tikzpicture}
+\caption{What it takes for a student to ``use the library'' (format of Lecture 1, slide 12). Dashed boxes are boundary units}
+\label{fig:systemtree}
+\end{figure}
+
+\section{First reading of the brief}
+
+The brief was written for a generic campus library. Before any research, we split it into eight parts and wrote
+the first question we wanted to answer for each. This stopped us from assuming that every service named in the
+brief exists at IIITH, or that every challenge named in it is real here. Lecture 1 also reminds us to keep two
+things apart: a service that is not offered at all and a service that is offered but delivered poorly.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  part/.style={rounded corners=3pt,fill=brandlight,minimum height=0.95cm,text width=3.45cm,align=left,font=\scriptsize,inner sep=4pt},
+  q/.style={rounded corners=3pt,fill=white,draw=brand!40,minimum height=0.95cm,text width=8.2cm,align=left,font=\scriptsize,inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]},thick,brand!60}]
+  \node[rounded corners=4pt,fill=brand,text=white,font=\small\bfseries,minimum width=2.4cm,minimum height=8.6cm,align=center] (b) at (-4.2,-3.95) {OPTION\\16\\BRIEF};
+  \foreach \i/\p/\qq in {
+    1/{\textbf{1} Physical book reservations}/{Can a student reserve a book here, and how do they come to know it is ready?},
+    2/{\textbf{2} Group study room bookings}/{Does the library have group rooms at all, or do they sit elsewhere on campus?},
+    3/{\textbf{3} Inter-library loans}/{Does IIITH get books or papers from other libraries, and who can see that it does?},
+    4/{\textbf{4} Digital research database access}/{Do students know about the e-journals, and what happens when access fails off campus?},
+    5/{\textbf{5} Exam-period room hoarding}/{Are rooms or seats really hoarded in exams, and who acts on it?},
+    6/{\textbf{6} Noise between quiet and group zones}/{Is noise a real conflict here, and are there group zones inside the library?},
+    7/{\textbf{7} Access to physical archives}/{How does a student find and read a thesis or a reference-only book?},
+    8/{\textbf{8} Access to digital repositories}/{Where does a student start a search, and how many starting points are there?}}{
+    \node[part] (p\i) at (0,-\i*1.1+1.1) {\p};
+    \node[q,right=0.35cm of p\i] (q\i) {\faIcon{question-circle}\ \ \qq};
+    \draw[arr] (b.east |- p\i.west) -- (p\i.west);}
+\end{tikzpicture}
+\caption{The brief split into eight parts, each with the first question we asked}
+\label{fig:briefparts}
+\end{figure}
+
+We came back to these eight parts after the research, in Chapter~\ref{ch:define}, with an answer for each.
+
+\section{Approach}
+
+We followed the nine-stage service design method from Class 10 of the course (lectures, slides 31 and 32). The
+method moves from understanding the context, to researching people, to mapping the ecosystem, to defining
+opportunities, and only then to envisioning, ideating and blueprinting a future service. Figure~\ref{fig:process}
+shows what we did at each stage.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  st/.style={rounded corners=3pt,minimum width=1.55cm,minimum height=1.55cm,align=center,font=\scriptsize\bfseries,text=white,inner sep=2pt},
+  dd/.style={text width=1.6cm,align=left,font=\tiny,anchor=north,inner sep=1pt},
+  arr/.style={-{Latex[length=2mm]},thick,muted}]
+  \foreach \i/\t/\d [count=\k] in {
+    1/{DISCOVER\\context}/{Library website, manual, brochure, Help Portal, benchmarks, IIITH research},
+    2/{RESEARCH\\people}/{Librarian interview, academic office, field photos, student survey},
+    3/{MAP\\ecosystem}/{Stakeholder rings, five dimensions, six service elements, flows},
+    4/{DEFINE\\opportunities}/{Affinity map, insights, journey, as-is blueprint, F1 to F3, HMW},
+    5/{ENVISION\\future}/{Five pillars audit, vision, design principles, measures},
+    6/{IDEATE\\architecture}/{36 ideas, portfolio, decision matrix, propositions},
+    7/{DEVELOP\\blueprints}/{To-be journey, to-be blueprint, handoffs, interventions},
+    8/{PROTOTYPE\\simulate}/{Next: presented separately},
+    9/{VALIDATE\\refine}/{Next: presented separately}}{
+    \ifnum\k<8
+      \node[st,fill=brand] (s\k) at (\k*1.78,0) {\i\\[2pt]\t};
+    \else
+      \node[st,fill=muted!45] (s\k) at (\k*1.78,0) {\i\\[2pt]\t};
+    \fi
+    \node[dd] at (\k*1.78,-0.92) {\d};}
+  \foreach \a [evaluate=\a as \b using int(\a+1)] in {1,...,8}{\draw[arr] (s\a) -- (s\b);}
+  \draw[-{Latex[length=2mm]},thick,accent,dashed] (s7.north) to[bend right=25] node[above,font=\tiny,text=accent]{iterate} (s3.north);
+\end{tikzpicture}
+\caption{Our project process on the nine stages of the Class 10 method}
+\label{fig:process}
+\end{figure}
+
+The method is not a straight line. Our first draft of the as-is blueprint came from documents alone. The survey
+and the librarian interview changed it. Noise, one of the brief's three challenges, dropped out after we checked
+it. Each chapter ends with what changed in our thinking, so the reader can see these loops.
+
+\section{How we took decisions}
+
+A few working rules guided every decision in this project.
+
+\begin{enumerate}
+\item \textbf{Map first, choose later.} We mapped the whole library before choosing what to redesign, so the
+  choice would follow the evidence and not our first guess.
+\item \textbf{Library only.} We kept to what the library does. Other units were mapped as boundary units.
+\item \textbf{Unavailable is not the same as poorly delivered.} For every part of the brief we asked whether the
+  service exists at IIITH before asking whether it works well.
+\item \textbf{Report what is not a problem.} When the evidence showed that a part of the brief is not a problem
+  at IIITH, we said so and did not invent a pain.
+\item \textbf{Front and back together.} Every finding links what the student meets in front to what happens
+  behind it, as a blueprint does.
+\item \textbf{Fair and private by design.} No idea may track individual students, punish people for systemic
+  gaps or treat a student as the cause of a missing process.
+\end{enumerate}
+
+\section{Course concepts we use}
+
+Table~\ref{tab:concepts} lists the course concepts this document applies and where each one appears.
+
+\begin{table}[H]
+\centering\small
+\caption{Course concepts and where we apply them}
+\label{tab:concepts}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}L{3.4cm}Y@{}}
+\toprule
+\textbf{Concept} & \textbf{Course source} & \textbf{Where it appears} \\
+\midrule
+Product, experience, service, system & Lecture 1, slides 16 to 31 & Framing (this chapter) \\
+Service = people + processes + technology + touchpoints + information + rules + time & Lecture 1, slide 27 & Six service elements (Chapter~\ref{ch:map}) \\
+Five questions of Map Your Morning & Lecture 1, slide 20 & Journey stages (Chapter~\ref{ch:define}) \\
+Backstage failure and service fragmentation & Lecture 1, slides 35 to 37 & Fragments and failure points (Chapter~\ref{ch:define}) \\
+Invisible service game: people, technology, physical, processes, rules, information & Class 7, slide 5 & Six service elements (Chapter~\ref{ch:map}) \\
+Who is the customer, who else experiences it & Class 7, slides 6 to 8 & Stakeholder groups (Chapter~\ref{ch:research}) \\
+Before, during, after; frontstage and backstage & Class 8, slides 2 and 13 to 15 & Journeys and blueprints \\
+Five layers and three lines of the blueprint & Class 9, slides 19 to 21 & As-is and to-be blueprints \\
+Key handoffs and critical failure points & Class 9, slides 22 to 25 & F1 to F3, handoff registers \\
+Nine-stage method, five design pillars & Class 10, slides 30 to 32 & Chapter structure, vision (Chapter~\ref{ch:envision}) \\
+Ecosystem map, five ecosystem dimensions & Class 10, slides 38 to 40 & Chapter~\ref{ch:map} \\
+Affinity mapping; touchpoint, service and system problems; How Might We & Class 10, slides 42 to 44 & Chapter~\ref{ch:define} \\
+Desk research, interviews, observation, research wall, personas, journey and system maps, key insights & \emph{This is Service Design Doing}, research method cards & Chapters~\ref{ch:discover} to \ref{ch:define} \\
+HMW trigger questions, brainstorming, idea portfolio, decision matrix & \emph{This is Service Design Doing}, ideation method cards & Chapter~\ref{ch:ideate} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{decisionbox}
+\begin{itemize}
+\item We framed the project as a \textbf{system} question, not a product question: what enables a student to
+  get what they need from the library, at the time they need it?
+\item We set the scope to \textbf{everything the library does}, with other institute units as boundary units.
+\item We split the brief into \textbf{eight parts} and agreed to test each one before designing for it.
+\item We adopted the \textbf{nine-stage method} of Class 10 as the spine of the project and of this document.
+\end{itemize}
+\end{decisionbox}

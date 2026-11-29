@@ -1,0 +1,333 @@
+% =====================================================================
+% Stage 3: Map the service ecosystem
+% =====================================================================
+\chapter{Map the service ecosystem}
+\label{ch:map}
+\stageprogress{3}
+
+\begin{objectivebox}
+\textbf{Course objective (Class 10, Stage 3).} Understand how stakeholders, departments, services, processes,
+technologies and policies interact to create the experience. This stage is what separates service design from
+conventional UX or product design (lectures, slides 38 to 41).\par\smallskip
+\textbf{What we did.} We placed every actor we had found on a concentric ecosystem map, marked where their goals
+pull against each other, mapped the five ecosystem dimensions and the six service elements on both sides of the
+counter, listed the 22 services the library runs, and traced the flows and dependencies between them.
+\end{objectivebox}
+
+\section{Stakeholder ecosystem map}
+
+The core of the service is simple to state: \textbf{access to learning resources and a place to study}. Around
+it sit four rings of people, in the format of the ecosystem map shown in Class 10 (lectures, slide 39). Primary
+users are at the centre. Frontline staff meet them. Backstage operators work out of sight. Policy and system
+owners set the rules, own the systems and hold the budget. Red arrows mark the places where two stakeholders want
+different things.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  actor/.style={rounded corners=2pt,fill=white,draw=#1,line width=0.5pt,text width=1.5cm,align=center,font=\tiny,inner sep=2pt,minimum height=0.55cm},
+  fr/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]},fail,line width=1.4pt},
+  fn/.style={circle,fill=fail,text=white,font=\tiny\bfseries,inner sep=1.2pt}]
+  % rings
+  \fill[ring4] (0,0) circle (7.4);
+  \fill[ring3] (0,0) circle (5.85);
+  \fill[ring2] (0,0) circle (4.45);
+  \fill[ring1] (0,0) circle (3.05);
+  \foreach \r in {3.05,4.45,5.85,7.4}{\draw[white,line width=1.2pt] (0,0) circle (\r);}
+  \fill[accent] (0,0) circle (1.55);
+  \node[align=center,font=\scriptsize\bfseries,text=white] at (0,0) {CORE SERVICE\\[2pt]Access to learning\\resources and a\\place to study};
+  % ring 1: primary users
+  \foreach \a/\t in {90/UG and dual-degree students,150/PG students (M.Tech MS PGSSP),210/Staff and family members,270/Faculty,330/Research scholars,30/Visitors with letters}{
+    \node[actor=accent] at (\a:2.3) {\t};}
+  % ring 2: frontline staff
+  \node[actor=change] (lib) at (60:3.75) {Librarian (when approached)};
+  \node[actor=change] (gate) at (120:3.75) {Gate and property counter};
+  \node[actor=change] (circ) at (180:3.75) {Circulation counter (10 AM to 8 PM)};
+  \node[actor=change] at (240:3.75) {Reference desk};
+  \node[actor=change] at (300:3.75) {Rack helpers};
+  \node[actor=change] at (0:3.75) {Security guard at closing};
+  % ring 3: backstage operators
+  \foreach \a/\t in {15/Paper requests and inter-library loan,60/Cataloguing and RFID tagging,105/Website and notices upkeep,140/Housekeeping,203/Stock verification,230/Periodicals section,256/E-resource administration,305/Acquisition section}{
+    \node[actor=brand!60!purple] at (\a:5.15) {\t};}
+  % ring 4: policy and system owners
+  \foreach \a/\t in {20/Other libraries (ILL network),55/LIBSYS and RFID vendors,90/IT: network VPN biometric,125/Security agency,160/{CFS: furniture power A/C},195/Academic office (spaces),230/Finance and purchase rules,260/Director}{
+    \node[actor=brand] at (\a:6.6) {\t};}
+  \node[actor=brand] (lac) at (290:6.6) {Library Advisory Committee};
+  \node[actor=brand] (pub) at (330:6.6) {Publishers and eSS consortium};
+  % named ring-1 anchors for arrows
+  \coordinate (ug) at (90:2.3); \coordinate (pg) at (150:2.3); \coordinate (fac) at (270:2.3); \coordinate (rs) at (330:2.3);
+  % friction arrows
+  \draw[fr] ([xshift=-0.8cm]ug) to[bend right=25] node[fn,pos=0.5]{1} ([xshift=0.35cm,yshift=0.3cm]pg);
+  \draw[fr] ([xshift=0.55cm,yshift=-0.05cm]ug) to[bend left=10] node[fn,pos=0.5]{2} (lib.west);
+  \draw[fr] (gate.south) to[bend right=10] node[fn,pos=0.5]{3} ([yshift=0.3cm]pg);
+  \draw[fr] (lac.north) -- node[fn,pos=0.62]{4} ([yshift=-0.28cm]fac);
+  \draw[fr] (pub.north west) -- node[fn,pos=0.55]{5} ([xshift=0.3cm,yshift=-0.25cm]rs);
+  \draw[fr] (circ.north) to[bend left=15] node[fn,pos=0.5]{6} ([xshift=-0.6cm]pg);
+\end{tikzpicture}
+
+\vspace{8pt}
+\begin{tikzpicture}[font=\scriptsize]
+  \foreach \x/\c/\t/\d in {0/accent/Core service/,3.1/ring1/Primary users/accent,6.2/ring2/Frontline staff/change,9.3/ring3/Backstage operators/brand!60!purple,12.4/ring4/Policy and system owners/brand}{
+    \node[fill=\c,minimum width=0.5cm,minimum height=0.35cm,rounded corners=1pt] at (\x,0) {};
+    \node[anchor=west] at (\x+0.35,0) {\t};}
+  \node[anchor=west,text=fail,font=\scriptsize\bfseries] at (0,-0.5) {\faIcon{long-arrow-alt-right}\ \ Red arrows: conflicting incentives (numbered as in Table~\ref{tab:friction})};
+\end{tikzpicture}
+\caption{Concentric stakeholder map of the IIITH Library service, with friction callouts}
+\label{fig:onion}
+\end{figure}
+
+\subsection{Friction callouts}
+
+Each red arrow joins two stakeholders whose goals pull against each other, like the ``speed versus security
+compliance'' example in the poster brief. None of these tensions comes from a person behaving badly. Each one comes
+from a sensible goal meeting another sensible goal with no process between them.
+
+\begin{table}[H]
+\centering\small
+\caption{Conflicting incentives between stakeholders}
+\label{tab:friction}
+\begin{tabularx}{\textwidth}{@{}c L{3.1cm} L{3.6cm} Y@{}}
+\toprule
+\textbf{\#} & \textbf{Between} & \textbf{Tension} & \textbf{Evidence and effect} \\
+\midrule
+\fnum{1} & A student holding a seat and a student looking for one & Continuity of my study \emph{versus} fair access for others & 10 of 11 leave items when they step away; 4 of 9 exam-time visitors could not always find a seat. The same students are on both sides. \\
+\fnum{2} & The library and students who leave belongings & Library not responsible for loss \emph{versus} students who must leave things to keep a seat & Notices say ``not responsible for any loss''. Students carry the risk alone, so they guard seats instead of trusting a rule. \\
+\fnum{3} & Gate and security staff and students entering & Control and records \emph{versus} quick entry & Register, biometric, laptop token and bag counter. 7 of 11 met a delay or doubt at the door. \\
+\fnum{4} & Library Advisory Committee and requesters & Careful, approved spending \emph{versus} the urgency of a course or a deadline & Every purchase waits for committee approval, then 4 to 8 weeks for supply. The requester sees none of it. \\
+\fnum{5} & Publishers and students reading off campus & Licence compliance and IP-based access \emph{versus} easy access from anywhere & VPN is owned by IT and licences by publishers. When access fails, 5 of 11 would ask nobody or do not know whom to ask. \\
+\fnum{6} & Counter staff and students studying late & A small team's working hours \emph{versus} students' study hours & Counter closes at 8 PM; building open to midnight or 1 AM; reading room later still. No borrowing, return or renewal in those hours. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How many people the service involves}
+
+Following Class 7's question ``who else is experiencing this service?'', we kept adding actors until no new ones
+appeared. We found \textbf{91 stakeholders} in five groups (Table~\ref{tab:stakecount}). Only about a third of them
+ever meet a student. The rest shape the student's visit from behind the counter or from another building.
+
+\begin{table}[H]
+\centering\small
+\caption{Stakeholders found, by group}
+\label{tab:stakecount}
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}cY@{}}
+\toprule
+\textbf{Group} & \textbf{Count} & \textbf{Examples} \\
+\midrule
+Service users & 21 & B.Tech, dual degree, M.Tech, MS, PGSSP, research scholars, faculty, staff, family-card holders, visitors, first-years, alumni \\
+Library staff and governance & 19 & Librarian, assistant librarians, library assistant, intern, the five sections, committee chair and members \\
+Institute units (boundary) & 16 & IT, CFS, engineering office, finance, academic office, placement cell, thesis cell, Registrar \\
+Facilities and safety roles & 16 & Housekeeping, electricians, A/C technicians, security guards, fire safety, first aid, health centre \\
+External providers & 19 & LIBSYS and RFID vendors, book vendors, publishers, e-resource platforms, eSS consortium, other libraries \\
+\midrule
+\textbf{Total} & \textbf{91} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ecosystem role matrix}
+
+Class 10 asks seven questions of an ecosystem map (lectures, slide 38). Table~\ref{tab:rolematrix} answers them for
+the library.
+
+\begin{table}[H]
+\centering\small
+\caption{The seven ecosystem questions of Class 10, answered for the library}
+\label{tab:rolematrix}
+\begin{tabularx}{\textwidth}{@{}L{4cm}Y@{}}
+\toprule
+\textbf{Question} & \textbf{Answer for the IIITH Library} \\
+\midrule
+Who provides each service? & Circulation section: issue, return, renewal, fines, no-dues. Reference desk: help and theses. Acquisition: purchases. Librarian: paper requests and inter-library loan. Security: laptop token and items left at closing. \\
+Who receives it? & 21 user groups, from B.Tech students to visitors with letters. \\
+Who enables or supports it? & IT (network, VPN, biometric, desktops, web), CFS (furniture, power, A/C, housekeeping, security staff), finance, LIBSYS and e-resource vendors. \\
+Who makes decisions? & The Library Advisory Committee, appointed by the Director. It approves purchases and policy. \\
+Who controls the resources? & Budget: the committee and the institute. Staff time: the librarian. Seats: \textbf{nobody}, because no seat process exists. \\
+Where are the dependencies? & Entry and issue depend on IT's biometric and RFID; e-resources on IT's VPN and publishers' licences; comfort on CFS; every purchase on the committee cycle. \\
+Where do communication gaps occur? & Hours pages with no owner; requests by email with no status; repair tickets in other units' queues; seat demand that never reaches staff. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The five ecosystem dimensions}
+
+Class 10 maps a service ecosystem through five dimensions: people, process, technology, physical, and policy and
+governance (lectures, slide 40). Figure~\ref{fig:fivedims} shows the library through each of them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  dim/.style={rounded corners=4pt,fill=#1,text width=4.6cm,align=left,font=\scriptsize,inner sep=6pt},
+  ttl/.style={font=\small\bfseries,text=brand}]
+  \node[circle,fill=accent,text=white,font=\scriptsize\bfseries,align=center,minimum size=2.6cm] (c) at (0,0) {IIITH\\LIBRARY\\SERVICE};
+  \node[dim=brandlight,anchor=south] (p) at (0,1.7) {{\color{brand}\textbf{\faIcon{users}\ People}}\\Students of every programme, faculty, staff, visitors. Six library staff. Gate and security staff, housekeeping. A faculty committee.};
+  \node[dim=brandlight,anchor=west] (pr) at (2.1,0.2) {{\color{brand}\textbf{\faIcon{route}\ Process}}\\Entry, search, issue, return, renewal, reservation, fines, book requests, paper requests, inter-library loan, acquisition, cataloguing, stock verification.};
+  \node[dim=brandlight,anchor=north west] (t) at (1.0,-1.6) {{\color{brand}\textbf{\faIcon{laptop}\ Technology}}\\LIBSYS10, web OPAC, RFID tags and gates, biometric reader, website, e-journal platforms, VPN, Wi-Fi, desktops, Help Portal, email.};
+  \node[dim=brandlight,anchor=north east] (ph) at (-1.0,-1.6) {{\color{brand}\textbf{\faIcon{building}\ Physical}}\\Two floors of open stacks, 54-seat reading room, study benches, entrance with register and property counter, counter, desktops area, signs and notices.};
+  \node[dim=brandlight,anchor=east] (po) at (-2.1,0.2) {{\color{brand}\textbf{\faIcon{balance-scale}\ Policy and governance}}\\Library rules and manual, committee approvals, purchase rules, Rs 2000 request limit, licence terms, copyright, institute budget.};
+  \foreach \n in {p,pr,t,ph,po}{\draw[brand!40,thick] (c) -- (\n);}
+\end{tikzpicture}
+\caption{The library service through the five ecosystem dimensions of Class 10}
+\label{fig:fivedims}
+\end{figure}
+
+\section{Six service elements, frontstage and backstage}
+
+Class 7's invisible service game asks a team to rebuild a service from six elements: people, technology, physical
+things, processes, rules and information (Class 7, slide 5). Lecture 1 adds time to the list (Lecture 1,
+slide 27). For each element we separated what students meet from what stays hidden (Table~\ref{tab:sixel}).
+
+\begin{longtable}{@{}L{2.4cm}L{6.4cm}L{6.4cm}@{}}
+\caption{The six service elements and time, on both sides of the line of visibility}
+\label{tab:sixel}\\
+\toprule
+\textbf{Element} & \cellcolor{laneFS}\textbf{Frontstage: what students meet} & \cellcolor{laneBS}\textbf{Backstage: what stays hidden} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Element} & \cellcolor{laneFS}\textbf{Frontstage} & \cellcolor{laneBS}\textbf{Backstage} \\
+\midrule\endhead
+\textbf{People} & Circulation staff, reference desk, rack helpers, gate and property counter staff, security guard, the librarian when approached & Acquisition and cataloguing staff, periodicals, e-resource administration, website upkeep, committee members, IT and CFS staff, vendors \\
+\textbf{Technology} & Website, web OPAC, book request form, e-journal platforms, VPN, desktops, Wi-Fi, ID card, biometric reader, RFID gates, email & LIBSYS10 modules (acquisition, cataloguing, circulation, serials, OPAC), RFID encoding, biometric back end, publisher IP authentication, usage statistics, Help Portal \\
+\textbf{Physical} & Entrance, register, property counter, gates, stacks with range labels, reading room with 54 carrels and chairs, benches, desktops, notices, first-aid box, fire poster & Staff offices, processing area, store for items left at closing, server and network rooms, new books waiting for processing \\
+\textbf{Processes} & Enter, search, find on rack, issue, return, renew with the book, reserve on OPAC, request a book, email for a paper, pay fines, leave & Compile requests, check duplicates, committee approval, order, receive, accession number, Dewey call number, RFID tag, shelve; download papers; borrow from other libraries; overdue notices; collect items at closing \\
+\textbf{Rules} & ID card for all services; register every time; bags to the counter; silence; loan limits; renew once; reserve only books on loan, collect in 24 hours; fines; ``do not reserve seats'' & Committee approval for every purchase; Rs 2000 request limit; licence terms and no bulk download; copyright decides digital or print copies; stock verification every 5 years \\
+\textbf{Information} & Hours, rules and how-to pages (which disagree); OPAC availability and call numbers; overdue emails; reservation notice; replies to emails & Request lists to the committee; approvals; purchase orders and invoices; accession records; usage statistics; repair tickets. \textbf{No flow of seat demand to staff} \\
+\textbf{Time} & Building 9 AM to midnight (1 AM in exams); counter 10 AM to 8 PM; reading room to 3 AM or ``24x7''; 14-day loans; 24-hour reservation window & Committee meetings during each semester; 4 to 8 weeks supply; 5 to 7 days processing; yearly review of e-resource usage \\
+\bottomrule
+\end{longtable}
+
+\section{The 22 services the library runs}
+
+Putting the documents, the interview and the survey together, we listed every service the library runs, grouped in
+the order a student meets them (Table~\ref{tab:services}). The last column shows what the survey said about it,
+where we asked.
+
+\begin{longtable}{@{}L{2.4cm}L{4.3cm}L{4.5cm}L{4cm}@{}}
+\caption{The 22 library services, who delivers them, and the student signal}
+\label{tab:services}\\
+\toprule
+\textbf{Group} & \textbf{Service} & \textbf{Delivered by} & \textbf{Survey signal (n = 11)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Group} & \textbf{Service} & \textbf{Delivered by} & \textbf{Survey signal} \\
+\midrule\endhead
+\multirow{5}{=}{\textbf{A. Getting in and finding your way}}
+ & S01 Entry and code of conduct & Gate staff, register, biometric, token, property counter & 7 met a delay or doubt \\
+ & S02 Information and help channels & Website, FAQ, signs, staff & 6 knew but had not used; 2 did not know \\
+ & S03 Reference service & Reference desk & 7 knew but never used; 3 easy \\
+ & S04 Web OPAC search & OPAC, helpers, LIBSYS catalogue & 4 did not know the OPAC; 3 found rack-finding hard \\
+ & S05 New arrivals & Monthly list, shelf & Not asked \\
+\midrule
+\multirow{4}{=}{\textbf{B. Borrowing books}}
+ & S06 Issue at the counter & Circulation staff, card, ID, biometric, LIBSYS & All issues under 5 minutes \\
+ & S07 Reserving a book on loan & OPAC, reservation queue, notice & 5 did not know; 5 knew but had not used \\
+ & S08 Return and renewal & Counter, bring the book & 5 easy return; 5 easy renewal \\
+ & S09 Fines, loss and no-dues & Counter, payment link & 8 knew but had not used \\
+\midrule
+\multirow{2}{=}{\textbf{C. What the shelf does not have}}
+ & S10 Book request (purchase) & Form or email, acquisition, committee, vendor & 4 did not know; nobody had requested \\
+ & S11 Paper request and inter-library loan & Email to the library; download or borrow from another library & 6 did not know they could ask \\
+\midrule
+\multirow{5}{=}{\textbf{D. Digital resources and IT}}
+ & S12 E-journals and databases on campus & E-journals page, publisher platforms & 10 knew but had not used \\
+ & S13 Remote access by VPN & VPN page (IT) & 4 did not know; 5 have nobody to ask \\
+ & S14 E-books and e-magazines & Platforms, Edzter & 8 knew but had not used \\
+ & S15 Desktop computers & Desktops, IT support & 9 knew but had not used \\
+ & S16 Wi-Fi & IT network & Not asked \\
+\midrule
+\multirow{3}{=}{\textbf{E. Places to study}}
+ & S17 Reading room (54 seats) & Carrels, signs; no staff process & 6 easy, 4 neutral; 4 of 9 could not always find a seat in exams \\
+ & S18 Study benches by the racks & Benches & Not asked \\
+ & S19 Group study rooms & Not a library service; rooms are in other buildings & Not asked \\
+\midrule
+\multirow{3}{=}{\textbf{F. Archives and other}}
+ & S20 Theses and reference-only books & Theses list, reference staff & 6 did not know \\
+ & S21 Reprography & Machine and operator & Not asked \\
+ & S22 Print journals and magazines & Periodicals section & Not asked \\
+\bottomrule
+\end{longtable}
+
+\section{Value and information flows}
+
+A service runs on what moves between its actors: things, money, approvals and information. We traced these flows
+for the library (Figure~\ref{fig:flows}). Solid arrows are flows that exist today. Red dashed arrows are flows that a
+student needs but that do not exist.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,transform shape,
+  n/.style={rounded corners=3pt,fill=#1,minimum height=0.85cm,text width=2.25cm,align=center,font=\scriptsize\bfseries,inner sep=3pt},
+  f/.style={-{Latex[length=2mm]},thick,brand!70},
+  miss/.style={-{Latex[length=2mm]},thick,fail,dashed},
+  lb/.style={font=\tiny,fill=white,inner sep=1pt,text=ink}]
+  \node[n=accent,text=white] (st) at (0,0) {Student};
+  \node[n=ring2] (gate) at (-4.6,1.9) {Gate and security};
+  \node[n=ring2] (desk) at (0,2.6) {Circulation counter};
+  \node[n=ring2] (lbn) at (4.6,1.9) {Librarian (email)};
+  \node[n=ring3] (sys) at (-4.6,-1.9) {LIBSYS and OPAC};
+  \node[n=ring3] (acq) at (4.6,-1.9) {Acquisition};
+  \node[n=ring4] (it) at (-7.6,0) {IT: VPN and biometric};
+  \node[n=ring4] (pub) at (0,-4.1) {Publishers and other libraries};
+  \node[n=ring4] (lac) at (7.6,-0.2) {Library committee};
+  \node[n=ring4] (ven) at (7.6,-3.4) {Vendors and finance};
+  \node[n=ring3] (web) at (-4.6,4.2) {Website and notices};
+  \draw[f] (st) -- node[lb,pos=0.72]{ID, fingerprint, laptop details} (gate);
+  \draw[f] (gate) -- node[lb,pos=0.5]{biometric record} (it);
+  \draw[f] (st) -- node[lb,pos=0.45]{book and ID card} (desk);
+  \draw[f] (desk) to[bend right=10] node[lb,pos=0.5]{loan record, card} (sys);
+  \draw[f] (st) -- node[lb,pos=0.5]{search} (sys);
+  \draw[f] (st) -- node[lb,pos=0.45]{request by email} (lbn);
+  \draw[f] (lbn) to[bend left=10] node[lb,pos=0.5]{book requests} (acq);
+  \draw[f] (acq) -- node[lb,pos=0.5]{list for approval} (lac);
+  \draw[f] (acq) -- node[lb,pos=0.5]{order, invoice} (ven);
+  \draw[f] (pub) -- node[lb,pos=0.5]{papers, ILL copies, IP access} (st);
+  \draw[f] (it) to[bend right=20] node[lb,pos=0.45]{VPN access} (pub.west);
+  % missing or broken flows
+  \draw[miss] (web) -- node[lb,text=fail,pos=0.3]{hours and rules: pages disagree} (st);
+  \draw[miss] (acq.south west) to[bend left=25] node[lb,text=fail,pos=0.5]{request status: none} (st.south east);
+  \draw[miss] (st.north east) to[bend right=25] node[lb,text=fail,pos=0.6]{seat demand: none} (desk.east);
+\end{tikzpicture}
+\caption{Value and information flows in the library service, with the missing flows in red}
+\label{fig:flows}
+\end{figure}
+
+Three missing flows explain much of what students told us. A student who makes a request never hears where it is.
+The library never hears how full the reading room gets, so ``everything is fine'' looks true from the office. And
+the website, the FAQ and the brochure do not draw from one agreed source, so they drift apart.
+
+\section{Gaps and dependencies}
+
+Class 10 describes a fragmented service as one where each activity is handled on its own without coordination
+(lectures, slide 41). Table~\ref{tab:deps} lists where each part of a library visit depends on someone outside the
+library's own team, and what gap that leaves.
+
+\begin{table}[H]
+\centering\small
+\caption{Where the library depends on others, and the gap it leaves}
+\label{tab:deps}
+\begin{tabularx}{\textwidth}{@{}L{3cm}L{3.3cm}Y@{}}
+\toprule
+\textbf{Part of the visit} & \textbf{Depends on} & \textbf{Gap} \\
+\midrule
+Checking hours & Whoever updates each page & No single owner, so pages disagree \\
+Entering & Security staff, IT biometric system & Four records owned by three units; no one owns the whole door \\
+Studying at a desk & CFS furniture, power and cleaning & Repairs go to queues the library cannot see \\
+Keeping a seat & Nobody & A notice with no process, owner or recovery route \\
+Borrowing after 8 PM & Counter staff hours & No service while the building is open \\
+Reading off campus & IT VPN, publishers & A failure falls between the library and IT \\
+Getting what is not held & Committee, vendors, other libraries & Real work, done by email, with no status for the student \\
+Serving a student who cannot read print & Nobody & No service in any document \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{decisionbox}
+\begin{itemize}
+\item The library is \textbf{one node in a network} of units it does not control. Most actors never meet the
+  student, which is why the student cannot see where things break.
+\item We found \textbf{six conflicts of goals}. Each comes from two sensible goals with no process between them,
+  never from bad behaviour. This kept our design fair: fix the process, do not blame the student.
+\item Three \textbf{missing flows} stood out: request status, seat demand and one agreed answer on hours and rules.
+\item Two needs have \textbf{no owner at all}: keeping a seat fairly, and serving students who cannot read print.
+\end{itemize}
+\end{decisionbox}
