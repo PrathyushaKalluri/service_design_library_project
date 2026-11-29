@@ -15,6 +15,10 @@ Updated: 2026-11-24 | Stage: 1 | State: source intake complete; stage gate PARTI
 
 - 2026-11-27: Brochure added (SRC-21). Draft as-is blueprint v0 from documents (frontstage/backstage/support, 3 lines, handoffs H1-H9) and student survey (research/13) written. Blueprint v0 is not validated.
 
+- 2026-11-28: Survey results (n=11) logged as E-005. Every library service mapped in a LaTeX report skeleton with people/process/technology and the five Lecture 1 questions, plus all five mandatory poster panels: deliverables/report/ (main.tex, compiles with tectonic, 78 pp). Proposed redesign fragment DEC-012: reading-room seat in exam weeks (F1 hours, F2 entry, F3 seat claiming). Next: team confirms DEC-012; 5-8 more students incl. research scholars; librarian on current hours and unattended-seat practice.
+
+- 2026-11-28 (later): As-is documentation filled in lecture formats for all 22 services, as-is journey, as-is blueprint and F1-F3 (report ch. 1, 4, 9). To-be blueprint filled (ch. 11); new chapter 11b 'The reimagined library, end to end' (vision, 5 persona journeys, 52 redesign points, didn't-do, benchmark evidence). Deliverables 08 (moonshots M-01..M-34), 09 (benchmarks + discipline learning corners), 10 (reimagined library). Research 14 (IIITH research centres) and 15 (modern library benchmarks). All PROPOSED; links in 09/14/15 need opening before citation. Report 88+ pp, compiles with tectonic.
+
 ## Blocked / unknown
 - Instructor project brief and rubric never supplied; relationship of our library brief to the Class 10 "University 2035" method unknown (OQ-01, OQ-02).
 - Behance (403) and Canva (editor redirect) blocked; poster size/format unknown (OQ-03).

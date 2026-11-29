@@ -146,3 +146,9 @@ In 01d I marked "54-seat reading room", "Reading Room 24x7" and the "2026 Librar
 - C-1 now: reading room **9 AM-3 AM** in FAQ and brochure vs **24x7** on Working Hours page (2 sources vs 1).
 - Bag rule is now PS: bags and belongings kept at a **property counter near the entrance**; visitor's register signed every time; no personal/issued books in stack area; silence, mobiles off; belongings not to be left unattended.
 - Draft blueprint v0: deliverables/06-as-is-blueprint-draft-v0.md. Student survey: research/13-student-survey.md.
+
+## 13. Update 2026-11-28 — inter-library loan exists (R-46, REPORTED)
+- **Correction to LS-16 and §11:** ILL is **offered but undocumented**. When a student or faculty member cannot access a paper, the library consults other institutions and returns a digital or printed copy depending on copyright (R-46). Together with R-39 this is one service with two branches: (a) own subscription, staff download and send; (b) not held, sourced from another institution (ILL).
+- Service reading: this is an **invisible service**, not an unavailable one. No page, form, status or notification exists for it; survey E-005: 6 of 11 did not know they could ask staff for a paper, 1 had used it.
+- Brief-vs-reality row "Inter-library loans" changes from "Unavailable service" to "Exists informally; poorly discovered". FR-05 (not-held resources) strengthens; demand still unproven in a sample without research scholars.
+- To confirm with librarian: partner libraries or networks (DELNET?), request channel, typical wait, cost, copyright rule for digital vs print, volume by user group.

@@ -1,0 +1,137 @@
+% =====================================================================
+% IIITH Library service redesign: full project documentation
+% PD1.402 Service Design, Monsoon 2026, Option 16
+%
+% How this file works
+%   * Each chapter lives in sections/. Edit those, not this file.
+%   * Grey "Write here" boxes are guidance for the team. Set \guidesfalse
+%     (line below) before the final export and they all disappear.
+%   * Compile with pdflatex, xelatex or tectonic. Overleaf works as is.
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+\newif\ifguides
+\guidestrue   % <- change to \guidesfalse for the submission PDF
+
+% ---------- packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours (one meaning each; never colour alone) ----------
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{brand}{HTML}{0B4F9C}     % headings, poster blue
+\definecolor{guidebg}{HTML}{F3F4F6}
+\definecolor{guideline}{HTML}{9CA3AF}
+\definecolor{fail}{HTML}{C0392B}      % as-is failure points (F1-F3), friction arrows
+\definecolor{change}{HTML}{0E8A6A}    % to-be: new touchpoints, triggers, policy shifts
+\definecolor{unknown}{HTML}{8A8F98}   % unverified nodes
+
+\hypersetup{colorlinks=true,linkcolor=brand,urlcolor=brand,citecolor=brand}
+\titleformat{\chapter}[display]{\normalfont\huge\bfseries\color{brand}}{\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titleformat{\section}{\normalfont\Large\bfseries\color{brand}}{\thesection}{1em}{}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small IIITH Library service redesign}
+\rhead{\small PD1.402 Service Design}
+\cfoot{\thepage}
+
+% ---------- team macros ----------
+% Guidance box. Shows while \guidestrue, vanishes when \guidesfalse.
+\newtcolorbox{guidebox}{breakable,colback=guidebg,colframe=guideline,
+  boxrule=0.4pt,arc=1mm,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fontupper=\small\color{ink},title={\faPen\ \ Write here},
+  coltitle=ink,colbacktitle=guidebg,attach title to upper,after title={\par}}
+\newcommand{\guide}[1]{\ifguides\begin{guidebox}#1\end{guidebox}\fi}
+
+% A filled box for content that is already drafted (keep in final).
+\newtcolorbox{keybox}[1]{breakable,colback=white,colframe=brand,boxrule=0.8pt,
+  arc=1mm,title={#1},fonttitle=\bfseries,colbacktitle=brand}
+
+% Evidence label, e.g. \ev{SURVEY n=11} or \ev{PS: FAQ}
+\newcommand{\ev}[1]{{\scriptsize\textsf{[#1]}}}
+% Failure point marker for the as-is map and blueprint: \fp{1}
+\DeclareRobustCommand{\fp}[1]{\tikz[baseline=(f.base)]\node[fill=fail,text=white,
+  rounded corners=2pt,inner sep=2pt,font=\scriptsize\bfseries\sffamily](f){F#1};}
+% To-be change in accent colour + marker, so it survives greyscale print
+\newcommand{\changed}[1]{\textcolor{change}{\textbf{#1}\,\faStar}}
+% Phygital handoff icons (poster 05)
+\newcommand{\phys}{\faBuilding}      % physical space
+\newcommand{\human}{\faUser}         % human staff
+\newcommand{\digi}{\faLaptop}        % digital interface
+\newcommand{\handoff}[2]{#1\,\faLongArrowAltRight\,#2}
+% Empty cell with writing room
+\newcommand{\blank}{\rule{0pt}{2.4em}}
+% Name of the core service once the team confirms it (used in diagrams)
+\newcommand{\coreservice}{Reading-room seat\\in exam weeks}
+
+\title{\color{brand}\Huge\bfseries Redesigning the IIITH Library\\[4pt]
+  \LARGE study-resource service journey\\[14pt]
+  \large PD1.402 Service Design, Monsoon 2026 \quad Option 16}
+\author{Team members: \underline{\hspace{8cm}}\\[4pt]
+  Instructor: Raman Saxena \quad TA: Tanishi}
+\date{Version 0.1 (skeleton), 28 November 2026}
+
+\begin{document}
+\maketitle
+\pagenumbering{roman}
+\input{sections/00-frontmatter}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\part{The project and how we worked}
+\input{sections/01-brief-and-journey}
+\input{sections/02-course-alignment}
+\input{sections/03-research-approach}
+
+\part{Mapping the whole library}
+\input{sections/04-library-services-exercise}
+\input{sections/05-choosing-the-fragment}
+
+\part{The five poster panels in full}
+\input{sections/06-poster01-problem-scope}
+\input{sections/07-poster02-ecosystem}
+\input{sections/08-poster03-field-insights}
+\input{sections/09-poster04-as-is}
+\input{sections/10-redesign}
+\input{sections/11-poster05-to-be}
+\input{sections/11b-reimagined-library}
+
+\part{Testing, delivery and reflection}
+\input{sections/12-validation-implementation}
+\input{sections/13-reflection}
+
+\appendix
+\input{sections/14-appendices}
+
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

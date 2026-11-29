@@ -1,0 +1,77 @@
+% ---------------------------------------------------------------------
+% Poster panel 05: to-be service blueprint (centrepiece)
+% ---------------------------------------------------------------------
+\chapter{Panel 05: To-be service blueprint}
+\label{ch:poster05}
+
+\guide{The poster's centrepiece. Three musts:
+\begin{enumerate}
+\item All five layers, separated by the line of interaction, line of visibility
+and line of internal interaction.
+\item Every new touchpoint, automated trigger or policy shift in the accent colour,
+written as \textbackslash changed\{\ldots\}, so reviewers see at once what changed.
+\item Phygital handoff icons wherever control passes between a physical space
+(\phys), a person (\human) and a digital interface (\digi), for example
+\handoff{\digi}{\human}.
+\end{enumerate}
+Keep the same stages as the as-is blueprint so the two read side by side. Every
+new step needs an owner and a fallback.}
+
+\begin{landscape}
+\begin{table}\centering\scriptsize
+\caption{To-be service blueprint}
+\label{tab:tobe}
+\begin{tabularx}{\linewidth}{@{}p{2.3cm}*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Layer & Check hours & Enter & Find a seat & Study and step away & Come back & Leave or closing \\
+\midrule
+Physical evidence & \changed{One hours page}; FAQ and brochure link to it; \changed{Exam Mode email}; \changed{seat total at the door} & \changed{ID card reader}; one sign; property counter and token & Free carrels; \changed{accessible seats marked} & \changed{Write-on desk} with pen tray; \changed{``Back by'' corner}; away-limit sign & \changed{Slip on freed desk}; \changed{held-items shelf} & Closing announcement; wiper; \changed{one-question exit card} \\
+Customer actions & Checks one answer for hours and how busy it is & Taps ID; leaves bag & Takes a free seat & Works on the desk surface; writes return time; steps away & Returns in time, or reads slip and collects items & Wipes desk, takes things, answers exit card \\
+\multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF INTERACTION\ \dotfill} \\
+Frontstage actions (visible) & No frontstage (self-service page) & Gate staff help if tap fails; counter staff take bag & None needed & None while away & \changed{Staff round at fixed times}: valid time left alone, expired seat freed; desk hands back items & Staff announce closing, final round \\
+\multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF VISIBILITY\ \dotfill} \\
+Backstage actions (invisible) & \changed{Named owner updates one hours record} when the exam calendar changes; \changed{hourly seat tally} & \changed{One entry record} replaces register and biometric; lost-token steps written & Rounds keep seats turning over & Pens restocked; \changed{rule approved, accessible seats exempt} & \changed{Items logged}: seat, time, description, never names & Unclaimed items to security with the log; \changed{weekly exit-card tally} \\
+\multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF INTERNAL INTERACTION\ \dotfill} \\
+Support processes & Web hosting (IT, boundary); exam calendar (boundary) & ID card and gate RFID \ev{UNKNOWN}; security (boundary) & CFS furniture (boundary) & \changed{Library committee approves away limit} & \changed{Committee accepts held-items responsibility} & Security lost and found (boundary); committee reviews tallies \\
+\midrule
+Phygital handoffs & \handoff{\digi}{\phys} & \handoff{\phys}{\digi}, \human\ fallback & \phys & \phys & \handoff{\human}{\phys} & \handoff{\human}{\phys}, \digi\ exit QR \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+\section{What changed, step by step}
+\begin{longtable}{@{}p{1.3cm}p{3.4cm}p{3.4cm}p{2.2cm}p{2.2cm}p{2.2cm}@{}}
+\caption{As-is to to-be delta}\\
+\toprule
+Node & Before & After & Owner & Fallback & Fixes \\
+\midrule\endhead
+N1 & Hours in three versions & One owned record, others link to it & Named library staff role & Page shows ``last checked'' date & \fp{1} \\
+N2 & Register, biometric, token & One tap, laptop on same record & Security with library (boundary) & Staff-written entry if tap fails & \fp{2} \\
+N3 & ``Do not reserve seats'' notice with nobody acting & Away limit, rounds, held-items shelf & Desk staff in exam weeks & Items logged and returned; accessible seats exempt & \fp{3} \\
+N4 & No way to know how full it is & Hourly total at the door and online & Desk staff, later gate counts & Last-updated time shown & \fp{2}\fp{3} \\
+N5 & Bare desks & Write-on desks with a back-by corner & Library; CFS furniture (boundary) & Back-by card where no film yet & \fp{3} \\
+N6 & No measure of whether it works & One-question exit card, weekly tally & Library committee & Staff tally if cards run out & all \\
+\bottomrule
+\end{longtable}
+
+\section{Exceptions and recovery}
+\guide{What happens when it fails anyway: power cut, staff absent, student with a
+disability who needs a set seat, a genuine emergency break. No design removes every
+failure. Show the recovery route for each.}
+
+\section{Traceability}
+\guide{One chain per failure point, so a marker can follow it end to end:
+evidence $\rightarrow$ insight $\rightarrow$ failure point $\rightarrow$ HMW
+$\rightarrow$ option $\rightarrow$ decision $\rightarrow$ blueprint node
+$\rightarrow$ test. Mark any missing link.}
+
+\begin{longtable}{@{}p{1.6cm}p{1.6cm}p{1.2cm}p{1.6cm}p{1.6cm}p{1.6cm}p{1.6cm}p{1.6cm}@{}}
+\toprule
+Evidence & Insight & F & HMW & Option & Decision & Node & Test \\
+\midrule\endhead
+\blank & & \fp{1} & & & & & \\
+\blank & & \fp{2} & & & & & \\
+\blank & & \fp{3} & & & & & \\
+\bottomrule
+\end{longtable}

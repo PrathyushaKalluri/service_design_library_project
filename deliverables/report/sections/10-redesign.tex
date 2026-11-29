@@ -1,0 +1,119 @@
+% ---------------------------------------------------------------------
+% From insight to concept: HMW, ideas, decision
+% ---------------------------------------------------------------------
+\chapter{From insight to redesign}
+\label{ch:redesign}
+
+\section{How Might We questions}
+\guide{Write HMWs from the insights and failure points, not from a solution you
+already like. Try laddering (TiSDD): ask ``why?'' of each and write a broader HMW.
+Then pick one or two to ideate on and say why.}
+
+\begin{longtable}{@{}p{1.2cm}p{9cm}p{2cm}p{2.4cm}@{}}
+\toprule
+ID & How might we ... & From & Picked? \\
+\midrule\endhead
+HMW1 & \blank & \fp{1} & \\
+HMW2 & \blank & \fp{2} & \\
+HMW3 & \blank & \fp{3} & \\
+\bottomrule
+\end{longtable}
+
+\section{Ideas we generated}
+\guide{Go wide first. Name the method (brainstorming, brainwriting, 10 plus 10).
+Cover every lens: process, policy, physical space, communication, people and
+technology. An app is one option, not the default.}
+
+\begin{longtable}{@{}p{1.2cm}p{7cm}p{3cm}p{3.6cm}@{}}
+\toprule
+ID & Idea & Lens & For which HMW \\
+\midrule\endhead
+OPT1 & \blank & & \\
+\bottomrule
+\end{longtable}
+
+\section{Choosing between ideas}
+\guide{Decision matrix (TiSDD). Agree the criteria first and write them down:
+for example student impact, library can own it, cost, fairness, works at exam
+peak, recovery when it fails. Score honestly and say where scores are guesses.}
+
+\begin{table}[h]\centering\small
+\caption{Decision matrix}
+\begin{tabularx}{\textwidth}{@{}X*{6}{c}@{}}
+\toprule
+Option & Impact & Ownable & Cost & Fairness & Peak-proof & Total \\
+\midrule
+\blank & & & & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The concept}
+\guide{Name it. Describe it as a short story of one student's exam evening. Then
+list what changes for the student, for frontline staff and for the backstage.
+State what it does not fix. A first draft is below. Test it before treating any
+part as settled.}
+
+\begin{keybox}{Draft concept: Check, Tap, Sit, Ask \ev{PROPOSED, 28 Nov}}
+\textbf{The reframe.} The library has been automating since 2018 (LIBSYS, RFID)
+and has weighed self-issue kiosks, but it hesitates because there's no queue to
+clear \ev{REPORTED, R-47}. Our survey agrees: everyone who had issued a book did it
+in under 5 minutes \ev{SURVEY n=11}. That's the pre-order-app trap from Lecture 1
+(slides 14 and 15) seen from the library's side: a product that fixes a symptom
+students don't have. The real gaps sit around the counter, not at it. So the
+concept spends nothing on queues. It builds the service backstage that a future
+kiosk in the new building would plug into.
+
+\textbf{Check: one answer to ``when is it open?''} \fp{1}\\
+One hours record with a named owner. The brochure, FAQ and Working Hours page all
+point to it, and it's updated whenever the exam calendar changes. Exam-week hours
+also go out by email and on a board at the entrance. Cost: staff time only.
+
+\textbf{Tap: one record at the door} \fp{2}\\
+Today a visit can be logged up to four ways: register, biometric, laptop token,
+property counter. The ID card tap replaces the handwritten register, and laptops
+are logged on the same tap. The gate's entry and exit counts feed one number on a
+screen by the door, ``reading room: about 40 of 54 seats in use''. It shows a total
+only, never who's inside. Depends on the gate and ID cards supporting RFID
+\ev{UNKNOWN}, and on security agreeing (a boundary unit).
+
+\textbf{Sit: a seat rule with a backstage} \fp{3}\\
+In exam weeks a student who steps away leaves a library ``Back by'' card showing
+their return time, like a parking disc, within an away limit the team tests (for
+example 30, 45 or 60 minutes). Staff walk the reading room at fixed times. A seat
+with an expired card, or with items and no card, is freed and the items go to a
+held-items shelf at the desk, logged with the time. Students get a fair rule, a
+person who acts on it, and a way to get their things back. Accessible seats keep
+their own rule. No cameras, no seat booking app, no tracking of individuals.
+
+\textbf{Ask: one door for anything you can't find}\\
+One request route for papers, inter-library loan, book purchases and reservation
+pickups. Requests go through the library's existing Help Portal ``Books''
+project, so each one has a status (received, sourcing from another library, ready)
+and the student gets an email at each step. This makes the invisible
+inter-library loan service visible without buying anything.
+
+\textbf{Self-service as extra hours, not a queue fix.} Circulation runs 10 AM to
+8 PM, but the building is open to midnight (1 AM in exam weeks) and the reading
+room later still \ev{PS}. Nobody can borrow or return in those hours. Start with a
+return drop box now. For the new building, judge a kiosk by the hours of service it
+adds and the staff time it frees for the Ask desk, using LIBSYS transaction times
+and evening headcounts as the evidence. Not by queue length.
+\end{keybox}
+
+\begin{table}[h]\centering\small
+\caption{The concept from each stakeholder's side}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stakeholder & What they gain & What worries them \\
+\midrule
+UG and PG students & Know the hours, faster entry, a seat that's fairly freed, a way to ask & Losing a seat during a real break; belongings moved \\
+Research scholars & Papers and inter-library loan they didn't know they could ask for, with status & Wait times now visible \\
+Students with disabilities & Accessible seats under their own rule & Being swept by a rule not meant for them \\
+Circulation and desk staff & Fewer manual records; a clear script for seats & Extra rounds in exam weeks \\
+Security (boundary) & One digital entry record & Losing the paper register they rely on \\
+Librarian and library committee & Evidence for the new-building kiosk decision; usage of paid resources rises & Staff load; liability for held items \\
+IT (boundary) & Uses existing RFID, LIBSYS and Help Portal & Gate and ID card integration \\
+\bottomrule
+\end{tabularx}
+\end{table}

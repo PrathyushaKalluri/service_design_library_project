@@ -1,0 +1,76 @@
+% ---------------------------------------------------------------------
+% Poster panel 02: ecosystem and stakeholder map
+% ---------------------------------------------------------------------
+\chapter{Panel 02: Ecosystem and stakeholder map}
+\label{ch:poster02}
+
+\section{Concentric stakeholder diagram}
+\guide{Core service in the centre. Rings outward: primary users, frontline staff,
+backstage operators, policy and system owners. Put each actor in exactly one ring,
+by role, never by name. Replace the placeholder labels in the figure. Mark boundary
+units (CFS, IT, security, finance) with a dashed outline.}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[font=\small\sffamily]
+  \foreach \r/\c in {5.2/brand!6, 4.0/brand!12, 2.8/brand!20, 1.6/brand!35}
+    \fill[\c] (0,0) circle (\r);
+  \foreach \r in {1.6,2.8,4.0,5.2} \draw[brand!60] (0,0) circle (\r);
+  \node[align=center,font=\small\bfseries\sffamily] at (0,0) {\coreservice};
+  \node[font=\scriptsize\bfseries\sffamily,brand] at (0,2.2) {PRIMARY USERS};
+  \node[font=\scriptsize\bfseries\sffamily,brand] at (0,3.4) {FRONTLINE STAFF};
+  \node[font=\scriptsize\bfseries\sffamily,brand] at (0,4.6) {BACKSTAGE OPERATORS};
+  \node[font=\scriptsize\bfseries\sffamily,brand] at (0,5.55) {POLICY AND SYSTEM OWNERS};
+  % placeholder actors: replace text, keep ring radius
+  \node[draw,rounded corners,fill=white] (u1) at (-1.9,-1.2) {actor};
+  \node[draw,rounded corners,fill=white] (s1) at (2.6,-2.4) {actor};
+  \node[draw,rounded corners,fill=white] (b1) at (-3.3,-2.6) {actor};
+  \node[draw,rounded corners,fill=white,dashed] (p1) at (3.4,-3.9) {boundary};
+  % friction callout example (red arrow)
+  \draw[-{Latex[length=3mm]},fail,very thick] (u1) to[bend right=20]
+     node[midway,below,font=\scriptsize\sffamily,text=fail]{friction: ? vs ?} (s1);
+\end{tikzpicture}
+\caption{Concentric stakeholder map (replace placeholders)}
+\end{figure}
+
+\section{Stakeholder register}
+\begin{longtable}{@{}p{3cm}p{2.4cm}p{3.4cm}p{3.2cm}p{2.2cm}@{}}
+\caption{Who they are, what they want, what they control}\\
+\toprule
+Actor (role) & Ring & What they want & What they control & Evidence \\
+\midrule\endhead
+\blank & & & & \\
+\bottomrule
+\end{longtable}
+
+\section{Friction callouts}
+\guide{Red arrows on the poster. Each one is two stakeholders whose goals pull
+against each other, like the poster's ``speed vs security compliance'' example.
+Give the evidence for each tension. Don't blame students for systemic conditions.}
+
+\begin{table}[h]\centering\small
+\caption{Conflicting incentives}
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+\# & Between & Tension (A vs B) & Evidence and effect \\
+\midrule
+1 & \blank & & \\
+2 & \blank & & \\
+3 & \blank & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ecosystem in five dimensions}
+\guide{Class 10's five dimensions for the chosen service. Keep it to what touches
+the fragment.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Dimension & In our service \\
+\midrule
+People & \blank \\
+Process & \blank \\
+Technology & \blank \\
+Physical & \blank \\
+Policy and governance & \blank \\
+\bottomrule
+\end{tabularx}

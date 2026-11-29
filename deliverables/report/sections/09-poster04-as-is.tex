@@ -1,0 +1,136 @@
+% ---------------------------------------------------------------------
+% Poster panel 04: current-state diagnosis (as-is breakdown)
+% Fragment: exam-week reading-room seat (DEC-012, proposed). Evidence only.
+% ---------------------------------------------------------------------
+\chapter{Panel 04: Current-state diagnosis}
+\label{ch:poster04}
+
+This panel documents the exam-week reading-room journey as it works today. It
+uses the library's own documents, our photos, the librarian conversation, team
+reports and the student survey ($n=11$). Grey text and \ev{UNKNOWN} mark what the
+library hasn't confirmed.
+
+\section{Condensed customer journey map}
+\guide{The curve below is still a placeholder. Draw the dips from these survey
+items, not from feeling: Check hours (reading-room close time, 5 of 11 gave an
+answer other than 3 AM); Enter (6 of 11 delayed or confused at entry or exit);
+Find a seat (4 of 11 couldn't always find one in the last exam period; 1 sat at
+a seat with someone's belongings); Study and step away (10 of 11 leave items;
+2 are gone over an hour); Come back (no survey item, so draw it dashed and mark
+\ev{HYPOTHESIS}); Leave or closing (no survey item; dashed). Confirm the dips with
+3 to 5 follow-up conversations before the poster.}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[x=2.35cm,y=0.9cm,font=\small\sffamily]
+  \draw[->] (0.5,0) -- (6.6,0);
+  \draw[->] (0.5,-2.6) -- (0.5,2.6);
+  \node[rotate=90,font=\scriptsize\sffamily] at (0.2,0) {feeling};
+  \node[font=\scriptsize] at (0.5,2.85) {calm};
+  \node[font=\scriptsize] at (0.5,-2.85) {anxious};
+  \foreach \x/\s in {1/Check hours,2/Enter,3/Find a seat,4/Study and\\step away,5/Come back,6/Leave or\\closing}
+     {\draw (\x,0.08) -- (\x,-0.08); \node[below,align=center,font=\scriptsize] at (\x,-2.9) {\s};}
+  % placeholder curve: replace y values with evidence-backed points
+  \draw[thick,dashed,unknown] (1,1) -- (2,0.5) -- (3,-1) -- (4,0.5) -- (5,-1) -- (6,0.5);
+  \foreach \x/\y in {1/1,2/0.5,3/-1,4/0.5,5/-1,6/0.5} \fill[unknown] (\x,\y) circle (2pt);
+  \node[font=\scriptsize,unknown] at (3.5,2.2) {placeholder curve, replace with data};
+\end{tikzpicture}
+\caption{Emotion curve across the as-is journey (placeholder)}
+\end{figure}
+
+\begin{landscape}
+\begin{table}\centering\scriptsize
+\caption{As-is journey map lanes: one student, one exam-week evening}
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+& Check hours & Enter & Find a seat & Study and step away & Come back & Leave or closing \\
+\midrule
+Doing & Looks up when the reading room closes & Shows ID, signs register, leaves bag, takes laptop token & Walks the reading room looking for a free carrel & Studies own material; steps out to eat or rest & Returns to the seat & Packs up and exits; returns token \\
+Touchpoint & Hours page, FAQ, brochure, friends & Register, property counter, token, biometric reader & 54 seats, notices & Carrel, ``Do not reserve seats'' notice & Seat & Exit, security, lost and found \\
+Thinking and feeling & ``Which time is right?'' \ev{INFERRED} & ``Register or biometric?'' \ev{SURVEY} & ``Is that seat taken?'' \ev{INFERRED} & ``Will my seat still be here?'' \ev{INFERRED} & \textcolor{unknown}{\ev{UNKNOWN}} & \textcolor{unknown}{\ev{UNKNOWN}} \\
+Pain point & Three different close times \ev{PS} & Queues, full bag rack, unclear records \ev{SURVEY} & Seats held by belongings \ev{OBSERVED E-003} & Nobody acts on the notice \ev{REPORTED R-33} & \textcolor{unknown}{Seat taken or items moved? \ev{UNKNOWN}} & Items left behind \ev{PS} \\
+Workaround & Ask friends; go by memory \ev{SURVEY} & Wait in the queue \ev{INFERRED} & Go elsewhere on campus (3), hostel (1), sit at a held seat (1) \ev{SURVEY} & Leave some items (7) or everything (3) to hold the seat \ev{SURVEY} & \textcolor{unknown}{\ev{UNKNOWN}} & Claim items from security \ev{PS} \\
+Failure point & \fp{1} & \fp{2} & \fp{3} & \fp{3} & & \\
+Evidence & C-1; 6 said 3 AM, 3 said 24 h, 1 midnight, 1 didn't know & 6 of 11 delayed or confused & 4 of 11 sometimes or often no seat & 2 away over an hour; E-002 & None yet & FAQ lost and found \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+\section{Top three failure points}
+Each failure point is a moment where a gap behind the counter shows up as
+frustration in front of it.
+
+\subsection[F1: Three answers to one question]{\fp{1}\ \ Three answers to ``when does the reading room close?''}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
+\toprule
+Frontstage frustration & Students don't know until when they can study. 5 of 11 gave an answer other than the 3 AM most of them chose \ev{SURVEY n=11}. \\
+Backstage cause & No single, owned hours record. The Working Hours page says 24x7; the FAQ and brochure say 9 AM to 3 AM \ev{PS}. \\
+Handoff that breaks & H1: library pages $\rightarrow$ student. \\
+Owner today & Whoever updates the website \ev{UNKNOWN}. \\
+Evidence & C-1 (2 sources vs 1); survey item on reading-room hours; rules learnt from signs (6) and friends (4) \ev{SURVEY n=11}. \\
+\bottomrule
+\end{tabularx}
+
+\subsection[F2: Four records at the door]{\fp{2}\ \ Four records at the door}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
+\toprule
+Frontstage frustration & Queues and doubt at entry and exit: register or token queue (4), bag rack full or unclear (3), register vs biometric unclear (3), lost token (1). 6 of 11 had at least one \ev{SURVEY n=11}. \\
+Backstage cause & A visit is recorded by register, biometric, laptop token and property counter. Their purpose and owner aren't visible \ev{PS} \ev{REPORTED R-23}. \\
+Handoff that breaks & H2: student $\rightarrow$ gate staff $\rightarrow$ several records. \\
+Owner today & Library and security (boundary) \ev{UNKNOWN}. \\
+Evidence & Brochure code of conduct; R-23; entry and exit survey items. \\
+\bottomrule
+\end{tabularx}
+
+\subsection[F3: A rule with nobody behind it]{\fp{3}\ \ A seat rule with nobody behind it}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
+\toprule
+Frontstage frustration & Seats that look taken, with nobody there. 4 of 11 couldn't always find a seat last exam period; 1 sat at a seat with someone's things \ev{SURVEY n=11}. \\
+Backstage cause & The notice says ``Do not reserve seats'' \ev{OBSERVED E-002}, but there's no time limit, no check, no release and no holding place. The library says it isn't responsible for belongings \ev{PS}. \\
+Handoff that breaks & H3: notice $\rightarrow$ nobody. \\
+Owner today & Nobody seen acting \ev{REPORTED R-33}; librarian says ``everything is fine'' \ev{INTERVIEW E-004}. \\
+Evidence & E-002, E-003; 10 of 11 leave items, 5 away 15 to 60 minutes, 2 over an hour \ev{SURVEY n=11}. Counter-evidence: team says seats rarely block anyone \ev{REPORTED R-44}. \\
+\bottomrule
+\end{tabularx}
+
+\section{As-is service blueprint}
+Class 9 format: five layers and three lines. Where a stage has no frontstage, we
+say so.
+
+\begin{landscape}
+\begin{table}\centering\scriptsize
+\caption{As-is service blueprint: exam-week reading-room seat}
+\label{tab:asis}
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}*{6}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Layer & Check hours & Enter & Find a seat & Study and step away & Come back & Leave or closing \\
+\midrule
+Physical evidence & Working Hours page (24x7), FAQ and brochure (9 AM to 3 AM) \ev{PS} \fp{1} & ID card, visitor register, property counter, laptop token, biometric reader \ev{PS} \ev{R-23} & 54 seats, carrels, reading-room rules sign \ev{PS} \ev{E-001} & ``Do not reserve seats'' notice; belongings on carrels \ev{E-002, E-003} & Seat, belongings \ev{E-003} & Exit, token, lost and found \ev{PS} \\
+Customer actions & Reads pages; asks friends \ev{SURVEY} & Shows ID, signs, deposits bag, takes token \ev{PS} \fp{2} & Searches for a free seat; may go elsewhere \ev{SURVEY} & Studies; leaves items when stepping away \ev{SURVEY} \fp{3} & Returns to seat \ev{INFERRED} & Packs up, returns token, leaves \ev{R-23} \\
+\multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF INTERACTION\ \dotfill} \\
+Frontstage actions (visible) & No frontstage (self-service pages) & Gate or counter staff check ID, log laptop, give token \ev{R-23} & No frontstage & No frontstage; notice only \ev{E-002} & No frontstage & Security returns forgotten items after checking ownership \ev{PS} \\
+\multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF VISIBILITY\ \dotfill} \\
+Backstage actions (invisible) & Updating hours pages; owner \textcolor{unknown}{\ev{UNKNOWN}} & Entry records kept; use \textcolor{unknown}{\ev{UNKNOWN}} & No seat management found \ev{INFERRED} & No break or seat-release process found \ev{R-33} & \textcolor{unknown}{\ev{UNKNOWN}} & Security collects items at closing \ev{PS} \\
+\multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF INTERNAL INTERACTION\ \dotfill} \\
+Support processes & Web hosting \textcolor{unknown}{\ev{UNKNOWN}}; library committee sets policy \ev{PS} & Biometric system, RFID gate \textcolor{unknown}{\ev{UNKNOWN}}; security (boundary) & Furniture, AC, cleaning (CFS, boundary) \textcolor{unknown}{\ev{UNKNOWN}} & Library rules; ``not responsible for loss'' policy \ev{PS} & \textcolor{unknown}{\ev{UNKNOWN}} & Security (boundary) \ev{PS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+\section{Handoff register (as-is)}
+\begin{longtable}{@{}p{0.9cm}p{3cm}p{3.2cm}p{2.2cm}p{2.8cm}p{2.4cm}@{}}
+\toprule
+ID & From $\rightarrow$ to & What passes & Line crossed & What if it fails & Evidence \\
+\midrule\endhead
+H1 & Library pages $\rightarrow$ student & Reading-room hours & Interaction (self-service) & Student plans around the wrong time \fp{1} & C-1 \ev{PS}; survey \\
+H2 & Student $\rightarrow$ gate staff $\rightarrow$ records & Identity, laptop, bag & Interaction, then visibility & Queue, confusion, lost token \fp{2} & R-23; survey \\
+H3 & Notice $\rightarrow$ nobody & Seat rule & Interaction only & Held seats stay held \fp{3} & E-002, E-003, R-33 \\
+H4 & Student $\rightarrow$ security at closing & Forgotten items & Visibility & Items lost \ev{UNKNOWN} & FAQ \ev{PS} \\
+\bottomrule
+\end{longtable}
+
+\section{Root cause}
+\guide{For each failure point, ask ``why?'' until you reach something the library
+controls. A short root-cause tree or causal loop works well. Show the competing
+explanations you ruled out and why.}
