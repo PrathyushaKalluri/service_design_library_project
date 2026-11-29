@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Once</title>
+<meta name="description" content="Ask Once prototype: one front door for papers, inter-library loans, book requests, audiobooks and braille on request, with a ticket and status at every step.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .tabs-row { margin: 16px 0 20px; }
+  .tabs-row .switcher { border-radius: 16px; }
+  .panel h2 { margin-top: 0; }
+  .panel-intro { color: var(--ink-2); font-size: 15px; margin: 0 0 14px; }
+  .screen h3 { margin: 4px 0 8px; font-size: 17px; }
+  .screen .hint, .hint { font-size: 13px; color: var(--ink-3); margin: 2px 0 0; }
+  .typelist { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .typelist legend { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+  .typelist label { display: flex; gap: 10px; align-items: center; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 500; background: var(--surface); }
+  .typelist label:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+  .typelist input { width: 18px; height: 18px; min-height: 0; margin: 0; flex: none; accent-color: var(--brand); }
+  .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .err { color: var(--fail); font-size: 13px; margin: 4px 0 0; }
+  [aria-invalid="true"] { border-color: var(--fail); }
+  .choice { display: flex; gap: 8px; flex-wrap: wrap; }
+  .choice label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .choice label:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+  .choice input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--brand); }
+  .ticket { text-align: center; padding: 16px 8px; border: 2px dashed var(--change); border-radius: 12px; background: var(--change-soft); margin: 8px 0 12px; }
+  .ticket .num { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--change); display: block; letter-spacing: .02em; }
+  .facts { margin: 12px 0 0; display: grid; gap: 8px; font-size: 14px; }
+  .facts dt { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+  .facts dd { margin: 0; }
+  .notes .where { margin: 0 0 4px; }
+  .notes h3 { margin: 0 0 10px; }
+  .compare p { margin: 0; }
+  /* Request tracker */
+  .reqs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .req { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .req > button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; width: 100%; padding: 12px; cursor: pointer; border-radius: 12px; }
+  .req > button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .req .rt { font-weight: 600; font-size: 15px; }
+  .req .rid { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .req .chev { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--ink-3); }
+  .req .body { padding: 0 12px 12px; }
+  .tl { list-style: none; margin: 4px 0 0; padding: 0; }
+  .tl li { position: relative; padding: 0 0 12px 26px; font-size: 14px; }
+  .tl li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); }
+  .tl li::after { content: ""; position: absolute; left: 10px; top: 19px; bottom: 0; width: 2px; background: var(--line); }
+  .tl li:last-child::after { display: none; }
+  .tl li.done::before { background: var(--change); border-color: var(--change); }
+  .tl li.now::before { background: var(--brand); border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+  .tl li.next { color: var(--ink-3); }
+  .tl .d { display: block; font-size: 12px; color: var(--ink-3); }
+  /* Audiobooks */
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .book { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: var(--surface); }
+  .cover { height: 64px; border-radius: 8px; display: flex; align-items: flex-end; padding: 6px 8px; font-size: 11px; font-weight: 700; color: #fff; }
+  .book .bt { font-weight: 600; font-size: 14px; line-height: 1.3; }
+  .book .ba { font-size: 12px; color: var(--ink-3); }
+  .book .btn { min-height: 38px; padding: 6px 10px; font-size: 14px; margin-top: auto; }
+  .player { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg); }
+  .player .ctrls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .player input[type=range] { padding: 0; min-height: 30px; accent-color: var(--brand); border: 0; background: transparent; }
+  .time { font-family: var(--mono); font-size: 13px; color: var(--ink-2); display: flex; justify-content: space-between; }
+  .speed { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .speed button { font: inherit; font-size: 13px; padding: 4px 8px; min-height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .speed button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+  .grid2 .card h3 { font-size: 15px; margin: 0 0 6px; }
+  .grid2 .card p { margin: 0; font-size: 14px; }
+  /* Exchange */
+  .counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .count { flex: 1 1 120px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; background: var(--surface); }
+  .count b { display: block; font-size: 26px; }
+  .board { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .board li { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface); font-size: 14px; }
+  .board .btn { min-height: 36px; padding: 4px 10px; font-size: 13px; }
+  .inline-form { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 10px; background: var(--bg); }
+  /* Staff */
+  .scroll-x { overflow-x: auto; }
+  .scroll-x table { min-width: 820px; }
+  .bars { display: grid; gap: 6px; margin: 8px 0; }
+  .bar { display: grid; grid-template-columns: 140px 1fr 36px; gap: 8px; align-items: center; font-size: 13px; }
+  .bar .track { background: var(--bg); border-radius: 6px; height: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .bar .fill { height: 100%; background: var(--brand); border-radius: 6px; }
+  .bar .fill.alt { background: var(--change); }
+  @media (max-width: 420px) { .bar { grid-template-columns: 100px 1fr 32px; } }
+  .stat-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-row .count { text-align: left; }
+  .filters { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-bottom: 8px; }
+  .filters label { margin: 0 0 4px; }
+  .filters select { width: auto; }
+  tr.mine td { background: var(--change-soft); }
+  /* What changed */
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .story { grid-template-columns: 1fr; } }
+  .story ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  .story li { font-size: 14px; padding: 6px 8px; border-radius: 8px; }
+  .today .story-on, .after .story-on { background: var(--surface); box-shadow: var(--shadow); font-weight: 600; }
+  .bottom .card { margin-bottom: 12px; }
+  .benefit { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .benefit li { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); font-size: 14px; }
+  .benefit b { display: block; margin-bottom: 4px; }
+  .device.desktop .screen { padding: 14px; }
+  @media (max-width: 400px) { .stage { padding: 12px; } .device.phone { border-width: 6px; border-radius: 24px; } }
+
+  /* Simple layout: one column, a Before/After strip under the device */
+  .proto { grid-template-columns: minmax(0, 1fr) !important; max-width: 820px; margin: 0 auto; }
+  .notes { gap: 0; }
+  .bstrip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
+  .bstrip p { margin: 0; font-size: 15px; }
+  .bstrip b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .bstrip .today b { color: var(--fail); }
+  .bstrip .after b { color: var(--change); }
+  .bstrip .arr { align-self: center; color: var(--ink-3); font-size: 20px; }
+  @media (max-width: 560px) { .bstrip { grid-template-columns: minmax(0, 1fr); } .bstrip .arr { display: none; } }
+  details.why, details.report { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 2px 12px; background: var(--surface); font-size: 14px; }
+  details.report { margin-top: 32px; font-size: 15px; }
+  details.why summary, details.report summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--ink-2); }
+  details.why ul, details.report ul { margin: 2px 0 10px; padding-left: 18px; }
+  details.report h3 { font-size: 15px; margin: 12px 0 4px; }
+  .hintline { color: var(--ink-3); font-size: 14px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">IIITH Library redesign</a>
+  <nav aria-label="Prototypes">
+    <a href="../index.html">Explainer</a>
+    <a href="../journey-3d.html">3D journey</a>
+    <a href="tap-in.html">Tap In</a>
+    <a href="find-it.html">Find It</a>
+    <a href="ask-once.html" aria-current="page">Ask Once</a>
+    <a href="hold-it.html">Hold It</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Ask Once</h1>
+  <p class="lede">Can't find it or open it? Ask once, get a ticket.</p>
+  <p class="hintline">Pick a tab and click through the steps.</p>
+
+  <div class="tabs-row">
+    <div class="switcher" id="tabs" role="group" aria-label="Choose a view">
+      <button type="button" data-tab="ask" aria-controls="panel-ask" aria-pressed="true">Ask once</button>
+      <button type="button" data-tab="requests" aria-controls="panel-requests" aria-pressed="false">My requests</button>
+      <button type="button" data-tab="audiobooks" aria-controls="panel-audiobooks" aria-pressed="false">Audiobooks</button>
+      <button type="button" data-tab="braille" aria-controls="panel-braille" aria-pressed="false">Braille on request</button>
+      <button type="button" data-tab="exchange" aria-controls="panel-exchange" aria-pressed="false">Give and take</button>
+      <button type="button" data-tab="staff" aria-controls="panel-staff" aria-pressed="false">Staff view</button>
+      <button type="button" data-tab="changed" aria-controls="panel-changed" aria-pressed="false">What changed</button>
+    </div>
+  </div>
+
+  <div class="proto">
+    <section class="stage" aria-label="Interactive prototype">
+
+      <!-- 1. Ask once -->
+      <div class="panel" id="panel-ask">
+        <h2>Ask once</h2>
+        <p class="panel-intro">One form. One ticket. Updates by email.</p>
+        <ol class="steps" id="ask-steps" aria-label="Progress">
+          <li class="on" aria-current="step">1 What you need</li>
+          <li>2 Details</li>
+          <li>3 Your ticket</li>
+        </ol>
+        <div class="device phone">
+          <div class="screen">
+            <div class="statusbar" aria-hidden="true"><span>9:41</span><span>library.iiit.ac.in/ask</span></div>
+            <div id="ask-screen"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. My requests -->
+      <div class="panel" id="panel-requests" hidden>
+        <h2>My requests</h2>
+        <p class="panel-intro">Everything you asked for. Tap one to see its steps.</p>
+        <div class="device phone">
+          <div class="screen">
+            <div class="statusbar" aria-hidden="true"><span>9:41</span><span>My requests</span></div>
+            <p class="hint" style="margin-bottom:10px">Demo account.</p>
+            <ul class="reqs" id="req-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Audiobooks -->
+      <div class="panel" id="panel-audiobooks" hidden>
+        <h2>Audiobooks</h2>
+        <p class="panel-intro">Borrow, listen on your phone. Demo titles.</p>
+        <div class="filters">
+          <div>
+            <label for="shelf-filter">Show</label>
+            <select id="shelf-filter">
+              <option value="all">All titles</option>
+              <option value="course">Course titles</option>
+              <option value="general">General reading</option>
+              <option value="new">New editions (audio of books we hold)</option>
+            </select>
+          </div>
+          <p class="hint" id="loan-count" style="margin-bottom:12px">0 of 3 loans in use</p>
+        </div>
+        <div class="shelf" id="shelf"></div>
+        <div class="player" id="player" hidden tabindex="-1" aria-labelledby="player-title"></div>
+        <div class="grid2">
+          <div class="card"><h3>Headphones on loan</h3><p><span id="hp-left">4 of 6</span> pairs free at the desk.</p>
+            <div class="row-btns"><button class="btn" type="button" id="hp-btn">Check what's free</button></div></div>
+          <div class="card"><h3>Listening corner</h3><p>Ground floor, step-free. Screen-reader PC.</p></div>
+          <div class="card"><h3>Need another format?</h3><p>Audio, e-text or braille-ready files.</p>
+            <div class="row-btns"><button class="btn primary" type="button" data-goto-type="format">Ask for a format</button></div></div>
+          <div class="card"><h3>Not on the shelf?</h3><p>We'll look for it.</p>
+            <div class="row-btns"><button class="btn" type="button" data-goto-type="audio">Request an audiobook</button></div></div>
+        </div>
+      </div>
+
+      <!-- 4. Braille -->
+      <div class="panel" id="panel-braille" hidden>
+        <h2>Braille on request</h2>
+        <p class="panel-intro">Ask once. A braille press prints it. We tell you when.</p>
+        <ol class="steps" id="br-steps" aria-label="Progress">
+          <li class="on" aria-current="step">1 Your request</li>
+          <li>2 Behind the scenes</li>
+          <li>3 Ready</li>
+        </ol>
+        <div class="device phone">
+          <div class="screen">
+            <div class="statusbar" aria-hidden="true"><span>9:41</span><span>Braille on request</span></div>
+            <div id="br-screen"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Give and take -->
+      <div class="panel" id="panel-exchange" hidden>
+        <h2>Give and take</h2>
+        <p class="panel-intro">Leave something, take something. No names.</p>
+        <div class="switcher" role="group" aria-label="Corner" id="ex-switch">
+          <button type="button" data-ex="board" aria-pressed="true">Resource exchange</button>
+          <button type="button" data-ex="donate" aria-pressed="false">Donate books</button>
+        </div>
+        <div id="ex-board" style="margin-top:14px">
+          <div class="counts">
+            <div class="count"><b id="c-left">23</b>left this month</div>
+            <div class="count"><b id="c-taken">19</b>taken this month</div>
+            <div class="count"><b id="c-shelf">0</b>on the shelf now</div>
+          </div>
+          <div class="row-btns" style="margin-top:0;margin-bottom:10px">
+            <button class="btn primary" type="button" id="left-btn" aria-expanded="false" aria-controls="left-form">I left something</button>
+          </div>
+          <form class="inline-form" id="left-form" hidden novalidate>
+            <label for="left-cat">What kind of thing?</label>
+            <select id="left-cat">
+              <option>Notes</option><option>Books</option><option>Calculators</option><option>Lab kits</option><option>Drawing instruments</option>
+            </select>
+            <label for="left-what">Short description</label>
+            <input id="left-what" type="text" placeholder="e.g. Signals notes, sem 3, neat" aria-describedby="left-err">
+            <p class="err" id="left-err" hidden>Add a few words so people know what it is.</p>
+            <div class="row-btns"><button class="btn go" type="submit">Add to the board</button><button class="btn ghost" type="button" id="left-cancel">Cancel</button></div>
+          </form>
+          <h3>On the shelf now</h3>
+          
+          <ul class="board" id="board"></ul>
+        </div>
+        <div id="ex-donate" hidden style="margin-top:14px">
+          <div id="don-screen"></div>
+        </div>
+      </div>
+
+      <!-- 6. Staff view -->
+      <div class="panel" id="panel-staff" hidden>
+        <h2>Staff view: one shared log</h2>
+        <p class="panel-intro">Every request, with an owner. Your new ones are highlighted.</p>
+        <div class="device desktop">
+          <div class="screen">
+            <div class="filters">
+              <div>
+                <label for="staff-filter">Type</label>
+                <select id="staff-filter"></select>
+              </div>
+              <div>
+                <label for="staff-owner">Owner section</label>
+                <select id="staff-owner">
+                  <option value="all">All sections</option>
+                  <option>Reference</option><option>Acquisition</option><option>Circulation</option><option>Librarian (accessible formats)</option><option>IT (routed)</option>
+                </select>
+              </div>
+              <p class="hint" id="staff-count" aria-live="polite"></p>
+            </div>
+            <div class="scroll-x" tabindex="0" role="region" aria-label="Request log table, scrolls sideways on small screens">
+              <table class="simple">
+                <caption class="sr-only">Shared request log</caption>
+                <thead><tr><th scope="col">Ticket</th><th scope="col">Type</th><th scope="col">Requester</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Days open</th><th scope="col">Next action</th></tr></thead>
+                <tbody id="staff-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <h3>November summary (demo numbers)</h3>
+        <div class="stat-row">
+          <div class="count"><b>48</b>requests logged</div>
+          <div class="count"><b>4</b>median working days to fill</div>
+          <div class="count"><b>83%</b>ILL fill rate (5 of 6)</div>
+        </div>
+        <h3 id="bars-h">Requests by type</h3>
+        <div class="bars" id="bars-type" aria-labelledby="bars-h"></div>
+        <h3 id="bars-d">Median working days to fill, by type</h3>
+        <div class="bars" id="bars-days" aria-labelledby="bars-d"></div>
+        <div class="grid2">
+          <div class="card">
+            <h3>A paper, behind the scenes</h3>
+            <ol style="margin:0;padding-left:18px;font-size:14px">
+              <li>Check our own subscriptions.</li>
+              <li>Ask the national consortium.</li>
+              <li>Ask a partner library.</li>
+              <li>Close with source and days.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Off-campus access</h3>
+            <p>Routed to IT. The library keeps the row open.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. What changed -->
+      <div class="panel" id="panel-changed" hidden>
+        <h2>What changed: asking for a paper</h2>
+        <p class="panel-intro">Same need, today and after.</p>
+        <div class="story">
+          <div class="today"><h4>Today</h4><ol id="story-before"></ol></div>
+          <div class="after"><h4>After</h4><ol id="story-after"></ol></div>
+        </div>
+        <div class="row-btns">
+          <button class="btn" type="button" id="story-back">Back</button>
+          <button class="btn primary" type="button" id="story-next">Next step</button>
+          <span class="hint" id="story-pos" style="align-self:center"></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="notes" aria-label="Notes for this step">
+      <div id="notes"></div>
+    </aside>
+  </div>
+
+  <details class="report">
+    <summary>For the report</summary>
+    <h3>Today vs after</h3>
+    <ul>
+      <li>Today: papers and ILL only if you know to email. 6 of 11 didn't.</li>
+      <li>Today: requests sit in personal inboxes, no log.</li>
+      <li>Today: nothing for audiobooks or braille.</li>
+      <li>After: one form, a ticket, an email at each step.</li>
+      <li>After: one shared log with an owner for every row.</li>
+    </ul>
+    <h3>Who benefits</h3>
+    <ul>
+      <li>Students and scholars: know they can ask, see where it is.</li>
+      <li>Print-disabled students: audio, e-text and braille routes.</li>
+      <li>Librarian: one log, cover when away, numbers for the committee.</li>
+    </ul>
+    <h3>How we'd know</h3>
+    <ul>
+      <li>Requests per month and median days, from the log.</li>
+      <li>"Didn't know I could ask": baseline 6 of 11.</li>
+      <li>Audiobook and braille requests filled: baseline 0.</li>
+    </ul>
+  </details>
+
+  <footer class="footer">Prototype for PD1.402 Service Design, IIITH. Demo data only; no real student data.</footer>
+</main>
+
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var live = $('#live');
+  function announce(msg) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- Notes ---------- */
+  var SLIP = 'A paper slip at the desk. Staff log it.';
+  var N = {
+    'ask-start': ['Email the librarian, if you know to.', 'One "Ask once" form on site, catalogue and desk.', 'Many contacts, no "ask here"', 'Reference section.', SLIP],
+    'ask-paper': ['Email someone. No reply, no stated wait.', 'Paste the DOI. We say the expected wait.', 'Paper requests in one inbox', 'Reference section.', SLIP],
+    'ask-buy': ['Submit a form, then silence.', 'A status at every step, then a hold.', 'A purchase request goes silent', 'Acquisition section.', SLIP],
+    'ask-ill': ['A real service nobody can find.', 'Same form, same ticket, about 7 days.', 'ILL that nobody can see', 'Reference section.', SLIP],
+    'ask-thesis': ['Ask around the desk.', 'Online, or set aside to read.', 'Confusing archive steps', 'Reference section.', SLIP],
+    'ask-vpn': ['IT or library? 5 of 11 had nobody.', 'Same form, routed to IT.', 'Access falls between IT and library', 'IT fixes. Reference follows up.', 'Staff download it on campus.'],
+    'ask-audio': ['No audiobooks at all.', 'We check the platform and open collections.', 'Listening has no owner', 'Circulation section.', SLIP],
+    'ask-braille': ['Nothing exists for braille.', 'We find a file, a press prints it.', 'Nobody owns accessibility', 'Librarian (accessible formats).', 'Any staff member fills it in.'],
+    'ask-format': ['Ask a friend to read aloud.', 'Audio, e-text or a braille-ready file.', 'Nobody owns accessibility', 'Librarian (accessible formats).', 'Any staff member fills it in.'],
+    'ask-other': ['Guess which contact is right.', 'Write it your way. We route it.', 'Many contacts, no "ask here"', 'Reference section.', SLIP],
+    'ask-done': ['An email in someone\'s inbox. No number.', 'A ticket, a date, an email per step.', 'Requests in personal inboxes', 'Whoever the type routes to.', 'Quote the ticket at the desk.'],
+    'req-list': ['Email again to find out.', 'Every request in one list.', 'Requests in personal inboxes', 'Each section updates its rows.', 'The desk can read any ticket.'],
+    'req-paper': ['Nothing until the PDF lands, or not.', 'Each step, with an expected date.', 'ILL that nobody can see', 'Reference section.', 'A printout at the desk.'],
+    'req-buy': ['Silence from submit to shelf.', 'Held for you when it arrives.', 'A purchase request goes silent', 'Acquisition, then circulation.', 'The desk sees the hold.'],
+    'req-braille': ['No route at all.', 'File found, sent to press, ready.', 'Nobody owns accessibility', 'Librarian (accessible formats).', 'Staff call you when it arrives.'],
+    'req-vpn': ['You ask neither IT nor the library.', 'Routed to IT. Paper sent the same day.', 'Access falls between IT and library', 'IT fixes. Reference closes it.', 'Download on campus.'],
+    'audio-shelf': ['No audiobooks, headphones or listening space.', 'A shelf, headphones and a listening corner.', 'Listening has no owner', 'Circulation section.', 'Free collections need only a browser.'],
+    'audio-new': ['One print copy, out in exam week.', 'Audio editions of books we hold.', 'Listening has no owner', 'Acquisition section.', 'Borrow the print copy.'],
+    'audio-play': ['No way to listen to a library book.', 'Borrow and listen. Returns itself.', 'Listening has no owner', 'Circulation section.', 'The listening corner PC.'],
+    'audio-hp': ['Bring your own, or don\'t listen.', 'Borrow a pair with your ID card.', 'Listening has no owner', 'Circulation section.', 'A paper loan slip.'],
+    'braille-form': ['A blind student arranges it alone.', 'One short request.', 'Nobody owns accessibility', 'Librarian (accessible formats).', 'Staff fill the form with you.'],
+    'braille-behind': ['Staff would improvise each time.', 'File, press, date. Written steps.', 'Nobody owns accessibility', 'Librarian, with a braille press.', 'Staff phone the press.'],
+    'braille-ready': ['No record anyone was helped.', 'Collect it. Days to fill are logged.', 'Nobody owns accessibility', 'Librarian (accessible formats).', 'Staff call you.'],
+    'exchange-board': ['Notes and kits get thrown away.', 'A shelf by the entrance. Counts, no names.', 'A small new service to test', 'Circulation section.', 'A paper tally sheet.'],
+    'exchange-donate': ['No route for books you\'re done with.', 'Offer them. We say where each goes.', 'A small new service to test', 'Acquisition section.', 'A paper slip at the desk.'],
+    'staff-log': ['Requests in personal inboxes, uncounted.', 'One log: owner, status, days open.', 'Requests in personal inboxes', 'Reference, acquisition, circulation.', 'A shared sheet or paper register.'],
+    'staff-vpn': ['Students don\'t know which queue.', 'Routed to IT, open in the library log.', 'Access falls between IT and library', 'IT fixes. Reference follows up.', 'Download on campus.']
+  };
+  var STORY_N = [
+    ['A paywall, and no idea the library helps.', '"Ask once" on site, catalogue and desk.', 'Many contacts, no "ask here"'],
+    ['Email the librarian. 6 of 11 didn\'t know.', 'One form, paste the DOI, get a ticket.', 'ILL that nobody can see'],
+    ['One inbox. No cover when they\'re away.', 'The shared log, with an owner.', 'Requests in personal inboxes'],
+    ['You hear nothing until it arrives.', 'An email at each step.', 'ILL that nobody can see'],
+    ['Nobody records it.', 'Source and days logged.', 'Requests in personal inboxes']
+  ];
+  var NOTES = {};
+  Object.keys(N).forEach(function (k) { var a = N[k]; NOTES[k] = { before: a[0], after: a[1], fix: a[2], owner: a[3], fallback: a[4] }; });
+  STORY_N.forEach(function (s, i) { NOTES['changed-' + i] = { before: s[0], after: s[1], fix: s[2], owner: 'Reference section.', fallback: SLIP }; });
+
+  /* Before / After strip, with the detail tucked away */
+  function strip(el, n) {
+    var d = el.querySelector('details.why'), open = !!(d && d.open);
+    el.innerHTML = '<div class="bstrip"><p class="today"><b>Before</b> ' + esc(n.before) + '</p>' +
+      '<span class="arr" aria-hidden="true">&rarr;</span>' +
+      '<p class="after"><b>After</b> ' + esc(n.after) + '</p></div>' +
+      '<details class="why"' + (open ? ' open' : '') + '><summary>Why it matters</summary><ul>' +
+      '<li><b>Fixes:</b> ' + esc(n.fix) + '</li><li><b>Owner:</b> ' + esc(n.owner) + '</li><li><b>If it fails:</b> ' + esc(n.fallback) + '</li></ul></details>';
+  }
+
+  var notesEl = $('#notes');
+  function setNote(key) { var n = NOTES[key]; if (n) strip(notesEl, n); }
+
+  /* ---------- Request types ---------- */
+  var FLOW_ILL = ['Received', 'Checking our subscriptions', 'Asking another library', 'Ready'];
+  var TYPES = {
+    paper: { label: 'A paper I can\'t open', short: 'Paper', owner: 'Reference', expect: '2 to 7 working days', flow: FLOW_ILL,
+      fields: [{ id: 'doi', label: 'DOI or link', type: 'text', req: true, ph: 'e.g. 10.1145/1234567 or a URL', hint: 'Copy it from the page that wouldn\'t open.' }, { id: 'title', label: 'Paper title (if you have it)', type: 'text' }, { id: 'by', label: 'When do you need it by?', type: 'date' }] },
+    buy: { label: 'A book the library doesn\'t have (buy it)', short: 'Buy a book', owner: 'Acquisition', expect: 'A decision in 5 working days', flow: ['Received', 'Approved', 'Ordered', 'Arrived', 'Being processed', 'On hold for you'],
+      fields: [{ id: 'title', label: 'Title', type: 'text', req: true }, { id: 'author', label: 'Author', type: 'text', req: true }, { id: 'ed', label: 'Edition or year (optional)', type: 'text' }, { id: 'by', label: 'When do you need it by?', type: 'date' }], tip: 'Under Rs 2,000? No committee wait.' },
+    ill: { label: 'Get it from another library (ILL)', short: 'ILL', owner: 'Reference', expect: 'About 7 working days', flow: FLOW_ILL,
+      fields: [{ id: 'title', label: 'Title', type: 'text', req: true }, { id: 'author', label: 'Author', type: 'text', req: true }, { id: 'part', label: 'Whole book or a chapter?', type: 'choice', options: ['Whole book', 'One chapter'] }, { id: 'by', label: 'When do you need it by?', type: 'date' }] },
+    thesis: { label: 'A thesis to see', short: 'Thesis', owner: 'Reference', expect: '2 working days', flow: ['Received', 'Checking our copy', 'Ready to read at the desk'],
+      fields: [{ id: 'title', label: 'Thesis title or author', type: 'text', req: true }, { id: 'year', label: 'Year (if you know)', type: 'text' }] },
+    vpn: { label: 'E-resource not working off campus', short: 'E-resource off campus', owner: 'IT (routed)', expect: 'IT replies in 1 working day', flow: ['Received', 'Sent to IT', 'Fixed'],
+      fields: [{ id: 'res', label: 'Which resource?', type: 'text', req: true, ph: 'e.g. a journal site or database name' }, { id: 'what', label: 'What happened?', type: 'select', options: ['VPN won\'t connect', 'Site says I have no access', 'Login keeps looping', 'Something else'] }, { id: 'need', label: 'Need a paper from it today? Paste the link (optional)', type: 'text' }], tip: 'We pass it to IT for you.' },
+    audio: { label: 'An audiobook', short: 'Audiobook', owner: 'Circulation', expect: '2 working days', flow: ['Received', 'Checking our platform and open collections', 'Ready to borrow'],
+      fields: [{ id: 'title', label: 'Title', type: 'text', req: true }, { id: 'author', label: 'Author', type: 'text' }] },
+    braille: { label: 'A book in braille', short: 'Braille', owner: 'Librarian (accessible formats)', expect: 'About 3 weeks', flow: ['Received', 'Braille-ready file found', 'Sent to braille press', 'Ready to collect'],
+      fields: [{ id: 'title', label: 'Title', type: 'text', req: true }, { id: 'ch', label: 'Chapters you need', type: 'text', ph: 'e.g. all, or 3 to 5' }, { id: 'kind', label: 'Braille type', type: 'choice', options: ['Contracted', 'Uncontracted'] }, { id: 'get', label: 'How do you want it?', type: 'choice', options: ['Collect at the desk', 'Post to my campus address'] }] },
+    format: { label: 'A book in another accessible format', short: 'Accessible format', owner: 'Librarian (accessible formats)', expect: 'About 1 week', flow: ['Received', 'Finding an accessible copy', 'Ready'],
+      fields: [{ id: 'title', label: 'Title', type: 'text', req: true }, { id: 'author', label: 'Author', type: 'text' }, { id: 'fmt', label: 'Format', type: 'select', options: ['Audio', 'Accessible e-text (EPUB or tagged PDF)', 'Large print', 'Braille-ready file'] }, { id: 'by', label: 'When do you need it by?', type: 'date' }], tip: 'No paperwork needed.' },
+    other: { label: 'Something else', short: 'Other', owner: 'Reference', expect: 'A reply within 2 working days', flow: ['Received', 'With the right person', 'Answered'],
+      fields: [{ id: 'msg', label: 'What do you need?', type: 'textarea', req: true }] }
+  };
+  var TYPE_KEYS = Object.keys(TYPES);
+
+  /* ---------- State ---------- */
+  var seq = 42;
+  var myRequests = [];   // created in this session
+  var ask = { step: 1, type: null, values: {} };
+
+  /* ---------- Ask once ---------- */
+  var askScreen = $('#ask-screen');
+  function setSteps(listEl, n) {
+    $$('li', listEl).forEach(function (li, i) {
+      li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'on' : '');
+      if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+  function renderAsk(focus) {
+    setSteps($('#ask-steps'), ask.step);
+    if (ask.step === 1) {
+      var html = '<h3 id="ask-h" tabindex="-1">Can\'t find it or open it? Ask once.</h3><form id="type-form" novalidate><fieldset class="typelist"><legend>What do you need?</legend>';
+      TYPE_KEYS.forEach(function (k) {
+        html += '<label><input type="radio" name="rtype" value="' + k + '"' + (ask.type === k ? ' checked' : '') + '> ' + esc(TYPES[k].label) + '</label>';
+      });
+      html += '</fieldset><p class="err" id="type-err" hidden>Pick one to carry on.</p><div class="row-btns"><button class="btn primary block" type="submit">Next</button></div></form>';
+      askScreen.innerHTML = html;
+      $('#type-form').addEventListener('change', function (e) { if (e.target.name === 'rtype') { ask.type = e.target.value; setNote('ask-' + ask.type); $('#type-err').hidden = true; } });
+      $('#type-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!ask.type) { $('#type-err').hidden = false; $('input[name=rtype]').focus(); announce('Pick what you need to carry on.'); return; }
+        ask.step = 2; ask.values = {}; renderAsk(true); announce('Step 2: details for ' + TYPES[ask.type].label);
+      });
+      setNote(ask.type ? 'ask-' + ask.type : 'ask-start');
+    } else if (ask.step === 2) {
+      var t = TYPES[ask.type];
+      var h = '<h3 id="ask-h" tabindex="-1">' + esc(t.label) + '</h3><form id="detail-form" novalidate>';
+      if (t.tip) h += '<p class="hint">' + esc(t.tip) + '</p>';
+      t.fields.forEach(function (f) { h += fieldHtml(f); });
+      h += '<label for="f-role">You are</label><select id="f-role"><option>UG student</option><option selected>M.Tech student</option><option>MS by research student</option><option>PhD scholar</option><option>Faculty</option><option>Staff</option></select>';
+      h += '<label for="f-email">Email for updates</label><input id="f-email" type="email" value="student.a@students.example" autocomplete="email">';
+      h += '<div class="row-btns"><button class="btn ghost" type="button" id="ask-back">Back</button><button class="btn primary" type="submit" style="flex:1">Send request</button></div></form>';
+      askScreen.innerHTML = h;
+      $('#ask-back').addEventListener('click', function () { ask.step = 1; renderAsk(true); announce('Back to step 1.'); });
+      $('#detail-form').addEventListener('submit', submitAsk);
+      setNote('ask-' + ask.type);
+    } else {
+      var r = myRequests[0], tt = TYPES[r.type];
+      askScreen.innerHTML = '<h3 id="ask-h" tabindex="-1">Got it. Here\'s your ticket.</h3>' +
+        '<div class="ticket"><span class="muted">Ticket number</span><span class="num">' + esc(r.id) + '</span><span class="pill change">' + esc(r.statusList[0]) + '</span></div>' +
+        '<p style="font-size:14px;margin:0 0 6px"><b>Expected:</b> ' + esc(tt.expect) + '.</p>' +
+        '<p class="hint">We\'ll email you at each step.</p>' +
+        '<div class="row-btns"><button class="btn primary block" type="button" id="see-mine">See it in My requests</button><button class="btn block" type="button" id="ask-again">Ask for something else</button></div>';
+      $('#see-mine').addEventListener('click', function () { showTab('requests', true); openReq = r.id; renderRequests(); var b = $('#req-btn-' + r.id); if (b) b.focus(); });
+      $('#ask-again').addEventListener('click', function () { ask = { step: 1, type: null, values: {} }; renderAsk(true); });
+      setNote('ask-done');
+    }
+    if (focus) { var hh = $('#ask-h'); if (hh) hh.focus(); }
+  }
+  function fieldHtml(f) {
+    var id = 'f-' + f.id, req = f.req ? ' <span class="muted">(needed)</span>' : '';
+    var desc = (f.hint ? id + '-hint ' : '') + id + '-err';
+    var out = '';
+    if (f.type === 'choice') {
+      out += '<fieldset style="border:0;padding:0;margin:10px 0 0"><legend style="font-size:14px;font-weight:600;margin-bottom:4px">' + esc(f.label) + '</legend><div class="choice">';
+      f.options.forEach(function (o, i) { out += '<label><input type="radio" name="' + id + '" value="' + esc(o) + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(o) + '</label>'; });
+      return out + '</div></fieldset>';
+    }
+    out += '<label for="' + id + '">' + esc(f.label) + req + '</label>';
+    var common = ' id="' + id + '" data-field="' + f.id + '"' + (f.req ? ' required aria-required="true"' : '') + ' aria-describedby="' + desc + '"';
+    if (f.type === 'select') {
+      out += '<select' + common + '>' + f.options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
+    } else if (f.type === 'textarea') {
+      out += '<textarea rows="4"' + common + '></textarea>';
+    } else {
+      out += '<input type="' + (f.type === 'date' ? 'date' : 'text') + '"' + common + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + '>';
+    }
+    if (f.hint) out += '<p class="hint" id="' + id + '-hint">' + esc(f.hint) + '</p>';
+    out += '<p class="err" id="' + id + '-err" hidden>Please fill this in.</p>';
+    return out;
+  }
+  function submitAsk(e) {
+    e.preventDefault();
+    var t = TYPES[ask.type], firstBad = null, vals = {};
+    t.fields.forEach(function (f) {
+      var id = 'f-' + f.id;
+      if (f.type === 'choice') { var c = $('input[name="' + id + '"]:checked'); vals[f.id] = c ? c.value : ''; return; }
+      var el = $('#' + id), v = el.value.trim(); vals[f.id] = v;
+      var bad = f.req && !v;
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      $('#' + id + '-err').hidden = !bad;
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad) { firstBad.focus(); announce('A needed field is empty. Please fill it in.'); return; }
+    var id = 'LIB-2611-' + String(seq++).padStart(4, '0');
+    var summary = vals.title || vals.doi || vals.res || vals.msg || t.short;
+    if (ask.type === 'braille') summary += ' (' + (vals.kind || '').toLowerCase() + (vals.ch ? ', chapters ' + vals.ch : '') + ')';
+    var r = { id: id, type: ask.type, title: t.short + ': ' + summary, role: $('#f-role').value, email: $('#f-email').value || 'your email',
+      statusList: t.flow.slice(), at: 0, dates: ['29 Nov'], mine: true };
+    myRequests.unshift(r);
+    ask.step = 3; renderAsk(true);
+    announce('Request sent. Your ticket number is ' + id.split('').join(' ') + '. Expected: ' + t.expect + '.');
+  }
+
+  /* ---------- My requests ---------- */
+  var DEMO_REQ = [
+    { id: 'LIB-2611-0031', type: 'paper', note: 'req-paper', title: 'Paper: Graph pooling with attention (demo)', pill: ['Ready', 'change'],
+      tl: [['Received', '18 Nov', 'done'], ['Checking our subscriptions', '18 Nov: not in our subscriptions', 'done'], ['Asking another library', '19 Nov: asked via the national consortium, expected 25 Nov', 'done'], ['Ready: PDF emailed', '22 Nov', 'done']] },
+    { id: 'LIB-2611-0027', type: 'buy', note: 'req-buy', title: 'Buy a book: Probability for Engineers, 3rd ed. (demo)', pill: ['Being processed', 'warn'],
+      tl: [['Received', '10 Nov', 'done'], ['Approved', '13 Nov: under Rs 2,000, approved by the librarian', 'done'], ['Ordered', '14 Nov', 'done'], ['Arrived', '24 Nov', 'done'], ['Being processed', 'Now: label, tag and catalogue', 'now'], ['On hold for you', 'Expected 2 Dec at the circulation desk', 'next']] },
+    { id: 'LIB-2611-0038', type: 'braille', note: 'req-braille', title: 'Braille: Signals and Systems, chapters 3 to 5, uncontracted (demo)', pill: ['Sent to braille press', 'warn'],
+      tl: [['Received', '20 Nov', 'done'], ['Braille-ready file found', '21 Nov: from a national accessible-book library', 'done'], ['Sent to braille press', '22 Nov', 'now'], ['Expected date', '9 Dec', 'next'], ['Ready to collect', 'At the circulation desk, ground floor', 'next']] },
+    { id: 'LIB-2611-0041', type: 'vpn', note: 'req-vpn', title: 'E-resource off campus: journal site says no access (demo)', pill: ['Fixed', 'change'],
+      tl: [['Received', '28 Nov, 9:10 PM', 'done'], ['Sent to IT', '28 Nov: PDF of the paper emailed meanwhile', 'done'], ['Fixed', '29 Nov: VPN profile reset by IT', 'done']] }
+  ];
+  var openReq = null;
+  function myTimeline(r) {
+    return r.statusList.map(function (s, i) {
+      var st = i < r.at ? 'done' : (i === r.at ? 'now' : 'next');
+      if (i === r.at && i === r.statusList.length - 1) st = 'done';
+      return [s, r.dates[i] || (i > r.at ? 'Next' : '29 Nov'), st];
+    });
+  }
+  function renderRequests() {
+    var list = $('#req-list'), html = '';
+    var all = myRequests.map(function (r) {
+      var done = r.at === r.statusList.length - 1;
+      return { id: r.id, mine: r, note: 'ask-done', title: r.title, pill: [r.statusList[r.at], done ? 'change' : ''], tl: myTimeline(r) };
+    }).concat(DEMO_REQ);
+    all.forEach(function (r) {
+      var open = openReq === r.id;
+      html += '<li class="req"><button type="button" id="req-btn-' + r.id + '" aria-expanded="' + open + '" aria-controls="req-body-' + r.id + '" data-req="' + r.id + '">' +
+        '<span class="rt">' + esc(r.title) + '</span><span class="chev" aria-hidden="true">' + (open ? '&#9650;' : '&#9660;') + '</span>' +
+        '<span><span class="rid">' + esc(r.id) + '</span> <span class="pill ' + r.pill[1] + '">' + esc(r.pill[0]) + '</span>' + (r.mine ? ' <span class="pill">New</span>' : '') + '</span></button>' +
+        '<div class="body" id="req-body-' + r.id + '"' + (open ? '' : ' hidden') + '><ol class="tl">' +
+        r.tl.map(function (s) { return '<li class="' + s[2] + '">' + esc(s[0]) + (s[2] === 'now' ? ' <span class="sr-only">(current step)</span>' : '') + '<span class="d">' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>' +
+        (r.mine && r.mine.at < r.mine.statusList.length - 1 ? '<button class="btn" type="button" data-advance="' + r.id + '">Move it along (demo)</button>' : '') +
+        '</div></li>';
+    });
+    list.innerHTML = html;
+  }
+  $('#req-list').addEventListener('click', function (e) {
+    var adv = e.target.closest('[data-advance]');
+    if (adv) {
+      var r = myRequests.filter(function (x) { return x.id === adv.dataset.advance; })[0];
+      if (r && r.at < r.statusList.length - 1) {
+        r.at++; r.dates[r.at] = r.at === r.statusList.length - 1 ? '3 Dec' : (r.at === 1 ? '30 Nov' : '2 Dec');
+        renderRequests();
+        var b = $('#req-btn-' + r.id); if (b) b.focus();
+        announce(r.id + ' is now: ' + r.statusList[r.at] + '. We\'ve emailed you.');
+      }
+      return;
+    }
+    var btn = e.target.closest('[data-req]'); if (!btn) return;
+    var id = btn.dataset.req; openReq = openReq === id ? null : id;
+    renderRequests(); $('#req-btn-' + id).focus();
+    var demo = DEMO_REQ.filter(function (d) { return d.id === id; })[0];
+    setNote(demo ? demo.note : 'req-list');
+    announce(openReq ? 'Showing steps for ' + id : 'Closed ' + id);
+  });
+
+  /* ---------- Audiobooks ---------- */
+  var BOOKS = [
+    { id: 'b1', t: 'Discrete Maths, Talked Through', a: 'Author A', len: '9 h 40 min', cat: 'course', isNew: true, print: '511.1 DIS', color: '#0b4f9c' },
+    { id: 'b2', t: 'A Short History of Computing', a: 'Author B', len: '6 h 10 min', cat: 'general', color: '#7a3e9d' },
+    { id: 'b3', t: 'Probability for Engineers', a: 'Author C', len: '7 h 05 min', cat: 'course', isNew: true, print: '519.2 PRO', color: '#0e7a5f' },
+    { id: 'b4', t: 'Writing Research Papers Clearly', a: 'Author D', len: '4 h 20 min', cat: 'course', color: '#9c4a0b' },
+    { id: 'b5', t: 'The Monsoon House', a: 'Author E', len: '11 h 30 min', cat: 'general', color: '#5a6b12' },
+    { id: 'b6', t: 'Programming in C, Step by Step', a: 'Author F', len: '8 h 15 min', cat: 'course', isNew: true, print: '005.133 KER', color: '#1d5d73' },
+    { id: 'b7', t: 'Short Stories from the Deccan', a: 'Author G', len: '5 h 45 min', cat: 'general', color: '#8a1f4f' },
+    { id: 'b8', t: 'Design for Real Life', a: 'Author H', len: '6 h 50 min', cat: 'general', color: '#3d4a5c' }
+  ];
+  var loans = {};
+  var player = { book: null, ch: 0, pos: 0, playing: false, speed: 1, marks: [], timer: null };
+  var CH_LEN = 1800; // 30 minutes per demo chapter
+  function fmt(s) { s = Math.floor(s); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function renderShelf() {
+    var f = $('#shelf-filter').value;
+    $('#shelf').innerHTML = BOOKS.filter(function (b) { return f === 'all' || (f === 'new' ? b.isNew : b.cat === f); }).map(function (b) {
+      var on = !!loans[b.id];
+      return '<div class="book"><div class="cover" style="background:' + b.color + '" aria-hidden="true">' + (b.cat === 'course' ? 'COURSE' : 'GENERAL') + '</div>' +
+        '<span class="bt">' + esc(b.t) + '</span><span class="ba">' + esc(b.a) + ', ' + esc(b.len) + '</span>' +
+        (b.isNew ? '<span><span class="pill change">New edition</span></span><span class="ba">Audio of our print copy, ' + esc(b.print) + '</span>' : '') +
+        '<button class="btn ' + (on ? '' : 'primary') + '" type="button" data-book="' + b.id + '" aria-label="' + (on ? 'Listen to ' : 'Borrow ') + esc(b.t) + '">' + (on ? 'Listen' : 'Borrow') + '</button>' +
+        (on ? '<button class="btn ghost" type="button" data-return="' + b.id + '" aria-label="Return ' + esc(b.t) + '">Return</button>' : '') + '</div>';
+    }).join('') || '<p class="muted">Nothing here with this filter.</p>';
+    $('#loan-count').textContent = Object.keys(loans).length + ' of 3 loans in use';
+  }
+  function stopTimer() { if (player.timer) { clearInterval(player.timer); player.timer = null; } player.playing = false; }
+  function renderPlayer() {
+    var p = $('#player'), b = player.book;
+    if (!b) { p.hidden = true; return; }
+    p.hidden = false;
+    var chs = ['Opening credits', 'Chapter 1', 'Chapter 2', 'Chapter 3', 'Chapter 4', 'Chapter 5'];
+    p.innerHTML = '<p class="muted" style="margin:0">Licensed audiobook platform (mock player, no audio)</p>' +
+      '<h3 id="player-title" style="margin:2px 0 6px">' + esc(b.t) + '</h3>' +
+      '<label for="pl-ch">Chapter</label><select id="pl-ch">' + chs.map(function (c, i) { return '<option value="' + i + '"' + (i === player.ch ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>' +
+      '<label for="pl-seek">Position in chapter</label><input id="pl-seek" type="range" min="0" max="' + CH_LEN + '" step="15" value="' + Math.floor(player.pos) + '" aria-valuetext="' + fmt(player.pos) + ' of ' + fmt(CH_LEN) + '">' +
+      '<div class="time"><span id="pl-now">' + fmt(player.pos) + '</span><span>' + fmt(CH_LEN) + '</span></div>' +
+      '<div class="ctrls"><button class="btn primary" type="button" id="pl-play" aria-pressed="' + player.playing + '">' + (player.playing ? 'Pause' : 'Play') + '</button>' +
+      '<button class="btn" type="button" id="pl-back" aria-label="Back 15 seconds">-15 s</button><button class="btn" type="button" id="pl-fwd" aria-label="Forward 15 seconds">+15 s</button>' +
+      '<button class="btn" type="button" id="pl-mark">Bookmark</button></div>' +
+      '<div class="ctrls"><span class="hint" id="spd-l">Speed</span><span class="speed" role="group" aria-labelledby="spd-l">' + [0.75, 1, 1.25, 1.5, 2].map(function (s) { return '<button type="button" data-speed="' + s + '" aria-pressed="' + (s === player.speed) + '">' + s + 'x</button>'; }).join('') + '</span></div>' +
+      '<h4 style="margin:12px 0 4px;font-size:14px">Bookmarks</h4><ul id="pl-marks" style="margin:0;padding-left:18px;font-size:14px">' +
+      (player.marks.length ? player.marks.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') : '<li class="muted">None yet</li>') + '</ul>';
+  }
+  function tick() {
+    player.pos += player.speed;
+    if (player.pos >= CH_LEN) { player.pos = 0; player.ch = Math.min(player.ch + 1, 5); renderPlayer(); return; }
+    var n = $('#pl-now'), s = $('#pl-seek');
+    if (n) n.textContent = fmt(player.pos);
+    if (s) { s.value = Math.floor(player.pos); s.setAttribute('aria-valuetext', fmt(player.pos) + ' of ' + fmt(CH_LEN)); }
+  }
+  $('#shelf-filter').addEventListener('change', function () { renderShelf(); setNote(this.value === 'new' ? 'audio-new' : 'audio-shelf'); announce('Showing ' + this.options[this.selectedIndex].text); });
+  $('#shelf').addEventListener('click', function (e) {
+    var ret = e.target.closest('[data-return]');
+    if (ret) {
+      var rb = ret.dataset.return; delete loans[rb];
+      if (player.book && player.book.id === rb) { stopTimer(); player.book = null; renderPlayer(); }
+      renderShelf(); $('#shelf-filter').focus(); announce('Returned. ' + Object.keys(loans).length + ' of 3 loans in use.'); return;
+    }
+    var btn = e.target.closest('[data-book]'); if (!btn) return;
+    var b = BOOKS.filter(function (x) { return x.id === btn.dataset.book; })[0];
+    if (!loans[b.id]) {
+      if (Object.keys(loans).length >= 3) { announce('You have 3 loans already. Return one to borrow this.'); alertToast('3 loans max. Return one first.'); return; }
+      loans[b.id] = true;
+    }
+    stopTimer();
+    player.book = b; player.ch = 0; player.pos = 0; player.marks = [];
+    renderShelf(); renderPlayer(); setNote('audio-play');
+    $('#player').focus();
+    announce('Borrowed ' + b.t + '. Loan ends in 21 days. Player ready.');
+  });
+  $('#player').addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.id === 'pl-play') {
+      if (player.playing) { stopTimer(); announce('Paused at ' + fmt(player.pos)); }
+      else { player.playing = true; player.timer = setInterval(tick, 1000); announce('Playing ' + player.book.t); }
+      t.setAttribute('aria-pressed', String(player.playing)); t.textContent = player.playing ? 'Pause' : 'Play';
+    } else if (t.id === 'pl-back' || t.id === 'pl-fwd') {
+      player.pos = Math.max(0, Math.min(CH_LEN - 1, player.pos + (t.id === 'pl-fwd' ? 15 : -15))); tick(); player.pos -= player.speed; tick();
+    } else if (t.id === 'pl-mark') {
+      var m = $('#pl-ch').options[player.ch].text + ', ' + fmt(player.pos);
+      player.marks.push(m);
+      $('#pl-marks').innerHTML = player.marks.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      announce('Bookmark added at ' + m);
+    } else if (t.dataset.speed) {
+      player.speed = parseFloat(t.dataset.speed);
+      $$('[data-speed]', $('#player')).forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
+      announce('Speed ' + player.speed + ' times');
+    }
+  });
+  $('#player').addEventListener('change', function (e) {
+    if (e.target.id === 'pl-ch') { player.ch = parseInt(e.target.value, 10); player.pos = 0; tick(); player.pos = 0; $('#pl-now').textContent = fmt(0); $('#pl-seek').value = 0; announce('Jumped to ' + e.target.options[player.ch].text); }
+  });
+  $('#player').addEventListener('input', function (e) {
+    if (e.target.id === 'pl-seek') { player.pos = parseInt(e.target.value, 10); $('#pl-now').textContent = fmt(player.pos); e.target.setAttribute('aria-valuetext', fmt(player.pos) + ' of ' + fmt(CH_LEN)); }
+  });
+  var hpFree = 4;
+  $('#hp-btn').addEventListener('click', function () {
+    setNote('audio-hp');
+    announce(hpFree + ' of 6 pairs of headphones are free at the circulation desk. Bring your ID card.');
+    alertToast(hpFree + ' of 6 pairs free at the desk. Bring your ID card.');
+  });
+  $$('[data-goto-type]').forEach(function (b) {
+    b.addEventListener('click', function () { ask = { step: 2, type: b.dataset.gotoType, values: {} }; showTab('ask', true); renderAsk(true); announce('Ask once: ' + TYPES[ask.type].label); });
+  });
+
+  /* ---------- Braille ---------- */
+  var br = { step: 1, data: null };
+  function renderBraille(focus) {
+    setSteps($('#br-steps'), br.step);
+    var s = $('#br-screen');
+    if (br.step === 1) {
+      s.innerHTML = '<h3 id="br-h" tabindex="-1">Ask for a book in braille</h3><form id="br-form" novalidate>' +
+        '<label for="br-title">Title <span class="muted">(needed)</span></label><input id="br-title" type="text" required aria-required="true" aria-describedby="br-title-err" value="">' +
+        '<p class="err" id="br-title-err" hidden>Please add the title.</p>' +
+        '<label for="br-author">Author (optional)</label><input id="br-author" type="text">' +
+        '<label for="br-ch">Chapters you need</label><input id="br-ch" type="text" placeholder="e.g. all, or 3 to 5" aria-describedby="br-ch-hint"><p class="hint" id="br-ch-hint">Fewer chapters, faster copy.</p>' +
+        '<fieldset style="border:0;padding:0;margin:10px 0 0"><legend style="font-size:14px;font-weight:600;margin-bottom:4px">Braille type</legend><div class="choice">' +
+        '<label><input type="radio" name="br-kind" value="Contracted" checked> Contracted</label><label><input type="radio" name="br-kind" value="Uncontracted"> Uncontracted</label></div></fieldset>' +
+        '<fieldset style="border:0;padding:0;margin:10px 0 0"><legend style="font-size:14px;font-weight:600;margin-bottom:4px">How do you want it?</legend><div class="choice">' +
+        '<label><input type="radio" name="br-get" value="Collect at the circulation desk" checked> Collect at the desk</label><label><input type="radio" name="br-get" value="Posted to your campus address"> Post it to me</label></div></fieldset>' +
+        '<div class="row-btns"><button class="btn primary block" type="submit">Send request</button></div></form>';
+      $('#br-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = $('#br-title'), v = t.value.trim();
+        t.setAttribute('aria-invalid', v ? 'false' : 'true'); $('#br-title-err').hidden = !!v;
+        if (!v) { t.focus(); announce('Please add the title.'); return; }
+        var id = 'LIB-2611-' + String(seq++).padStart(4, '0');
+        br.data = { id: id, title: v, ch: $('#br-ch').value.trim() || 'all', kind: $('input[name=br-kind]:checked').value, get: $('input[name=br-get]:checked').value };
+        myRequests.unshift({ id: id, type: 'braille', title: 'Braille: ' + v + ' (' + br.data.kind.toLowerCase() + ', chapters ' + br.data.ch + ')', role: 'UG student', email: 'your email',
+          statusList: TYPES.braille.flow.slice(), at: 0, dates: ['29 Nov'], mine: true });
+        br.step = 2; renderBraille(true);
+        announce('Braille request sent. Ticket ' + id.split('').join(' ') + '. Target: ready in about 3 weeks.');
+      });
+      setNote('braille-form');
+    } else if (br.step === 2) {
+      var d = br.data;
+      s.innerHTML = '<h3 id="br-h" tabindex="-1">Sent. Here\'s what happens next.</h3>' +
+        '<div class="ticket"><span class="muted">Ticket number</span><span class="num">' + esc(d.id) + '</span><span class="pill warn">Target: ready by 20 Dec</span></div>' +
+        '' +
+        '<ol class="tl" style="margin-top:12px">' +
+        '<li class="done">Received<span class="d">29 Nov: ' + esc(d.title) + ', chapters ' + esc(d.ch) + ', ' + esc(d.kind.toLowerCase()) + '</span></li>' +
+        '<li class="now">Find a braille-ready file <span class="sr-only">(current step)</span><span class="d">From an accessible-book library</span></li>' +
+        '<li class="next">Send it to a braille press<span class="d">A press prints and binds it</span></li>' +
+        '<li class="next">We tell you the date<span class="d">By email</span></li>' +
+        '<li class="next">Ready<span class="d">' + esc(d.get) + '</span></li></ol>' +
+        '<div class="row-btns"><button class="btn primary block" type="button" id="br-next">Skip ahead: it\'s ready (demo)</button></div>';
+      $('#br-next').addEventListener('click', function () { br.step = 3; renderBraille(true); announce('Your braille copy is ready.'); });
+      setNote('braille-behind');
+    } else {
+      var dd = br.data;
+      s.innerHTML = '<h3 id="br-h" tabindex="-1">Your braille copy is ready</h3>' +
+        '<div class="ticket"><span class="num">' + esc(dd.id) + '</span><span class="pill change">Ready to collect</span></div>' +
+        '<p style="font-size:14px">' + esc(dd.title) + ', chapters ' + esc(dd.ch) + ', ' + esc(dd.kind.toLowerCase()) + ' braille. ' + (dd.get.indexOf('Collect') === 0 ? 'Collect at the circulation desk.' : 'Posted today.') + '</p>' +
+        '' +
+        '<div class="row-btns"><button class="btn block" type="button" id="br-again">Ask for another</button></div>';
+      $('#br-again').addEventListener('click', function () { br = { step: 1, data: null }; renderBraille(true); });
+      setNote('braille-ready');
+    }
+    if (focus) $('#br-h').focus();
+  }
+
+  /* ---------- Give and take ---------- */
+  var board = [
+    { cat: 'Notes', what: 'Linear algebra notes, handwritten, sem 1', when: '26 Nov' },
+    { cat: 'Calculators', what: 'Scientific calculator, works fine', when: '25 Nov' },
+    { cat: 'Lab kits', what: 'Breadboard and jumper wires', when: '24 Nov' },
+    { cat: 'Drawing instruments', what: 'Compass set and set squares', when: '22 Nov' },
+    { cat: 'Books', what: 'Data structures textbook, a bit marked', when: '21 Nov' }
+  ];
+  var cLeft = 23, cTaken = 19;
+  function renderBoard() {
+    $('#c-left').textContent = cLeft; $('#c-taken').textContent = cTaken; $('#c-shelf').textContent = board.length;
+    $('#board').innerHTML = board.length ? board.map(function (b, i) {
+      return '<li><span><span class="pill">' + esc(b.cat) + '</span> ' + esc(b.what) + ' <span class="muted">left ' + esc(b.when) + '</span></span><button class="btn" type="button" data-took="' + i + '" aria-label="I took this: ' + esc(b.what) + '">I took this</button></li>';
+    }).join('') : '<li class="muted">The shelf is empty. Leave something?</li>';
+  }
+  $('#board').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-took]'); if (!b) return;
+    var it = board.splice(parseInt(b.dataset.took, 10), 1)[0]; cTaken++;
+    renderBoard(); $('#left-btn').focus();
+    announce('Thanks. Marked as taken: ' + it.what + '. ' + cTaken + ' taken this month.');
+  });
+  $('#left-btn').addEventListener('click', function () {
+    var f = $('#left-form'), open = f.hidden; f.hidden = !open; this.setAttribute('aria-expanded', String(open));
+    if (open) $('#left-cat').focus();
+  });
+  $('#left-cancel').addEventListener('click', function () { $('#left-form').hidden = true; $('#left-btn').setAttribute('aria-expanded', 'false'); $('#left-btn').focus(); });
+  $('#left-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var w = $('#left-what'), v = w.value.trim();
+    w.setAttribute('aria-invalid', v ? 'false' : 'true'); $('#left-err').hidden = !!v;
+    if (!v) { w.focus(); announce('Add a few words so people know what it is.'); return; }
+    board.unshift({ cat: $('#left-cat').value, what: v, when: '29 Nov' }); cLeft++;
+    w.value = ''; this.hidden = true; $('#left-btn').setAttribute('aria-expanded', 'false');
+    renderBoard(); $('#left-btn').focus();
+    announce('Added to the board. ' + cLeft + ' things left this month. Thanks for sharing.');
+  });
+  $('#ex-switch').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ex]'); if (!b) return;
+    $$('[data-ex]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    var isB = b.dataset.ex === 'board';
+    $('#ex-board').hidden = !isB; $('#ex-donate').hidden = isB;
+    setNote(isB ? 'exchange-board' : 'exchange-donate');
+    announce(isB ? 'Resource exchange' : 'Donate books');
+  });
+  var don = null;
+  var DON_FLOW = ['Offered', 'Checking duplicates and condition', 'Decided, title by title', 'Thank you'];
+  function renderDonate(focus) {
+    var s = $('#don-screen');
+    if (!don) {
+      s.innerHTML = '<h3 id="don-h" tabindex="-1">Offer books you no longer need</h3><form id="don-form" novalidate>' +
+        '<label for="don-titles">Titles, one per line <span class="muted">(needed)</span></label><textarea id="don-titles" rows="4" aria-describedby="don-err" placeholder="e.g. Operating System Concepts, 9th ed."></textarea>' +
+        '<p class="err" id="don-err" hidden>Add at least one title.</p>' +
+        '<label for="don-cond">Condition</label><select id="don-cond"><option>Like new</option><option selected>Used, all pages there</option><option>Worn, some marking</option></select>' +
+        '' +
+        '<div class="row-btns"><button class="btn primary" type="submit">Offer these books</button></div></form>';
+      $('#don-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = $('#don-titles'), lines = t.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        t.setAttribute('aria-invalid', lines.length ? 'false' : 'true'); $('#don-err').hidden = !!lines.length;
+        if (!lines.length) { t.focus(); announce('Add at least one title.'); return; }
+        don = { id: 'DON-2611-' + String(seq++).padStart(4, '0'), titles: lines, cond: $('#don-cond').value, at: 0 };
+        renderDonate(true); announce('Offer received. Reference ' + don.id + '. We\'ll check duplicates and condition.');
+      });
+    } else {
+      var html = '<h3 id="don-h" tabindex="-1">Your offer <span class="rid" style="font-family:var(--mono);font-size:13px;color:var(--ink-3)">' + esc(don.id) + '</span></h3><ol class="tl">';
+      DON_FLOW.forEach(function (st, i) {
+        var cls = i < don.at ? 'done' : (i === don.at ? (i === DON_FLOW.length - 1 ? 'done' : 'now') : 'next');
+        var d = i === 0 ? don.titles.length + ' book' + (don.titles.length > 1 ? 's' : '') + ', ' + don.cond.toLowerCase() : (i === 1 ? 'Acquisition checks each title against the catalogue' : (i === 2 ? 'Added to the collection, or on the exchange shelf' : 'Bring them to the circulation desk any day'));
+        html += '<li class="' + cls + '">' + esc(st) + '<span class="d">' + esc(d) + '</span></li>';
+      });
+      html += '</ol>';
+      if (don.at >= 2) {
+        html += '<table class="simple"><thead><tr><th scope="col">Title</th><th scope="col">Goes to</th></tr></thead><tbody>' + don.titles.map(function (t, i) {
+          var worn = don.cond.indexOf('Worn') === 0, dup = i % 2 === 1;
+          return '<tr><td>' + esc(t) + '</td><td>' + (worn || dup ? '<span class="pill warn">Exchange shelf</span> <span class="hint">' + (dup ? 'We already have 3 copies' : 'Too marked to catalogue') + '</span>' : '<span class="pill change">Added to the collection</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      }
+      html += '<div class="row-btns">' + (don.at < DON_FLOW.length - 1 ? '<button class="btn primary" type="button" id="don-next">Next step (demo)</button>' : '') + '<button class="btn ghost" type="button" id="don-new">Offer more books</button></div>';
+      s.innerHTML = html;
+      var n = $('#don-next');
+      if (n) n.addEventListener('click', function () { don.at++; renderDonate(false); var nn = $('#don-next') || $('#don-new'); nn.focus(); announce('Donation status: ' + DON_FLOW[don.at]); });
+      $('#don-new').addEventListener('click', function () { don = null; renderDonate(true); });
+    }
+    if (focus) $('#don-h').focus();
+  }
+
+  /* ---------- Staff view ---------- */
+  var STAFF = [
+    ['LIB-2611-0027', 'buy', 'M.Tech student', 'Acquisition', 'Being processed', 19, 'Place hold'],
+    ['LIB-2611-0029', 'thesis', 'PhD scholar', 'Reference', 'Ready to read at the desk', 1, 'Closed'],
+    ['LIB-2611-0031', 'paper', 'M.Tech student', 'Reference', 'Ready (PDF emailed)', 4, 'Closed'],
+    ['LIB-2611-0033', 'ill', 'Faculty', 'Reference', 'Asking another library', 6, 'Ask partner library'],
+    ['LIB-2611-0035', 'buy', 'UG student', 'Acquisition', 'Approved', 3, 'Order it'],
+    ['LIB-2611-0036', 'audio', 'UG student', 'Circulation', 'Ready to borrow', 2, 'Closed'],
+    ['LIB-2611-0038', 'braille', 'M.Tech student', 'Librarian (accessible formats)', 'Sent to braille press', 9, 'Confirm press date'],
+    ['LIB-2611-0039', 'format', 'PhD scholar', 'Librarian (accessible formats)', 'Finding an accessible copy', 4, 'Find a copy'],
+    ['LIB-2611-0040', 'ill', 'MS by research student', 'Reference', 'Asking another library', 3, 'Chase consortium'],
+    ['LIB-2611-0041', 'vpn', 'M.Tech student', 'IT (routed)', 'Fixed', 1, 'Closed']
+  ];
+  var tf = $('#staff-filter');
+  tf.innerHTML = '<option value="all">All types</option>' + TYPE_KEYS.map(function (k) { return '<option value="' + k + '">' + esc(TYPES[k].short) + '</option>'; }).join('');
+  function renderStaff() {
+    var t = tf.value, o = $('#staff-owner').value;
+    var rows = myRequests.map(function (r) {
+      var done = r.at === r.statusList.length - 1;
+      return [r.id, r.type, r.role, TYPES[r.type].owner, r.statusList[r.at], 0, done ? 'Closed' : 'Start: ' + r.statusList[Math.min(r.at + 1, r.statusList.length - 1)], true];
+    }).concat(STAFF.slice().reverse());
+    rows = rows.filter(function (r) { return (t === 'all' || r[1] === t) && (o === 'all' || r[3] === o); });
+    $('#staff-body').innerHTML = rows.length ? rows.map(function (r) {
+      var closed = /^Closed/.test(r[6]);
+      return '<tr' + (r[7] ? ' class="mine"' : '') + '><td style="font-family:var(--mono);font-size:13px;white-space:nowrap">' + esc(r[0]) + '</td><td>' + esc(TYPES[r[1]].short) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td><span class="pill ' + (closed ? 'change' : (r[5] > 7 ? 'warn' : '')) + '">' + esc(r[4]) + '</span></td><td>' + (closed ? 'closed in ' + r[5] : r[5]) + '</td><td>' + esc(r[6]) + '</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="muted">No requests match these filters.</td></tr>';
+    $('#staff-count').textContent = rows.length + ' request' + (rows.length === 1 ? '' : 's') + ' shown';
+  }
+  tf.addEventListener('change', function () { renderStaff(); setNote(tf.value === 'vpn' ? 'staff-vpn' : 'staff-log'); });
+  $('#staff-owner').addEventListener('change', function () { renderStaff(); setNote(this.value === 'IT (routed)' ? 'staff-vpn' : 'staff-log'); });
+  function bars(el, data, max, alt, unit) {
+    el.innerHTML = data.map(function (d) {
+      return '<div class="bar"><span>' + esc(d[0]) + '</span><span class="track" aria-hidden="true"><span class="fill' + (alt ? ' alt' : '') + '" style="display:block;width:' + Math.round(d[1] / max * 100) + '%"></span></span><span>' + d[1] + '</span><span class="sr-only">' + unit + '</span></div>';
+    }).join('');
+  }
+  bars($('#bars-type'), [['Paper', 14], ['Buy a book', 11], ['ILL', 6], ['E-resource off campus', 5], ['Audiobook', 4], ['Something else', 3], ['Thesis', 2], ['Accessible format', 2], ['Braille', 1]], 14, false, 'requests');
+  bars($('#bars-days'), [['Paper', 3], ['Thesis', 1], ['ILL', 7], ['E-resource off campus', 1], ['Audiobook', 2], ['Accessible format', 5], ['Buy a book', 16], ['Braille', 18]], 18, true, 'working days');
+
+  /* ---------- What changed ---------- */
+  var BEFORE = ['A paper won\'t open off campus.', 'Email the librarian, if you know to.', 'It sits in one inbox.', 'You hear nothing.', 'Nobody records it.'];
+  var AFTER = ['"Ask once" is on every library page.', 'One form, one ticket.', 'It lands in a shared log, with an owner.', 'An email at each step.', 'Source and days are logged.'];
+  var story = 0;
+  function renderStory(announceIt) {
+    $('#story-before').innerHTML = BEFORE.map(function (s, i) { return '<li' + (i === story ? ' class="story-on" aria-current="step"' : '') + '>' + esc(s) + '</li>'; }).join('');
+    $('#story-after').innerHTML = AFTER.map(function (s, i) { return '<li' + (i === story ? ' class="story-on" aria-current="step"' : '') + '>' + esc(s) + '</li>'; }).join('');
+    $('#story-back').disabled = story === 0; $('#story-next').disabled = story === 4;
+    $('#story-pos').textContent = 'Step ' + (story + 1) + ' of 5';
+    setNote('changed-' + story);
+    if (announceIt) announce('Step ' + (story + 1) + '. Today: ' + BEFORE[story] + ' After: ' + AFTER[story]);
+  }
+  $('#story-next').addEventListener('click', function () { if (story < 4) { story++; renderStory(true); if (story === 4) $('#story-back').focus(); } });
+  $('#story-back').addEventListener('click', function () { if (story > 0) { story--; renderStory(true); if (story === 0) $('#story-next').focus(); } });
+
+  /* ---------- Toast ---------- */
+  var toastT = null;
+  function alertToast(msg) {
+    var t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('aria-hidden', 'true'); document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+
+  /* ---------- Tabs and hash ---------- */
+  var TABS = ['ask', 'requests', 'audiobooks', 'braille', 'exchange', 'staff', 'changed'];
+  function showTab(id, updateHash) {
+    if (TABS.indexOf(id) < 0) id = 'ask';
+    $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === id)); });
+    TABS.forEach(function (t) { $('#panel-' + t).hidden = t !== id; });
+    if (id !== 'audiobooks' && player.playing) { stopTimer(); renderPlayer(); }
+    if (id === 'ask') renderAsk(false);
+    if (id === 'requests') { renderRequests(); setNote('req-list'); }
+    if (id === 'audiobooks') { renderShelf(); renderPlayer(); setNote('audio-shelf'); }
+    if (id === 'braille') renderBraille(false);
+    if (id === 'exchange') { renderBoard(); renderDonate(false); setNote($('#ex-donate').hidden ? 'exchange-board' : 'exchange-donate'); }
+    if (id === 'staff') { renderStaff(); setNote('staff-log'); }
+    if (id === 'changed') renderStory(false);
+    if (updateHash) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// in some browsers */ } }
+  }
+  $('#tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    showTab(b.dataset.tab, true);
+    announce(b.textContent + ' view');
+  });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1);
+    if (TABS.indexOf(h) >= 0) showTab(h, false);
+  });
+  showTab(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>

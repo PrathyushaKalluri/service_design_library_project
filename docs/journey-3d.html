@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D library journey</title>
+<meta name="description" content="Walk the redesigned library in 3D: every physical, process, rule and digital change, stop by stop, with before and after views and a synced service blueprint.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  :root {
+    --t-ph: #b35a00; --t-pr: #6a48c9; --t-ru: #0b7d70; --t-di: #1764b8; --t-pain: #c0392b;
+    --t-ph-soft: #fcefe2; --t-pr-soft: #efeafb; --t-ru-soft: #e2f3f0; --t-di-soft: #e5eefa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --t-ph: #f0a050; --t-pr: #ad97f2; --t-ru: #4fc7b5; --t-di: #74aef0; --t-pain: #ef7f72;
+      --t-ph-soft: #3a2812; --t-pr-soft: #261f3d; --t-ru-soft: #10302b; --t-di-soft: #14263d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --t-ph: #f0a050; --t-pr: #ad97f2; --t-ru: #4fc7b5; --t-di: #74aef0; --t-pain: #ef7f72;
+    --t-ph-soft: #3a2812; --t-pr-soft: #261f3d; --t-ru-soft: #10302b; --t-di-soft: #14263d;
+  }
+  .wrap.wide { max-width: 1440px; padding-top: 16px; }
+  .j-head h1 { margin-bottom: 4px; }
+  .j-head .lede { margin: 0 0 4px; font-size: 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 14px 0 10px; }
+  .toolbar .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .toolbar .lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+  .tbtn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); padding: 6px 12px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+  .tbtn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+  :root[data-theme="dark"] .tbtn[aria-pressed="true"] { color: #0f141a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tbtn[aria-pressed="true"] { color: #0f141a; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; }
+  .legend button { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 4px 10px 4px 4px; border-radius: 999px; cursor: pointer; min-height: 34px; }
+  .legend button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; font-weight: 600; }
+  .legend button.all { padding-left: 10px; }
+  .dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 800; flex: none; }
+  .t-ph .dot, .dot.t-ph { background: var(--t-ph); } .t-pr .dot, .dot.t-pr { background: var(--t-pr); }
+  .t-ru .dot, .dot.t-ru { background: var(--t-ru); } .t-di .dot, .dot.t-di { background: var(--t-di); }
+  .pain .dot, .dot.pain { background: var(--t-pain); }
+  :root[data-theme="dark"] .dot { color: #10151b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dot { color: #10151b; } }
+
+  .stagebar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .stagebar .pills { display: flex; gap: 6px; overflow-x: auto; padding: 2px; flex: 1; scrollbar-width: thin; }
+  .stagebar .pills button { font: inherit; font-size: 13px; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); padding: 6px 10px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+  .stagebar .pills button[aria-current="step"] { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 600; }
+  :root[data-theme="dark"] .stagebar .pills button[aria-current="step"] { color: #0f141a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stagebar .pills button[aria-current="step"] { color: #0f141a; } }
+  .stagebar .btn { min-height: 38px; padding: 6px 12px; flex: none; }
+
+  .viewer { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+  @media (max-width: 960px) { .viewer { grid-template-columns: 1fr; } }
+  #scene { position: relative; height: min(70vh, 760px); min-height: 440px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); touch-action: none; }
+  @media (max-width: 960px) { #scene { height: 58vh; min-height: 320px; } }
+  #scene canvas { display: block; width: 100%; height: 100%; }
+  #scene .labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  #scene .hint { position: absolute; left: 10px; bottom: 10px; font-size: 12px; color: var(--ink-2); background: color-mix(in srgb, var(--surface) 85%, transparent); padding: 4px 8px; border-radius: 8px; pointer-events: none; max-width: 70%; }
+  #scene .modechip { position: absolute; right: 10px; top: 10px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+  #scene .modechip.before { background: var(--fail-soft); color: var(--fail); }
+  #scene .modechip.after { background: var(--change-soft); color: var(--change); }
+  #scene .nogl { padding: 24px; color: var(--ink-2); }
+
+  .mk-anchor { width: 0; height: 0; }
+  .mk { position: absolute; left: -12px; top: -12px; display: flex; align-items: center; gap: 4px; pointer-events: auto; font: inherit; font-size: 12px; line-height: 1.2; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); white-space: nowrap; }
+  .mk .dot { width: 24px; height: 24px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--surface) 70%, transparent), 0 2px 6px rgba(0,0,0,.3); }
+  .mk .nm { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; box-shadow: var(--shadow); width: max-content; max-width: 180px; white-space: normal; text-align: left; font-weight: 600; }
+  .mk.near .nm { display: block; }
+  .mk.left { left: auto; right: -12px; flex-direction: row-reverse; }
+  .mk.dim { opacity: .3; }
+  .mk:focus-visible { outline: none; }
+  .mk:focus-visible .dot { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .mk.fut .dot { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 3px, transparent 3px 6px); }
+  .zone { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 2px 6px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+  .zone.lov { color: var(--brand); border: 1px dashed var(--brand); }
+  .who { font-size: 12px; font-weight: 700; color: #fff; background: var(--brand); padding: 2px 8px; border-radius: 999px; white-space: nowrap; pointer-events: none; transform: translateY(-34px); }
+  :root[data-theme="dark"] .who { color: #0f141a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .who { color: #0f141a; } }
+
+  #info { position: absolute; left: 10px; top: 10px; width: min(340px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: auto; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; font-size: 14px; }
+  #info h3 { margin: 6px 0 8px; font-size: 17px; }
+  #info dl { margin: 0; display: grid; gap: 8px; }
+  #info dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+  #info dd { margin: 0; }
+  #info .close { position: absolute; right: 8px; top: 8px; min-height: 36px; padding: 4px 10px; font-size: 13px; }
+  @media (max-width: 640px) { #info { position: fixed; left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; max-height: 62vh; z-index: 60; } }
+  .typepill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px 2px 2px; border-radius: 999px; }
+  .typepill.t-ph { background: var(--t-ph-soft); color: var(--t-ph); } .typepill.t-pr { background: var(--t-pr-soft); color: var(--t-pr); }
+  .typepill.t-ru { background: var(--t-ru-soft); color: var(--t-ru); } .typepill.t-di { background: var(--t-di-soft); color: var(--t-di); }
+  .typepill.pain { background: var(--fail-soft); color: var(--fail); }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .panel > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style-position: inside; }
+  .panel .inner { padding: 0 16px 16px; }
+  @media (min-width: 961px) { #cardPanel { max-height: min(70vh, 760px); overflow: auto; } }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+  #cardTitle { margin: 2px 0 4px; font-size: 22px; }
+  .sdfb { display: grid; gap: 10px; margin: 12px 0; }
+  .sdfb div { border-left: 3px solid var(--line); padding-left: 10px; }
+  .sdfb dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+  .sdfb dd { margin: 0; font-size: 15px; }
+  .sdfb .feels { border-color: var(--warn); }
+  .sdfb .behind { border-color: var(--brand); }
+  .chips { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+  .chips button { font: inherit; font-size: 14px; display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 6px 8px; cursor: pointer; min-height: 40px; }
+  .chips .tag { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+  .phone { margin: 12px 0; border: 6px solid #1d2430; border-radius: 18px; padding: 10px; background: var(--bg); font-size: 13px; max-width: 280px; }
+  .phone p { margin: 4px 0; }
+  .phone .bad { color: var(--fail); font-weight: 600; }
+
+  .bp { margin-top: 14px; }
+  .bp .scroll { overflow-x: auto; padding-bottom: 6px; }
+  .bpgrid { display: grid; grid-template-columns: 130px repeat(7, minmax(130px, 1fr)); min-width: 1050px; font-size: 13px; }
+  .bpgrid .h { font-weight: 700; padding: 6px; }
+  .bpgrid .h button { font: inherit; font-weight: 700; font-size: 13px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 8px; width: 100%; text-align: left; cursor: pointer; min-height: 36px; }
+  .bpgrid .h button[aria-current="step"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  :root[data-theme="dark"] .bpgrid .h button[aria-current="step"] { color: #0f141a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bpgrid .h button[aria-current="step"] { color: #0f141a; } }
+  .bpgrid .rh { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); padding: 8px 6px; }
+  .bpgrid .c { padding: 8px; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .bpgrid .c.cur { background: var(--brand-soft); color: var(--ink); }
+  .bpgrid .c.lane { box-shadow: inset 0 0 0 2px var(--brand); }
+  .bpgrid .c.chg::before { content: "\2605 "; color: var(--change); font-weight: 700; }
+  .bpgrid .c.bad::before { content: "! "; color: var(--fail); font-weight: 800; }
+  .bpgrid .c .dot { width: 18px; height: 18px; font-size: 10px; vertical-align: middle; margin-left: 4px; }
+  .bpgrid .line { grid-column: 1 / -1; border-top: 2px dashed var(--brand); color: var(--brand); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; }
+  .bpgrid .line.ia { border-color: var(--ink-3); color: var(--ink-3); }
+  .bpkey { font-size: 13px; color: var(--ink-3); margin: 6px 0 0; }
+
+  #textver { margin-top: 18px; }
+  #textver article { border-top: 1px solid var(--line); padding: 10px 0; }
+  #textver article h4 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #textver dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  #textver dt { color: var(--ink-3); }
+  #textver dd { margin: 0; }
+  @media (max-width: 520px) { #textver dl { grid-template-columns: 1fr; } #textver dd { margin-bottom: 6px; } }
+  .notice { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+  body.textmode #sceneWrap { display: none; }
+  body.textmode .viewer { grid-template-columns: 1fr; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html">IIITH Library redesign</a>
+  <nav aria-label="Prototypes">
+    <a href="index.html">Explainer</a>
+    <a href="journey-3d.html" aria-current="page">3D journey</a>
+    <a href="prototypes/tap-in.html">Tap In</a>
+    <a href="prototypes/find-it.html">Find It</a>
+    <a href="prototypes/ask-once.html">Ask Once</a>
+    <a href="prototypes/hold-it.html">Hold It</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap wide">
+  <div class="j-head">
+    <h1>3D journey: the library, end to end</h1>
+    <p class="lede">Every change, shown as what it is: objects, staff work, rules, screens.</p>
+    <p class="muted">Press Next or the arrow keys. Click a marker. Numbers on signs are demo.</p>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="View controls">
+    <div class="grp" role="group" aria-labelledby="lblMode"><span class="lbl" id="lblMode">View</span>
+      <button class="tbtn" data-mode="before" aria-pressed="false">Before (today)</button>
+      <button class="tbtn" data-mode="after" aria-pressed="true">After (redesign)</button>
+      <button class="tbtn" id="futureBtn" aria-pressed="false">New building</button>
+    </div>
+    <div class="grp" role="group" aria-labelledby="lblWho"><span class="lbl" id="lblWho">Whose journey</span>
+      <span id="personaBtns" style="display:contents"></span>
+    </div>
+    <div class="grp"><button class="tbtn" id="textBtn" aria-pressed="false" aria-controls="textver">Text version</button></div>
+  </div>
+
+  <div class="legend" role="group" aria-label="Show change types">
+    <span class="lbl" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)">Show</span>
+    <button class="all" data-filter="all" aria-pressed="true">All changes</button>
+    <button class="t-ph" data-filter="ph" aria-pressed="false"><span class="dot">P</span>Physical</button>
+    <button class="t-pr" data-filter="pr" aria-pressed="false"><span class="dot">S</span>Process</button>
+    <button class="t-ru" data-filter="ru" aria-pressed="false"><span class="dot">R</span>Rule</button>
+    <button class="t-di" data-filter="di" aria-pressed="false"><span class="dot">D</span>Digital</button>
+    <span class="pain" style="display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2)"><span class="dot">!</span>Pain today</span>
+  </div>
+
+  <nav class="stagebar" aria-label="Journey stops">
+    <button class="btn" id="prevBtn" aria-label="Previous stop">Prev</button>
+    <div class="pills" id="pills"></div>
+    <button class="btn primary" id="nextBtn" aria-label="Next stop">Next</button>
+  </nav>
+
+  <div class="viewer">
+    <div id="sceneWrap">
+      <div id="scene">
+        <span class="modechip after" id="modeChip" aria-hidden="true">After</span>
+        <p class="hint" aria-hidden="true">Drag to look around. Click a marker.</p>
+        <div id="info" role="dialog" aria-labelledby="infoTitle" hidden></div>
+      </div>
+    </div>
+    <details class="panel" id="cardPanel" open>
+      <summary>Stop card</summary>
+      <div class="inner" id="card" aria-live="off"></div>
+    </details>
+  </div>
+
+  <details class="panel bp" id="bpPanel">
+    <summary>Service blueprint for this stop</summary>
+    <div class="inner">
+      <div class="scroll" tabindex="0" aria-label="Service blueprint, scrolls sideways"><div class="bpgrid" id="bpgrid"></div></div>
+      <p class="bpkey">&#9733; changed in the redesign, with its type letter. ! a pain point today. Click a stage heading to fly there. The highlighted outline is the lane of the person you picked.</p>
+    </div>
+  </details>
+
+  <section id="textver" hidden aria-labelledby="tvTitle">
+    <h2 id="tvTitle">Text version</h2>
+    <div id="tvNotice"></div>
+    <div id="tvBody"></div>
+  </section>
+
+  <div class="sr-only" aria-live="polite" id="live"></div>
+
+  <p class="footer">Prototype for PD1.402 Service Design, IIITH. Demo data only; no real student data. No face recognition anywhere: entry is an ID card tap, with the paper register as the fallback. Counts are totals, never who.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var TYPES = {
+    ph: { name: 'Physical', long: 'Physical or product (an object in the space)', L: 'P' },
+    pr: { name: 'Process', long: 'Process (how staff work)', L: 'S' },
+    ru: { name: 'Rule', long: 'Rule (policy)', L: 'R' },
+    di: { name: 'Digital', long: 'Digital (a screen)', L: 'D' }
+  };
+
+  // Every change. pos is the marker spot in the scene. s = stops where it matters.
+  var ITEMS = [
+    // Physical or product
+    { id: 'gate', t: 'ph', n: 'Card-tap gate reader', s: [2, 7], pos: [-5, 1.55, 8.1],
+      c: 'Today you sign a register, try a fingerprint reader that is often out of order and take a laptop token. Now you tap your ID card once at a reader on the gate. The fingerprint reader is gone.',
+      f: 'One visit recorded four ways', o: 'Librarian, with security and IT', fb: 'Paper register at the desk; staff look up a laptop by roll number.', link: 'prototypes/tap-in.html', ln: 'Tap In' },
+    { id: 'bags', t: 'ph', n: 'Numbered bag shelves', s: [2, 7], pos: [-12.2, 2.5, 6], off: 'r',
+      c: 'The laptop token counter goes. Open shelves with big numbers take its place: your bag goes on shelf 14 and the number is on your slip.',
+      f: 'Lost token, no proof the laptop is yours', o: 'Security, with the library', fb: 'Guard writes the shelf number on the sheet.' },
+    { id: 'map', t: 'ph', n: 'Entrance floor map and call-number card', s: [2, 3], pos: [-6, 2.35, 5.6],
+      c: 'No map today, so you ask staff for "the code". Now a printed map stands just inside the gate, with a card that explains call numbers like 005.133 KER.',
+      f: "Can't get from catalogue to shelf alone", o: 'Reference section', fb: "It's paper. Helpers are on the floor in counter hours." },
+    { id: 'labels', t: 'ph', n: 'Shelf-end range labels, braille and large print', s: [3], pos: [5, 2.5, 3.8],
+      c: 'Shelf ends are blank today. Now every range has a label with its first and last call number in large print and braille, matching the map and the catalogue.',
+      f: "Can't get from catalogue to shelf alone", o: 'Reference section', fb: 'Ask at the desk; staff fetch on request.' },
+    { id: 'drop', t: 'ph', n: 'Book drop at the entrance', s: [5], pos: [-2.8, 1.6, 8.2],
+      c: 'Returns only work at the counter, 10 AM to 8 PM, Monday to Saturday. Now a drop by the door takes books whenever the building is open. Staff clear it every working morning.',
+      f: 'Returns stop when the counter closes', o: 'Circulation', fb: 'Return at the counter next day.' },
+    { id: 'holds', t: 'ph', n: 'Holds shelf by the entrance', s: [5], pos: [-0.8, 2.1, 8.3], off: 'r',
+      c: 'Held books sit out of sight behind the counter. Now they wait on a shelf by the door, filed by ticket number, not name.',
+      f: 'Your hold is ready and you never hear', o: 'Circulation', fb: 'Holds list at the counter.' },
+    { id: 'writeon', t: 'ph', n: 'Write-on corner and power socket on each desk', s: [4], pos: [0.6, 5.35, -17.1],
+      c: 'Bags hold seats and some sockets don\'t work. Now each desk has a small write-on corner for your back-by time and a socket that works.',
+      f: 'Seat held by a bag, desk without power', o: 'Librarian (rule), CFS (power)', fb: 'A paper back-by card does the same job.' },
+    { id: 'charger', t: 'ph', n: 'Charger and cable lending at the desk', s: [4, 5], pos: [-5.1, 1.5, 3.1], off: 'r',
+      c: 'Forgot your charger? Today, bad luck. Now borrow a charger or cable at the desk with your ID, like a book.',
+      f: 'Desk without power', o: 'Circulation', fb: 'Written in the desk book if the system is down.' },
+    { id: 'heldshelf', t: 'ph', n: 'Held-items shelf at the desk', s: [4, 7], pos: [-0.6, 2.35, 1.9],
+      c: 'Things left on desks go nowhere, or to security at closing. Now they go to a shelf at the desk, logged by seat and time, so you know where to look.',
+      f: 'Items left with no one in charge', o: 'Desk staff', fb: 'The log book at the desk.' },
+    { id: 'seatboard', t: 'ph', n: 'Seat total board at the door', s: [4], pos: [-4.2, 6.35, -12.2],
+      c: 'You climb the stairs to find it full. Now a board at the door shows the seat total, updated hourly in exam weeks. A count, never who.',
+      f: "No way to know if there's a seat", o: 'Desk staff', fb: "It's a whiteboard; nothing to break." },
+    { id: 'corner', t: 'ph', n: 'Listening and accessible corner', s: [2, 6], pos: [-10, 2.1, 0.4],
+      c: 'Nothing for accessible formats today. Now a step-free ground-floor corner has a screen-reader PC, headphones, a scanner and audiobooks, with a tactile route from the door.',
+      f: 'No route to accessible formats', o: 'Librarian', fb: 'Staff fetch and read-aloud help on request.' },
+    { id: 'exchange', t: 'ph', n: 'Resource exchange corner and book donation box', s: [7], pos: [5, 2.0, 7.8],
+      c: 'Good books and notes leave with seniors. Now a "take one, leave one" shelf and a donation box sit by the exit. Staff check what goes in.',
+      f: 'Useful books leave with seniors', o: 'Circulation', fb: 'Hand donations to the desk.' },
+    { id: 'qr', t: 'ph', n: 'QR "report a problem" stickers', s: [4, 7], pos: [4.6, 5.5, -14.6],
+      c: 'A broken socket goes into a queue the library can\'t see. Now a sticker in each zone takes you to the right form, and the note says "fixed" with a date when it is.',
+      f: 'Faults nobody hears about', o: 'Desk staff, with CFS and IT', fb: 'Paper fault book at the counter.' },
+    { id: 'night', t: 'ph', n: 'Night help card', s: [4], pos: [-2.8, 6.35, -12.2],
+      c: 'After 8 PM nobody\'s at the counter and it\'s unclear who to call. Now a card at the reading-room door says who to call for what after hours.',
+      f: 'After 8 PM, no one to ask', o: 'Librarian, with security', fb: 'Guard at the gate.' },
+    { id: 'yousaid', t: 'ph', n: '"You said, we did" board', s: [7, 8], pos: [1.6, 2.15, 7.4],
+      c: 'Feedback disappears. Now, after each library committee meeting, this board shows what changed and what didn\'t, and why.',
+      f: 'Feedback with no reply', o: 'Librarian', fb: 'Same text on the library page.' },
+    { id: 'accseats', t: 'ph', n: 'Marked accessible seats', s: [4, 6], pos: [-4.6, 5.3, -14.4], off: 'l',
+      c: 'No seat is set aside today. Now two step-free seats near the door are marked in large print and colour.',
+      f: 'No seat for those who need one most', o: 'Librarian', fb: 'Desk staff keep one free on request.' },
+    { id: 'refuge', t: 'ph', n: 'Refuge point sign', s: [4], pos: [-8, 6.2, -12.6], off: 'l',
+      c: 'Nothing says where to wait in an emergency if you can\'t use the stairs. Now a signed refuge point by the stairs on the first floor.',
+      f: 'No plan for getting everyone out', o: 'Librarian, with CFS', fb: 'Staff sweep the floor during an evacuation.' },
+    { id: 'kiosk', t: 'ph', fut: true, n: 'Self-service kiosk for after 8 PM', s: [5], pos: [1.2, 1.9, 5.6],
+      c: 'New building only, and only if the numbers show people need it: issue and return books after the counter closes.',
+      f: 'Returns stop when the counter closes', o: 'Librarian and library committee, with the building team', fb: 'Book drop, and the counter next morning.' },
+    { id: 'sorter', t: 'ph', fut: true, n: 'Automated return sorter', s: [5, 8], pos: [3, 1.5, -5],
+      c: 'New building only, if returns volume justifies it: books from the drop are sorted into bins by floor. Today\'s version is a two-shelf trolley.',
+      f: 'Returns stop when the counter closes', o: 'Circulation, with the building team', fb: 'Sort by hand onto the trolley.' },
+
+    // Process
+    { id: 'rounds', t: 'pr', n: 'Staff rounds at fixed times in exam weeks', s: [4, 8], pos: [2, 6.0, -15.8],
+      c: 'Nobody walks the room today. Now desk staff walk it at set times, check back-by times and move items with an expired time to the held-items shelf.',
+      f: 'Seat held by a bag', o: 'Desk staff', fb: 'A sign-off sheet at the door shows each round.' },
+    { id: 'heldlog', t: 'pr', n: 'Held-items log', s: [4, 7, 8], pos: [-2.2, 2.0, 1.5], off: 'l',
+      c: 'Nobody records what was taken from a desk. Now each item is logged by seat, time and what it is, never by name. Unclaimed items go to security with the log.',
+      f: 'Items left with no one in charge', o: 'Desk staff', fb: "It's a paper book." },
+    { id: 'rfid', t: 'pr', n: 'Weekly RFID shelf read', s: [3, 8], pos: [10, 1.6, 1.2],
+      c: 'No shelf audit, so the catalogue can say "available" for a missing book. Now staff read a few ranges each week with the RFID reader they already have and mark missing books.',
+      f: "The catalogue says it's there and it isn't", o: 'Circulation', fb: '"Report a problem book" slip at the shelf end.' },
+    { id: 'shelfready', t: 'pr', n: 'Shelf-ready books: 3 to 5 days to shelf', s: [5, 8], pos: [6.5, 1.7, -6],
+      c: 'New books take about 14 days from arrival to shelf. The target is 3 to 5 days, requested books first, with a hold placed for whoever asked.',
+      f: 'You ask for a book and hear nothing', o: 'Cataloguing', fb: 'The requester gets an email when it\'s ready.' },
+    { id: 'reqlog', t: 'pr', n: 'One request log with statuses', s: [6, 8], pos: [-0.6, 2.0, -6.1],
+      c: 'Requests sit in personal inboxes. Now one log is shared by reference, acquisition and circulation; each request has an owner and a status: received, checking, asking another library, ready.',
+      f: 'Nobody knows where my request is', o: 'Reference section', fb: 'Staff type in paper slips for you.' },
+    { id: 'dash', t: 'pr', n: 'Monthly one-page dashboard', s: [8], pos: [9, 2.6, -8.5],
+      c: 'The library can\'t see demand, so everything looks fine. Now one page of totals each month: entries per hour, seat totals, requests and days to fill, faults fixed.',
+      f: 'Everything looks fine because no one counts', o: 'Librarian', fb: 'Printed for the committee.' },
+    { id: 'visits', t: 'pr', n: 'Visit notes after study visits', s: [8], pos: [11.6, 1.8, -6], off: 'l',
+      c: 'Ideas from visits to other libraries stay in people\'s heads. Now a one-page note after each visit: what we saw and what we\'d try.',
+      f: "Lessons that don't get written down", o: 'Librarian', fb: 'Shared in the committee minutes.' },
+
+    // Rule
+    { id: 'away', t: 'ru', n: 'Away limit: 45 or 60 minutes, agreed with students', s: [4], pos: [-1.4, 6.35, -12.2],
+      c: '"Do not reserve seats", yet bags hold them anyway. Now a clear away limit agreed with students, written on the desk corner. Past it, your things go to the held shelf.',
+      f: 'Seat held by a bag', o: 'Librarian and library committee', fb: 'Ask the desk.' },
+    { id: 'nobio', t: 'ru', n: 'Retire the biometric', s: [2], pos: [-7, 1.8, 8.1], off: 'l',
+      c: 'A fingerprint reader that\'s often out of order adds a queue and a record nobody needs. It goes; the card tap covers entry.',
+      f: 'One visit recorded four ways', o: 'Librarian, with IT', fb: 'Paper register.' },
+    { id: 'hours', t: 'ru', n: 'One dated hours page', s: [1], pos: [-3, 2.6, 9.7],
+      c: 'Two notices show different closing times. Now one hours page with a "last checked" date, which every other page links to and which is printed at the door.',
+      f: 'Two different closing times', o: 'An hours owner the librarian names', fb: 'The printed sheet.' },
+    { id: 'hold5', t: 'ru', n: '5-day hold pickup with email notice', s: [5], pos: [0.6, 1.6, 7.6],
+      c: 'You may never hear your hold is ready. Now an email tells you, and you\'ve 5 counter days to pick it up before it goes to the next person.',
+      f: 'Your hold is ready and you never hear', o: 'Circulation', fb: 'Holds list at the counter.' },
+    { id: 'purpose', t: 'ru', n: 'Record purpose and retention', s: [2], pos: [-9, 1.7, 9.7], off: 'l',
+      c: 'Nobody knows who reads each entry record or how long it\'s kept. Now a sign at the door says what the one record is for (headcount and laptop check) and when it\'s deleted.',
+      f: 'One visit recorded four ways', o: 'Librarian, with security and IT', fb: 'Same text on the hours page.' },
+    { id: 'exempt', t: 'ru', n: 'Accessible seats are exempt from rounds', s: [4, 6], pos: [-6.2, 5.3, -16.6], off: 'l',
+      c: 'Marked accessible seats are never cleared on a round, whatever the time on the desk.',
+      f: 'No seat for those who need one most', o: 'Librarian', fb: 'Desk staff note it on the round sheet.' },
+
+    // Digital
+    { id: 'tapin', t: 'di', n: 'Tap In screen at the gate', s: [2], pos: [-4.1, 2.0, 7.7],
+      c: 'After your tap the screen says "Laptop: Dell, ends 7Q2. Taking it in?" One tap yes. The laptop is saved once, not written down every day.',
+      f: 'One visit recorded four ways', o: 'IT and the librarian', fb: 'Paper register; laptop card in your ID holder.', link: 'prototypes/tap-in.html', ln: 'Tap In' },
+    { id: 'findit', t: 'di', n: 'Find It on the catalogue', s: [1, 3], pos: [1.2, 1.9, 5.0],
+      c: 'The catalogue result shows floor and range with a "Map it" link, and "On loan? Reserve it" when it\'s out.',
+      f: "Can't get from catalogue to shelf alone", o: 'Reference section, with the LIBSYS vendor', fb: 'Printed map and call-number card.', link: 'prototypes/find-it.html', ln: 'Find It' },
+    { id: 'askonce', t: 'di', n: 'Ask Once', s: [6], pos: [-3.8, 1.75, 2.9], off: 'l',
+      c: 'One form for anything the library can get you: a paper, a book to buy, an audiobook, a book in braille. You get a ticket and a status email at each step.',
+      f: 'Nobody knows where my request is', o: 'Reference section', fb: 'Paper request slip at the desk.', link: 'prototypes/ask-once.html', ln: 'Ask Once' },
+    { id: 'holdit', t: 'di', n: 'Hold It', s: [4, 5], pos: [-1.9, 1.75, 2.9],
+      c: 'The desk screen shows held items by seat and the seat total; you see your back-by time and where your things went.',
+      f: 'Seat held by a bag', o: 'Desk staff', fb: 'Paper card and the log book.', link: 'prototypes/hold-it.html', ln: 'Hold It' }
+  ];
+
+  var PAINS = [
+    { id: 'p-hours', n: 'Two different closing times', s: [1], pos: [-3, 2.6, 9.7], c: 'One notice says the counter closes at 8 PM, another gives a later time for the building. Which one is right tonight?', f: 'Two different closing times', fix: ['hours'] },
+    { id: 'p-reg', n: 'Visitor register', s: [2], pos: [-9.3, 1.5, 7.6], off: 'l', c: 'Every visit, you write your name, roll number and time by hand, often in a queue.', f: 'One visit recorded four ways', fix: ['gate', 'tapin', 'purpose'] },
+    { id: 'p-bio', n: 'Fingerprint reader, often out of order', s: [2], pos: [-7, 1.8, 8.1], off: 'l', c: 'A second record for the same visit, and it often doesn\'t work.', f: 'One visit recorded four ways', fix: ['nobio', 'gate'] },
+    { id: 'p-token', n: 'Laptop token counter', s: [2, 7], pos: [-11, 1.9, 6], off: 'r', c: 'Queue for a token; lose it and you can\'t prove the laptop is yours at the exit.', f: 'Lost token, no proof the laptop is yours', fix: ['bags', 'tapin'] },
+    { id: 'p-nolabels', n: 'No labels on shelf ends', s: [3], pos: [5, 2.5, 3.8], c: 'Rows look the same. You ask for "the code" and wait for a helper.', f: "Can't get from catalogue to shelf alone", fix: ['labels', 'map', 'findit'] },
+    { id: 'p-audit', n: 'No shelf audit', s: [3, 8], pos: [10, 1.6, 1.2], c: 'The catalogue says "available" but the book isn\'t there.', f: "The catalogue says it's there and it isn't", fix: ['rfid'] },
+    { id: 'p-reserve', n: '"Do not reserve seats" notice', s: [4], pos: [-4.2, 6.35, -12.2], c: 'The rule says no, but nobody checks, so bags win.', f: 'Seat held by a bag', fix: ['away', 'rounds', 'seatboard'] },
+    { id: 'p-bags', n: 'Belongings on empty desks', s: [4], pos: [4, 5.4, -19.5], c: 'Half the "taken" seats have nobody at them, and there\'s no way to know when they\'ll be back.', f: 'Seat held by a bag', fix: ['writeon', 'away', 'rounds', 'heldshelf'] },
+    { id: 'p-counter', n: 'Returns only at the counter, 10 AM to 8 PM', s: [5], pos: [-3, 2.0, 3.7], c: 'Miss 8 PM and you carry the book back to the hostel.', f: 'Returns stop when the counter closes', fix: ['drop', 'holds', 'hold5'] },
+    { id: 'p-format', n: 'Nothing for accessible formats', s: [6], pos: [-10, 2.1, 0.4], c: 'No audiobooks, no braille route, no screen-reader PC, and no one named to ask.', f: 'No route to accessible formats', fix: ['corner', 'askonce', 'reqlog'] },
+    { id: 'p-inbox', n: 'Requests in personal inboxes', s: [6, 8], pos: [-0.6, 2.0, -6.1], c: 'A paper request goes to whoever you emailed. If they\'re away, it waits. You hear nothing.', f: 'Nobody knows where my request is', fix: ['reqlog', 'askonce'] },
+    { id: 'p-new', n: 'New books wait about 14 days', s: [5, 8], pos: [6.5, 1.7, -6], c: 'A pile of new arrivals waits for cataloguing. The person who asked isn\'t told.', f: 'You ask for a book and hear nothing', fix: ['shelfready'] },
+    { id: 'p-left', n: 'Items left at closing, claimed next day', s: [7], pos: [-0.6, 1.4, 1.9], c: 'A charger left upstairs goes into a pile with no record. Maybe it\'s there tomorrow.', f: 'Items left with no one in charge', fix: ['heldshelf', 'heldlog'] }
+  ];
+
+  var STOPS = [
+    { title: 'Overview', aria: 'The whole library, both floors',
+      sum: { b: 'Red markers show where today\'s visit goes wrong. Twelve of the fifteen fail points we found start behind the line of visibility.', a: 'Every coloured marker is a change: orange things in the room, purple staff work, teal rules, blue screens. Most of them aren\'t screens.' },
+      bS: 'Two floors: gate, property counter, desk and stacks on the ground floor; the 54-seat reading room upstairs.', bD: 'Look around, then press Next.', bB: 'Most of what breaks starts behind the wall, out of sight.' },
+    { title: 'Plan the visit', aria: 'Hours board at the entrance',
+      sum: { b: 'Two notices, two closing times. Students check with friends.', a: 'One hours page with a "last checked" date, printed at the door and linked from every page.' },
+      bS: 'Two hours notices that disagree; seven different library pages.', bD: 'Asks a friend, or just turns up.', bB: 'No one owns the hours, so no one updates them.' },
+    { title: 'Enter', aria: 'Entrance gate and property shelves',
+      sum: { b: 'Register, fingerprint reader, laptop token, queue: four records for one visit.', a: 'One card tap at the gate reader, the laptop confirmed on screen, bag on a numbered shelf. The fingerprint reader is gone.' },
+      bS: 'A visitor register, a fingerprint reader with an "out of order" note, a laptop token counter.', bD: 'Signs in, tries a finger, queues for a token.', bB: 'Four records, and nobody knows who reads them or how long they\'re kept.' },
+    { title: 'Find a book', aria: 'Stacks with range labels and floor map',
+      sum: { b: 'Blank shelf ends. You ask for "the code" and wait.', a: 'Map at the gate, a call-number card, and range labels in large print and braille that match the catalogue.' },
+      bS: 'Rows of shelves with nothing on the ends.', bD: 'Asks staff, waits for a helper to fetch it.', bB: 'No shelf audit; "available" can mean missing.' },
+    { title: 'Study and step away', aria: 'First-floor reading room with carrels',
+      sum: { b: 'A "Do not reserve seats" notice, and bags on empty desks anyway.', a: 'Seat total at the door, a write-on corner and working socket at each desk, an agreed away limit, and staff rounds at set times.' },
+      bS: 'A "Do not reserve seats" notice, bags on empty desks, a few working sockets.', bD: 'Leaves a bag on the desk and hopes.', bB: 'No round, no owner, nowhere for left items to go.' },
+    { title: 'Borrow and return', aria: 'Circulation desk, book drop and holds shelf',
+      sum: { b: 'Returns only at the counter, 10 AM to 8 PM, Monday to Saturday.', a: 'Book drop and holds shelf by the entrance, a 5-day pickup email, and chargers to borrow at the desk.' },
+      bS: 'The counter, with a queue just before 8 PM.', bD: 'Rushes back before 8 PM, or carries the book home.', bB: 'Loans written down two or three ways; new books take about 14 days to reach the shelf.' },
+    { title: 'Ask for something', aria: 'Listening and accessible corner and the desk',
+      sum: { b: 'No "ask here", nothing for accessible formats, requests in personal inboxes.', a: 'Ask Once for a paper, a book, an audiobook or braille; a ground-floor listening and accessible corner; one request log behind it.' },
+      bS: 'A desk, a website with many contacts, no corner for listening or accessible reading.', bD: 'Emails someone, if they know to.', bB: 'Requests in personal inboxes; nobody can see the queue.' },
+    { title: 'Leave', aria: 'Exit, held-items shelf and feedback board',
+      sum: { b: 'Token back, register again, and a charger left upstairs is just gone.', a: 'The gate reads the same record for the laptop; the held-items shelf has your things; a "you said, we did" board and an exchange corner by the door.' },
+      bS: 'The token counter and a pile of left items.', bD: 'Hands back the token; comes back tomorrow to look for the charger.', bB: 'Left items go to security in a pile, with no record.' },
+    { title: 'Backstage sweep', aria: 'Back office behind the line of visibility',
+      sum: { b: 'Behind the wall: personal inboxes, a pile of new books, no audit, no numbers.', a: 'Behind the wall: one request log, shelf-ready in 3 to 5 days, weekly RFID reads, rounds, a held-items log and a monthly page. Dashed lines show each handoff across the line of visibility.' },
+      bS: 'The back office, usually hidden: one desk, an inbox, a pile of new arrivals.', bD: 'Nothing; students never see this.', bB: 'Twelve of fifteen fail points start here.' }
+  ];
+
+  // Per persona and stop: s sees, d does, f feels (after), fb feels today, b behind the scenes, m changes that matter, bd optional "does" today
+  var PERSONAS = [
+    { id: 'ug', name: 'UG student', who: 'Student A, B.Tech, exam week', fig: 'Student A',
+      spots: ['home', 'hours', 'gate', 'stacks', 'carrel', 'drop', 'desk', 'exit', 'exit'],
+      lane: 'ua', cards: [
+        { s: 'The whole library: two floors, the gate, the stacks and the reading room upstairs.', d: 'Picks a stop or presses Next.', f: 'Curious.', fb: 'Unsure what\'s where.', b: 'Every coloured marker has an owner and a fallback.', m: [] },
+        { s: 'One dated hours page and, in exam weeks, a seat total online.', d: 'Checks it\'s open late and that there are seats.', f: 'Sure the trip is worth it.', fb: 'Two notices disagree; not sure it\'s open.', b: 'An hours owner checks the page and dates it.', m: ['hours', 'findit'] },
+        { s: 'A card reader on the gate and numbered bag shelves.', d: 'Taps ID, taps yes for the laptop, puts the bag on shelf 14.', f: 'In within a minute.', fb: 'Annoyed before even sitting down.', b: 'One gate record with a written purpose and a delete date.', m: ['gate', 'tapin', 'bags', 'nobio', 'purpose'] },
+        { s: 'Floor map, call-number card and range labels.', d: 'Searches 005.133 KER, follows "Map it" to range 2 and finds it.', f: 'Did it alone.', fb: 'Waiting for a helper, feeling silly for asking.', b: 'A weekly RFID read keeps shelf and catalogue in step.', m: ['map', 'labels', 'findit', 'rfid'] },
+        { s: 'Seat total at the door; a desk with a socket and a write-on corner.', d: 'Writes "back by 9:40" and goes to dinner.', f: 'Relaxed about stepping away.', fb: 'Leaves a bag and worries, or finds every seat "held".', b: 'A staff round at 9:30 sees a valid time and moves on.', m: ['seatboard', 'writeon', 'away', 'rounds', 'holdit'] },
+        { s: 'Book drop and holds shelf by the entrance.', d: 'Drops last week\'s book after 8 PM; picks up a hold by ticket number.', f: 'No race to beat the counter.', fb: 'Counter shut at 8; the book goes back to the hostel.', b: 'Drop cleared each morning; hold email gives 5 days.', m: ['drop', 'holds', 'hold5', 'charger'] },
+        { s: 'Ask Once on the site and at the desk.', d: 'Asks for a textbook the library doesn\'t have; gets a ticket number.', f: 'Knows it\'s in hand.', fb: 'Didn\'t know you could ask; buys a copy or goes without.', b: 'The request lands in the shared log with an owner.', m: ['askonce', 'reqlog'] },
+        { s: 'Held-items shelf, QR stickers, the "you said, we did" board.', d: 'Collects a charger left upstairs; reports a loose socket by QR.', f: 'Nothing lost, and someone heard.', fb: 'Charger gone at closing.', b: 'Held-items log; a fault log the library keeps itself.', m: ['heldshelf', 'heldlog', 'qr', 'yousaid', 'exchange'] },
+        { s: 'Nothing new on the floor: things just stop going wrong.', d: 'Nothing.', f: 'Notices the board changes each term.', fb: 'Can\'t see why things break.', b: 'Rounds, logs, shelf reads and a monthly page sit behind each marker.', m: ['rounds', 'heldlog', 'rfid', 'reqlog', 'dash'] }
+      ] },
+    { id: 'rs', name: 'Research scholar', who: 'Scholar B, PhD, here most days', fig: 'Scholar B',
+      spots: ['home', 'hours', 'gate', 'stacks', 'carrel', 'drop', 'desk', 'exit', 'exit'],
+      lane: 'ua', cards: [
+        { s: 'The library they use almost every day.', d: 'Looks for what would save time daily.', f: 'Practical.', fb: 'Resigned to small daily hassles.', b: 'Requests and papers are the big backstage change for them.', m: ['reqlog', 'askonce'] },
+        { s: 'One hours page, linked from the library site.', d: 'Checks the reading room hours for a late session.', f: 'Plans without guessing.', fb: 'Hours unclear; texts a friend.', b: 'The hours owner keeps it dated.', m: ['hours'] },
+        { s: 'Card reader; the laptop is already saved.', d: 'Taps and confirms the laptop. Done.', f: 'No friction on a daily visit.', fb: 'Four records, every single day.', b: 'The purpose sign says what the record is for and when it\'s deleted.', m: ['gate', 'tapin', 'purpose'] },
+        { s: 'Catalogue with floor and range.', d: 'Looks up a reference book; it\'s marked missing, so reserves another copy.', f: 'Trusts the catalogue.', fb: '"Available", but not on the shelf.', b: 'The weekly RFID read marked it missing.', m: ['findit', 'rfid', 'labels'] },
+        { s: 'A carrel with power and a write-on corner.', d: 'Works for hours; steps out for a call within the away limit.', f: 'Settled.', fb: 'No socket at the carrel; moves seats twice.', b: 'The socket audit is the first line in the fault log.', m: ['writeon', 'away', 'qr'] },
+        { s: 'Holds shelf by the door.', d: 'Picks up a requested title within 5 days.', f: 'Clear deadline.', fb: 'Didn\'t hear it was back.', b: 'Hold placed at accession; shelf-ready in 3 to 5 days.', m: ['holds', 'hold5', 'shelfready'] },
+        { s: 'Ask Once form.', d: 'Asks for a paper behind a paywall; sees "asking another library", then "ready, PDF attached".', f: 'Knows where it stands.', fb: 'Emails the librarian, waits, chases.', b: 'One request log with statuses and an owner.', m: ['askonce', 'reqlog'] },
+        { s: 'The gate and the board.', d: 'Laptop matched from the same record at exit.', f: 'Out quickly.', fb: 'Token back, register again.', b: 'Visit notes and the monthly page feed the board.', m: ['gate', 'yousaid'] },
+        { s: 'Statuses on their request.', d: 'Nothing; the emails arrive.', f: 'Taken seriously.', fb: 'Silence.', b: 'Request log, shelf-ready queue, monthly page.', m: ['reqlog', 'shelfready', 'dash'] }
+      ] },
+    { id: 'vi', name: 'Visually impaired student', who: 'Student C, uses a screen reader', fig: 'Student C',
+      spots: ['home', 'hours', 'gate', 'stacks', 'accseat', 'desk', 'corner', 'exit', 'exit'],
+      lane: 'ua', cards: [
+        { s: 'Hears the stops read out from the text version.', d: 'Uses the keyboard or the text version.', f: 'Included.', fb: 'Left out of most of the service.', b: 'The accessible corner, labels and the request route are built for them.', m: ['corner', 'labels', 'accseats'] },
+        { s: 'One hours page that works with a screen reader.', d: 'Hears the hours and that the corner is on the ground floor.', f: 'Can plan alone.', fb: 'Hours in an image; has to ask.', b: 'The hours owner keeps it as text, dated.', m: ['hours', 'findit'] },
+        { s: 'A card reader that beeps; a tactile route on the floor.', d: 'Taps in; follows the route to the corner.', f: 'Independent from the door.', fb: 'Needs help to sign a register; the fingerprint fails.', b: 'One record; no fingerprint to fail.', m: ['gate', 'corner', 'nobio'] },
+        { s: 'Large-print and braille range labels.', d: 'Gets the call number at the corner PC, then checks the braille label.', f: 'Not dependent on a helper\'s mood.', fb: 'Nothing to read; waits for help.', b: 'Staff fetch on request, logged like any request.', m: ['labels', 'map', 'findit'] },
+        { s: 'A marked accessible seat near the door.', d: 'Takes a break and leaves things on the seat.', f: 'Safe.', fb: 'No seat set aside; things got moved.', b: 'Accessible seats are exempt from rounds.', m: ['accseats', 'exempt', 'refuge'] },
+        { s: 'The desk, and hold emails a screen reader can read.', d: 'Borrows an audiobook and headphones.', f: 'Same service as everyone.', fb: 'Nothing to borrow in a format they can use.', b: 'Hold email with a 5-day window.', m: ['holdit', 'hold5', 'holds'] },
+        { s: 'The listening and accessible corner: screen-reader PC, headphones, audiobooks.', d: 'Asks once for a textbook in braille and hears the expected date.', f: 'Heard.', fb: 'No accessible formats and no one to ask.', b: 'The request log routes it to accessible-format partners and a braille press.', m: ['corner', 'askonce', 'reqlog'] },
+        { s: 'Night help card and refuge point sign.', d: 'Knows who to call after 8 PM.', f: 'Calm about leaving late.', fb: 'Unsure who helps at night.', b: 'Security has the same card.', m: ['night', 'refuge'] },
+        { s: 'Status emails for the braille request.', d: 'Waits for "ready to collect".', f: 'Trusts the date.', fb: 'Gave up asking.', b: 'Turnaround is measured in the request log.', m: ['reqlog', 'dash'] }
+      ] },
+    { id: 'staff', name: 'Desk staff', who: 'Staff D, circulation desk', fig: 'Staff D', ambient: 'desk',
+      spots: ['deskStaff', 'deskStaff', 'deskStaff', 'aisle', 'round', 'deskStaff', 'deskStaff', 'deskStaff', 'office'],
+      lane: 'fs', cards: [
+        { s: 'The desk, the floor and the back office.', d: 'Runs the counter 10 AM to 8 PM, Monday to Saturday.', f: 'Busy but clear.', fb: 'Stretched across four records and a queue.', b: 'Owns rounds, the held-items log and returns.', m: ['rounds', 'heldlog'], bd: 'Fixes the fingerprint reader, hands out tokens, answers "where is it?"' },
+        { s: 'The hours sheet they now own.', d: 'Checks and dates the hours page each week.', f: 'One answer to give.', fb: 'Students quote two times; staff aren\'t sure which.', b: 'Exam Mode checklist.', m: ['hours'], bd: 'Gives whichever time they remember.' },
+        { s: 'The gate screen at a glance.', d: 'Helps only when a card fails; uses the paper register then.', f: 'Fewer queues to sort out.', fb: 'Fixes the fingerprint and tokens all day.', b: 'One record instead of four.', m: ['tapin', 'nobio'], bd: 'Checks the register and finds lost tokens.' },
+        { s: 'Fewer "where is it?" questions.', d: 'Runs the weekly RFID read on a few ranges.', f: 'Shelves match the system.', fb: 'Fetches books for everyone.', b: 'Missing items marked so the catalogue stops saying "available".', m: ['rfid', 'labels'], bd: 'Walks students to the shelf, one by one.' },
+        { s: 'The reading room at 9:30.', d: 'Walks the round; moves expired items to the held shelf and logs them.', f: 'Has a fair rule to point to.', fb: 'No rule, awkward arguments about bags.', b: 'The round schedule and held-items log.', m: ['rounds', 'heldlog', 'away', 'exempt'], bd: 'Avoids the reading room; nobody asked them to go.' },
+        { s: 'Book drop, holds shelf, charger box.', d: 'Clears the drop each morning; checks for holds at check-in.', f: 'Steady mornings.', fb: 'A long queue at 7:55 PM.', b: 'Shelf-ready books in 3 to 5 days.', m: ['drop', 'holds', 'shelfready', 'charger'], bd: 'Issues and returns everything by hand before 8 PM.' },
+        { s: 'The shared request log.', d: 'Types in a paper slip; sets "asking another library".', f: 'No request lost in someone\'s inbox.', fb: 'Requests arrive by every route.', b: 'Each request has one owner.', m: ['reqlog', 'askonce'], bd: 'Forwards emails and hopes someone picks them up.' },
+        { s: 'The held-items shelf.', d: 'Hands back a charger; gives unclaimed items to security with the log.', f: 'No pile at closing.', fb: 'A pile of things, no record.', b: 'Held-items log handed over at closing.', m: ['heldshelf', 'heldlog'], bd: 'Bags up left items for security.' },
+        { s: 'Back office: request log, monthly page, shelf-ready cart.', d: 'Updates statuses; prepares the monthly page.', f: 'Work that\'s finally seen.', fb: 'Invisible work.', b: 'All the loops meet here.', m: ['reqlog', 'dash', 'shelfready', 'visits'], bd: 'Works through inboxes.' }
+      ] },
+    { id: 'guard', name: 'Security guard', who: 'Guard E, at the gate', fig: 'Guard E', ambient: 'guard',
+      spots: ['guard', 'guard', 'guard', 'guard', 'guard', 'guard', 'guard', 'guardExit', 'guard'],
+      lane: 'fs', cards: [
+        { s: 'The gate, all day.', d: 'Checks entry and laptops.', f: 'Clear role.', fb: 'Asked to do everything at the door.', b: 'Reads the one gate record; receives left items with a log.', m: ['gate', 'heldlog'], bd: 'Checks four records per person.' },
+        { s: 'The same hours sheet as the desk.', d: 'Gives one answer at the gate.', f: 'No contradictions.', fb: 'Asked about hours they can\'t confirm.', b: 'Hours owner.', m: ['hours'], bd: 'Guesses.' },
+        { s: 'Card reader, screen and numbered shelves.', d: 'Glances at the screen; points to a shelf.', f: 'A quicker gate.', fb: 'Register, fingerprint and token for each person.', b: 'Security owns the laptop rule.', m: ['gate', 'bags', 'nobio', 'purpose'], bd: 'Checks the register, fingerprint and token for each person.' },
+        { s: 'Stays at the gate; the map answers "where are the stacks?"', d: 'Points to the map.', f: 'Fewer questions.', fb: 'Gives directions all day.', b: 'Reference section owns the map.', m: ['map'], bd: 'Gives directions all day.' },
+        { s: 'The night help card lists them for safety after 8 PM.', d: 'Answers night calls for safety, not seats.', f: 'Clear limits.', fb: 'Asked to settle seat arguments.', b: 'The desk owns the seat rule.', m: ['night'], bd: 'Gets pulled into seat arguments.' },
+        { s: 'The book drop by the gate.', d: 'Points late returners to the drop.', f: 'Doesn\'t turn people away.', fb: 'Tells people the counter\'s shut.', b: 'Drop cleared each morning.', m: ['drop'], bd: 'Tells people the counter\'s shut.' },
+        { s: 'Ask Once signs.', d: 'Sends people to the desk or the corner.', f: 'Easy to answer.', fb: 'Doesn\'t know where to send them.', b: 'Request log owner.', m: ['corner', 'askonce'], bd: 'Doesn\'t know where to send them.' },
+        { s: 'The gate screen at exit.', d: 'Checks the laptop against the same record; takes unclaimed items with the log.', f: 'A handover with a record.', fb: 'Piles of unclaimed items, no record.', b: 'Held-items log.', m: ['gate', 'heldlog', 'heldshelf'], bd: 'Collects tokens; takes a bag of left items.' },
+        { s: 'Their part of the backstage: the gate record and the handover.', d: 'Signs for unclaimed items.', f: 'Accountable, not blamed.', fb: 'Blamed for lost things.', b: 'Record purpose and retention.', m: ['purpose', 'heldlog'], bd: 'Keeps a pile.' }
+      ] }
+  ];
+
+  // Blueprint: 7 stages (stops 1 to 7) x 5 rows. b today, a after, t changed type, x pain today
+  var ROWS = [
+    { k: 'pe', n: 'Physical evidence' }, { k: 'ua', n: 'User actions' }, { k: 'fs', n: 'Frontstage' }, { k: 'bs', n: 'Backstage' }, { k: 'sp', n: 'Support' }
+  ];
+  var BP = [
+    { pe: { b: 'Two notices with different closing times', a: 'One dated hours sheet at the door', t: 'ru', x: 1 },
+      ua: { b: 'Asks a friend or turns up', a: 'Checks one page; sees seat total online' },
+      fs: { b: 'Nobody confirms', a: 'Hours page linked from every page; Exam Mode notice', t: 'di' },
+      bs: { b: 'No owner for hours', a: 'Hours owner checks and dates it', t: 'pr', x: 1 },
+      sp: { b: 'Website, IT', a: 'IT hosts one page; exam calendar' } },
+    { pe: { b: 'Register, fingerprint reader, laptop tokens', a: 'Card-tap reader, numbered bag shelves', t: 'ph', x: 1 },
+      ua: { b: 'Signs, tries a finger, takes a token', a: 'Taps card, confirms laptop, shelves bag' },
+      fs: { b: 'Guard checks register and token', a: 'Tap In screen; register only as fallback', t: 'di' },
+      bs: { b: 'Four records; nobody knows who reads them', a: 'One record with written purpose and retention', t: 'ru', x: 1 },
+      sp: { b: 'Biometric with IT; security agency', a: 'IT hosts the record; security owns the laptop rule' } },
+    { pe: { b: 'Blank shelf ends', a: 'Floor map, call-number card, braille and large-print range labels', t: 'ph', x: 1 },
+      ua: { b: 'Asks for "the code", waits', a: 'Searches, follows the map, finds it alone' },
+      fs: { b: 'Helper fetches the book', a: 'Find It: floor, range, Map it', t: 'di' },
+      bs: { b: 'No shelf audit', a: 'Weekly RFID shelf read; range table owner', t: 'pr', x: 1 },
+      sp: { b: 'LIBSYS vendor', a: 'LIBSYS location note; student map project' } },
+    { pe: { b: '"Do not reserve seats"; bags on empty desks', a: 'Seat total board, write-on corner, socket, marked accessible seats', t: 'ph', x: 1 },
+      ua: { b: 'Leaves a bag and hopes', a: 'Writes a back-by time; steps away within the limit' },
+      fs: { b: 'No round', a: 'Staff rounds at fixed times in exam weeks', t: 'pr', x: 1 },
+      bs: { b: 'Nowhere for left items', a: 'Held-items log by seat, time and item', t: 'pr' },
+      sp: { b: 'CFS power', a: 'Committee agrees the 45 or 60 minute limit; CFS fixes sockets', t: 'ru' } },
+    { pe: { b: 'Counter only, 10 AM to 8 PM', a: 'Book drop and holds shelf by the entrance; chargers to lend', t: 'ph', x: 1 },
+      ua: { b: 'Queues before 8 PM', a: 'Drops a book any time; picks up a hold in 5 days' },
+      fs: { b: 'Issue by card and software', a: 'Hold It at the desk; email receipts', t: 'di' },
+      bs: { b: 'Loans kept two or three ways; about 14 days to shelf', a: 'Drop cleared every morning; shelf-ready in 3 to 5 days', t: 'pr', x: 1 },
+      sp: { b: 'LIBSYS', a: 'Hold email with a 5-day pickup', t: 'ru' } },
+    { pe: { b: 'No corner, no "ask here"', a: 'Listening and accessible corner: screen-reader PC, headphones, audiobooks', t: 'ph', x: 1 },
+      ua: { b: 'Emails someone, if they know to', a: 'Asks once; gets a ticket' },
+      fs: { b: 'Many contacts', a: 'Ask Once with status emails', t: 'di' },
+      bs: { b: 'Requests in personal inboxes', a: 'One request log with owners and statuses', t: 'pr', x: 1 },
+      sp: { b: 'Partner libraries, ad hoc', a: 'Accessible-format partners, braille press, IT for VPN' } },
+    { pe: { b: 'Token counter; pile of left items', a: 'Held-items shelf, QR stickers, "you said, we did" board, donation box', t: 'ph', x: 1 },
+      ua: { b: 'Comes back tomorrow for the charger', a: 'Collects items; reports a fault with one scan' },
+      fs: { b: 'Guard collects the token', a: 'Guard reads the same gate record', t: 'di' },
+      bs: { b: 'Left items to security, no record', a: 'Unclaimed items handed over with the log; monthly page', t: 'pr', x: 1 },
+      sp: { b: 'CFS fault queue nobody sees', a: 'Library keeps its own fault log; visit notes', t: 'pr' } }
+  ];
+
+
+  // Short copy shown by default (the long copy sits behind "More")
+  var ONE = [
+    { b: 'Red markers: where today\'s visit goes wrong.', a: 'Coloured markers: every change, most of them not screens.' },
+    { b: 'Two notices, two closing times.', a: 'One dated hours page, at the door and online.' },
+    { b: 'Register, fingerprint, token: four records for one visit.', a: 'One card tap. Bag on a numbered shelf.' },
+    { b: 'Blank shelf ends. You ask and wait.', a: 'Map, call-number card, braille and large-print labels.' },
+    { b: 'Bags hold empty desks.', a: 'Seat total, back-by corner, sockets, staff rounds.' },
+    { b: 'Returns only at the counter, until 8 PM.', a: 'Book drop and holds shelf by the door.' },
+    { b: 'No one to ask, nothing accessible.', a: 'Ask Once, plus a listening and accessible corner.' },
+    { b: 'Left items vanish at closing.', a: 'Held-items shelf, QR fault stickers, feedback board.' },
+    { b: 'Behind the wall: inboxes, piles, no numbers.', a: 'Behind the wall: logs, rounds, shelf reads, a monthly page.' }
+  ];
+  var SDF = {
+    ug: [['Two floors, many markers', 'Presses Next', 'Curious'], ['One dated hours page', 'Checks hours and seats', 'Sure it\'s worth going'], ['Card reader, bag shelves', 'Taps once, shelves bag', 'In within a minute'], ['Map and range labels', 'Follows Map it', 'Did it alone'], ['Seat total, write-on corner', 'Writes back by 9:40', 'Relaxed stepping away'], ['Book drop, holds shelf', 'Drops book after 8 PM', 'No race to 8 PM'], ['Ask Once form', 'Requests a textbook', 'Knows it\'s in hand'], ['Held-items shelf', 'Collects forgotten charger', 'Nothing lost'], ['Nothing new; fewer problems', 'Nothing', 'Things just work']],
+    rs: [['Daily-use library', 'Looks for time savers', 'Practical'], ['One hours page', 'Plans a late session', 'No guessing'], ['Laptop already saved', 'Taps and goes', 'No daily friction'], ['Floor and range online', 'Reserves missing book', 'Trusts the catalogue'], ['Carrel with power', 'Steps out briefly', 'Settled'], ['Holds shelf', 'Picks up within 5 days', 'Clear deadline'], ['Ticket and status emails', 'Requests a paywalled paper', 'Knows where it stands'], ['Same gate record', 'Leaves quickly', 'Easy exit'], ['Status emails', 'Waits for "ready"', 'Taken seriously']],
+    vi: [['Text version, read aloud', 'Uses the keyboard', 'Included'], ['Accessible hours page', 'Plans alone', 'Independent'], ['Beeping reader, tactile route', 'Taps, follows route', 'Independent from the door'], ['Braille range labels', 'Checks the label', 'Not waiting on help'], ['Marked accessible seat', 'Takes a break', 'Safe'], ['Readable hold email', 'Borrows an audiobook', 'Same as everyone'], ['Screen-reader PC, audiobooks', 'Asks once for braille', 'Heard'], ['Night help card', 'Knows who to call', 'Calm leaving late'], ['Braille request status', 'Waits for "ready"', 'Trusts the date']],
+    staff: [['Desk, floor, back office', 'Runs the counter', 'Busy but clear'], ['Hours sheet they own', 'Dates it weekly', 'One answer to give'], ['Gate screen', 'Helps only on failures', 'Fewer queues'], ['Fewer "where is it?"', 'Weekly RFID read', 'Shelves match system'], ['Reading room at 9:30', 'Walks the round', 'Fair rule to point to'], ['Drop, holds, chargers', 'Clears drop each morning', 'Steady mornings'], ['Shared request log', 'Updates a status', 'Nothing lost'], ['Held-items shelf', 'Hands over with log', 'No pile at closing'], ['Logs and monthly page', 'Updates statuses', 'Work finally seen']],
+    guard: [['The gate', 'Checks entry, laptops', 'Clear role'], ['Same hours sheet', 'Gives one answer', 'No contradictions'], ['Reader and screen', 'Glances, points to shelf', 'Quicker gate'], ['Floor map', 'Points to the map', 'Fewer questions'], ['Night help card', 'Safety calls only', 'Clear limits'], ['Book drop', 'Points to the drop', 'No turning away'], ['Ask Once signs', 'Sends people to desk', 'Easy to answer'], ['Gate screen at exit', 'Checks laptop, takes log', 'Handover on record'], ['Gate record, handover', 'Signs for items', 'Accountable, not blamed']]
+  };
+  var BA = {
+    gate: 'Register + fingerprint + token → one card tap', bags: 'Token counter → numbered open shelves', map: 'Ask for "the code" → printed map at the gate',
+    labels: 'Blank shelf ends → large-print and braille labels', drop: 'Counter only till 8 PM → drop any time', holds: 'Hidden behind the counter → shelf by the door',
+    writeon: 'Bag holds the seat → back-by time on the desk', charger: 'Forgot it, bad luck → borrow one', heldshelf: 'Left items vanish → shelf at the desk',
+    seatboard: 'Climb up to find it full → total at the door', corner: 'Nothing accessible → screen-reader PC, audio, braille route', exchange: 'Books leave with seniors → take one, leave one',
+    qr: 'Fault goes unheard → scan, see "fixed"', night: 'No one to ask after 8 → card says who', yousaid: 'Feedback vanishes → board shows replies',
+    accseats: 'No seat set aside → two marked seats', refuge: 'No plan → signed refuge point', kiosk: 'Counter only → self-check after 8 PM (new building)',
+    sorter: 'Sort by hand → automatic bins (new building)', rounds: 'Nobody walks the room → set-time rounds', heldlog: 'No record → logged by seat and time',
+    rfid: '"Available" but missing → weekly shelf read', shelfready: 'About 14 days → 3 to 5 days to shelf', reqlog: 'Personal inboxes → one log with statuses',
+    dash: 'No numbers → one page of totals monthly', visits: 'Ideas forgotten → one-page visit note', away: '"Do not reserve" ignored → 45 or 60 min limit',
+    nobio: 'Broken fingerprint reader → removed', hours: 'Two closing times → one dated page', hold5: 'Never told → email, 5 days to collect',
+    purpose: 'Unknown use → sign: why and how long', exempt: 'Could be cleared → never cleared', tapin: 'Laptop written daily → saved once, tap yes',
+    findit: 'Call number only → floor, range, Map it', askonce: 'Many contacts → one form, one ticket', holdit: 'No record → held items and seat total on screen'
+  };
+  var byId = {}; ITEMS.forEach(function (i) { byId[i.id] = i; });
+  var painById = {}; PAINS.forEach(function (p) { painById[p.id] = p; });
+
+  var state = { stop: 0, mode: 'after', persona: 'ug', filter: 'all', future: false, text: false };
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var live = $('#live');
+  function say(msg) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); }
+  function persona() { return PERSONAS.filter(function (p) { return p.id === state.persona; })[0]; }
+  function dot(t) { return '<span class="dot ' + (t === 'pain' ? 'pain' : 't-' + t) + '" aria-hidden="true">' + (t === 'pain' ? '!' : TYPES[t].L) + '</span>'; }
+
+  var App = window.App = {
+    DATA: { ITEMS: ITEMS, PAINS: PAINS, STOPS: STOPS, PERSONAS: PERSONAS, TYPES: TYPES },
+    state: state, scene: null, failed: false,
+    attachScene: function (api) {
+      App.scene = api;
+      if (App.failed) { App.failed = false; $('#tvNotice').innerHTML = ''; if (App.autoText) setText(false); }
+      api.sync(state, { all: true });
+    },
+    set: set, openItem: openItem, fallback: fallback
+  };
+
+  function set(p) {
+    var changed = {};
+    Object.keys(p).forEach(function (k) { if (state[k] !== p[k]) { changed[k] = true; state[k] = p[k]; } });
+    if (!Object.keys(changed).length) return;
+    renderControls(); renderCard(); renderBP();
+    if (App.scene) App.scene.sync(state, changed);
+    var st = STOPS[state.stop];
+    if (changed.stop && !info.hidden) closeInfoSilently();
+    if (changed.stop) say('Stop ' + state.stop + ' of 8: ' + st.title + '. ' + (state.mode === 'after' ? 'After view.' : 'Before view.'));
+    else if (changed.mode) say(state.mode === 'after' ? 'After view: the redesign. Coloured markers show each change.' : 'Before view: today. Red markers show pain points.');
+    else if (changed.persona) say('Now following ' + persona().name + '.');
+    else if (changed.filter) say(state.filter === 'all' ? 'Showing all change types.' : 'Showing only ' + TYPES[state.filter].name + ' changes.');
+    else if (changed.future) say(state.future ? 'New building items shown: kiosk and return sorter.' : 'New building items hidden.');
+  }
+
+  // Controls
+  var pills = $('#pills');
+  STOPS.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = i + ' ' + s.title; b.dataset.stop = i;
+    b.addEventListener('click', function () { set({ stop: i }); });
+    pills.appendChild(b);
+  });
+  var pb = $('#personaBtns');
+  PERSONAS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.className = 'tbtn'; b.type = 'button'; b.textContent = p.name; b.dataset.persona = p.id;
+    b.addEventListener('click', function () { set({ persona: p.id }); });
+    pb.appendChild(b);
+  });
+  document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { set({ mode: b.dataset.mode }); }); });
+  $('#futureBtn').addEventListener('click', function () { set(state.future ? { future: false } : { future: true, mode: 'after' }); });
+  document.querySelectorAll('[data-filter]').forEach(function (b) { b.addEventListener('click', function () { set({ filter: b.dataset.filter, mode: b.dataset.filter === 'all' ? state.mode : 'after' }); }); });
+  $('#prevBtn').addEventListener('click', function () { set({ stop: Math.max(0, state.stop - 1) }); });
+  $('#nextBtn').addEventListener('click', function () { set({ stop: Math.min(8, state.stop + 1) }); });
+  $('#textBtn').addEventListener('click', function () { setText(!state.text); });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape' && !$('#info').hidden) { closeInfo(); return; }
+    if (e.key === 'ArrowRight') { set({ stop: Math.min(8, state.stop + 1) }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { set({ stop: Math.max(0, state.stop - 1) }); e.preventDefault(); }
+  });
+
+  function renderControls() {
+    pills.querySelectorAll('button').forEach(function (b) {
+      if (+b.dataset.stop === state.stop) { b.setAttribute('aria-current', 'step'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      else b.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)); });
+    $('#futureBtn').setAttribute('aria-pressed', String(state.future));
+    pb.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.persona === state.persona)); });
+    document.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)); });
+    $('#prevBtn').disabled = state.stop === 0; $('#nextBtn').disabled = state.stop === 8;
+    var chip = $('#modeChip'); chip.className = 'modechip ' + state.mode; chip.textContent = state.mode === 'after' ? 'After: the redesign' + (state.future ? ' + new building' : '') : 'Before: today';
+  }
+
+  function chipList(ids, pain) {
+    if (!ids.length) return '';
+    return '<ul class="chips">' + ids.map(function (id) {
+      var it = pain ? painById[id] : byId[id]; if (!it) return '';
+      if (!pain && it.fut && !state.future) return '';
+      return '<li><button type="button" data-open="' + id + '">' + dot(pain ? 'pain' : it.t) + '<span>' + esc(it.n) + '</span><span class="tag">' + (pain ? 'Today' : TYPES[it.t].name) + '</span></button></li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderCard() {
+    var st = STOPS[state.stop], p = persona(), c = p.cards[state.stop], after = state.mode === 'after';
+    var q = SDF[p.id][state.stop];
+    var h = '<p class="eyebrow">Stop ' + state.stop + ' of 8 | ' + (after ? 'After' : 'Today') + ' | ' + esc(p.name) + '</p>';
+    h += '<h2 id="cardTitle">' + esc(st.title) + '</h2><p style="margin:0 0 8px">' + esc(after ? ONE[state.stop].a : ONE[state.stop].b) + '</p>';
+    h += '<dl class="sdfb">' +
+      '<div><dt>Sees</dt><dd>' + esc(after ? q[0] : st.bS) + '</dd></div>' +
+      '<div><dt>Does</dt><dd>' + esc(after ? q[1] : (c.bd || st.bD)) + '</dd></div>' +
+      '<div class="feels"><dt>Feels</dt><dd>' + esc(after ? q[2] : c.fb) + '</dd></div></dl>';
+    var ids;
+    if (after) { ids = c.m.length ? c.m : ITEMS.filter(function (i) { return i.s.indexOf(state.stop) > -1; }).map(function (i) { return i.id; }); h += chipList(ids.slice(0, 5)); }
+    else { ids = PAINS.filter(function (x) { return state.stop === 0 || x.s.indexOf(state.stop) > -1; }).map(function (x) { return x.id; }); h += chipList(ids.slice(0, 5), true); }
+    h += '<details style="margin-top:10px"><summary>More</summary><p>' + esc(after ? st.sum.a : st.sum.b) + '</p><p><b>Behind the scenes:</b> ' + esc(after ? c.b : st.bB) + '</p>' +
+      (after ? '<p class="muted">' + esc(c.s) + ' ' + esc(c.d) + '</p>' : '') + '</details>';
+    var card = $('#card'); card.innerHTML = h;
+    card.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openItem(b.dataset.open, b); }); });
+  }
+
+  function renderBP() {
+    var g = $('#bpgrid'), p = persona(), after = state.mode === 'after';
+    var col = state.stop >= 1 && state.stop <= 7 ? state.stop : -1;
+    var h = '<div class="h"></div>';
+    for (var i = 1; i <= 7; i++) h += '<div class="h"><button type="button" data-go="' + i + '"' + (i === col ? ' aria-current="step"' : '') + '>' + i + ' ' + esc(STOPS[i].title) + '</button></div>';
+    ROWS.forEach(function (r) {
+      if (r.k === 'fs') h += '<div class="line ia" role="presentation">Line of interaction</div>';
+      if (r.k === 'bs') h += '<div class="line" role="presentation">Line of visibility</div>';
+      if (r.k === 'sp') h += '<div class="line ia" role="presentation">Line of internal interaction</div>';
+      h += '<div class="rh">' + r.n + '</div>';
+      for (var i = 1; i <= 7; i++) {
+        var cell = BP[i - 1][r.k], cls = 'c';
+        if (i === col || (state.stop === 8 && (r.k === 'bs' || r.k === 'sp'))) cls += ' cur';
+        if (r.k === p.lane || (p.id === 'staff' && r.k === 'bs')) cls += ' lane';
+        var txt;
+        if (after) { txt = esc(cell.a); if (cell.t) { cls += ' chg'; txt += dot(cell.t) + '<span class="sr-only"> changed, ' + TYPES[cell.t].name + '</span>'; } }
+        else { txt = esc(cell.b); if (cell.x) { cls += ' bad'; txt += '<span class="sr-only"> pain point</span>'; } }
+        h += '<div class="' + cls + '">' + txt + '</div>';
+      }
+    });
+    g.innerHTML = h;
+    g.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { set({ stop: +b.dataset.go }); }); });
+  }
+
+  // Marker card
+  var info = $('#info'), lastOpener = null;
+  function openItem(id, opener) {
+    var it = byId[id], pain = !it && painById[id];
+    if (!it && !pain) return;
+    lastOpener = opener || document.activeElement;
+    var h = '<button type="button" class="btn ghost close" id="infoClose">Close</button>';
+    if (pain) {
+      h += '<span class="typepill pain">' + dot('pain') + 'Today</span>';
+      h += '<h3 id="infoTitle" tabindex="-1">' + esc(pain.n) + '</h3><p>' + esc(pain.f) + '</p>' +
+        '<p><b>Fixed by:</b></p>' + pain.fix.map(function (f) { return '<button type="button" class="btn ghost" style="min-height:34px;padding:4px 8px;margin:2px 4px 2px 0;font-size:13px" data-open="' + f + '">' + dot(byId[f].t) + ' ' + esc(byId[f].n) + '</button>'; }).join('') +
+        '<details><summary>More</summary><p>' + esc(pain.c) + '</p></details>';
+    } else {
+      h += '<span class="typepill t-' + it.t + '">' + dot(it.t) + esc(TYPES[it.t].name) + '</span>' + (it.fut ? ' <span class="pill warn">New building</span>' : '');
+      h += '<h3 id="infoTitle" tabindex="-1">' + esc(it.n) + '</h3><p style="margin:0 0 6px">' + esc(BA[it.id] || '') + '</p>' +
+        '<p class="muted" style="margin:0">Owner: ' + esc(it.o.split(/[,(]/)[0].trim()) + '</p>';
+      if (it.link) h += '<p style="margin:10px 0 0"><a class="btn primary" href="' + it.link + '">Open ' + esc(it.ln) + '</a></p>';
+      h += '<details style="margin-top:8px"><summary>More</summary><dl style="margin-top:6px">' +
+        '<div><dt>What changed</dt><dd>' + esc(it.c) + '</dd></div><div><dt>Fixes</dt><dd>' + esc(it.f) + '</dd></div>' +
+        '<div><dt>Owner</dt><dd>' + esc(it.o) + '</dd></div><div><dt>If it fails</dt><dd>' + esc(it.fb) + '</dd></div></dl></details>';
+    }
+    info.innerHTML = h; info.hidden = false;
+    $('#infoClose').addEventListener('click', closeInfo);
+    info.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openItem(b.dataset.open, lastOpener); }); });
+    if (state.text) { // in text mode, jump to the entry instead
+      info.hidden = true; var a = document.getElementById('tv-' + id); if (a) { a.scrollIntoView(); a.focus(); } return;
+    }
+    $('#infoTitle').focus();
+    if (App.scene && App.scene.highlight) App.scene.highlight(id);
+  }
+  function closeInfo() { info.hidden = true; if (App.scene && App.scene.highlight) App.scene.highlight(null); if (lastOpener && document.body.contains(lastOpener)) lastOpener.focus(); }
+
+  // Text version
+  function renderText() {
+    var h = '<p>Every stop and every change, as plain text. Switch it off to go back to the 3D view.</p><h3>The stops</h3><ol start="0">';
+    STOPS.forEach(function (s, i) {
+      var here = ITEMS.filter(function (it) { return it.s.indexOf(i) > -1; });
+      h += '<li><b>' + esc(s.title) + '.</b> Today: ' + esc(s.sum.b) + ' After: ' + esc(s.sum.a) +
+        (here.length ? ' Changes here: ' + here.map(function (it) { return esc(it.n) + ' (' + TYPES[it.t].name + (it.fut ? ', new building only' : '') + ')'; }).join('; ') + '.' : '') + '</li>';
+    });
+    h += '</ol><h3>Every change, by type</h3>';
+    Object.keys(TYPES).forEach(function (t) {
+      h += '<h4 style="margin-top:16px">' + esc(TYPES[t].long) + '</h4>';
+      ITEMS.filter(function (it) { return it.t === t; }).forEach(function (it) {
+        h += '<article id="tv-' + it.id + '" tabindex="-1"><h4>' + dot(it.t) + esc(it.n) + (it.fut ? ' <span class="pill warn">New building only</span>' : '') + '</h4><dl>' +
+          '<dt>Type</dt><dd>' + TYPES[it.t].name + '</dd><dt>What changed</dt><dd>' + esc(it.c) + '</dd><dt>Fragment it fixes</dt><dd>' + esc(it.f) + '</dd>' +
+          '<dt>Owner</dt><dd>' + esc(it.o) + '</dd><dt>If it fails</dt><dd>' + esc(it.fb) + '</dd><dt>Stops</dt><dd>' + it.s.map(function (s) { return STOPS[s].title; }).join(', ') + '</dd>' +
+          (it.link ? '<dt>Prototype</dt><dd><a href="' + it.link + '">Open ' + esc(it.ln) + '</a></dd>' : '') + '</dl></article>';
+      });
+    });
+    h += '<h3>What goes wrong today</h3>';
+    PAINS.forEach(function (p) {
+      h += '<article id="tv-' + p.id + '" tabindex="-1"><h4>' + dot('pain') + esc(p.n) + '</h4><dl><dt>What goes wrong</dt><dd>' + esc(p.c) + '</dd><dt>Fragment</dt><dd>' + esc(p.f) + '</dd><dt>Fixed by</dt><dd>' + p.fix.map(function (f) { return esc(byId[f].n); }).join('; ') + '</dd></dl></article>';
+    });
+    h += '<h3>Each person, stop by stop</h3>';
+    PERSONAS.forEach(function (p) {
+      h += '<details><summary><b>' + esc(p.name) + '</b>: ' + esc(p.who) + '</summary><ol start="0">';
+      p.cards.forEach(function (c, i) {
+        h += '<li><b>' + esc(STOPS[i].title) + '.</b> Sees: ' + esc(c.s) + ' Does: ' + esc(c.d) + ' Feels: ' + esc(c.f) + ' (today: ' + esc(c.fb) + ') Behind the scenes: ' + esc(c.b) + '</li>';
+      });
+      h += '</ol></details>';
+    });
+    $('#tvBody').innerHTML = h;
+  }
+  function setText(on) {
+    state.text = on;
+    $('#textver').hidden = !on;
+    document.body.classList.toggle('textmode', on);
+    $('#textBtn').setAttribute('aria-pressed', String(on));
+    if (App.scene && App.scene.pause) App.scene.pause(on);
+    say(on ? 'Text version shown.' : '3D view shown.');
+    if (on) { closeInfoSilently(); }
+  }
+  function closeInfoSilently() { info.hidden = true; }
+  function fallback(msg) {
+    App.failed = true; App.autoText = true;
+    var s = $('#scene'); var p = document.createElement('p'); p.className = 'nogl'; p.textContent = msg; s.appendChild(p);
+    $('#tvNotice').innerHTML = '<p class="notice">' + esc(msg) + '</p>';
+    setText(true);
+  }
+
+  renderText(); renderControls(); renderCard(); renderBP();
+  setTimeout(function () { if (!App.scene && !App.failed) fallback("The 3D view didn't load (you may be offline), so here's the text version. Everything in the 3D view is here too."); }, 12000);
+})();
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const App = window.App;
+const D = App.DATA;
+const host = document.getElementById('scene');
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => reduceMQ.matches;
+
+function hasGL() {
+  try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
+  catch (e) { return false; }
+}
+if (!hasGL()) App.fallback("Your browser can't show the 3D view here, so you're seeing the text version. Everything is in it.");
+else {
+  try { start(); }
+  catch (e) { console.error(e); App.fallback("The 3D view couldn't start, so you're seeing the text version."); }
+}
+
+function start() {
+  const TCOL = { ph: 0xff8a2a, pr: 0x9a7bff, ru: 0x19c2ad, di: 0x3d9bff, pain: 0xff4433 };
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const canvas = renderer.domElement;
+  canvas.setAttribute('role', 'img');
+  host.prepend(canvas);
+  const labels = new CSS2DRenderer();
+  labels.domElement.className = 'labels';
+  host.insertBefore(labels.domElement, document.getElementById('info'));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 400);
+  camera.position.set(10, 30, 32);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.target.set(0, 1, -6);
+
+  function setBg() {
+    const cs = getComputedStyle(document.documentElement);
+    const bg = cs.getPropertyValue('--bg').trim() || '#f6f7f9';
+    scene.background = new THREE.Color(bg);
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+    groundMat.color.set(dark ? 0x1c242d : 0xdfe5dc);
+    hemi.intensity = dark ? 1.6 : 2.0;
+  }
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x9a917f, 2.0);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  sun.position.set(12, 30, 18); scene.add(sun);
+
+  // ---------- helpers ----------
+  const BOX = new THREE.BoxGeometry(1, 1, 1);
+  const CYL = new THREE.CylinderGeometry(0.5, 0.5, 1, 10);
+  const PLANE = new THREE.PlaneGeometry(1, 1);
+  const SPH = new THREE.SphereGeometry(0.5, 12, 8);
+  const CAPS = new THREE.CapsuleGeometry(0.2, 0.5, 3, 8);
+  const fadeMats = new Set();
+  const cache = new Map();
+  const stateful = [];
+  function mat(color, layer = 'front', o = {}) {
+    const key = color + '|' + layer + '|' + (o.emissive || 0) + '|' + (o.opacity ?? 1);
+    if (cache.has(key)) return cache.get(key);
+    const m = new THREE.MeshLambertMaterial({ color, emissive: o.emissive || 0x000000 });
+    const op = o.opacity ?? 1;
+    m.transparent = layer === 'front' || op < 1; m.opacity = op; m.userData.base = op;
+    if (layer === 'front') fadeMats.add(m);
+    cache.set(key, m); return m;
+  }
+  function put(obj, o = {}) {
+    obj.userData.state = o.state || 'both';
+    if (obj.userData.state !== 'both') stateful.push(obj);
+    (o.parent || scene).add(obj); return obj;
+  }
+  function box(w, h, d, color, x, y, z, o = {}) {
+    const m = new THREE.Mesh(BOX, mat(color, o.layer, o));
+    m.scale.set(w, h, d); m.position.set(x, y + h / 2, z);
+    if (o.ry) m.rotation.y = o.ry;
+    return put(m, o);
+  }
+  function cyl(r, h, color, x, y, z, o = {}) {
+    const m = new THREE.Mesh(CYL, mat(color, o.layer, o));
+    m.scale.set(r * 2, h, r * 2); m.position.set(x, y + h / 2, z); return put(m, o);
+  }
+  function grp(o = {}) { const g = new THREE.Group(); return put(g, o); }
+  function texCanvas(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); draw(g, w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  function textTex(lines, o = {}) {
+    const w = o.w || 512, h = o.h || 256;
+    return texCanvas(w, h, (g) => {
+      g.fillStyle = o.bg || '#ffffff'; g.fillRect(0, 0, w, h);
+      if (o.border) { g.strokeStyle = o.border; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12); }
+      const size = o.size || 44; const lh = size * 1.18;
+      const y0 = h / 2 - (lines.length - 1) * lh / 2;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      lines.forEach((ln, i) => {
+        const big = i === 0 && o.head;
+        g.font = (big || o.bold !== false ? 'bold ' : '') + (big ? size * 1.15 : size) + 'px system-ui, sans-serif';
+        g.fillStyle = (i === 0 && o.headColor) || o.fg || '#18202b';
+        g.fillText(ln, w / 2, y0 + i * lh, w - 24);
+      });
+      if (o.braille) {
+        g.fillStyle = '#18202b';
+        for (let k = 0; k < 9; k++) for (let r = 0; r < 3; r++) for (let q = 0; q < 2; q++)
+          if ((k * 7 + r * 3 + q * 5) % 3 !== 0) { g.beginPath(); g.arc(70 + k * 42 + q * 14, h - 56 + r * 14, 4.5, 0, Math.PI * 2); g.fill(); }
+      }
+    });
+  }
+  function plane(w, h, tex, x, y, z, o = {}) {
+    const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide });
+    m.userData.base = 1; if ((o.layer || 'front') === 'front') fadeMats.add(m);
+    const p = new THREE.Mesh(PLANE, m); p.scale.set(w, h, 1); p.position.set(x, y, z);
+    if (o.ry) p.rotation.y = o.ry; if (o.rx) p.rotation.x = o.rx;
+    return put(p, o);
+  }
+  // A standing sign on two posts, facing +z
+  function board(lines, x, z, o = {}) {
+    const g = grp(o); const y0 = o.y0 || 0; const w = o.w || 1.4, h = o.h || 0.9; const top = o.top || 1.9;
+    const layer = o.layer || 'front';
+    box(0.06, top - h / 2, 0.06, 0x6b6f76, x - w / 2 + 0.08, y0, z, { parent: g, layer });
+    box(0.06, top - h / 2, 0.06, 0x6b6f76, x + w / 2 - 0.08, y0, z, { parent: g, layer });
+    plane(w, h, textTex(lines, Object.assign({ w: 512, h: Math.round(512 * h / w) }, o.tex || {})), x, y0 + top, z + 0.04, { parent: g, layer, ry: o.ry });
+    return g;
+  }
+  function screenMesh(lines, w, h, x, y, z, o = {}) {
+    const g = grp(o); const layer = o.layer || 'front';
+    box(w + 0.08, h + 0.08, 0.06, 0x1d2430, x, y - (h + 0.08) / 2, z, { parent: g, layer });
+    plane(w, h, textTex(lines, Object.assign({ bg: '#eaf3ff', fg: '#0b2f5c', w: 512, h: Math.round(512 * h / w), size: 40 }, o.tex || {})), x, y, z + 0.035, { parent: g, layer });
+    if (o.stand !== false) box(0.08, y - h / 2 - (o.base || 0), 0.08, 0x30363f, x, o.base || 0, z - 0.02, { parent: g, layer });
+    return g;
+  }
+  const people = [];
+  function person(color, x, y, z, o = {}) {
+    const g = grp(o); const layer = o.layer || 'front'; const seat = o.seated ? -0.3 : 0;
+    const body = new THREE.Mesh(CAPS, mat(color, layer)); body.position.set(0, 0.45 + seat, 0); g.add(body);
+    const head = new THREE.Mesh(SPH, mat(0xe0b38c, layer)); head.scale.setScalar(0.32); head.position.set(0, 1.08 + seat, 0); g.add(head);
+    g.position.set(x, y, z); people.push(g); return g;
+  }
+  function zone(text, x, y, z, cls) {
+    const el = document.createElement('div'); el.className = 'zone' + (cls ? ' ' + cls : ''); el.textContent = text; el.setAttribute('aria-hidden', 'true');
+    const o = new CSS2DObject(el); o.position.set(x, y, z); scene.add(o); return o;
+  }
+
+  // ---------- ground and structure ----------
+  const groundMat = new THREE.MeshLambertMaterial({ color: 0xdfe5dc });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), groundMat);
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.42; scene.add(ground);
+  box(26, 0.4, 18, 0xd9d2c6, 0, -0.4, 0, { layer: 'struct' });
+  box(4.4, 0.06, 4, 0xc8c0b3, -6, -0.42, 11, { layer: 'struct' }); // path to the door
+  const W = 0xc3bbae, WH = 1.0;
+  box(26, WH, 0.2, W, 0, 0, -9); box(0.2, WH, 18, W, -13, 0, 0); box(0.2, WH, 18, W, 13, 0, 0);
+  box(5, WH, 0.2, W, -10.5, 0, 9); box(17, WH, 0.2, W, 4.5, 0, 9);
+  // glass doors (open)
+  box(0.1, 1.6, 0.9, 0x9cc3e6, -8, 0, 9.4, { opacity: 0.5, ry: 0.6 });
+  box(0.1, 1.6, 0.9, 0x9cc3e6, -4, 0, 9.4, { opacity: 0.5, ry: -0.6 });
+  zone('Entrance', -6, 0.2, 12.4);
+
+  // Line of visibility wall and back office
+  const LOV = box(17.5, 2.4, 0.1, 0x7fa8de, 4.25, 0, -3.6, { layer: 'back', opacity: 0.28 });
+  box(0.1, 2.4, 5.4, 0x7fa8de, -4.5, 0, -6.3, { layer: 'back', opacity: 0.28 });
+  zone('Line of visibility', 9, 2.7, -3.6, 'lov');
+  const roofMat = new THREE.MeshLambertMaterial({ color: 0xa7b2c0, transparent: true, opacity: 0.94 });
+  const roof = new THREE.Mesh(BOX, roofMat); roof.scale.set(17.5, 0.12, 5.4); roof.position.set(4.25, 2.46, -6.3); scene.add(roof);
+  const roofLbl = zone('Back office, staff only', 4.25, 2.8, -6.3);
+
+  // First floor, raised behind
+  const Y1 = 4.2;
+  box(20, 0.3, 10, 0xd9d2c6, 2, Y1 - 0.3, -17, { layer: 'struct' });
+  [[-7.6, -12.4], [11.6, -12.4], [-7.6, -21.6], [11.6, -21.6], [2, -12.4], [2, -21.6]].forEach(([x, z]) => cyl(0.18, Y1 + 0.1, 0xb4ab9d, x, -0.42, z, { layer: 'struct' }));
+  const W1 = 0.8;
+  box(20, W1, 0.2, W, 2, Y1, -22); box(0.2, W1, 10, W, -8, Y1, -17); box(0.2, W1, 10, W, 12, Y1, -17);
+  box(4.8, W1, 0.2, W, 9.6, Y1, -12);
+  // stairs from the ground floor up to the reading room door
+  for (let i = 0; i < 12; i++) box(1.6, 0.35, 0.65, 0xbdb4a6, -6.3, i * 0.35, -4.4 - i * 0.66, { layer: 'struct' });
+  box(0.06, 0.06, 8.4, 0x6b6f76, -5.45, 2.9, -8.2, { layer: 'struct' }).rotation.x = Math.atan2(4.2, 7.9);
+  zone('Stairs', -6.3, 1.4, -6.4);
+  zone('Reading room, first floor (12 of 54 seats shown)', 2, Y1 + 2.6, -22);
+
+  // ---------- Zone A: entrance and gate ----------
+  zone('Entrance and gate', -6.6, 2.6, 8.6);
+  box(0.4, 1.0, 0.7, 0x8c939c, -7, 0, 8.1); box(0.4, 1.0, 0.7, 0x8c939c, -5, 0, 8.1);
+  // Before: fingerprint reader with an out of order note, gate arm
+  box(0.3, 0.22, 0.3, 0x2b2f36, -7, 1.0, 8.1, { state: 'before' });
+  box(0.12, 0.03, 0.12, 0xff4433, -7, 1.22, 8.1, { state: 'before', emissive: 0x661111 });
+  plane(0.5, 0.25, textTex(['OUT OF ORDER'], { bg: '#ffe9a8', w: 256, h: 128, size: 34 }), -7, 1.0, 8.47, { state: 'before' });
+  // Before: visitor register on a table
+  box(1.1, 0.8, 0.7, 0xb08a63, -9.3, 0, 7.6, { state: 'before' });
+  box(0.6, 0.05, 0.42, 0xfafafa, -9.3, 0.8, 7.6, { state: 'before' });
+  plane(0.9, 0.3, textTex(['VISITOR REGISTER'], { w: 512, h: 170, size: 46 }), -9.3, 1.3, 7.98, { state: 'before' });
+  // After: card-tap reader, gate arms open, Tap In screen, purpose sign
+  box(0.3, 0.25, 0.3, 0x2b2f36, -5, 1.0, 8.1, { state: 'after' });
+  box(0.22, 0.03, 0.22, 0x29d07a, -5, 1.25, 8.1, { state: 'after', emissive: 0x0c6a36 });
+  box(1.4, 0.06, 0.06, 0x6b6f76, -6, 0.85, 8.1, { state: 'before' });
+  screenMesh(['Tapped in.', 'Laptop: Dell, ends 7Q2', 'Taking it in?  YES'], 0.8, 0.5, -4.1, 1.55, 7.9, { state: 'after', tex: { size: 46 } });
+  board(['WHY WE RECORD ENTRY', 'Headcount and laptop check.', 'Deleted after 90 days (demo)'], -9.3, 9.9, { state: 'after', w: 1.5, h: 0.8, top: 1.4, tex: { head: true, headColor: '#0b7d70', size: 40 } });
+  // Hours: before two notices, after one dated page (outside the wall, facing the path)
+  board(['COUNTER', '10 AM to 8 PM'], -3.6, 9.8, { state: 'before', w: 0.9, h: 0.7, top: 1.5, tex: { size: 60, head: true } });
+  board(['OPEN TILL', '11:30 PM (demo)'], -2.4, 9.8, { state: 'before', w: 0.9, h: 0.7, top: 1.5, tex: { size: 58, head: true, bg: '#fff4d6' } });
+  board(['LIBRARY HOURS', 'Counter 10 AM to 8 PM, Mon to Sat', 'Reading room 8 AM to midnight (demo)', 'Last checked 25 Nov (demo)'], -3, 9.8, { state: 'after', w: 1.8, h: 1.1, top: 1.7, tex: { head: true, headColor: '#0b7d70', size: 38 } });
+  // Property: before token counter, after numbered shelves
+  box(1.0, 1.1, 2.6, 0x9c7b5b, -11, 0, 6, { state: 'before' });
+  plane(1.2, 0.35, textTex(['LAPTOP TOKENS'], { w: 512, h: 150, size: 54 }), -11, 1.6, 7.35, { state: 'before' });
+  for (let i = 0; i < 6; i++) cyl(0.07, 0.03, 0xf2c94c, -10.8 + (i % 3) * 0.15, 1.1, 5.5 + Math.floor(i / 3) * 0.2, { state: 'before' });
+  const bagShelf = grp({ state: 'after' });
+  box(0.7, 2.2, 3.2, 0xe9e4da, -12.5, 0, 6, { parent: bagShelf });
+  const bagCols = [0x3b6fb6, 0xa33b3b, 0x3b8a5a, 0x555555, 0x8a5aa3];
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) {
+    box(0.04, 0.02, 0.72, 0xbdb4a6, -12.15, 0.25 + r * 0.7, 4.75 + k * 0.82, { parent: bagShelf });
+    if ((r + k) % 2 === 0) box(0.45, 0.4, 0.5, bagCols[(r * 4 + k) % 5], -12.2, 0.27 + r * 0.7, 4.75 + k * 0.82, { parent: bagShelf });
+  }
+  plane(3.0, 0.45, textTex(['BAG SHELVES 1 TO 12'], { w: 1024, h: 150, size: 70, bg: '#fcefe2', fg: '#7a3d00' }), -12.1, 2.45, 6, { parent: bagShelf, ry: Math.PI / 2 });
+  zone('Property', -11.4, 3.0, 6);
+  // Floor map and call-number card just inside the gate
+  const mapTex = texCanvas(512, 352, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#0b4f9c'; g.font = 'bold 34px system-ui, sans-serif'; g.fillText('Ground floor map', 18, 40);
+    g.strokeStyle = '#18202b'; g.lineWidth = 4; g.strokeRect(16, 58, 330, 270);
+    g.fillStyle = '#f0a050'; for (let i = 0; i < 5; i++) g.fillRect(210 + i * 26, 80, 14, 140);
+    g.fillStyle = '#8fb3e0'; g.fillRect(150, 230, 90, 26);
+    g.fillStyle = '#4fc7b5'; g.fillRect(26, 150, 70, 60);
+    g.fillStyle = '#18202b'; g.font = 'bold 20px system-ui, sans-serif';
+    g.fillText('Stacks', 230, 245); g.fillText('Desk', 168, 280); g.fillText('Listening', 26, 140); g.fillText('Stairs up', 40, 90);
+    g.fillStyle = '#e03a2f'; g.beginPath(); g.arc(120, 310, 12, 0, 7); g.fill(); g.fillStyle = '#18202b'; g.fillText('You are here', 140, 318);
+    g.fillStyle = '#fff4d6'; g.fillRect(356, 58, 140, 270); g.fillStyle = '#18202b'; g.font = 'bold 22px system-ui, sans-serif';
+    ['Call number', '005.133', 'KER', '', '005.133 =', 'subject', 'KER =', 'author'].forEach((t, i) => g.fillText(t, 366, 92 + i * 30));
+  });
+  const mapG = grp({ state: 'after' });
+  box(0.08, 1.6, 0.08, 0x6b6f76, -6.7, 0, 5.6, { parent: mapG }); box(0.08, 1.6, 0.08, 0x6b6f76, -5.3, 0, 5.6, { parent: mapG });
+  plane(1.6, 1.1, mapTex, -6, 1.75, 5.65, { parent: mapG });
+  // step-free tactile route to the corner
+  const route = grp({ state: 'after' });
+  box(0.5, 0.02, 6.6, 0xf2c94c, -6, 0.0, 4.7, { parent: route }); box(3.8, 0.02, 0.5, 0xf2c94c, -7.65, 0.0, 1.4, { parent: route });
+
+  // ---------- Zone B: desk, drop, holds ----------
+  box(5, 1.05, 1, 0xeef0f2, -3, 0, 3);
+  box(5.1, 0.06, 1.1, 0x8c939c, -3, 1.05, 3);
+  plane(4.2, 0.5, textTex(['CIRCULATION DESK / CHECK-OUT'], { w: 1024, h: 122, size: 60, bg: '#0b4f9c', fg: '#ffffff' }), -3, 2.55, 3.0);
+  box(0.05, 1.3, 0.05, 0x6b6f76, -4.9, 1.1, 3); box(0.05, 1.3, 0.05, 0x6b6f76, -1.1, 1.1, 3);
+  zone('Circulation desk', -3, 3.2, 3);
+  screenMesh(['ASK ONCE', 'Ticket #031: asking', 'another library'], 0.6, 0.38, -3.8, 1.42, 3.0, { state: 'after', base: 1.08 });
+  screenMesh(['HOLD IT', 'Held: seat 12, 9:41', 'Seats free 17 (demo)'], 0.6, 0.38, -1.9, 1.42, 3.0, { state: 'after', base: 1.08 });
+  // charger lending tray
+  const chg = grp({ state: 'after' });
+  box(0.5, 0.12, 0.35, 0x30363f, -5.1, 1.08, 3.1, { parent: chg });
+  plane(0.7, 0.3, textTex(['CHARGERS TO LEND'], { w: 512, h: 220, size: 48, bg: '#fcefe2', fg: '#7a3d00' }), -5.1, 1.5, 3.56, { parent: chg });
+  // held-items shelf behind the desk
+  const held = grp({ state: 'after' });
+  box(1.6, 1.8, 0.5, 0xe9e4da, -0.6, 0, 1.7, { parent: held });
+  for (let i = 0; i < 4; i++) box(0.3, 0.22, 0.3, bagCols[i], -1.1 + i * 0.35, 0.95, 1.95, { parent: held });
+  plane(1.4, 0.3, textTex(['HELD ITEMS'], { w: 512, h: 110, size: 56, bg: '#fcefe2', fg: '#7a3d00' }), -0.6, 2.05, 1.96, { parent: held });
+  box(0.4, 0.05, 0.3, 0x6a48c9, -2.2, 1.08, 2.6, { state: 'after' }); // held-items log book
+  // before: pile of left items on the floor
+  for (let i = 0; i < 5; i++) box(0.35, 0.25, 0.3, bagCols[i], -0.9 + (i % 3) * 0.3, Math.floor(i / 3) * 0.25, 1.9, { state: 'before' });
+  // book drop
+  const drop = grp();
+  box(0.8, 1.1, 0.6, 0x1764b8, -2.8, 0, 8.2, { parent: drop, state: 'after' });
+  box(0.5, 0.06, 0.05, 0x111111, -2.8, 0.95, 8.52, { parent: drop, state: 'after' });
+  plane(0.75, 0.3, textTex(['BOOK DROP'], { w: 512, h: 200, size: 70, bg: '#ffffff' }), -2.8, 0.7, 8.52, { parent: drop, state: 'after' });
+  // holds shelf by the entrance (open shelf)
+  const holds = grp({ state: 'after' });
+  box(1.6, 1.6, 0.4, 0xe9e4da, -0.8, 0, 8.3, { parent: holds });
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) if ((r * 3 + k) % 4 !== 1) box(0.12, 0.32, 0.25, [0xc0392b, 0x2f6fb5, 0x2e8b57, 0xd9822b][(r + k) % 4], -1.4 + k * 0.38, 0.15 + r * 0.5, 8.05, { parent: holds });
+  plane(1.5, 0.3, textTex(['HOLDS: PICK UP BY TICKET'], { w: 1024, h: 205, size: 62, bg: '#fcefe2', fg: '#7a3d00' }), -0.8, 1.85, 8.05, { parent: holds });
+  board(['HOLDS', 'Pick up within', '5 counter days'], 0.6, 7.6, { state: 'after', w: 0.8, h: 0.6, top: 1.1, tex: { head: true, headColor: '#0b7d70', size: 46 } });
+  // "you said, we did" board
+  board(['YOU SAID, WE DID', 'Late returns: book drop', 'Dead sockets: 9 fixed (demo)', 'Longer hours: not yet, why'], 1.8, 7.4, { state: 'after', w: 1.6, h: 1.0, top: 1.6, tex: { head: true, headColor: '#b35a00', size: 38 } });
+  // kiosk, new building only
+  const kiosk = grp({ state: 'future' });
+  box(0.6, 1.0, 0.5, 0x9aa3ad, 1.2, 0, 5.6, { parent: kiosk });
+  screenMesh(['SELF-CHECK', 'after 8 PM'], 0.6, 0.45, 1.2, 1.35, 5.86, { parent: kiosk, stand: false, tex: { size: 54 } });
+  // OPAC PC (Find It)
+  box(0.9, 0.75, 0.6, 0xb08a63, 1.2, 0, 4.8);
+  screenMesh(['005.133 KER', 'Ground floor, range 2', 'MAP IT'], 0.62, 0.4, 1.2, 1.15, 4.75, { state: 'after', base: 0.75 });
+  // exchange corner and donation box
+  const ex = grp({ state: 'after' });
+  box(1.6, 1.4, 0.4, 0xe9e4da, 4.4, 0, 8.4, { parent: ex });
+  for (let k = 0; k < 6; k++) box(0.12, 0.3, 0.25, [0x2e8b57, 0xd9822b, 0x2f6fb5][k % 3], 3.8 + k * 0.22, 0.6, 8.2, { parent: ex });
+  plane(1.5, 0.3, textTex(['EXCHANGE: TAKE ONE, LEAVE ONE'], { w: 1024, h: 205, size: 56, bg: '#fcefe2', fg: '#7a3d00' }), 4.4, 1.62, 8.18, { parent: ex });
+  box(0.7, 0.8, 0.6, 0xd9822b, 5.8, 0, 8.2, { parent: ex });
+  plane(0.62, 0.3, textTex(['DONATE', 'BOOKS'], { w: 256, h: 124, size: 42 }), 5.8, 0.55, 8.51, { parent: ex });
+  zone('Exchange and donation', 5, 2.7, 8.4);
+
+  // ---------- Zone C: stacks ----------
+  const bookTex = texCanvas(256, 128, (g, w, h) => {
+    const cols = ['#a33b3b', '#2f6fb5', '#2e8b57', '#d9822b', '#6a48c9', '#4a5566', '#c9a227'];
+    g.fillStyle = '#8a6a4b'; g.fillRect(0, 0, w, h);
+    for (let row = 0; row < 3; row++) { let x = 2; let k = row * 5; while (x < w) { const bw = 6 + ((k * 37) % 9); g.fillStyle = cols[k % cols.length]; g.fillRect(x, row * 43 + 6, bw, 34); x += bw + 1; k++; } }
+  });
+  bookTex.wrapS = bookTex.wrapT = THREE.RepeatWrapping; bookTex.repeat.set(3, 1);
+  const rangeMat = new THREE.MeshLambertMaterial({ map: bookTex, transparent: true }); rangeMat.userData.base = 1; fadeMats.add(rangeMat);
+  const ranges = [['RANGE 1', '000 to 004'], ['RANGE 2', '005 to 299'], ['RANGE 3', '300 to 499'], ['RANGE 4', '500 to 699'], ['RANGE 5', '700 to 999']];
+  [3, 5, 7, 9, 11].forEach((x, i) => {
+    const r = new THREE.Mesh(BOX, rangeMat); r.scale.set(0.7, 2.0, 6); r.position.set(x, 1.0, 0.5); put(r);
+    box(0.74, 0.06, 6.04, 0x6b5440, x, 2.0, 0.5);
+    plane(0.66, 0.7, textTex([ranges[i][0], ranges[i][1]], { w: 256, h: 272, size: 40, head: true, bg: '#fffbe6', braille: true }), x, 1.45, 3.52, { state: 'after' });
+  });
+  zone('Stacks', 7, 3.0, -1.5);
+  // RFID trolley with a handheld reader
+  const trolley = grp({ state: 'after' });
+  box(0.9, 0.6, 0.5, 0x6a48c9, 10, 0.15, 1.2, { parent: trolley });
+  box(0.2, 0.3, 0.1, 0x222222, 10.2, 0.75, 1.2, { parent: trolley });
+
+  // ---------- Zone E: listening and accessible corner ----------
+  box(1.8, 0.75, 0.8, 0xb08a63, -10, 0, 0.4, { state: 'before' }); // bare table today
+  const corner = grp({ state: 'after' });
+  box(5, 0.02, 4.4, 0xcfe3f7, -10, 0.0, 0.8, { parent: corner });
+  box(2.2, 0.75, 0.9, 0xeef0f2, -10, 0, 0.4, { parent: corner });
+  screenMesh(['SCREEN READER ON', 'Audiobooks', 'Ask for braille'], 0.7, 0.42, -10.4, 1.2, 0.2, { parent: corner, base: 0.75 });
+  const hp = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 6, 14, Math.PI), mat(0x222222)); hp.position.set(-9.4, 0.92, 0.5); corner.add(hp);
+  box(0.5, 0.12, 0.35, 0x8c939c, -9.3, 0.75, 0.15, { parent: corner }); // scanner
+  box(0.6, 1.8, 2.2, 0xe9e4da, -12.5, 0, 0.6, { parent: corner });
+  for (let k = 0; k < 5; k++) box(0.25, 0.3, 0.14, 0x1764b8, -12.15, 0.4 + (k % 2) * 0.6, -0.2 + k * 0.35, { parent: corner });
+  plane(2.0, 0.35, textTex(['AUDIOBOOKS AND BRAILLE'], { w: 1024, h: 180, size: 70, bg: '#e5eefa', fg: '#0b2f5c' }), -12.18, 2.05, 0.6, { parent: corner, ry: Math.PI / 2 });
+  person(0x7a6a9a, -10, 0, 1.25, { parent: corner, seated: true });
+  zone('Listening and accessible corner', -10, 2.9, 1.2);
+
+  // ---------- Zone D: reading room ----------
+  const carrelPos = [];
+  [-4, 0, 4, 8].forEach((x) => [-14.5, -17, -19.5].forEach((z) => carrelPos.push([x, z])));
+  carrelPos.forEach(([x, z]) => {
+    box(1.7, 0.75, 0.8, 0xf4f1ea, x, Y1, z);
+    box(1.7, 0.6, 0.06, 0xc9c1b3, x, Y1 + 0.75, z - 0.4);
+    box(0.06, 0.45, 0.8, 0xc9c1b3, x - 0.85, Y1 + 0.75, z);
+    box(0.55, 0.45, 0.5, 0x7d8792, x, Y1, z + 0.75);
+    box(0.55, 0.5, 0.08, 0x7d8792, x, Y1 + 0.45, z + 1.0);
+    box(0.14, 0.1, 0.03, 0x29d07a, x + 0.6, Y1 + 1.05, z - 0.36, { state: 'after', emissive: 0x0c6a36 }); // socket
+  });
+  // accessible seats (front left, near the door)
+  const acc = grp({ state: 'after' });
+  [[-4, -14.5], [-4, -17]].forEach(([x, z]) => box(2.0, 0.02, 1.9, 0x5b9be0, x, Y1, z + 0.4, { parent: acc }));
+  plane(0.8, 0.32, textTex(['ACCESSIBLE SEAT'], { w: 512, h: 205, size: 60, bg: '#e5eefa', fg: '#0b2f5c' }), -4, Y1 + 1.55, -14.86, { parent: acc });
+  board(['ACCESSIBLE SEATS', 'never cleared', 'on rounds'], -6.2, -16.6, { state: 'after', y0: Y1, w: 0.9, h: 0.6, top: 1.2, tex: { head: true, headColor: '#0b7d70', size: 44 } });
+  // write-on corner with a back-by time and a laptop
+  plane(0.42, 0.3, textTex(['back by', '9:40'], { w: 256, h: 180, size: 64, bg: '#ffffff', border: '#b35a00' }), 0.55, Y1 + 0.77, -16.85, { state: 'after', rx: -Math.PI / 2 });
+  box(0.5, 0.03, 0.35, 0x30363f, -0.2, Y1 + 0.75, -17.0);
+  box(0.5, 0.32, 0.02, 0x30363f, -0.2, Y1 + 0.78, -17.17);
+  // QR stickers
+  [[4, -14.5], [8, -17]].forEach(([x, z]) => plane(0.22, 0.22, texCanvas(64, 64, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#000'; for (let i = 0; i < 49; i++) if ((i * 7) % 5 < 2) g.fillRect(4 + (i % 7) * 8, 4 + Math.floor(i / 7) * 8, 8, 8); }), x + 0.45, Y1 + 1.1, z - 0.36, { state: 'after' }));
+  // Before: bags on empty desks, "Do not reserve seats"
+  [[4, -19.5], [8, -14.5], [0, -14.5], [8, -19.5], [4, -17]].forEach(([x, z], i) => box(0.45, 0.35, 0.3, bagCols[i], x + 0.2, Y1 + 0.75, z, { state: 'before' }));
+  board(['DO NOT', 'RESERVE SEATS'], -4.2, -12.2, { state: 'before', y0: Y1, w: 1.1, h: 0.7, top: 1.75, tex: { head: true, headColor: '#c0392b', size: 54 } });
+  // After: notice row at the door
+  board(['SEATS FREE', '17 of 54', 'updated 9 PM (demo)'], -4.2, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.8, top: 1.75, tex: { head: true, headColor: '#b35a00', size: 46 } });
+  board(['AFTER 8 PM?', 'Guard: ext. 0000 (demo)', 'Seat issue: desk note'], -2.8, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.7, top: 1.75, tex: { head: true, headColor: '#b35a00', size: 40 } });
+  board(['AWAY LIMIT', '45 min, write', 'your back-by time'], -1.4, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.7, top: 1.75, tex: { head: true, headColor: '#0b7d70', size: 44 } });
+  board(['REFUGE POINT', 'wait here, help', 'is on the way'], -8.0, -12.9, { state: 'after', y0: Y1, w: 1.0, h: 0.65, top: 1.6, tex: { head: true, bg: '#e3f7e9', headColor: '#1b7a3a', size: 44 } });
+  zone('Reading room door', -5.4, Y1 + 2.5, -12.2);
+  // seated students
+  person(0x3b6fb6, 4, Y1, -16.3, { seated: true }); person(0xa35a3b, 8, Y1, -18.8, { seated: true }); person(0x3b8a5a, -4, Y1, -18.8, { seated: true });
+
+  // ---------- Zone G: back office ----------
+  const BL = { layer: 'back' };
+  box(2.4, 0.75, 1, 0xeef0f2, -0.6, 0, -6.3, BL);
+  screenMesh(['INBOX: 214 unread', 'requests mixed in'], 0.9, 0.5, -0.6, 1.25, -6.0, { layer: 'back', state: 'before', base: 0.75, tex: { bg: '#fbe9e7', fg: '#7a1d14' } });
+  screenMesh(['REQUEST LOG', '#031 asking another library', '#032 ready  #033 checking'], 0.9, 0.5, -0.6, 1.25, -6.0, { layer: 'back', state: 'after', base: 0.75 });
+  person(0x2f8a7a, -0.6, 0, -7.2, BL);
+  // new books: pile today, shelf-ready cart after
+  for (let i = 0; i < 8; i++) box(0.5, 0.18, 0.35, [0xc0392b, 0x2f6fb5, 0x2e8b57, 0xd9822b][i % 4], 6.3 + (i % 3) * 0.15, Math.floor(i / 2) * 0.18, -6 + (i % 2) * 0.1, { layer: 'back', state: 'before', ry: i * 0.3 });
+  const cart = grp({ state: 'after' });
+  box(1.4, 0.9, 0.6, 0x6a48c9, 6.5, 0.1, -6, { parent: cart, layer: 'back' });
+  for (let k = 0; k < 6; k++) box(0.14, 0.32, 0.4, [0xc0392b, 0x2f6fb5, 0x2e8b57][k % 3], 6.0 + k * 0.2, 1.0, -6, { parent: cart, layer: 'back' });
+  board(['SHELF-READY', '3 to 5 days'], 6.5, -7.0, { state: 'after', layer: 'back', w: 1.0, h: 0.5, top: 1.6, tex: { head: true, headColor: '#6a48c9', size: 52 } });
+  board(['MONTHLY PAGE (demo totals)', 'Requests 31, median 4 days', 'Faults fixed 7 of 9', 'Peak entries 7 to 9 PM'], 9, -8.5, { state: 'after', layer: 'back', w: 1.9, h: 1.1, top: 1.6, tex: { head: true, headColor: '#6a48c9', size: 38 } });
+  box(1.0, 0.75, 0.7, 0xb08a63, 11.6, 0, -6, BL);
+  plane(0.6, 0.4, textTex(['VISIT', 'NOTES'], { w: 256, h: 170, size: 54 }), 11.6, 0.77, -6, { layer: 'back', state: 'after', rx: -Math.PI / 2 });
+  // return sorter, new building only; trolley today
+  const sorter = grp({ state: 'future' });
+  box(3, 0.6, 0.6, 0x5c6570, 3, 0, -5, { parent: sorter, layer: 'back' });
+  [2, 3, 4].forEach((x, i) => box(0.7, 0.5, 0.6, [0xd9822b, 0x2f6fb5, 0x2e8b57][i], x, 0, -5.8, { parent: sorter, layer: 'back' }));
+  box(0.9, 0.7, 0.5, 0x8c939c, 3, 0, -5, { layer: 'back', state: 'after-nofuture' });
+  zone('Back office', 9.8, 2.9, -5);
+
+  // ---------- Support ring (shown in the backstage sweep) ----------
+  const ring = new THREE.Group(); scene.add(ring);
+  [['IT', 16, -6], ['CFS', 16, -2], ['Security agency', 16, 2], ['LIBSYS vendor', 16, 6], ['Partner libraries', 12, -11], ['Accessible-format partners', 6, -11], ['Library committee', -1, -11]].forEach(([n, x, z]) => {
+    const b = new THREE.Mesh(BOX, new THREE.MeshLambertMaterial({ color: 0x9aa7b8 })); b.scale.set(1.4, 0.5, 1.0); b.position.set(x, 0, z); ring.add(b);
+    const el = document.createElement('div'); el.className = 'zone'; el.textContent = n; el.setAttribute('aria-hidden', 'true');
+    const o = new CSS2DObject(el); o.position.set(x, 0.8, z); ring.add(o);
+  });
+  ring.visible = false;
+
+  // ---------- ambient people ----------
+  const guardFig = person(0x243b6b, -8.4, 0, 8.4);
+  const deskFig = person(0x2f8a7a, -3, 0, 1.9);
+  person(0x8a5aa3, 6, 0, -1.6); // student in the stacks
+  const roundFig = person(0x2f8a7a, 2, Y1, -15.8, { state: 'after' });
+
+  // ---------- process loops (rings that spin) ----------
+  const loops = [];
+  D.ITEMS.filter((i) => i.t === 'pr').forEach((it) => {
+    const t = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 6, 28), new THREE.MeshBasicMaterial({ color: TCOL.pr, transparent: true, opacity: 0.85 }));
+    t.rotation.x = Math.PI / 2; t.position.set(it.pos[0], it.pos[1] - 0.6, it.pos[2]);
+    t.userData.state = 'after'; stateful.push(t); scene.add(t); loops.push(t);
+  });
+  const roundPath = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 4, 40), new THREE.MeshBasicMaterial({ color: TCOL.pr, transparent: true, opacity: 0.7 }));
+  roundPath.rotation.x = Math.PI / 2; roundPath.scale.set(6.2, 1.6, 1); roundPath.position.set(2, Y1 + 0.03, -16.6);
+  roundPath.userData.state = 'after'; stateful.push(roundPath); scene.add(roundPath);
+
+  // ---------- markers ----------
+  const markers = [];
+  function makeMarker(it, kind) {
+    const anchor = document.createElement('div'); anchor.className = 'mk-anchor';
+    const b = document.createElement('button'); b.type = 'button';
+    const t = kind === 'pain' ? 'pain' : it.t;
+    b.className = 'mk ' + (t === 'pain' ? 'pain' : 't-' + t) + (it.off === 'l' ? ' left' : '') + (it.fut ? ' fut' : '');
+    const typeName = t === 'pain' ? 'pain point today' : D.TYPES[t].name;
+    b.setAttribute('aria-label', it.n + ', ' + typeName + (it.fut ? ', new building only' : '') + '. Open details');
+    b.innerHTML = '<span class="dot" aria-hidden="true">' + (t === 'pain' ? '!' : D.TYPES[t].L) + '</span><span class="nm" aria-hidden="true"></span>';
+    b.querySelector('.nm').textContent = it.n;
+    b.addEventListener('click', () => App.openItem(it.id, b));
+    anchor.appendChild(b);
+    const o = new CSS2DObject(anchor); o.position.set(it.pos[0], it.pos[1], it.pos[2]); scene.add(o);
+    const glow = new THREE.Mesh(SPH, new THREE.MeshBasicMaterial({ color: TCOL[t], transparent: true, opacity: 0.35, depthWrite: false }));
+    glow.scale.setScalar(0.7); glow.position.copy(o.position); scene.add(glow);
+    const m = { it, kind, o, glow, b, t, phase: Math.random() * 6 };
+    markers.push(m); return m;
+  }
+  D.ITEMS.forEach((it) => makeMarker(it, 'item'));
+  D.PAINS.forEach((p) => makeMarker(p, 'pain'));
+
+  // persona figure
+  const you = person(0x0b4f9c, -6, 0, 11.5);
+  you.children.forEach((c) => { c.material = new THREE.MeshLambertMaterial({ color: 0x1f77d6, emissive: 0x0b3a7a }); });
+  const youRing = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.5, 24), new THREE.MeshBasicMaterial({ color: 0x1f77d6, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
+  youRing.rotation.x = -Math.PI / 2; youRing.position.y = 0.03; you.add(youRing);
+  const whoEl = document.createElement('div'); whoEl.className = 'who'; whoEl.setAttribute('aria-hidden', 'true');
+  const whoObj = new CSS2DObject(whoEl); whoObj.position.set(0, 1.3, 0); you.add(whoObj);
+  const SPOTS = {
+    home: [-6, 0, 12], hours: [-3.9, 0, 10.9], gate: [-6, 0, 8.2], stacks: [6, 0, 2.6], aisle: [10, 0, 2.2],
+    carrel: [0, Y1, -16.2], accseat: [-4, Y1, -13.9], round: [2, Y1, -15.8], desk: [-3, 0, 4.1], drop: [-2.8, 0, 7.3],
+    corner: [-9.2, 0, 1.6], exit: [-5.2, 0, 10.6], deskStaff: [-3, 0, 1.9], office: [1.2, 0, -6.6], guard: [-8.4, 0, 8.4], guardExit: [-7.6, 0, 9.4]
+  };
+  const STAIR_LOW = new THREE.Vector3(-6.3, 0, -3.8), STAIR_HIGH = new THREE.Vector3(-6.3, Y1, -12.8);
+
+  // handoff lines across the line of visibility
+  const HANDOFFS = [
+    [[-5, 1.2, 8.1], [-0.6, 1.4, -6.1]], [[-2.8, 1.1, 8.2], [6.5, 1.2, -6]], [[-3.8, 1.5, 3], [-0.6, 1.4, -6.1]],
+    [[-10, 1.2, 0.4], [-0.6, 1.4, -6.1]], [[-0.6, 1.8, 1.9], [-0.6, 1.4, -6.1]], [[5, 1.8, 3.5], [6.5, 1.2, -6]],
+    [[-4.2, Y1 + 1.8, -12.2], [9, 1.8, -8.5]], [[4.6, Y1 + 1.1, -14.6], [9, 1.8, -8.5]], [[10, 0.8, 1.2], [-0.6, 1.4, -6.1]]
+  ];
+  const lineMat = new THREE.LineDashedMaterial({ color: 0x7c5cd6, dashSize: 0.3, gapSize: 0.18, transparent: true, opacity: 0.95 });
+  const lines = HANDOFFS.map(([a, b]) => {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+    const mid = A.clone().lerp(B, 0.5); mid.y = Math.max(A.y, B.y) + 3;
+    const pts = new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(40);
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    const l = new THREE.Line(g, lineMat); l.computeLineDistances(); l.visible = false; g.setDrawRange(0, 0); scene.add(l); return l;
+  });
+
+  // ---------- cameras ----------
+  const CAMS = [
+    { p: [13, 30, 31], t: [0, 0.5, -6], w: 0.7 },
+    { p: [1.2, 4.2, 17.5], t: [-3.4, 1.4, 9.4] },
+    { p: [-1.5, 9.5, 19.5], t: [-7.4, 0.8, 6.4] },
+    { p: [12, 8.5, 12.5], t: [5.5, 1, 2.5] },
+    { p: [6, 16, -2], t: [-0.5, Y1, -16.2] },
+    { p: [4.5, 7.5, 14.5], t: [-1.8, 0.8, 5.2] },
+    { p: [-1.5, 7.5, 9.5], t: [-7.5, 0.8, 1.8] },
+    { p: [-1, 9, 18], t: [-2, 0.8, 5.2] },
+    { p: [9, 17, 13], t: [3, 1, -7] }
+  ];
+
+  // ---------- tweens and loop ----------
+  const tweens = [];
+  function tween(ms, fn, done) {
+    if (reduced() || ms <= 0) { fn(1); done && done(); return; }
+    tweens.push({ t0: performance.now(), ms, fn, done });
+  }
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  let camTweenId = 0;
+  function aspectScale() { const a = camera.aspect; return a < 1.25 ? Math.min(2.3, Math.pow(1.25 / a, 0.85)) : 1; }
+  function flyTo(i) {
+    const c = CAMS[i]; const id = ++camTweenId;
+    const t1 = new THREE.Vector3(...c.t);
+    const p1 = new THREE.Vector3(...c.p).sub(t1).multiplyScalar(aspectScale()).add(t1);
+    const p0 = camera.position.clone(), t0 = controls.target.clone();
+    controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; controls.minDistance = 0; controls.maxDistance = Infinity;
+    controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI;
+    controls.enabled = false;
+    const lift = p0.distanceTo(p1) > 8 ? 3 : 0;
+    tween(1300, (k) => { if (id !== camTweenId) return; const e = ease(k); camera.position.lerpVectors(p0, p1, e); camera.position.y += Math.sin(Math.PI * e) * lift; controls.target.lerpVectors(t0, t1, e); },
+      () => { if (id !== camTweenId) return; controls.enabled = true; controls.update(); limit(c, p1, t1); });
+  }
+  function limit(c, p, t) {
+    const s = new THREE.Spherical().setFromVector3(p.clone().sub(t));
+    const w = c.w || 0.38;
+    controls.minAzimuthAngle = s.theta - w; controls.maxAzimuthAngle = s.theta + w;
+    controls.minPolarAngle = Math.max(0.15, s.phi - 0.3); controls.maxPolarAngle = Math.min(1.45, s.phi + 0.25);
+    controls.minDistance = s.radius * 0.55; controls.maxDistance = s.radius * 1.4;
+  }
+
+  let fade = 1, fadeTarget = 1;
+  function setFade(target) {
+    const from = fade; fadeTarget = target;
+    tween(900, (k) => { fade = from + (target - from) * ease(k); applyFade(); });
+  }
+  function applyFade() {
+    fadeMats.forEach((m) => { m.opacity = m.userData.base * fade; m.depthWrite = fade > 0.9; });
+    const r = (fade - 0.15) / 0.85; roofMat.opacity = 0.94 * Math.max(0, Math.min(1, r)); roof.visible = roofMat.opacity > 0.02; roofLbl.visible = roof.visible;
+  }
+  function drawLines(on) {
+    lines.forEach((l) => { l.visible = on; l.geometry.setDrawRange(0, on ? 0 : 0); });
+    if (!on) return;
+    tween(1400, (k) => lines.forEach((l) => l.geometry.setDrawRange(0, Math.ceil(41 * k))));
+  }
+
+  // persona figure movement
+  let moveId = 0;
+  function moveFigure(spotName) {
+    const id = ++moveId;
+    const to = new THREE.Vector3(...SPOTS[spotName]);
+    const from = you.position.clone();
+    const pts = [from];
+    if (Math.abs(from.y - to.y) > 1) { if (from.y < to.y) pts.push(STAIR_LOW, STAIR_HIGH); else pts.push(STAIR_HIGH, STAIR_LOW); }
+    pts.push(to);
+    const segs = []; let total = 0;
+    for (let i = 1; i < pts.length; i++) { const d = pts[i - 1].distanceTo(pts[i]); segs.push(d); total += d; }
+    if (total < 0.01) return;
+    tween(Math.min(2600, 500 + total * 90), (k) => {
+      if (id !== moveId) return;
+      let dist = ease(k) * total;
+      for (let i = 0; i < segs.length; i++) { if (dist <= segs[i] || i === segs.length - 1) { you.position.lerpVectors(pts[i], pts[i + 1], Math.min(1, dist / segs[i])); break; } dist -= segs[i]; }
+    });
+  }
+
+  // ---------- state sync ----------
+  let S = Object.assign({}, App.state);
+  function visibleState(st) {
+    if (st === 'both') return true;
+    if (st === 'before') return S.mode === 'before';
+    if (st === 'after') return S.mode === 'after';
+    if (st === 'future') return S.mode === 'after' && S.future;
+    if (st === 'after-nofuture') return S.mode === 'after' && !S.future;
+    return true;
+  }
+  function applyVisibility() {
+    stateful.forEach((o) => { o.visible = visibleState(o.userData.state); });
+    const p = D.PERSONAS.find((x) => x.id === S.persona);
+    guardFig.visible = p.ambient !== 'guard'; deskFig.visible = p.ambient !== 'desk';
+    if (p.ambient === 'desk') roundFig.visible = false;
+    markers.forEach((m) => {
+      let v;
+      if (m.kind === 'pain') v = S.mode === 'before';
+      else v = S.mode === 'after' && (S.filter === 'all' || S.filter === m.it.t) && (!m.it.fut || S.future);
+      m.o.visible = v; m.glow.visible = v;
+      const near = S.stop === 0 ? false : (S.stop === 8 ? (m.kind === 'pain' ? m.it.s.includes(8) : m.it.t === 'pr' || m.it.s.includes(8)) : m.it.s.includes(S.stop));
+      m.b.classList.toggle('near', near);
+      m.b.classList.toggle('dim', S.stop === 8 && !near);
+      m.b.tabIndex = (S.stop === 0 || near) ? 0 : -1;
+    });
+    ring.visible = S.stop === 8;
+  }
+  function ariaLabel() {
+    const st = D.STOPS[S.stop];
+    canvas.setAttribute('aria-label', '3D view, stop ' + S.stop + ': ' + st.aria + '. ' + (S.mode === 'after' ? 'After: ' + st.sum.a : 'Before: ' + st.sum.b));
+  }
+  function sync(state, changed) {
+    S = Object.assign({}, state);
+    if (changed.all || changed.stop) {
+      flyTo(S.stop);
+      const want = S.stop === 8 ? 0.15 : 1; if (want !== fadeTarget) setFade(want);
+      drawLines(S.stop === 8 && S.mode === 'after');
+    }
+    if (changed.mode && S.stop === 8) drawLines(S.mode === 'after');
+    if (changed.all || changed.stop || changed.persona) {
+      const p = D.PERSONAS.find((x) => x.id === S.persona);
+      whoEl.textContent = p.fig + ' (' + p.name + ')';
+      if (changed.persona && !changed.all) { you.position.set(...SPOTS[p.spots[Math.max(0, S.stop - 1)]]); }
+      moveFigure(p.spots[S.stop]);
+    }
+    applyVisibility(); ariaLabel();
+  }
+  let hi = null;
+  function highlight(id) {
+    hi = id; markers.forEach((m) => { m.glow.material.opacity = id && m.it.id === id ? 0.75 : 0.35; });
+  }
+
+  // ---------- render loop ----------
+  let running = true, paused = false, raf = 0;
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); labels.setSize(w, h);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(() => resize()).observe(host);
+  resize();
+  const clock = new THREE.Clock();
+  function frame(now) {
+    raf = 0; if (!running || paused) return;
+    for (let i = tweens.length - 1; i >= 0; i--) {
+      const tw = tweens[i]; const k = Math.min(1, (now - tw.t0) / tw.ms); tw.fn(k);
+      if (k >= 1) { tweens.splice(i, 1); tw.done && tw.done(); }
+    }
+    const t = clock.getElapsedTime();
+    if (!reduced()) {
+      markers.forEach((m) => { if (m.glow.visible) m.glow.scale.setScalar(0.62 + 0.14 * Math.sin(t * 2.4 + m.phase) + (hi === m.it.id ? 0.35 : 0)); });
+      loops.forEach((l, i) => { l.rotation.z = t * 0.8 + i; });
+      youRing.scale.setScalar(1 + 0.15 * Math.sin(t * 3));
+      if (roundFig.visible) { const a = t * 0.25; roundFig.position.set(2 + Math.cos(a) * 6.2, Y1, -16.6 + Math.sin(a) * 1.6); }
+    }
+    controls.update();
+    renderer.render(scene, camera); labels.render(scene, camera);
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && running && !paused) raf = requestAnimationFrame(frame); }
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; kick(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setBg);
+  setBg();
+  applyFade();
+  // start at the overview with no fly-in
+  camera.position.set(...CAMS[0].p); controls.target.set(...CAMS[0].t);
+  App.attachScene({ sync, highlight, pause(on) { paused = on; if (!on) { resize(); kick(); } } });
+  kick();
+  window.__j3d = { ready: true };
+}
+</script>
+</body>
+</html>

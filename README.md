@@ -1,46 +1,46 @@
-# Reimagining the Campus Learning Ecosystem — IIIT Hyderabad
+# IIITH Library: service design and redesign
 
-A Claude Code-ready academic service design project, initialized 24 November 2026. All campus observations supplied by the team are provisional until checked. No field research has been performed in this starter kit.
+PD1.402 Service Design, Monsoon 2026, IIIT Hyderabad. Project Option 16: the multi-touchpoint journey for using campus library resources.
 
-## Setup on macOS / VS Code
-1. Extract the ZIP into a local folder named `iiith-service-design`. Open that folder (not its parent) in VS Code. Open Terminal → New Terminal.
-2. Check tools: `git --version`, `claude --version`, `code --version` (the latter optional). If Claude Code is not installed, use the official installation guide at https://code.claude.com/docs/en/quickstart ; follow its authentication prompts. Do not paste credentials into the repo.
-3. Copy lecture PDFs to `sources/local/lectures/`, the legally obtained service design book PDF to `sources/local/book/`, and Behance/Canva exports to `sources/local/references/`. The supplied blueprint photo is already in the latter. Do not add student PII or raw interview material to Git. Use `research/private/` for restricted raw material, with consent and institutional storage rules.
-4. Create the local repository from this folder:
+We mapped how the IIITH Library works today, front stage and backstage, found where the service breaks, and redesigned it as **Tap, Find, Hold, Ask**: *tap in once, find any book or paper without asking twice, step away without losing your spot, and always know where your request stands.*
 
-```bash
- git init -b main
- git status --short --ignored
- git add .
- git diff --cached --stat
- git diff --cached --name-only
- git commit -m "Initialize IIITH service design research project"
-```
+## Start here
 
-Review staged files carefully; ignored sources, notes and any sensitive data must NOT be in the commit. If Git needs identity, set your own Git name/email. Create an empty **private** repository on GitHub (no auto README), then replace placeholders:
-
-```bash
- git remote add origin https://github.com/YOUR-USERNAME/YOUR-PRIVATE-REPO.git
- git push -u origin main
-```
-
-Do not push if your course or ethics requirements prohibit it. Private repos still require access control; share only anonymized approved materials. To check ignored source directories: `git check-ignore sources/local/book/example.pdf research/private/example.txt`.
-
-5. Start Claude Code in this folder: `claude`. It reads project instructions in `CLAUDE.md`; `/memory` (if supported by your version) helps inspect them. You do not need `/init` because this repository already has project instructions. Paste the bootstrap prompt in `prompts/BOOTSTRAP.md`.
-6. Work stage by stage. For each new session, paste a relevant prompt from `prompts/SESSION-PLAYBOOK.md`. Use `git diff`, review changes, and commit a completed milestone yourself. Avoid auto-push or broad permissions.
-7. VS Code Markdown preview: `Cmd+Shift+V` on macOS. Mermaid preview support varies; use a trusted Mermaid extension or local rendering tool; do not upload private diagrams to web tools. Export SVG/PDF locally for the poster after checking labels and readability.
-
-## Folder responsibilities
-| Path | Purpose |
+| What | Where |
 |---|---|
-| CLAUDE.md | Durable project operating instructions |
-| project/ | Brief, full prompt, milestone plan, progress and decisions |
-| sources/ | Source register, course requirements matrix and ignored local sources |
-| research/ | Field strategy, question bank, instruments, private raw notes |
-| evidence/ | Anonymized evidence register and traceability |
-| methods/ | Detailed mapping, blueprint, redesign, poster instructions |
-| deliverables/ | Actual evolving project outputs; starter templates only |
-| prompts/ | Bootstrap and milestone session prompts |
+| Master document: ecosystem, stakeholders, research, journeys, fragments, blueprint, benchmarks, improvement points, selected improvements and the redesign | [deliverables/12-library-service-ecosystem-and-blueprint.md](deliverables/12-library-service-ecosystem-and-blueprint.md) |
+| The Option 16 brief, part by part | [deliverables/13-brief-breakdown.md](deliverables/13-brief-breakdown.md) |
+| Redesign concept in detail | [deliverables/14-redesign-concept.md](deliverables/14-redesign-concept.md) |
+| Backstage redesign | [research/19-backstage-redesign.md](research/19-backstage-redesign.md) |
+| How we present it | [deliverables/15-showcase-plan.md](deliverables/15-showcase-plan.md) |
+| Report (LaTeX, compiles with tectonic) | [deliverables/report/](deliverables/report/) |
 
-## Current status
-Stage 1 (source intake / framing) is not completed. The lecture PDFs and book have not been supplied; reference webpages could not be fully inspected. Start by adding materials and running bootstrap. Fieldwork and course approval are human responsibilities; Claude can prepare and synthesize but cannot replace real evidence.
+## Redesign showcase (web)
+
+Live once GitHub Pages is on (Settings → Pages → main / docs): https://prathyushakalluri.github.io/service_design_library_project/
+
+| Page | File |
+|---|---|
+| Explainer | [docs/index.html](docs/index.html) |
+| 3D journey (being reworked) | [docs/journey-3d.html](docs/journey-3d.html) |
+| Tap In: card or QR entry, saved laptop | [docs/prototypes/tap-in.html](docs/prototypes/tap-in.html) |
+| Find It: catalogue, map to the shelf, accessible mode | [docs/prototypes/find-it.html](docs/prototypes/find-it.html) |
+| Hold It: step away with a back-by time | [docs/prototypes/hold-it.html](docs/prototypes/hold-it.html) |
+| Ask Once: one request route, audiobooks, braille on request, give and take | [docs/prototypes/ask-once.html](docs/prototypes/ask-once.html) |
+
+Video walkthrough: link to be added.
+
+## Research
+
+- Field photos: [research/photos/](research/photos/); official library photos and brochure text: [research/photos/web/](research/photos/web/)
+- Student survey (11 responses): [research/13-student-survey.md](research/13-student-survey.md)
+- Evidence pack (stakeholders, six lenses, journeys, fragments): [research/18-ecosystem-evidence-pack.md](research/18-ecosystem-evidence-pack.md)
+- Global benchmarks: [research/16-global-library-benchmarks.md](research/16-global-library-benchmarks.md)
+- IIITH research that could help the library: [research/17-iiith-research-relevance.md](research/17-iiith-research-relevance.md)
+- Ideas: [deliverables/08-moonshot-ideas.md](deliverables/08-moonshot-ideas.md), [deliverables/10-reimagined-library.md](deliverables/10-reimagined-library.md)
+
+## Folders
+
+`deliverables/` outputs · `research/` research and photos · `docs/` web showcase · `project/` brief, decisions, status · `evidence/` evidence register · `sources/` library documents and course material · `methods/`, `prompts/` working guides.
+
+Team: Prathyusha Kalluri, Peri Sricharan.
