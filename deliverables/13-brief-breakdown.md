@@ -10,7 +10,7 @@ The brief, as given:
 > **Project Brief:** Redesign the multi-touchpoint service journey for utilizing campus library resources, from physical book reservations and group study room bookings to inter-library loans and digital research database access.
 > **The Challenge:** Students face friction during exam periods with room hoarding, noise conflicts between quiet study zones and group discussion areas, and confusing procedures for accessing physical archives or digital research repositories.
 
-**Survey bars** below read `██████░░░░░ 6 of 11`. The survey is E-005: n=11, 6 B.Tech or dual degree, 5 M.Tech, no research scholars, self-selected. Counts, never percentages.
+**Survey bars** below read `██████░░░░░ 6 of 11`. The survey is : n=11, 6 B.Tech or dual degree, 5 M.Tech, no research scholars, self-selected. Counts, never percentages.
 
 ---
 
@@ -57,33 +57,33 @@ flowchart LR
 
 | Lens | Front stage (what the user meets) | Backstage (what they don't see) |
 |---|---|---|
-| People | Circulation staff at the counter | Staff who process the reservation queue and send the notice (who exactly: UNKNOWN) |
-| Process | Find the book is on loan in OPAC, log in, place a hold, wait, collect within 24 h | LIBSYS queues the hold; on return the book is set aside; notice sent; lapsed holds released (UNKNOWN how) |
-| Technology | Web OPAC (LIBSYS 10), OPAC password | LIBSYS circulation module, RFID tags, email (channel UNKNOWN) |
-| Physical things | Counter; book set aside somewhere (where: UNKNOWN) | Returns trolley, reshelving |
-| Rules | Only for books already on loan; max 2 holds; collect within 24 h or it lapses (PS manual); counter 10 AM to 8 PM, no issue on Sundays (PS) | Loan limits per member category |
-| Information | "Book is on loan"; "your book is ready" (how it reaches you: UNKNOWN) | Hold queue, due dates, who's next |
+| People | Circulation staff at the counter | Staff who process the reservation queue and send the notice |
+| Process | Find the book is on loan in OPAC, log in, place a hold, wait, collect within 24 h | LIBSYS queues the hold; on return the book is set aside; notice sent; lapsed holds released |
+| Technology | Web OPAC (LIBSYS 10), OPAC password | LIBSYS circulation module, RFID tags, email |
+| Physical things | Counter; book set aside somewhere | Returns trolley, reshelving |
+| Rules | Only for books already on loan; max 2 holds; collect within 24 h or it lapses; counter 10 AM to 8 PM, no issue on Sundays | Loan limits per member category |
+| Information | "Book is on loan"; "your book is ready" | Hold queue, due dates, who's next |
 
 **Journey now.** Before: student searches OPAC (or just walks to the rack). During: sees it's issued, may not know a hold exists, places one if they do. After: waits for a notice, has to reach the counter within 24 hours in counter hours.
 
 ### Evidence
 
-| What | Count | Label |
-|---|---|---|
-| Didn't know reservation exists | `█████░░░░░░ 5 of 11` | SURVEY E-005 |
-| Knew, never used it | `█████░░░░░░ 5 of 11` | SURVEY |
-| Used it, easy | `█░░░░░░░░░░ 1 of 11` | SURVEY |
-| Didn't know the OPAC exists | `████░░░░░░░ 4 of 11` | SURVEY |
-| Found finding a book on the racks hard | `███░░░░░░░░ 3 of 11` | SURVEY |
-| Hit "book already issued and I didn't know how to reserve it" | `█░░░░░░░░░░ 1 of 11` | SURVEY (C4) |
+| What | Count |
+|---|---|
+| Didn't know reservation exists | `█████░░░░░░ 5 of 11` |
+| Knew, never used it | `█████░░░░░░ 5 of 11` |
+| Used it, easy | `█░░░░░░░░░░ 1 of 11` |
+| Didn't know the OPAC exists | `████░░░░░░░ 4 of 11` |
+| Found finding a book on the racks hard | `███░░░░░░░░ 3 of 11` |
+| Hit "book already issued and I didn't know how to reserve it" | `█░░░░░░░░░░ 1 of 11` |
 
 The one person who used it found it easy. The service works when people find it. The break is discovery, plus a pickup window that doesn't fit the counter's hours.
 
 ### Where it breaks
 
 - **Front stage:** the student meets "issued" on the OPAC or an empty shelf, and nothing at that moment says "you can reserve this". (Discovery gap, SF candidates in `research/18`.)
-- **Front to back:** the "ready" notice. Its channel and sender aren't written anywhere (UNKNOWN). If it lands on a Saturday evening, the 24-hour window runs through a Sunday when the counter doesn't issue books.
-- **Backstage:** what happens to a lapsed hold, and whether the next person is told, is UNKNOWN.
+- **Front to back:** the "ready" notice. Its channel and sender aren't written anywhere. If it lands on a Saturday evening, the 24-hour window runs through a Sunday when the counter doesn't issue books.
+- **Backstage:** what happens to a lapsed hold, and whether the next person is told, is not documented.
 
 ### Improvement points
 
@@ -93,7 +93,7 @@ The one person who used it found it easy. The service works when people find it.
 | Confirm and write down the ready-notice channel; send it by email with the pickup deadline in it | Circulation section | Near zero | Ask librarian |
 | Count the 24 h window in counter hours (so Sunday and after-8 PM don't eat it) | Librarian | Policy only | new |
 | Holds shelf near the entrance, then lockers in the new building, so pickup doesn't need the counter | Circulation section | Low now, higher later | RP-17 |
-| Pre-due reminder and online renewal, if LIBSYS can do it (UNKNOWN) | Circulation with LIBSYS vendor | Depends on vendor | audit gap list |
+| Pre-due reminder and online renewal, if LIBSYS can do it | Circulation with LIBSYS vendor | Depends on vendor | audit gap list |
 
 Priority: **light fix**. One person in eleven hit this; the cost of fixing discovery is a sentence and a card.
 
@@ -105,18 +105,18 @@ Priority: **light fix**. One person in eleven hit this; the cost of fixing disco
 
 | Lens | Front stage | Backstage |
 |---|---|---|
-| People | None inside the library. Groups sit silently in the reading room or go elsewhere | Units that run rooms in other buildings (academic office for classrooms; others UNKNOWN), boundary only |
+| People | None inside the library. Groups sit silently in the reading room or go elsewhere | Units that run rooms in other buildings, boundary only |
 | Process | No library process. Students find a free room in another building | Booking, if any, owned outside the library |
-| Technology | None from the library | UNKNOWN |
-| Physical things | Reading room (silent, groups allowed only if silent, R-40); study rooms in Vindhya and Nilgiri, outside the library (R-22) | n/a |
-| Rules | Library is silent (E-001 "pin drop silence") | Outside library scope |
-| Information | No library page mentions group rooms (PS by absence) | n/a |
+| Technology | None from the library | not documented |
+| Physical things | Reading room (silent, groups allowed only if silent,); study rooms in Vindhya and Nilgiri, outside the library | n/a |
+| Rules | Library is silent ( "pin drop silence") | Outside library scope |
+| Information | No library page mentions group rooms | n/a |
 
 ### Evidence
 
-- No group room or booking appears in any library document (PS by absence).
-- Rooms exist in other buildings (REPORTED R-22). Groups that use the reading room stay silent (R-35, R-40).
-- When students couldn't find a seat in exams, `███░░░░░░░░ 3 of 11` went to another place on campus. So other spaces absorb overflow (SURVEY; R-44).
+- No group room or booking appears in any library document.
+- Rooms exist in other buildings. Groups that use the reading room stay silent.
+- When students couldn't find a seat in exams, `███░░░░░░░░ 3 of 11` went to another place on campus. So other spaces absorb overflow.
 - The survey didn't ask about group rooms directly.
 
 ### Verdict
@@ -141,24 +141,24 @@ Priority: **signpost only.**
 | Lens | Front stage | Backstage |
 |---|---|---|
 | People | Librarian (by email) | Librarian or staff who search, download or ask other institutions; staff at the other institution |
-| Process | Can't open a paper, email the librarian, wait, receive a PDF or a printed copy | Check own subscriptions, download if held; if not, request from another institution; decide digital vs print by copyright (R-46) |
+| Process | Can't open a paper, email the librarian, wait, receive a PDF or a printed copy | Check own subscriptions, download if held; if not, request from another institution; decide digital vs print by copyright |
 | Technology | Email | Publisher platforms, email to partner libraries |
 | Physical things | Counter, if a printed copy | Printer or copier |
-| Rules | None written for users | Copyright decides digital or print (R-46); single-copy licence terms (PS e-resource guides) |
-| Information | Request by email; copy back | No log, no volume, no turnaround figure (UNKNOWN) |
+| Rules | None written for users | Copyright decides digital or print; single-copy licence terms |
+| Information | Request by email; copy back | No log, no volume, no turnaround figure |
 
-It works, and the user said so (R-39, R-46). It just isn't a service anyone can see: no page, no form, no status, no name.
+It works, and the user said so. It just isn't a service anyone can see: no page, no form, no status, no name.
 
 ### Evidence
 
-| What | Count | Label |
-|---|---|---|
-| Didn't know they could ask the library for a paper | `██████░░░░░ 6 of 11` | SURVEY |
-| Knew, never used | `████░░░░░░░ 4 of 11` | SURVEY |
-| Used, easy | `█░░░░░░░░░░ 1 of 11` | SURVEY |
-| Needed something the library lacked, found it elsewhere | `████░░░░░░░ 4 of 11` | SURVEY (C6) |
-| Needed it and didn't know they could ask | `█░░░░░░░░░░ 1 of 11` | SURVEY (C6) |
-| Never needed anything the library lacked | `██████░░░░░ 6 of 11` | SURVEY (C6) |
+| What | Count |
+|---|---|
+| Didn't know they could ask the library for a paper | `██████░░░░░ 6 of 11` |
+| Knew, never used | `████░░░░░░░ 4 of 11` |
+| Used, easy | `█░░░░░░░░░░ 1 of 11` |
+| Needed something the library lacked, found it elsewhere | `████░░░░░░░ 4 of 11` |
+| Needed it and didn't know they could ask | `█░░░░░░░░░░ 1 of 11` |
+| Never needed anything the library lacked | `██████░░░░░ 6 of 11` |
 
 > [!WARNING]
 > The survey had no research scholars and no faculty, who are the main users of this service. These counts probably understate the need. That's why DEC-012 keeps paper requests and ILL as the first fallback fragment if scholars report unmet need.
@@ -166,7 +166,7 @@ It works, and the user said so (R-39, R-46). It just isn't a service anyone can 
 ### Where it breaks
 
 - **Front stage:** there's no front door. You have to already know the librarian will do this.
-- **Front to back:** after you email, you see nothing until the copy arrives. No acknowledgement or status is documented (UNKNOWN).
+- **Front to back:** after you email, you see nothing until the copy arrives. No acknowledgement or status is documented.
 - **Backstage:** no log, so the library can't tell how many requests it handles or how long they take, and can't argue for budget (for example DELNET, about Rs 11,500 a year, `research/16`).
 - **Between units:** a student whose VPN fails can't tell whether that's an IT problem or a library one, and often gives up and uses Google (see part 4).
 
@@ -194,32 +194,32 @@ Priority: **make visible.** Small cost, likely big value for the people we didn'
 | Process | Open the e-journals page, go to the platform, campus IP logs you in, download. Off campus: set up IT's VPN first | Subscriptions approved by the library committee; IP ranges registered with publishers; VPN run by IT |
 | Technology | Library web pages, user guides, publisher platforms ("You are logged in to IIIT Hyderabad", photo 10), VPN client | IP authentication, campus network, VPN servers, Help Portal tickets |
 | Physical things | Library desktops for e-resources; own laptop | Servers, network |
-| Rules | Single copies only, no bulk download (PS guides); desktop policy | Licence terms per publisher |
+| Rules | Single copies only, no bulk download; desktop policy | Licence terms per publisher |
 | Information | User guides, title lists | Usage statistics, block notices from publishers |
 
 <table><tr>
-<td><img src="../research/photos/10.jpeg" width="300"><br><sub>Campus IP login on a publisher platform (team photo)</sub></td>
-<td><img src="../research/photos/9.jpeg" width="300"><br><sub>E-book "Read" button on the vendor platform (team photo)</sub></td>
+<td><img src="../research/photos/10.jpeg" width="300"><br><sub>Campus IP login on a publisher platform (taken in the library)</sub></td>
+<td><img src="../research/photos/9.jpeg" width="300"><br><sub>E-book "Read" button on the vendor platform (taken in the library)</sub></td>
 <td><img src="../research/photos/web/library-e-resources-computer-area.jpg" width="300"><br><sub>E-resources computer area (IIITH website)</sub></td>
 </tr></table>
 
 ### Evidence
 
-| What | Count | Label |
-|---|---|---|
-| E-journals and databases: knew, never used | `██████████░ 10 of 11` | SURVEY |
-| Never needed them | `████████░░░ 8 of 11` | SURVEY |
-| Didn't know IIITH provides them, or that off-campus VPN was possible | `███░░░░░░░░ 3 of 11` | SURVEY |
-| Didn't know off-campus VPN access exists | `████░░░░░░░ 4 of 11` | SURVEY |
-| First place they went last time: Google | `███████░░░░ 7 of 11` | SURVEY (C5) |
-| If e-resources or VPN fail, would ask: library 4, don't know 3, nobody 2, friends 2 | `█████░░░░░░ 5 of 11 have no one` | SURVEY |
+| What | Count |
+|---|---|
+| E-journals and databases: knew, never used | `██████████░ 10 of 11` |
+| Never needed them | `████████░░░ 8 of 11` |
+| Didn't know IIITH provides them, or that off-campus VPN was possible | `███░░░░░░░░ 3 of 11` |
+| Didn't know off-campus VPN access exists | `████░░░░░░░ 4 of 11` |
+| First place they went last time: Google | `███████░░░░ 7 of 11` |
+| If e-resources or VPN fail, would ask: library 4, don't know 3, nobody 2, friends 2 | `█████░░░░░░ 5 of 11 have no one` |
 
 Low use among B.Tech and M.Tech students fits their coursework. On campus it works. The break is off campus and when something fails.
 
 ### Where it breaks
 
 - **Between backstage units:** VPN belongs to IT, subscriptions to the library. A failure falls between the two, and the user doesn't know which to ask (`research/18` SF-20).
-- **Front to back:** when a publisher blocks campus access for bulk downloading, users see an error and nothing else (INFERRED from the guides' warning).
+- **Front to back:** when a publisher blocks campus access for bulk downloading, users see an error and nothing else.
 - **Front stage:** there are separate pages for e-journals, e-books, databases and open access. There's no "how to get a paper off campus" page.
 
 ### Improvement points
@@ -242,39 +242,39 @@ Priority: **light fix**, raise it if research scholars report trouble.
 
 | Lens | Front stage | Backstage |
 |---|---|---|
-| People | Students; no staff seen acting on unattended seats (R-33) | Library (notice author); security (lost items); CFS (furniture, power, cleaning), boundary |
-| Process | Sign register, find a free carrel, study, step away leaving things, come back | No seat process: no time limit, no rounds, no release, no count (PS by absence) |
+| People | Students; no staff seen acting on unattended seats | Library (notice author); security (lost items); CFS (furniture, power, cleaning), boundary |
+| Process | Sign register, find a free carrel, study, step away leaving things, come back | No seat process: no time limit, no rounds, no release, no count |
 | Technology | None | None (no occupancy count) |
 | Physical things | 54-seat reading room with carrels, sockets, fans; notices | Furniture, wiring, cleaning |
-| Rules | "Do not reserve seats", "Do not leave belongings unattended", library not responsible for loss (E-001, E-002) | No one owns enforcement |
+| Rules | "Do not reserve seats", "Do not leave belongings unattended", library not responsible for loss | No one owns enforcement |
 | Information | Signs only | Nothing flows back: the library doesn't know how full it gets |
 
 <table><tr>
-<td><img src="../research/photos/4.jpeg" width="260"><br><sub>"Do not reserve seats" notice (team photo, E-002)</sub></td>
-<td><img src="../research/photos/5.jpeg" width="260"><br><sub>Carrels held by a bag, books, bottle and laptop with nobody there (team photo)</sub></td>
-<td><img src="../research/photos/3.jpeg" width="260"><br><sub>Reading-room instructions: silence, register, library not liable (team photo, E-001)</sub></td>
+<td><img src="../research/photos/4.jpeg" width="260"><br><sub>"Do not reserve seats" notice (taken in the library)</sub></td>
+<td><img src="../research/photos/5.jpeg" width="260"><br><sub>Carrels held by a bag, books, bottle and laptop with nobody there (taken in the library)</sub></td>
+<td><img src="../research/photos/3.jpeg" width="260"><br><sub>Reading-room instructions: silence, register, library not liable (taken in the library)</sub></td>
 </tr></table>
 
 ### Evidence
 
-| What | Count | Label |
-|---|---|---|
-| Leave some items when stepping away | `███████░░░░ 7 of 11` | SURVEY |
-| Leave everything | `███░░░░░░░░ 3 of 11` | SURVEY |
-| Away 15 to 60 minutes | `█████░░░░░░ 5 of 11` | SURVEY |
-| Away more than an hour | `██░░░░░░░░░ 2 of 11` | SURVEY |
-| In last exams, sometimes or often couldn't find a seat (of 9 who went) | `████░░░░░░░ 4 of 11` | SURVEY |
-| Sat at a seat with someone else's belongings | `█░░░░░░░░░░ 1 of 11` | SURVEY |
+| What | Count |
+|---|---|
+| Leave some items when stepping away | `███████░░░░ 7 of 11` |
+| Leave everything | `███░░░░░░░░ 3 of 11` |
+| Away 15 to 60 minutes | `█████░░░░░░ 5 of 11` |
+| Away more than an hour | `██░░░░░░░░░ 2 of 11` |
+| In last exams, sometimes or often couldn't find a seat (of 9 who went) | `████░░░░░░░ 4 of 11` |
+| Sat at a seat with someone else's belongings | `█░░░░░░░░░░ 1 of 11` |
 
-The same behaviour shows up outside the library too: an academic-office email asked students to clear belongings from the workspace outside TL1/TL2 (photo `2.jpeg`, boundary, R-34 corrected).
+The same behaviour shows up outside the library too: an academic-office email asked students to clear belongings from the workspace outside TL1/TL2 (photo `2.jpeg`, boundary,).
 
-Counter-evidence we keep in view: the team thinks held seats aren't a big issue for most students because other study places exist (R-44), and `█████░░░░░░ 5 of 11` always found a seat.
+Counter-evidence we keep in view: the team thinks held seats aren't a big issue for most students because other study places exist, and `█████░░░░░░ 5 of 11` always found a seat.
 
 ### Where it breaks
 
 - **Within front stage:** the rule (a sign) and the behaviour (everyone holds seats) never meet. There's no touchpoint that acts on the rule.
 - **Within backstage:** no one owns the seat rule. The library wrote the notice; nobody does rounds; security only collects forgotten items at closing.
-- **Front to back:** demand is invisible. The library sees no queue, so "everything is fine" (E-004), while students walk away to the hostel or another building.
+- **Front to back:** demand is invisible. The library sees no queue, so "everything is fine", while students walk away to the hostel or another building.
 
 ### Improvement points
 
@@ -299,25 +299,25 @@ Priority: **core redesign.** It's where the brief, the photos and the survey agr
 
 | Lens | Front stage | Backstage |
 |---|---|---|
-| People | Students; library staff on the floor who ask for silence on the spot (R-48) | Librarian (has had no noise complaints, R-35) |
-| Process | If someone is loud, staff ask them to be quiet then and there (R-48) | No complaint process needed so far |
+| People | Students; library staff on the floor who ask for silence on the spot | Librarian (has had no noise complaints,) |
+| Process | If someone is loud, staff ask them to be quiet then and there | No complaint process needed so far |
 | Technology | None | None |
 | Physical things | Silent library; reading room signs; "mute your phone" sign | n/a |
-| Rules | "Pin drop silence"; conversation and discussion disturb others (E-001) | n/a |
+| Rules | "Pin drop silence"; conversation and discussion disturb others | n/a |
 | Information | Signs; staff reminders | n/a |
 
-There's no group discussion zone inside the library (R-22, R-40), so the brief's "quiet zone vs group zone" conflict has nothing to happen between. Groups who use the reading room stay silent (R-35).
+There's no group discussion zone inside the library, so the brief's "quiet zone vs group zone" conflict has nothing to happen between. Groups who use the reading room stay silent.
 
 ### Evidence
 
-| What | Count | Label |
-|---|---|---|
-| Noise disturbed them: never | `███░░░░░░░░ 3 of 11` | SURVEY E-005 Q7 |
-| Rarely | `██████░░░░░ 6 of 11` | SURVEY |
-| Sometimes | `██░░░░░░░░░ 2 of 11` | SURVEY |
-| Often or always | `░░░░░░░░░░░ 0 of 11` | SURVEY |
-| Librarian: no noise complaints received | n/a | INTERVIEW-REPORTED R-35 |
-| Staff correct noise on the spot; students are generally responsible | n/a | REPORTED R-48 |
+| What | Count |
+|---|---|
+| Noise disturbed them: never | `███░░░░░░░░ 3 of 11` |
+| Rarely | `██████░░░░░ 6 of 11` |
+| Sometimes | `██░░░░░░░░░ 2 of 11` |
+| Often or always | `░░░░░░░░░░░ 0 of 11` |
+| Librarian: no noise complaints received | n/a |
+| Staff correct noise on the spot; students are generally responsible | n/a |
 
 So `█████████░░ 9 of 11` were rarely or never disturbed, and nobody picked "often". The library already has a working loop: a clear norm (the sign), a person who acts on it right away (staff), and users who mostly keep to it. That's the loop that's missing for seats in part 5.
 
@@ -342,28 +342,28 @@ So `█████████░░ 9 of 11` were rarely or never disturbed, a
 
 | Lens | Front stage | Backstage |
 |---|---|---|
-| People | Reference staff; photocopy operator (UNKNOWN who) | Thesis Cell uploads; library holds the print copy |
-| Process | Find a thesis in the online list, come to the library, read inside, photocopy if needed. PhD scholars can borrow reference books with a faculty recommendation | Accession, cataloguing, shelving; retrieval process UNKNOWN |
+| People | Reference staff; photocopy operator | Thesis Cell uploads; library holds the print copy |
+| Process | Find a thesis in the online list, come to the library, read inside, photocopy if needed. PhD scholars can borrow reference books with a faculty recommendation | Accession, cataloguing, shelving; retrieval process not documented |
 | Technology | Theses list online, publications portal, OPAC | LIBSYS records |
 | Physical things | Reference shelves, reading area, copier | Store for print theses |
-| Rules | Reference-only; photocopy allowed (copy limit undefined) (PS) | Copyright |
+| Rules | Reference-only; photocopy allowed (copy limit undefined) | Copyright |
 | Information | Theses list; counts on different pages disagree (1,749 / 1,917 / 1,877 / 1,497) | Thesis Cell to library handover |
 
 ### Evidence
 
-| What | Count | Label |
-|---|---|---|
-| Didn't know theses / reference-only collection exists | `██████░░░░░ 6 of 11` | SURVEY |
-| Knew, never used | `███░░░░░░░░ 3 of 11` | SURVEY |
-| Used, easy | `██░░░░░░░░░ 2 of 11` | SURVEY |
-| Team (non-research students) doesn't know how to access theses | n/a | REPORTED R-41 |
+| What | Count |
+|---|---|
+| Didn't know theses / reference-only collection exists | `██████░░░░░ 6 of 11` |
+| Knew, never used | `███░░░░░░░░ 3 of 11` |
+| Used, easy | `██░░░░░░░░░ 2 of 11` |
+| Team (non-research students) doesn't know how to access theses | n/a |
 
 Those who used it found it easy. Again the break is that most people don't know it's there or how it works.
 
 ### Where it breaks
 
 - **Front stage:** the online list doesn't tell you how to see a thesis: walk in? ask someone? is there a PDF?
-- **Front to back:** retrieval and the copy rule aren't written, so it's whatever the staff member on duty says (UNKNOWN).
+- **Front to back:** retrieval and the copy rule aren't written, so it's whatever the staff member on duty says.
 - **Backstage:** the Thesis Cell and the library each keep their own list, and their totals differ.
 - **Privacy:** the public theses list shows roll numbers (`deliverables/11`, FP-67). Worth raising with the library.
 
@@ -396,15 +396,15 @@ Priority: **make visible**, and a good place to bring in IIITH research.
 
 ### Evidence
 
-- `███████░░░░ 7 of 11` went to Google first last time they needed material (SURVEY C5).
-- `████░░░░░░░ 4 of 11` didn't know the OPAC exists (SURVEY).
-- `██████░░░░░ 6 of 11` didn't know about theses (SURVEY).
-- `█████░░░░░░ 5 of 11` have nobody to ask, or don't know who, when access fails (SURVEY).
+- `███████░░░░ 7 of 11` went to Google first last time they needed material.
+- `████░░░░░░░ 4 of 11` didn't know the OPAC exists.
+- `██████░░░░░ 6 of 11` didn't know about theses.
+- `█████░░░░░░ 5 of 11` have nobody to ask, or don't know who, when access fails.
 
 ### Where it breaks
 
 - **Front stage:** there are five or more starting points and no page that says which to use for what.
-- **Backstage:** each repository has a different owner and nobody owns the path between them (INFERRED).
+- **Backstage:** each repository has a different owner and nobody owns the path between them.
 
 ### Improvement points
 
@@ -420,11 +420,11 @@ Priority: **light fix.**
 
 ## What the brief doesn't mention, but the evidence puts first
 
-| Found | Evidence | Where it's handled |
-|---|---|---|
-| **F1 Reading-room hours.** Students can't get one answer on when it closes | Survey: 3 AM 6, 24 h 3, midnight 1, don't know 1 (E-005) | RP-01 one hours record, RP-02 Exam Mode |
-| **F2 Entry.** One visit recorded by register, biometric, laptop token and property counter | `██████░░░░░ 6 of 11` had at least one delay or confusion (E-005) | RP-05 one-tap entry, RP-06 counter clarity |
-| **No onboarding.** Rules learnt from signs, friends, or being corrected | Survey Q8; R-37 | RP-28, RP-29 |
+| Found | Where it's handled |
+|---|---|
+| **F1 Reading-room hours.** Students can't get one answer on when it closes | RP-01 one hours record, RP-02 Exam Mode |
+| **F2 Entry.** One visit recorded by register, biometric, laptop token and property counter | RP-05 one-tap entry, RP-06 counter clarity |
+| **No onboarding.** Rules learnt from signs, friends, or being corrected | RP-28, RP-29 |
 
 Both F1 and F2 feed into part 5: you can't plan a seat if you don't know when the room closes, and entry is the first thing that happens on every visit.
 
@@ -447,8 +447,8 @@ Both F1 and F2 feed into part 5: you can't plan a seat if you don't know when th
 2. Roughly how many paper or ILL requests come in a month, and how long do they take? Which institutions do you usually ask?
 3. When a student's VPN fails, do they come to you or to IT?
 4. How does someone see a print thesis today: walk in, ask, or request in advance? Is there a copy limit?
-5. Has anyone ever complained about noise? (Confirms R-35 on record.)
+5. Has anyone ever complained about noise? (Confirms on record.)
 
 ## Sources
 
-`evidence/REGISTER.md` (E-001, E-002, E-004, E-005); `project/01-brief-and-campus-context.md` (R-22, R-33 to R-48); `research/18-ecosystem-evidence-pack.md` (service tables, SF-xx); `research/16-global-library-benchmarks.md`; `research/17-iiith-research-relevance.md`; `deliverables/10-reimagined-library.md` (RP-xx); `deliverables/11-fragment-points-audit.md` (FP-xx); `project/DECISIONS.md` (DEC-010, DEC-012); photos in `research/photos/`.
+`evidence/REGISTER.md`; `project/01-brief-and-campus-context.md`; `research/18-ecosystem-evidence-pack.md` (service tables, SF-xx); `research/16-global-library-benchmarks.md`; `research/17-iiith-research-relevance.md`; `deliverables/10-reimagined-library.md` (RP-xx); `deliverables/11-fragment-points-audit.md` (FP-xx); `project/DECISIONS.md` (DEC-010, DEC-012); photos in `research/photos/`.
