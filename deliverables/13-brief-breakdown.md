@@ -27,7 +27,7 @@ The brief, as given:
 | 7 | Confusing access to physical archives | Theses and reports are reference-only, read inside, photocopy allowed | 🟠 Exists, poorly discovered | A how-to and better catalogue links |
 | 8 | Confusing access to digital repositories | Theses list and publications portal online; no single place to start a search | 🟡 Scattered starting points | One "start here" search page |
 
-Two things the brief doesn't mention turned out bigger than most of the above: nobody can get a straight answer on **reading-room hours** (F1), and **entry** records one visit four ways (F2). They're covered at the end.
+One thing the brief doesn't mention turned out bigger than most of the above: **entry** records one visit four ways (F2). It's covered at the end.
 
 ```mermaid
 flowchart LR
@@ -286,7 +286,7 @@ This is the core redesign (DEC-012, F3). Detail is in the report chapter 11 and 
 | Write-on desks with a "back by" corner, so the return time is visible without an app | Library with CFS (furniture, boundary) | Low per carrel | RP-09 |
 | Seat total at the door and online, hourly, as a count only | Desk staff (whiteboard now), later gate counts | Near zero now | RP-07 |
 | Agree the seat rule with students each exam season | Librarian | Our time | RP-10 |
-| Exam Mode: hours, seat rule and count switch on together before end-sems | Librarian | Low | RP-02 |
+| Exam Mode: seat rule and count switch on together before end-sems | Librarian | Low | RP-02 |
 | Power at every desk | CFS (boundary) | Medium | RP-52 |
 
 Priority: **core redesign.** It's where the brief, the photos and the survey agree.
@@ -422,11 +422,12 @@ Priority: **light fix.**
 
 | Found | Where it's handled |
 |---|---|
-| **F1 Reading-room hours.** Students can't get one answer on when it closes | RP-01 one hours record, RP-02 Exam Mode |
 | **F2 Entry.** One visit recorded by register, biometric, laptop token and property counter | RP-05 one-tap entry, RP-06 counter clarity |
 | **No onboarding.** Rules learnt from signs, friends, or being corrected | RP-28, RP-29 |
 
-Both F1 and F2 feed into part 5: you can't plan a seat if you don't know when the room closes, and entry is the first thing that happens on every visit.
+F2 feeds into part 5: entry is the first thing that happens on every visit.
+
+Library hours were checked and aren't a problem (team decision, 30 Nov).
 
 ---
 
@@ -434,7 +435,7 @@ Both F1 and F2 feed into part 5: you can't plan a seat if you don't know when th
 
 | Rank | Part | Why |
 |---|---|---|
-| 1 | Seat holding (part 5) with hours (F1) and entry (F2) | Strongest evidence, every student meets it, core redesign |
+| 1 | Seat holding (part 5) with entry (F2) | Strongest evidence, every student meets it, core redesign |
 | 2 | Paper requests and ILL (part 3) | Real service, invisible, likely bigger for scholars we didn't survey |
 | 3 | Archives and repositories (parts 7, 8) | Discovery gap, cheap fixes, room for IIITH research |
 | 4 | Reservations and database access (parts 1, 4) | Small fixes at the moment of need |

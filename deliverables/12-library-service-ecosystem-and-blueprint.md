@@ -14,12 +14,12 @@ The library works at the counter and breaks at the edges. Issuing a book takes u
 What we found, in short:
 
 - **The ecosystem is large and mostly invisible.** We mapped 91 stakeholders: 21 user groups, 19 library staff and governance roles, 16 institute units, 16 facilities and safety roles, and 19 external providers. Only about a third of them ever meet a student.
-- **50 service fragments** sit in three places: 16 between touchpoints the user meets, 17 between backstage providers, and 17 across the line of visibility. Nine of them (SF-42 to SF-50) were added when we checked that every problem the redesign tackles is on the list, such as the fingerprint reader that doesn't work and the laptop written down again on every visit. The top five are the seat rule with no owner (SF-13), the four or five entry records at the door (SF-01), no owned source of hours (SF-16), the library's blindness to seat demand (SF-32) and the missing onboarding (SF-33).
+- **50 service fragments** sit in three places: 16 between touchpoints the user meets, 17 between backstage providers, and 17 across the line of visibility. Nine of them (SF-42 to SF-50) were added when we checked that every problem the redesign tackles is on the list, such as the fingerprint reader that doesn't work and the laptop written down again on every visit. The top five are the seat rule with no owner (SF-13), the four or five entry records at the door (SF-01), the library's blindness to seat demand (SF-32), the missing onboarding (SF-33) and paper requests and ILL sitting in one inbox (SF-30).
 - **Users feel it as doubt, not delay.** 6 of 11 had a delay or confusion at entry. 10 of 11 leave items on the desk when they step away. 4 of 11 sometimes or often found no seat in the last exams.
 - **Real services are hidden.** The library sources papers from other institutions, but no page, form or status exists, and 6 of 11 didn't know they could ask for a paper.
 - **Facilities, safety and IT sit outside the library's walls on paper but inside them in practice.** Faults go to CFS and IT Help Portal queues the library can't see (SF-14, SF-20). The library has a fire poster and a first-aid box, but who leads an evacuation at 2 AM is unknown (SF-26).
 - **Peers solve the same problems cheaply.** IIT Delhi writes a one-hour seat rule. IIIT Delhi has a DELNET form and a 24/7 book drop. Strathclyde keeps a dated "you said, we did" log. None of the quick wins below needs an app.
-- **Improvements** are traced from each fail point to a How Might We, an owner, an offline fallback and a metric. Of 60 improvement points, 32 are quick wins the library controls this semester, 21 need the committee, LIBSYS or IT, and 7 wait for the new building or a research partner. We selected 50 for the redesign concept and 10 for a later phase (section 11).
+- **Improvements** are traced from each fail point to a How Might We, an owner, an offline fallback and a metric. Of 59 improvement points, 31 are quick wins the library controls this semester, 21 need the committee, LIBSYS or IT, and 7 wait for the new building or a research partner. We selected 49 for the redesign concept and 10 for a later phase (section 11).
 - **The redesign concept is "Tap, Find, Hold, Ask"** (section 12): *tap in once, find any book or paper without asking twice, step away without losing your spot, and always know where your request stands.* Five interventions (Tap In, Find It, Hold It, Ask Once and a Backstage Loop that keeps the other four true) plus three new corners: a listening and accessible reading corner, a resource exchange corner and a book donation corner.
 - **Nothing in it needs an app or tracks anyone.** Every digital step has a paper or staff fallback, every count is a total, and the counter, which already works, is left alone.
 
@@ -40,7 +40,7 @@ What we found, in short:
 | 🟦 | **Support**: institute units, vendors, IT, policy |
 | ⬜ | Boundary unit, outside our scope (mapped, not investigated) |
 | ━━ | One of the three blueprint lines (interaction, visibility, internal interaction) |
-| ❌ `FP1` | Fail point: a step where the service can break and the user feels it (lectures p22, p24) |
+| ❌ `FP2` | Fail point: a step where the service can break and the user feels it (lectures p22, p24) |
 | ⏳ `W1` | Wait point: a step where the user waits or queues, a bottleneck (lectures p22, p13) |
 | 🎯 `MOT1` | Moment of truth: a step that decides whether the user trusts the service (our definition, a course extension) |
 | 🏢 👤 💻 | Physical, human and digital handoff (phygital, lectures p22) |
@@ -49,7 +49,7 @@ What we found, in short:
 | 😣 🙁 😐 🙂 😀 | Emotion 1 to 5 |
 | 🔴 🟠 🟡 | Severity high, medium, low |
 
-**IDs.** S01 to S22 services, SF-01 to SF-50 service fragments, FP1 to FP15 blueprint fail points, W wait points, MOT moments of truth, H1 to H14 handoffs, RP-01 to RP-52 redesign points (from `deliverables/10-reimagined-library.md`), IP-01 to IP-60 improvement points in this document.
+**IDs.** S01 to S22 services, SF-01 to SF-50 service fragments, FP2 to FP15 blueprint fail points (FP1 was dropped), W wait points, MOT moments of truth, H1 to H14 handoffs, RP-01 to RP-52 redesign points (from `deliverables/10-reimagined-library.md`), IP-01 to IP-60 improvement points in this document.
 
 **Working definitions for terms the decks don't define.** The decks use "single points of failure (red flags)" and "bottlenecks" (lectures p22), "queue lines" (p13), "emotional state" (p15) and "actions, thoughts, and emotions" (p18). We use fail point, wait point, moment of truth and emotional curve as defined above, and cite the book's emotional journey and dramatic arc (This Is Service Design Doing, local PDF p47, p57 to 58, p81) for the curve.
 
@@ -108,7 +108,7 @@ The brief, as given:
 | 7 | Confusing access to physical archives | Theses and reports are reference-only, read inside, photocopy allowed | 🟠 Exists, poorly discovered | A how-to and better catalogue links |
 | 8 | Confusing access to digital repositories | Theses list and publications portal online; no single place to start a search | 🟡 Scattered starting points | One "start here" search page |
 
-Two things the brief doesn't mention turned out bigger than most of the above: **hours and seat availability** are only online with no board at the door (F1), and **entry** records one visit four ways (F2). They're covered at the end.
+Two things the brief doesn't mention turned out bigger than most of the above: there's **no seat total** at the door or online (F1), and **entry** records one visit four ways (F2). They're covered at the end.
 
 ```mermaid
 flowchart LR
@@ -363,11 +363,11 @@ This is the core redesign (DEC-012, F3). Detail is in the report chapter 11 and 
 
 | Improvement | Owner | Cost | Links |
 |---|---|---|---|
-| "Back by" rule: away limit (45 or 60 minutes), staff rounds at fixed times, held-items shelf with a log, accessible seats exempt | Desk staff in exam weeks; library committee approves | Low | RP-08 |
-| Write-on desks with a "back by" corner, so the return time is visible without an app | Library with CFS (furniture, boundary) | Low per carrel | RP-09 |
+| Flip timer rule: a clip on the chair twisted to the away limit (45 or 60 minutes), green then red, staff rounds at fixed times, held-items shelf with a log, accessible seats exempt | Desk staff in exam weeks; library committee approves | Low | RP-08 |
+| Write-on desks for working notes; the hold itself is shown by the flip timer clip, not written | Library with CFS (furniture, boundary) | Low per carrel | RP-09 |
 | Seat total at the door and online, hourly, as a count only | Desk staff (whiteboard now), later gate counts | Near zero now | RP-07 |
 | Agree the seat rule with students each exam season | Librarian | Our time | RP-10 |
-| Exam Mode: hours, seat rule and count switch on together before end-sems | Librarian | Low | RP-02 |
+| Exam Mode: seat rule and count switch on together before end-sems | Librarian | Low | RP-02 |
 | Power at every desk | CFS (boundary) | Medium | RP-52 |
 
 Priority: **core redesign.** It's where the brief, the photos and the survey agree.
@@ -503,11 +503,11 @@ Priority: **light fix.**
 
 | Found | Where it's handled |
 |---|---|
-| **F1 Hours and seat board.** Official timings are only online, with no board or seat total at the entrance | RP-01 official hours board, RP-02 Exam Mode |
+| **F1 Seat board.** No seat total at the entrance or online | RP-07 seat total at the door, RP-02 Exam Mode |
 | **F2 Entry.** One visit recorded by register, biometric, laptop token and property counter | RP-05 one-tap entry, RP-06 counter clarity |
 | **No onboarding.** Rules learnt from signs, friends, or being corrected | RP-28, RP-29 |
 
-Both F1 and F2 feed into part 5: you can't plan an evening without seeing the hours and seat total before walking up, and entry is the first thing that happens on every visit.
+Both F1 and F2 feed into part 5: you can't plan an evening without seeing the seat total before walking up, and entry is the first thing that happens on every visit.
 
 ---
 
@@ -515,7 +515,7 @@ Both F1 and F2 feed into part 5: you can't plan an evening without seeing the ho
 
 | Rank | Part | Why |
 |---|---|---|
-| 1 | Seat holding (part 5) with hours (F1) and entry (F2) | Strongest evidence, every student meets it, core redesign |
+| 1 | Seat holding (part 5) with the seat board (F1) and entry (F2) | Strongest evidence, every student meets it, core redesign |
 | 2 | Paper requests and ILL (part 3) | Real service, invisible, likely bigger for scholars we didn't survey |
 | 3 | Archives and repositories (parts 7, 8) | Discovery gap, cheap fixes, room for IIITH research |
 | 4 | Reservations and database access (parts 1, 4) | Small fixes at the moment of need |
@@ -581,7 +581,7 @@ Read it from the inside out. Rings 1 and 2 are what a student can point at. Ring
 | Who makes decisions? | The Library Advisory Committee (LAC): faculty chair and members, no student member. Appointed by the Director. Approves all purchases and policy |
 | Who controls the resources? | Budget: LAC and institute sanction. Seats: nobody (no seat process). Staff time: librarian. Space next door: academic office and placement cell |
 | Where are the dependencies? | Entry and issue depend on IT's biometric and RFID; e-resources on IT's VPN and publishers' IP recognition; comfort on CFS; every purchase on the LAC meeting cycle |
-| Where do communication gaps occur? | Hours pages with no owner; fault tickets with no library loop; purchase and paper requests with no status; seat demand never reaching staff; LAC minutes going to members only |
+| Where do communication gaps occur? | Rules pages with no owner; fault tickets with no library loop; purchase and paper requests with no status; seat demand never reaching staff; LAC minutes going to members only |
 
 ### 1.2 The 22 services the library runs
 
@@ -953,7 +953,7 @@ Same layout as the hospital map: stage, what the user does, what's in front, wha
 
 | Stage | What the user does | 🟨 Front stage | 🟪 Backstage |
 |---|---|---|---|
-| 1. Deciding and checking | Needs a book, paper or seat; asks Google or seniors first (7 of 11); checks hours on the website, FAQ or brochure | Website, FAQ, Hours page, brochure, OPAC, friends | Pages kept by an unnamed maintainer; LIBSYS catalogue; licences; exam-hours decision by someone |
+| 1. Deciding and checking | Needs a book, paper or seat; asks Google or seniors first (7 of 11); checks rules on the website, FAQ or brochure | Website, FAQ, brochure, OPAC, friends | Pages kept by an unnamed maintainer; LIBSYS catalogue; licences; exam-season arrangements by someone |
 | 2. Reaching and entering | Walks to the library, signs the register, leaves the bag, takes a laptop token, gives a fingerprint, signs the reading-room register | Gate attendant, guard, register, biometric reader, property counter, token, signs | Entry records kept, purpose; IT maintains biometric and RFID; security roster |
 | 3. Finding a seat | Looks for a free carrel; may find seats held by belongings; goes elsewhere if full | Carrels, notices, no staff seen | No seat process; CFS furniture, light, power, cleaning |
 | 4. Studying and using resources | Studies own material, finds a book by call number, uses a desktop, steps away for food or a call leaving items | Racks, helpers, desktops, Wi-Fi, signs | Reshelving; IT desktop support; housekeeping; fault tickets to CFS |
@@ -1150,7 +1150,7 @@ A service journey runs before, during and after (lectures p2). For each stakehol
 
 | Stakeholder | Before | Enter | Use | Borrow and request | Leave | After |
 |---|---|---|---|---|---|---|
-| 👩‍🎓 UG student | Checks hours 💻 ❌FP1 | Register, bag, token, fingerprint ⏳W1 ❌FP2 | Seat search 🎯MOT2 ❌FP3 | Issue under 5 min 🙂 | Returns token | Lost item ⏳W6 ❌FP13 |
+| 👩‍🎓 UG student | Asks seniors, checks the website 💻 | Register, bag, token, fingerprint ⏳W1 ❌FP2 | Seat search 🎯MOT2 ❌FP3 | Issue under 5 min 🙂 | Returns token | Lost item ⏳W6 ❌FP13 |
 | 🎓 PG student | Paper paywall 💻 | Same as UG | Own notes, reading room | Book request, no status ⏳W4 ❌FP9 | n/a | Book arrives, no notice |
 | 🔬 Research scholar | 15 platforms, VPN ❌FP11 | Same as UG | Theses, reference | Paper by email, ILL ⏳W5 ❌FP10 | n/a | Leaver loses access |
 | 👩‍🏫 Faculty | Recommends books |  | n/a | Urgent buy, papers by email | n/a | Sits on LAC 🟪 |
@@ -1173,17 +1173,17 @@ The main survey group (6 of 11). This is the journey most of our evidence covers
 
 |  | Before: decide and check | During: enter | During: find a book and issue | During: exam-week seat | During: study and step away | After: return, leave, lost item |
 |---|---|---|---|---|---|---|
-| **Doing** | Course needs a textbook; checks Google or seniors first; checks closing time | Signs register, leaves bag, takes token, gives fingerprint, signs reading-room register | Searches OPAC or asks staff for the "code", walks to racks, issues before 8 PM | Walks the reading room looking for a free carrel | Studies own notes; leaves for food or a call, leaving items | Returns or renews with the book; leaves at closing; claims a forgotten item next day |
-| **What do I interact with?** | Google, Hours page, FAQ, brochure 💻 | Register, property counter, token, biometric reader 🏢 | OPAC, call number, racks, counter, card 💻🏢 | Carrels, "do not reserve" notice 🏢 | Desk, sockets, signs 🏢 | Counter, gate, security 🏢👤 |
+| **Doing** | Course needs a textbook; checks Google or seniors first | Signs register, leaves bag, takes token, gives fingerprint, signs reading-room register | Searches OPAC or asks staff for the "code", walks to racks, issues before 8 PM | Walks the reading room looking for a free carrel | Studies own notes; leaves for food or a call, leaving items | Returns or renews with the book; leaves at closing; claims a forgotten item next day |
+| **What do I interact with?** | Google, FAQ, brochure 💻 | Register, property counter, token, biometric reader 🏢 | OPAC, call number, racks, counter, card 💻🏢 | Carrels, "do not reserve" notice 🏢 | Desk, sockets, signs 🏢 | Counter, gate, security 🏢👤 |
 | **Who do I interact with?** | Friends, seniors | Gate attendant, guard 👤 | Circulation staff, rack helpers 👤 | Nobody; no staff seen | Nobody | Circulation staff, security 👤 |
 | **What enables it?** | Library website, an unnamed page maintainer | Biometric system (IT), token record, security roster | LIBSYS, Dewey labels, helpers' knowledge, RFID tags | 54 seats, CFS furniture and power | Light, fans, sockets, Wi-Fi | LIBSYS due dates, security's item store |
-| **What can go wrong?** | Hours only online; Google answers first | Queue, which record counts, lost token | Code not explained; book not where OPAC says; counter shut after 8 PM | Seats held by belongings | No break space, so items stay; things go missing | No pre-due reminder; renewal needs a trip; no daytime lost and found |
-| **What is invisible?** | Who owns the hours page | What each record is for, who reads it | Accessioning, reshelving, paper card file | That nobody owns the seat rule | CFS faults queue; housekeeping schedule | Where items go, for how long |
+| **What can go wrong?** | Google answers first; rules differ across pages | Queue, which record counts, lost token | Code not explained; book not where OPAC says; counter shut after 8 PM | Seats held by belongings | No break space, so items stay; things go missing | No pre-due reminder; renewal needs a trip; no daytime lost and found |
+| **What is invisible?** | Who owns the rules pages | What each record is for, who reads it | Accessioning, reshelving, paper card file | That nobody owns the seat rule | CFS faults queue; housekeeping schedule | Where items go, for how long |
 | **🟨 Frontstage** | Pages, brochure | Gate staff, signs | Counter, OPAC, helpers | Notice only | Signs only | Counter, guard |
 | **🟪 Backstage** | Page updates | Records kept | LIBSYS, paper card | No seat process | Fault tickets | Item log |
 | **Feeling** | "Which one is right?" | "Why so many steps?" | "Quick, once I find it" | "Is anyone actually sitting there?" | "I'll be back soon" | "Where did my charger go?" |
 | **Emotion** | 🙁 | 🙁 | 🙂 | 😣 | 😐 | 🙁 |
-| **❌ / ⏳ / 🎯** | ❌FP1 🎯MOT1 | ⏳W1 ❌FP2 | ⏳W3 ❌FP5 ❌FP7 🎯MOT3 | ⏳W2 ❌FP3 ❌FP4 🎯MOT2 | ❌FP3 🎯MOT6 | ⏳W6 ❌FP13 |
+| **❌ / ⏳ / 🎯** | 🎯MOT1 | ⏳W1 ❌FP2 | ⏳W3 ❌FP5 ❌FP7 🎯MOT3 | ⏳W2 ❌FP3 ❌FP4 🎯MOT2 | ❌FP3 🎯MOT6 | ⏳W6 ❌FP13 |
 
 ```mermaid
 journey
@@ -1628,7 +1628,7 @@ Noise is in this table on purpose. It's the one rule in the library that has a p
 | **Lending** | Loan limits by category (two versions,); 14 days; reserve only books on loan; collect in 24 hours; bring book to renew; fines | Stock verification tolerance | Pickup clock ignores counter hours |
 | **Acquisition** | Rs 2000 cap; 4 or 6 to 8 weeks | LAC approval first; vendor discounts; invoice certification | Promise omits LAC wait and processing |
 | **Digital** | Single copies, no robots, current members only | Licence terms; campus block | No route when blocked |
-| **Hours** | Library, reading room, counter, Sunday, exam, holidays | Who decides exam hours | No owner of the hours record |
+| **Hours** | Library, reading room, counter, Sunday, exam, holidays | Who decides exam hours | None; hours checked and fine |
 | **Safety** | No lifts in fire, go to assembly point | Fire procedure; roles | No named warden or night responder |
 | **Constraints** | Counter shut after 8 PM; no break area; English only | Six staff; LAC cycle; tech owned by IT | n/a |
 
@@ -1638,7 +1638,6 @@ The class 8 slide maps each stage to the customer goal, the frontstage touchpoin
 
 | Stage | User goal | 🟨 Frontstage touchpoint | 🟪 Backstage trigger | Channel | Breaks? |
 |---|---|---|---|---|---|
-| Check hours | Know until when I can study | Working Hours page | Someone updates the pages | 💻🏢 | ❌ FP1 only online, no board at door |
 | Enter | Get in quickly with my laptop | Register, token, fingerprint | Records written to paper, token log, biometric store | 🏢👤💻 | ❌ FP2 four records |
 | Find a seat | Sit somewhere quiet | Carrels, notice | None. Seat demand never reaches staff | 🏢 | ❌ FP3, SF-32 |
 | Find a book | Get the right shelf | OPAC call number, helper's "code" | LIBSYS record, shelving | 💻👤🏢 | ❌ FP5 code not explained |
@@ -1695,7 +1694,7 @@ Every fragment below is a break in how the service runs, felt by a user. Documen
 flowchart TB
   subgraph FS["🟨 FRONTSTAGE, what users meet"]
     direction LR
-    web["💻 Hours pages, FAQ, brochure"]
+    web["💻 Website, FAQ, brochure"]
     gate["🏢 Register, token, biometric, bag counter"]
     seat["🪑 Reading room and notice"]
     opac["💻 OPAC and racks"]
@@ -1724,7 +1723,7 @@ flowchart TB
   opac -. "SF-07 SF-08 SF-05" .- eres
   web -. "SF-11 many doors" .- help
   seat == "SF-13 notice with no owner" ==> maint
-  web == "SF-16 SF-22 no hours owner" ==> maint
+  web == "SF-16 SF-22 no page owner" ==> maint
   gate == "SF-15 SF-18 records" ==> it
   seat == "SF-14 faults" ==> cfs
   eres == "SF-20 SF-38 access failures" ==> it
@@ -2027,15 +2026,15 @@ sequenceDiagram
 > - **Between:** library ↔ CFS (furniture, A/C, electrical, housekeeping, pest) ↔ IT (UPS, desktops, Wi-Fi)
 > - **Effect:** a broken chair, socket or AC can stay unfixed; nobody inside the library to tell
 
-#### SF-16 and SF-22 · No owned source of hours, and no owned exam-mode chain
+#### SF-16 and SF-22 · No owned source of rules, and no owned exam-season chain
 
 ```mermaid
 sequenceDiagram
   autonumber
   actor S as 👩‍🎓 Student in hostel
   box rgba(255,193,7,0.15) FRONTSTAGE
-    participant HP as 💻 Working Hours page (9 AM-midnight, RR 24x7)
-    participant DR as 🚪 Entrance door (no hours board)
+    participant HP as 💻 Website, FAQ, brochure
+    participant DR as 🪧 Notice in the reading room
   end
   box rgba(126,87,194,0.15) BACKSTAGE
     participant M as Page maintainer
@@ -2047,25 +2046,25 @@ sequenceDiagram
     participant CFS as 🔧 CFS lights and cleaning
   end
   AC->>L: Exams announced how
-  L->>M: Extend to 1 AM who decides
-  Note over M,HP: ❌ No dated notice online, notice not found
   L->>SEC: Night cover
   L->>CFS: Lights, cleaning
-  S->>HP: Checks hours and seat availability
-  HP-->>S: Open 9 AM-midnight, counter 10 AM-8 PM, RR 24x7 (no seat count)
-  Note over S,DR: ❌ FP1 No hours or seat board at the entrance
+  Note over L,M: ❌ Exam-season seat rule not written down
+  S->>HP: Checks the rules
+  HP-->>S: Pages say different things (no seat count)
+  S->>DR: Reads the notice at the room
+  Note over S,DR: Learns the rule by being corrected
   Note over M,L: No page carries a named owner
 ```
 
 > [!WARNING]
-> **SF-16 · No owned source of hours and rules** · 🟪↔🟪 · 🔴 high · frequency high · system problem
+> **SF-16 · No owned source of rules** · 🟪↔🟪 · 🔴 high · frequency high · system problem
 > - **Between:** website, FAQ, brochure, signs ↔ no named maintainer
-> - **Effect:** timings are only online (no board at the door) and students learn rules by being corrected
-> - **Why it isn't just a document error:** the user can't complete "plan my evening" with confidence, and nobody inside the library is responsible for fixing it
+> - **Effect:** pages say different things and students learn rules by being corrected
+> - **Why it isn't just a document error:** the user can't learn the rules before arriving, and nobody inside the library is responsible for fixing it
 
 > [!WARNING]
-> **SF-22 · Exam-mode hours with no visible owner** · 🟪↔🟦 · 🟠 medium · frequency medium (every exam season) · system problem
-> - **Between:** exam calendar ↔ library hours ↔ security nights ↔ CFS lights, AC, cleaning
+> **SF-22 · Exam-season arrangements with no visible owner** · 🟪↔🟦 · 🟠 medium · frequency medium (every exam season) · system problem
+> - **Between:** exam calendar ↔ seat rule ↔ security nights ↔ CFS lights, AC, cleaning
 
 #### SF-17 · The acquisition chain
 
@@ -2372,7 +2371,7 @@ Type: F = within frontstage, B = within backstage, X = across the line. Level fr
 | SF-13 | B | Seat rule with no owner | none | S | 🔴 | High |
 | SF-14 | B | Faults with no library loop | CFS, IT | Sy | 🟠 |  |
 | SF-15 | B | Entry tech owned by three units |  | Sy | 🟠 | High |
-| SF-16 | B | No owned source of hours and rules |  | Sy | 🔴 | High |
+| SF-16 | B | No owned source of rules |  | Sy | 🔴 | High |
 | SF-17 | B | Acquisition chain, no single log | Acquisition | Sy | 🟠 | Low |
 | SF-18 | B | Loan kept 2 to 3 ways | Circulation | T | 🟡 | High |
 | SF-19 | B | Lost property, no daytime route | Security | S | 🟠 | Low |
@@ -2423,7 +2422,7 @@ quadrantChart
   quadrant-4 Quick wins
   SF13 seat rule: [0.80, 0.86]
   SF01 entry records: [0.92, 0.70]
-  SF16 hours owner: [0.86, 0.78]
+  SF16 rules owner: [0.62, 0.48]
   SF32 demand unseen: [0.72, 0.80]
   SF33 onboarding: [0.66, 0.74]
   SF30 ILL invisible: [0.45, 0.76]
@@ -2450,16 +2449,18 @@ quadrantChart
 |---|---|---|---|---|
 | 1 | SF-13 | Seat rule with no owner or process | 🟪↔🟪 | + +; the brief's exam pain. Counter-evidence |
 | 2 | SF-01 | Four or five entry records | 🟨↔🟨 | 6 of 11 hit friction; every visit |
-| 3 | SF-16 | No owned source of hours and rules | 🟪↔🟪 | Timings only online with no board at the door; rules learnt by correction |
-| 4 | SF-32 | Library can't see seat demand | 🟨↔🟪 | Closes the learning loop for SF-13 |
-| 5 | SF-33 | No onboarding | 🟨↔🟪 | Root of the awareness gaps |
-| 6 | SF-30 | Paper request and ILL on one inbox | 🟨↔🟪 | Real service, 6 of 11 unaware; research demand under-sampled |
-| 7 | SF-20 | Digital failure between library and IT | 🟪↔🟦 | Blocks research, no help route |
-| 8 | SF-02 | Counter shut while building open | 🟨↔🟨 | Daily; certain from published hours |
-| 9 | SF-29 | Purchase request silent | 🟨↔🟪 | Documented promise excludes known waits |
-| 10 | SF-14 | Faults with no library loop | 🟪↔🟦 | Every comfort and repair issue; practice unknown |
+| 3 | SF-32 | Library can't see seat demand | 🟨↔🟪 | Closes the learning loop for SF-13 |
+| 4 | SF-33 | No onboarding | 🟨↔🟪 | Root of the awareness gaps |
+| 5 | SF-30 | Paper request and ILL on one inbox | 🟨↔🟪 | Real service, 6 of 11 unaware; research demand under-sampled |
+| 6 | SF-20 | Digital failure between library and IT | 🟪↔🟦 | Blocks research, no help route |
+| 7 | SF-02 | Counter shut while building open | 🟨↔🟨 | Daily; certain from published hours |
+| 8 | SF-29 | Purchase request silent | 🟨↔🟪 | Documented promise excludes known waits |
+| 9 | SF-14 | Faults with no library loop | 🟪↔🟦 | Every comfort and repair issue; practice unknown |
+| 10 | SF-19 | Lost property with no daytime route | 🟨↔🟦 | Items go missing when students step away |
 
-Next in line: SF-19 lost property, SF-24 requests in personal inboxes, SF-22 exam-mode chain, SF-26 emergency roles, SF-06 no pause space.
+Next in line: SF-24 requests in personal inboxes, SF-22 exam-mode chain, SF-26 emergency roles, SF-06 no pause space.
+
+Library hours were checked and aren't a problem (team decision, 30 Nov).
 
 ### 6.7 Checked and not counted
 
@@ -2543,7 +2544,7 @@ Split into two halves so it fits a screen. Rows follow lectures p19 to 21; the r
 |  |  |  |  |  |
 | **Touchpoint type** (lectures p29) | 💻 digital; institutional (rules) | 🏢 physical, 👤 human, 💻 digital | 🏢 physical | 🏢 physical, 👤 human |
 | **Phygital handoff** | 💻➜🏢 page to building | 🏢➜👤➜💻 register to staff to biometric | 🏢 only; no handoff exists | 🏢➜👤 rack to helper; 👤➜💻 fault to ticket |
-| ❌ **Fail points** | FP1 hours only online, no board at door; FP12 seven front doors | FP2 four records | FP3 held seats; FP4 nowhere to go when full | FP5 code not explained; FP6 fault with no loop; FP3 items hold seat; FP14 nobody named at night |
+| ❌ **Fail points** | FP12 seven front doors | FP2 four records | FP3 held seats; FP4 nowhere to go when full | FP5 code not explained; FP6 fault with no loop; FP3 items hold seat; FP14 nobody named at night |
 | ⏳ **Wait points** | none | W1 queue at register and token (4 of 11) | W2 searching for a seat | W3 waiting for a helper |
 | 🎯 **Moments of truth** | MOT1 "Is this answer right?" | none | MOT2 seat or no seat | MOT6 is my seat still there; MOT3 is the book on the shelf |
 | **Emotion** (evidence) | 🙁 7 of 11 go to Google first | 🙁 6 of 11 | 😣 4 of 11 | 🙂 studying, 🙁 stepping away |
@@ -2577,7 +2578,6 @@ Split into two halves so it fits a screen. Rows follow lectures p19 to 21; the r
 
 | ID | Fail point (lectures p22, p24) | Stage ➔ stage | Fragments | Blueprint layer where it starts |
 |---|---|---|---|---|
-| FP1 | Hours only online, no board at the door | 1 ➔ 3 | SF-16, SF-22, SF-12 | 🟪 backstage (no page owner) |
 | FP2 | Four or five entry records | 2 | SF-01, SF-15 | 🟦 support (three units share the tech) |
 | FP3 | Held seats, no one acts | 3 ➔ 4 ➔ 3 | SF-13, SF-06, SF-32 | 🟪 backstage (no seat process) |
 | FP4 | Full room points nowhere | 3 | SF-09 | 🟦 support (boundary classrooms) |
@@ -2675,14 +2675,14 @@ sequenceDiagram
   end
 ```
 
-The other stage-detail diagrams are in section 6: entry (SF-01), seat (SF-13), hours (SF-16), counter hours and holds (SF-02), acquisition (SF-17), ILL (SF-30), VPN (SF-20), lost property (SF-19).
+The other stage-detail diagrams are in section 6: entry (SF-01), seat (SF-13), rules (SF-16), counter hours and holds (SF-02), acquisition (SF-17), ILL (SF-30), VPN (SF-20), lost property (SF-19).
 
 ### 7.6 Handoff register (lectures p24 "key handoffs")
 
 | ID | From ➜ to | What passes | Line crossed | Type | If it fails | Owner |
 |---|---|---|---|---|---|---|
-| H1 | Library pages ➜ student | Hours and rules | Interaction | 💻➜👤 | Wrong plan, FP1 |  |
-| H2 | Exam calendar ➜ library ➜ security and CFS | Extended hours, night cover | Internal interaction | 💻➜👤 | No dated notice, no night owner |  |
+| H1 | Library pages ➜ student | Rules | Interaction | 💻➜👤 | Rule learnt by correction |  |
+| H2 | Exam calendar ➜ library ➜ security and CFS | Night cover, seat rule | Internal interaction | 💻➜👤 | No night owner |  |
 | H3 | Student ➜ gate ➜ records | Identity, laptop, bag | Interaction, then visibility | 🏢➜👤➜💻 | Queue, lost token, FP2 |  |
 | H4 | Notice ➜ nobody | Seat rule | Interaction only | 🏢➜ | Held seats stay held, FP3 |  |
 | H5 | Reading room ➜ library office | Seat demand | Visibility | 🏢➜ | "Everything is fine", SF-32 |  |
@@ -2698,7 +2698,7 @@ The other stage-detail diagrams are in section 6: entry (SF-01), seat (SF-13), h
 
 ### 7.7 Did we design a service or map a system?
 
-Lecture 2 asks this directly (Lecture_2 p9). The honest answer: so far we've mapped a system. The blueprint shows the library as one node in a network of units it doesn't control. Of fifteen fail points, five start in the support layer (FP2, FP4, FP6, FP11, FP14) and seven in the library's own backstage. Only two start in the frontstage. That's why the improvements in section 10 mostly add an owner, a log or a route behind an existing touchpoint, instead of a new touchpoint in front.
+Lecture 2 asks this directly (Lecture_2 p9). The honest answer: so far we've mapped a system. The blueprint shows the library as one node in a network of units it doesn't control. Of fourteen fail points, five start in the support layer (FP2, FP4, FP6, FP11, FP14) and six in the library's own backstage. Only two start in the frontstage. That's why the improvements in section 10 mostly add an owner, a log or a route behind an existing touchpoint, instead of a new touchpoint in front.
 
 ---
 
@@ -2767,7 +2767,7 @@ The library already benchmarks in person: IIITH's librarians visit other librari
 - **ONOS (One Nation One Subscription).** Phase 1 began 1 January 2025: about Rs 6,000 crore for 2025 to 2027, 13,000+ journals from 30 publishers, about 6,380 government institutions. Access is by campus IP on site and INFED off campus. Private institutions weren't eligible in Phase 1. On 9 Sept 2026 the Centre was "considering" Phase 2 for private and deemed universities, with consultation registration closing 18 Sept 2026; no fee or date announced. **For IIITH:** don't assume eligibility. Ask the librarian whether IIITH registered. If ONOS comes, INFED login likely comes with it, which is one more reason to write the off-campus guide around federated login and not only VPN.
 - **e-ShodhSindhu.** IIITH buys through the eSS consortium. INFED doesn't propose to charge eSS core members.
 - **DELNET.** About Rs 13,600 a year with GST plus Rs 5,900 once. The cheapest formal ILL network open to IIITH today.
-- **People, not kit, are the constraint** (IIT Bombay). Affordable at IIITH's size: card entry (biometric and RFID already exist), one 24-hour book drop, DELNET, paid student assistants or interns for evenings, QR or paper report stickers, one rules-and-hours page. Not realistic now: automated storage, full seat booking, networked lockers, staffed 24x7.
+- **People, not kit, are the constraint** (IIT Bombay). Affordable at IIITH's size: card entry (biometric and RFID already exist), one 24-hour book drop, DELNET, paid student assistants or interns for evenings, QR or paper report stickers, one rules page. Not realistic now: automated storage, full seat booking, networked lockers, staffed 24x7.
 - **Realistic models:** IIIT Delhi (24/7 spaces, DELNET form, IdP, open repository) and IIT Hyderabad next door (24x5 ground floor, Koha hold, identity portal). Ashoka and IIM Ahmedabad show what a well-funded private campus does. Western examples are for mechanisms: Stanford's clear-and-readmit, MIT's locker rules, DTU's card plus PIN, Strathclyde's log.
 
 <details>
@@ -2992,7 +2992,7 @@ flowchart LR
 
 Every improvement starts at a fail point and its fragments, asks a How Might We question (lectures p44), names the fix, the redesign point it builds on (RP-xx from `deliverables/10`), an owner (a role, until the librarian agrees), an offline fallback for anyone who can't or won't use the digital route (lectures p25), and a metric we'd re-measure. The brief-by-brief view of the same points is in [The Option 16 brief, part by part](#the-option-16-brief-part-by-part) (also kept as [13-brief-breakdown.md](13-brief-breakdown.md)); this section is the traceable list.
 
-Most fixes add a person, a log or a route **behind** a touchpoint that already exists. That follows from section 7.7: twelve of fifteen fail points start below the line of visibility.
+Most fixes add a person, a log or a route **behind** a touchpoint that already exists. That follows from section 7.7: eleven of fourteen fail points start below the line of visibility.
 
 IP-32 to IP-60 were added from the redesign plan ([14-redesign-concept.md](14-redesign-concept.md) and `research/19-backstage-redesign.md`), so every part of the plan has a traceable point here. Where a plan item was already an IP, we didn't repeat it: the book drop is IP-16, the "reading from home" guide is IP-09, single sign-on for e-resources is IP-27, DELNET is IP-20, paid student assistants on exam-week evenings are IP-22, and the fault loop with QR stickers is IP-12. Which points made it into the concept is in [section 11](#11-improvement-points-we-selected).
 
@@ -3000,7 +3000,7 @@ IP-32 to IP-60 were added from the redesign plan ([14-redesign-concept.md](14-re
 timeline
   title When each group of improvements can start
   section Quick wins, this semester
-    Before next end-sems : One hours record and Exam Mode : Back-by seat rule pilot : Hourly seat tally : If full try board
+    Before next end-sems : Exam Mode seat rule : Flip timer seat rule pilot : Hourly seat tally : If full try board
     Any time : Paper and ILL page with one route : Requester emails : Get papers from anywhere guide : Report a problem book : Safety roles posted : Lost property route : Onboarding sheet and start-here page
   section Medium, this year
     Needs LAC, LIBSYS or IT : Drop an entry record : Online renewal and pre-due reminder : Published ILL turnaround and DELNET : Student voice on the LAC : Night stewards : Theses how-to and counts : Accessibility basics
@@ -3012,11 +3012,10 @@ timeline
 
 | IP | Fail point · fragments | HMW | Improvement | RP | Owner | Offline fallback | How we'd know |
 |---|---|---|---|---|---|---|---|
-| IP-01 | FP1 · SF-16, SF-12 | HMW show official hours at the door and online? | Official hours board at the entrance and on the website (Mon-Sat 9 AM to midnight, Sun/holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7, 1 AM in exams), kept current by a named owner | RP-01, audit "page owner" | Librarian names one staff role | The printed hours board at the entrance and reading-room door | Ask 10 students at the entrance |
-| IP-02 | FP1, FP14 · SF-22, SF-10, SF-12 | HMW make exam hours and night arrangements known before students plan? | Exam Mode: one dated notice with hours, the seat rule, a night contact and fixed closing warnings | RP-02, audit "after-midnight route", "closing warnings" | Librarian | Poster at the door and in hostel common areas | Notice live before exams; count students who can state the exam closing time |
+| IP-02 | FP14 · SF-22, SF-10, SF-12 | HMW make the exam-season seat rule and night arrangements known before students plan? | Exam Mode: one dated notice with the seat rule, a night contact and fixed closing warnings | RP-02, audit "after-midnight route", "closing warnings" | Librarian | Poster at the door and in hostel common areas | Notice live before exams; count students who can state the seat rule |
 | IP-03 | FP2 · SF-01, SF-15 | HMW let a student in with one step and no doubt? | Write down what each entry record is for; post "Register. Bag to counter. Lost token? Ask here."; agree with security which record can go | RP-05 (first step), RP-06 | Librarian with security (boundary) | Staff explain at the door | Time 5 students through entry before and after; re-ask the entry question |
-| IP-04 | FP3 · SF-13, SF-06 | HMW free a held seat fairly without punishing the person who stepped out? | Back-by rule pilot in one exam week: 45 or 60 minute away limit, fixed staff rounds, held-items shelf with a log (seat, time, items, no names), accessible seats exempt | RP-08, RP-38, RP-10 | Librarian (rule), desk staff (rounds), LAC (liability) | Paper "Back by" card on the desk | Exit card "Did you find a seat tonight?"; held-items log count; re-ask the seat question |
-| IP-05 | FP3, FP4 · SF-32 | HMW let the library see demand without watching anyone? | Hourly seat tally (a total, never who) on a whiteboard at the door and on the hours page | RP-07 | Desk staff | The whiteboard is the offline version | Tally kept for two exam weeks; one spot headcount to check it |
+| IP-04 | FP3 · SF-13, SF-06 | HMW free a held seat fairly without punishing the person who stepped out? | Flip timer pilot in one exam week: a timer clip on the chair twisted to a 45 or 60 minute away limit, green then red, fixed staff rounds, held-items shelf with a log (seat, time, items, no names), accessible seats exempt | RP-08, RP-38, RP-10 | Librarian (rule), desk staff (rounds), LAC (liability) | A paper card clipped to the chair | Exit card "Did you find a seat tonight?"; held-items log count; re-ask the seat question |
+| IP-05 | FP3, FP4 · SF-32 | HMW let the library see demand without watching anyone? | Hourly seat tally (a total, never who) on a whiteboard at the door and on the library website | RP-07 | Desk staff | The whiteboard is the offline version | Tally kept for two exam weeks; one spot headcount to check it |
 | IP-06 | FP4 · SF-09 | HMW send a student somewhere useful when the room is full? | "If full, try" board naming tonight's open classrooms, supplied by the academic office | audit "if full, try" | Library with academic office (boundary) | The board itself | Nights the board is current; exit card |
 | IP-07 | FP10 · SF-30, SF-24 | HMW make the paper service findable and trackable? | "Can't access a paper? We'll get it" page, with the copyright rule, and one route (Help Portal "Books" or a form) that returns a ticket number | RP-25, RP-24 | Librarian; IT owns the portal (boundary) | Paper request slip at the reference desk | Requests logged per month; time to fill |
 | IP-08 | FP9 · SF-29, SF-17 | HMW keep requesters in the loop from submit to shelf? | Email the requester when the book is ready, with the first hold; add a status line showing which LAC meeting it waits for | RP-23, RP-27 | Acquisition section | "You asked, we bought" shelf and printed list at the counter | Requesters told, over requests filled |
@@ -3054,12 +3053,6 @@ timeline
 > - **Not yet tested**. Counter-evidence says held seats may block few people; the exit card checks it
 
 > [!TIP]
-> **Fix for FP1 · Official hours at the door and online (IP-01, IP-02)**
-> - **Blueprint fix:** move the problem from the frontstage page to the backstage owner. One record, one named role, a date on every page
-> - **New handoff:** exam calendar ➜ named owner ➜ hours record ➜ every page and poster
-> - **Not yet tested** 
-
-> [!TIP]
 > **Fix for FP10 · Invisible ILL (IP-07)**
 > - **Blueprint fix:** give the existing practice a frontstage (a page and a form) and a backstage log
 > - **New handoffs:** 💻➜👤 form to librarian with a ticket; 👤➜💻 status emails: received, checked our subscriptions, asking another library, ready
@@ -3076,7 +3069,7 @@ timeline
 | IP-22 | FP7, FP14 · SF-02, SF-10 | HMW have someone at the desk after 8 PM in exams? | Paid student assistants or interns as night stewards | RP-18 | Librarian; LAC (budget) | Posted security number | 9 PM headcount; transactions after 8 PM |
 | IP-23 | SF-21 | HMW show what theses exist and how to read them? | Thesis how-to, reconciled count, links to PDFs where they exist, roll numbers removed from the public list | RP-04, RP-22 | Reference section with the Thesis Cell (boundary) | Printed list at the reference desk | Thesis reads |
 | IP-24 | FP14 · SF-27 | HMW serve a user who can't climb stairs or read print? | Marked accessible seats, a fetch service, an audiobook service for every student, accessible formats, and braille on request | RP-38, RP-39, RP-36 | Librarian | Staff fetch on request at the counter | Requests served |
-| IP-25 | FP3 · SF-06 | HMW give students somewhere to pause without leaving their seat looking taken? | Break spot just outside the reading room for food and calls | RP-11 | Library with CFS (boundary) | Back-by card | Away-time question |
+| IP-25 | FP3 · SF-06 | HMW give students somewhere to pause without leaving their seat looking taken? | Break spot just outside the reading room for food and calls | RP-11 | Library with CFS (boundary) | Flip timer clip | Away-time question |
 | IP-26 | SF-40 | HMW have course books on the shelf before week 1? | Reading-list check with one willing instructor | RP-20 | Library with an instructor | Printed short-loan list | Titles matched before term |
 | IP-46 | FP5 · SF-07, SF-44, SF-28 | HMW let anyone, sighted or not, go from catalogue to shelf alone? | Find It: every OPAC record shows floor and range with a "Map it" link, built from a range table with an owner. Accessible mode: spoken step-by-step directions, braille and large-print shelf-end labels, and staff fetch on request | RP-48 | Reference section (range table); LIBSYS vendor; a student map project | Printed map; staff fetch at the counter | Re-ask "finding a book on the racks was hard" (baseline 3 of 11); fetch requests served |
 | IP-47 | SF-47, SF-08 | HMW show that a book can also be heard? | Audiobook editions flagged in the catalogue with a format note and a "listen" link | new | Cataloguing | Printed list of audio titles at the desk | Audio records found in searches |
@@ -3109,13 +3102,13 @@ The same columns as the as-is table in 7.2. ⭐ marks a changed cell.
 
 |  | **BEFORE** | **DURING** | **DURING** | **AFTER** |
 |---|---|---|---|---|
-| **Stage** | 1 Check hours | 3 Find a seat | 4 Step away and come back | 8 Leave |
-| 🧾 **Physical evidence** | ⭐ Official hours board at door and online; Exam Mode poster | ⭐ Seat tally board at the door; "If full, try" board | ⭐ "Back by" card or desk corner; ⭐ slip on a freed desk | ⭐ Closing warning; ⭐ held-items shelf |
-| 👩‍🎓 **Customer actions** | Reads one answer | Checks the tally, finds a seat or goes to tonight's listed room | Writes a return time; collects items from the shelf if late | Takes everything; claims items at the shelf or from security |
+| **Stage** | 1 Decide and check | 3 Find a seat | 4 Step away and come back | 8 Leave |
+| 🧾 **Physical evidence** | ⭐ Exam Mode poster with the seat rule | ⭐ Seat tally board at the door; "If full, try" board | ⭐ Flip timer clip on the chair; timer tray at the door; ⭐ slip on a freed desk | ⭐ Closing warning; ⭐ held-items shelf |
+| 👩‍🎓 **Customer actions** | Reads one answer | Checks the tally, finds a seat or goes to tonight's listed room | Twists the timer clip to the away limit, flips it to "here" on return; collects items from the shelf if late | Takes everything; claims items at the shelf or from security |
 | ━━━ | **━━━ LINE OF INTERACTION ━━━** | ━━━ | ━━━ | ━━━ |
 | 🟨 **Frontstage actions** | No frontstage | ⭐ Desk staff post the hourly tally | ⭐ Staff round at fixed times: valid time, leave it; expired, free it | ⭐ Staff announce closing |
 | ━━━ | **━━━ LINE OF VISIBILITY ━━━** | ━━━ | ━━━ | ━━━ |
-| 🟪 **Backstage actions** | ⭐ Named owner updates the record when the calendar changes | ⭐ Tally kept as totals only | ⭐ Items logged: seat, time, objects, no names | ⭐ Unclaimed items handed to security with the log |
+| 🟪 **Backstage actions** | ⭐ Named owner updates the rules when the calendar changes | ⭐ Tally kept as totals only | ⭐ Items logged: seat, time, objects, no names | ⭐ Unclaimed items handed to security with the log |
 | ━━━ | **━━━ LINE OF INTERNAL INTERACTION ━━━** | ━━━ | ━━━ | ━━━ |
 | 🟦 **Support processes** | Exam calendar ⬜ | Academic office supplies the open-rooms list ⬜ | ⭐ LAC approves the rule and accepts liability for the shelf | Security lost and found ⬜ |
 | **What changed** | Owner behind the page | Demand becomes visible | A person behind the notice | One log from desk to security |
@@ -3134,7 +3127,7 @@ The same columns as the as-is table in 7.2. ⭐ marks a changed cell.
 
 ## 11. Improvement points we selected
 
-Sixty improvement points is too many to build at once, and some of them pull against each other. So we put each one through the same six questions. They're plain on purpose: a librarian should be able to use them without us in the room.
+Fifty-nine improvement points is too many to build at once, and some of them pull against each other. So we put each one through the same six questions. They're plain on purpose: a librarian should be able to use them without us in the room.
 
 1. **Does it fix a fragment students actually feel?** Not a tidier process for its own sake. It has to trace to an SF in section 6 that changes what a user meets.
 2. **How strong is the evidence?** A survey count, a photo, something the team saw or was told, or a clear absence in the library's own documents. Points that rest on absence (accessible formats, audiobooks, donations) are kept small and measured, so the pilot itself becomes the evidence.
@@ -3178,7 +3171,7 @@ flowchart LR
 | IP-46 | OPAC map link with an accessible mode | Selected | Find It | 2 | Lets anyone find a book alone; accessible mode covers blind and low-vision users (SF-44) |
 | IP-53 | Open thesis repository with Shodhganga links | Selected | Find It | 2 | One search, one count |
 | IP-54 | Course-ready shelves with reserve copies | Selected | Find It | 2 | Scales IP-26 once it works |
-| IP-04 | Back-by rule, staff rounds, held-items shelf | Selected | Hold It | 1 | Strongest evidence: 10 of 11 leave items; finding a seat isn't the problem, holding one is |
+| IP-04 | Flip timer clip, staff rounds, held-items shelf | Selected | Hold It | 1 | Strongest evidence: 10 of 11 leave items; finding a seat isn't the problem, holding one is |
 | IP-05 | Hourly seat tally, totals only | Selected | Hold It | 1 | The learning loop for IP-04 |
 | IP-06 | "If full, try" board | Selected | Hold It | 1 | Points students somewhere when the room is full |
 | IP-14 | Lost-property route; held-items shelf as daytime lost and found | Selected | Hold It | 1 | Same shelf and log as IP-04 |
@@ -3200,7 +3193,6 @@ flowchart LR
 | IP-48 | Audiobook service for every student, headphones, listening corner | Selected | Ask Once | 1 free collections and headphones, 2 licensed platform | The team's decision; for every student, not only print-disabled users |
 | IP-49 | Accessible formats and braille on request through a braille press | Selected | Ask Once | 1 | The team's decision; most content exists free, and a press means no embosser to buy |
 | IP-52 | Evacuation plan for disabled users | Selected | Ask Once (with the accessible corner) | 1 | Rare, but the worst outcome of any fragment |
-| IP-01 | Official hours board at the door and online | Selected | Backstage Loop | 1 | Official timings posted at the entrance and online |
 | IP-02 | Exam Mode notice and checklist | Selected | Backstage Loop | 1 | Every exam season |
 | IP-12 | Fault loop: QR stickers, fault book, library's own log | Selected | Backstage Loop | 1 | Printing only; needed before new power and screens |
 | IP-13 | Safety roles posted | Selected | Backstage Loop | 1 | Names a person for 2 AM |
@@ -3263,7 +3255,7 @@ flowchart TB
   P["Promise: tap in once, find it alone, step away safely, know where your request stands"]
   P --> T["Tap In: card tap, laptop saved once"]
   P --> F["Find It: map link from every record, accessible mode, shelves that match"]
-  P --> H["Hold It: power at the desk, back-by time, staff round, held-items shelf"]
+  P --> H["Hold It: power at the desk, flip timer clip, staff round, held-items shelf"]
   P --> A["Ask Once: one door, a ticket, statuses; audiobooks and braille on request"]
   A --> C["New corners: listening and accessible reading, resource exchange, book donation"]
   T --> B["Backstage Loop: owners, returns to shelf, fault log, counts to decisions"]
@@ -3303,7 +3295,7 @@ flowchart TB
 
 | | |
 |---|---|
-| **What changes for the user** | A desk with working power, or a charger to borrow. Stepping away in exam weeks means writing a return time on the desk corner or a "back by" card; the away limit, 45 or 60 minutes, is agreed with students. If a round finds an expired time, items go to a held-items shelf and a slip on the desk says where. Seat total at the door, an "If full, try" board, a night help card in the reading room, and a closing warning. Finding a seat isn't the problem; holding one is, so the card is permission to step away, not a punishment |
+| **What changes for the user** | A desk with working power, or a charger to borrow. Stepping away in exam weeks means twisting a flip timer clip on the chair back, taken from the tray at the reading-room door; it counts down by itself, green then red, with nothing to write; the away limit, 45 or 60 minutes, is agreed with students. If a round finds a red timer, items go to a held-items shelf and a slip on the desk says where. Seat total at the door, an "If full, try" board, a night help card in the reading room, and a closing warning. Finding a seat isn't the problem; holding one is, so the timer is permission to step away, not a punishment |
 | **What changes backstage** | Fixed staff rounds in exam weeks. Held-items log by seat, time and items, never names. Hourly totals. Socket audit into the fault log, then power strips where CFS approves. Unclaimed items go to security with the log |
 | **Fragments** | SF-13, SF-06, SF-32, SF-09, SF-19, SF-45, SF-10, SF-12 |
 | **Improvement points** | IP-04, IP-05, IP-06, IP-14, IP-34, IP-35, IP-50 |
@@ -3327,10 +3319,10 @@ flowchart TB
 
 | | |
 |---|---|
-| **What changes for the user** | Mostly things that stop going wrong: official hours on a board at the door and online, a book drop that works when the counter's shut, returned books back on the shelf by the next morning, a socket that gets fixed and a "fixed" note on the wall, a five-day hold window, a reminder before the due date, no receipt to carry to the counter, and a "you said, we did" board |
-| **What changes backstage** | One hours record and an Exam Mode checklist. Book drop checked in each morning with the previous day's date; trolley sorted by floor. Faster approvals inside a term budget; a hold for the requester at accession. One loan record in LIBSYS. A fault log with a Friday chase. Hourly and monthly totals, never individuals, in a one-page dashboard to the LAC. Visit notes after every study visit |
+| **What changes for the user** | Mostly things that stop going wrong: a book drop that works when the counter's shut, returned books back on the shelf by the next morning, a socket that gets fixed and a "fixed" note on the wall, a five-day hold window, a reminder before the due date, no receipt to carry to the counter, and a "you said, we did" board |
+| **What changes backstage** | An Exam Mode checklist for the seat rule. Book drop checked in each morning with the previous day's date; trolley sorted by floor. Faster approvals inside a term budget; a hold for the requester at accession. One loan record in LIBSYS. A fault log with a Friday chase. Hourly and monthly totals, never individuals, in a one-page dashboard to the LAC. Visit notes after every study visit |
 | **Fragments** | SF-16, SF-22, SF-02, SF-14, SF-37, SF-17, SF-18, SF-34, SF-35, SF-46, SF-39, SF-23, SF-49, SF-32 |
-| **Improvement points** | IP-01, IP-02, IP-12, IP-13, IP-16, IP-19, IP-21, IP-31, IP-42, IP-45, IP-51, IP-55, IP-56, IP-57 |
+| **Improvement points** | IP-02, IP-12, IP-13, IP-16, IP-19, IP-21, IP-31, IP-42, IP-45, IP-51, IP-55, IP-56, IP-57 |
 | **Owner** | Librarian names a role for each loop; the LAC reviews the numbers |
 | **Fallback** | Printed hours sheet, paper fault book, counter returns, outage-only issue sheet |
 | **Prototype** | The staff view in each prototype, and the [explainer page](../docs/index.html) |
@@ -3345,7 +3337,7 @@ flowchart TB
 
 ### 12.4 To-be journeys
 
-**One student, one exam evening.** An M.Tech student checks the hours on the library website from the hostel: building open to 1 AM this week, reading room 24x7. At 7:40 PM she taps her ID card at the door and confirms her laptop with one tap. The OPAC says "on shelf, first floor, range 12" with a map link, and the shelf-end label matches. Her carrel has power. At 8:50 she writes "back by 9:40" on the desk corner and goes to dinner; the 9:30 round sees a valid time and moves on. A paper she needs isn't in IIITH's subscriptions, so she asks once and gets a ticket number. Two days later the status reads "asking another library", then "ready", with the PDF attached. On her way out she leaves last term's calculator on the exchange shelf.
+**One student, one exam evening.** An M.Tech student checks the hours on the library website from the hostel: building open to 1 AM this week, reading room 24x7. At 7:40 PM she taps her ID card at the door and confirms her laptop with one tap. The OPAC says "on shelf, first floor, range 12" with a map link, and the shelf-end label matches. Her carrel has power. At 8:50 she twists the timer clip on her chair to 45 minutes and goes to dinner; the 9:30 round sees a green timer and moves on. A paper she needs isn't in IIITH's subscriptions, so she asks once and gets a ticket number. Two days later the status reads "asking another library", then "ready", with the PDF attached. On her way out she leaves last term's calculator on the exchange shelf.
 
 ```mermaid
 journey
@@ -3361,20 +3353,20 @@ journey
     Shelf-end label matches: 5: Student
   section Study
     Desk with power: 4: Student
-    Writes a back-by time, goes to dinner: 4: Student
+    Twists the timer clip, goes to dinner: 4: Student
     Round sees a valid time, desk kept: 5: Student, Desk staff
   section After
     Ticket says asking another library: 4: Student
     PDF arrives with a ready email: 5: Student
 ```
 
-**Desk staff, the same evening.** Before the shift, the Exam Mode checklist is already done: hours posted, security and CFS told, book drop open. At 8 PM the staff member writes the hourly seat total on the board and does the first round with the held-items log: seat, time, items, no names. Between rounds they work the shared request queue: two new paper requests, one checked against subscriptions and closed with a link, one sent to a partner library with the ticket updated. A student reports a dead socket by the QR sticker; it goes into the fault log with the CFS ticket number. At closing, unclaimed items go to security with the log page. The next morning the drop is checked in with the previous day's date, a returned book with a hold goes to the holds shelf, and the hold-ready email goes out on its own.
+**Desk staff, the same evening.** Before the shift, the Exam Mode checklist is already done: seat rule posted, security and CFS told, book drop open. At 8 PM the staff member writes the hourly seat total on the board and does the first round with the held-items log: seat, time, items, no names. Between rounds they work the shared request queue: two new paper requests, one checked against subscriptions and closed with a link, one sent to a partner library with the ticket updated. A student reports a dead socket by the QR sticker; it goes into the fault log with the CFS ticket number. At closing, unclaimed items go to security with the log page. The next morning the drop is checked in with the previous day's date, a returned book with a hold goes to the holds shelf, and the hold-ready email goes out on its own.
 
 ### 12.5 Rollout in three phases
 
 | Phase | What gets done | Owner | Gate before the next phase |
 |---|---|---|---|
-| **1. Pilot this semester** | Retire the fingerprint reader; card scan and paper laptop card at the door; printed map, call-number card, shelf labels; back-by rule, rounds and held-items shelf in one exam week; socket audit and charger lending; night help card; one request door with a shared log; Sugamya and Bookshare membership, one screen-reader PC, headphones; braille on request through a press; exchange and donation corners; book drop, returns routine and fault book; hourly totals and the first monthly dashboard | Librarian and desk staff; the team runs the measurement | Entry time drops; exit cards show seats freed without complaints; a month of request log; at least one accessible-format request handled end to end |
+| **1. Pilot this semester** | Retire the fingerprint reader; card scan and paper laptop card at the door; printed map, call-number card, shelf labels; flip timer clips, rounds and held-items shelf in one exam week; socket audit and charger lending; night help card; one request door with a shared log; Sugamya and Bookshare membership, one screen-reader PC, headphones; braille on request through a press; exchange and donation corners; book drop, returns routine and fault book; hourly totals and the first monthly dashboard | Librarian and desk staff; the team runs the measurement | Entry time drops; exit cards show seats freed without complaints; a month of request log; at least one accessible-format request handled end to end |
 | **2. Next academic year** | Card tap on one gate record with laptop confirmation; OPAC map link with accessible mode; weekly RFID shelf reads; power where the audit found gaps; status emails from the log; kinder hold rules and the full notice set; faster approvals and a hold for the requester when a book is processed; licensed audiobook platform; course-ready shelves and the thesis repository; single sign-on, DELNET and student assistants if the numbers support them | Librarian with security, IT, CFS (boundary), LIBSYS vendor; LAC for rules and budget | One semester of numbers; security agrees which entry record goes; the LAC signs off the seat rule and the term budget |
 | **3. New library building** | Design in what phases 1 and 2 proved: card-tap gate with a laptop lane, power at every desk, a step-free listening and accessible reading corner by the entrance, a break spot, a talk-allowed corner; a self-check kiosk for after 8 PM, holds lockers and a return sorter only if the numbers justify them; an opt-in phone-held face lane only after a DPDP review | Librarian and LAC with the building team | Each new-building item has a phase 1 or 2 trial and a use count |
 
@@ -3393,11 +3385,11 @@ journey
 Ask "what happens today" and "which is current", not "is it fine". Each question names the fragment it settles. Where a question belongs to CFS, IT or security, record "boundary: unit" and ask only for the library's side (DEC-010). The five brief-specific questions are in [The Option 16 brief, part by part](#open-questions-for-the-librarian); the list below covers the rest.
 
 <details>
-<summary><b>Hours, nights and closing</b> (4)</summary>
+<summary><b>Nights, rules and closing</b> (4)</summary>
 
-1. Who keeps the Working Hours page and entrance hours notices updated when exam hours start? (SF-16)
+1. Who keeps the rules on the website, FAQ and brochure in step? (SF-16)
 2. After the main library closes at midnight (1 AM in exams), how do people enter or leave the reading room? Who's on duty, and whom do they call? (SF-10)
-3. Who decides the exam-mode extension, when does it start and end, and how are students told? Is there a dated notice? (SF-22)
+3. Who sets the exam-season seat rule, and how are students told? Is there a dated notice? (SF-22)
 4. Is there a closing announcement? When and by whom? (SF-12)
 
 </details>

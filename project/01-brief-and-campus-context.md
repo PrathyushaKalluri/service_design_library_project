@@ -58,6 +58,8 @@ Team answers 2026-11-24 (REPORTED, unverified): **R-21** library has two floors 
 
 2026-11-28 (REPORTED by user, source not yet stated): **R-46** inter-library loan happens at IIITH. When a student or faculty member asks for a research paper (or similar) they cannot access, the library consults other institutions, obtains it, and gives the requester a digital or printed copy depending on copyright. Not in any library document. Supersedes the 2026-11-26 reading that ILL is absent (02-library-ecosystem-map §11).
 
+2026-11-30 (REPORTED by user): **R-54** library hours are not a problem at all; drop hours as a fragmentation point.
+
 2026-11-29 (REPORTED by user): **R-52** visitors from other institutions (e.g. MLISc students) come to see the library's services, and IIITH librarians visit other libraries to improve current processes. **R-53** team decision: the redesign includes an audiobook service for all students and braille on request.
 
 2026-11-29 (REPORTED by user): **R-49** the biometric entry scanner isn't working at present (reason not known). **R-50** finding an empty seat isn't a problem for students today; the need is to hold a spot temporarily while stepping away. **R-51** laptop details are written again on every visit.

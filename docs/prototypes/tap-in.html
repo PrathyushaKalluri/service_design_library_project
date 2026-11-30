@@ -4,646 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tap In prototype</title>
-<meta name="description" content="Tap In: one card tap at the library door, laptop saved once. Clickable prototype with student and staff views.">
+<meta name="description" content="Tap In: one card tap at the library door, laptop saved once, bag on a numbered shelf.">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/flow.css">
 <style>
-  .viewbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 20px; }
-  .steps li { padding: 0; }
-  .steps li button { font: inherit; font-size: 13px; color: inherit; background: transparent; border: 0; padding: 4px 10px; border-radius: 999px; cursor: pointer; min-height: 32px; }
-  .devlabel { display: table; margin: 0 auto 10px; font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); }
-  .screen h3 { margin-top: 4px; }
-  .screen .big { font-size: 22px; font-weight: 700; margin: 4px 0; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .row .btn { flex: 1 1 140px; }
-  .stack { display: grid; gap: 8px; margin-top: 12px; }
-  .box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); font-size: 14px; margin-top: 12px; }
-  .box.ok { background: var(--change-soft); border-color: transparent; }
-  .box.warn { background: var(--warn-soft); border-color: transparent; }
-  .box p { margin: 4px 0; }
-  .nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .exc { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
-  .exc p { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
-  .exc .row .btn { font-size: 14px; flex: 1 1 150px; }
-  .meter { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 6px 0; }
-  .meter span { display: block; height: 100%; background: var(--change); }
-  .qr { display: grid; grid-template-columns: repeat(21, 1fr); width: 126px; aspect-ratio: 1; background: #fff; padding: 6px; border-radius: 6px; margin: 8px auto; }
-  .qr i { background: #fff; }
-  .qr i.d { background: #111; }
-  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 14px; margin: 0; }
-  .kv dt { color: var(--ink-3); }
-  .kv dd { margin: 0; }
-  .notes .card h3 { font-size: 16px; }
-  .fact { font-size: 14px; margin: 10px 0 0; }
-  .fact b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
-  .rec { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; align-items: center; }
-  .rec .script { grid-column: 1 / -1; background: var(--warn-soft); border-radius: 8px; padding: 8px 10px; }
-  .bars { display: grid; gap: 6px; font-size: 13px; }
-  .bars div { display: grid; grid-template-columns: 52px 1fr 32px; gap: 8px; align-items: center; }
-  .bars span.b { height: 14px; background: var(--brand); border-radius: 4px; }
-  .lane { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface); margin-bottom: 12px; }
-  .lane h3 { margin: 0 0 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; padding: 0; margin: 0; }
-  .chips li { padding: 8px 10px; border-radius: 10px; font-size: 14px; font-weight: 600; }
-  .chips li.arrow { padding: 0 2px; color: var(--ink-3); font-weight: 400; }
-  .lane.t .chips li:not(.arrow) { background: var(--fail-soft); color: var(--fail); }
-  .lane.a .chips li:not(.arrow) { background: var(--change-soft); color: var(--change); }
-  .chips li small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
-  .time { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
-  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .grid4 .card h3 { margin-top: 0; font-size: 16px; }
-  .grid4 .card p { margin: 0; font-size: 14px; color: var(--ink-2); }
-  .linkbtn { font: inherit; font-size: 14px; background: none; border: 0; color: var(--brand); text-decoration: underline; cursor: pointer; padding: 6px 0; min-height: 32px; }
-  .device.kiosk .screen { text-align: left; }
-  @media (max-width: 900px) { .proto { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 420px) {
-    .stage { padding: 12px; }
-    .device.kiosk { border-width: 8px; }
-    .device.phone { border-width: 6px; border-radius: 24px; min-height: 0; }
-  }
-
-  /* Side-by-side on wide screens so Before/After notes stay above the fold */
-  @media (min-width: 960px) { .proto { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; } .notes { position: sticky; top: 76px; } }
-  .notes { gap: 0; }
-  .bstrip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
-  .bstrip p { margin: 0; font-size: 15px; }
-  .bstrip b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
-  .bstrip .today b { color: var(--fail); }
-  .bstrip .after b { color: var(--change); }
-  .bstrip .arr { align-self: center; color: var(--ink-3); font-size: 20px; }
-  @media (max-width: 560px) { .bstrip { grid-template-columns: minmax(0, 1fr); } .bstrip .arr { display: none; } }
-  details.why, details.report { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 2px 12px; background: var(--surface); font-size: 14px; }
-  details.report { margin-top: 32px; font-size: 15px; }
-  details.why summary, details.report summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--ink-2); }
-  details.why ul, details.report ul { margin: 2px 0 10px; padding-left: 18px; }
-  details.report h3 { font-size: 15px; margin: 12px 0 4px; }
-  .hintline { color: var(--ink-3); font-size: 14px; margin: 0 0 8px; }
+  .k-reader { fill: #1d2430; }
+  .k-pad { fill: var(--brand); }
+  .k-wave { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+  .k-card { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
+  .k-card-band { fill: var(--brand-soft); }
+  .k-ink { fill: var(--ink); font: 700 13px system-ui, sans-serif; }
+  .k-ink2 { fill: var(--ink-3); font: 600 11px system-ui, sans-serif; }
+  .tap-card { animation: tapcard 2.4s ease-in-out infinite; }
+  @keyframes tapcard { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(0); } }
+  .sh-frame { fill: #8a6a4a; }
+  .sh-box { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .sh-box.on { fill: var(--change-soft); stroke: var(--change); stroke-width: 4; }
+  .sh-num { fill: var(--ink-2); font: 700 14px system-ui, sans-serif; text-anchor: middle; }
+  .sh-num.on { fill: var(--change); font-size: 18px; }
+  .sh-bag { fill: var(--change); }
+  .qr { display: grid; grid-template-columns: repeat(21, 1fr); width: 150px; aspect-ratio: 1; background: #fff; padding: 8px; border-radius: 8px; margin: 0 auto; border: 1px solid var(--line); }
+  .qr i { background: #fff; } .qr i.d { background: #111; }
+  .ok { color: var(--change); font-weight: 700; }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <a class="brand" href="../index.html">IIITH Library redesign</a>
-  <nav aria-label="Prototypes">
-    <a href="../index.html">Explainer</a>
-    <a href="../journey-3d.html">3D journey</a>
+  <a class="brand" href="../index.html">Library redesign</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Overview</a>
+    <a href="../story.html">Story</a>
     <a href="tap-in.html" aria-current="page">Tap In</a>
     <a href="find-it.html">Find It</a>
-    <a href="ask-once.html">Ask Once</a>
     <a href="hold-it.html">Hold It</a>
+    <a href="ask-once.html">Ask Once</a>
   </nav>
 </header>
 
 <main id="main" class="wrap">
-  <h1>Tap In</h1>
-  <p class="lede">One tap at the door. One record for the whole visit.</p>
-  <p class="hintline">Click through the steps.</p>
+  <div class="fl-head"><h1>Tap In</h1><p>One tap at the door. One record for the whole visit.</p></div>
 
-  <div class="viewbar">
-    <div class="switcher" role="group" aria-label="Choose a view">
-      <button type="button" data-view="student" aria-pressed="true" aria-controls="view-student">Student view</button>
-      <button type="button" data-view="staff" aria-pressed="false" aria-controls="view-staff">Staff view (backstage)</button>
-      <button type="button" data-view="changed" aria-pressed="false" aria-controls="view-changed">What changed</button>
-    </div>
-  </div>
-
-  <!-- STUDENT VIEW -->
-  <section id="view-student" aria-labelledby="h-student">
-    <h2 id="h-student" class="sr-only">Student view</h2>
-    <div class="proto">
-      <div class="stage">
-        <ol class="steps" id="steps" aria-label="Steps"></ol>
-        <p class="devlabel" id="devlabel"></p>
-        <div class="device phone" id="device">
-          <div class="screen" id="screen"></div>
-        </div>
-        <div class="nav">
-          <button type="button" class="btn ghost" id="prev">Back</button>
-          <button type="button" class="btn primary" id="next">Next step</button>
-        </div>
-        <div class="exc">
-          <p>Something's not right?</p>
-          <div class="row">
-            <button type="button" class="btn" data-exc="noid">Forgot my ID card</button>
-            <button type="button" class="btn" data-exc="scanner">Scanner not working</button>
-            <button type="button" class="btn" data-exc="visitor">I'm a visitor</button>
-          </div>
-        </div>
-      </div>
-      <aside class="notes" aria-label="Notes for this step" id="notes-student"></aside>
-    </div>
+  <section class="fl-stage" aria-label="Tap In prototype">
+    <div class="fl-top"><button type="button" class="fl-back" id="fl-back">Back</button><p class="fl-count" id="fl-count"></p></div>
+    <div class="fl-bar" id="fl-bar" aria-hidden="true"><span></span></div>
+    <p class="fl-where" id="fl-where"></p>
+    <div class="device kiosk" id="fl-device"><div class="screen" id="fl-screen"></div></div>
+    <div class="fl-ba" id="fl-ba"></div>
   </section>
 
-  <!-- STAFF VIEW -->
-  <section id="view-staff" aria-labelledby="h-staff" hidden>
-    <h2 id="h-staff" class="sr-only">Staff view</h2>
-    <div class="proto">
-      <div class="stage">
-        <div class="switcher" role="group" aria-label="Staff screens" style="margin-bottom:16px">
-          <button type="button" data-staff="exit" aria-pressed="true">Security exit screen</button>
-          <button type="button" data-staff="board" aria-pressed="false">Desk totals</button>
-          <button type="button" data-staff="record" aria-pressed="false">The record</button>
-        </div>
-        <p class="devlabel" id="staff-label">Security desk at the exit</p>
-        <div class="device desktop"><div class="screen" id="staff-screen"></div></div>
-      </div>
-      <aside class="notes" aria-label="Notes for this staff screen" id="notes-staff"></aside>
-    </div>
-  </section>
+  <p class="fl-more"><button type="button" id="fl-more" aria-expanded="false" aria-controls="fl-bts">Behind the scenes</button></p>
 
-  <!-- WHAT CHANGED -->
-  <section id="view-changed" aria-labelledby="h-changed" hidden>
-    <h2 id="h-changed">Entry, before and after</h2>
-    <div class="lane t">
-      <h3>Today <span class="pill fail">5 records, 1 visit</span></h3>
-      <ol class="chips" aria-label="Today's entry steps">
-        <li>Visitor register</li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Fingerprint reader<small>broken</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Laptop token</li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Bag token</li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Reading-room register</li>
-      </ol>
+  <section id="fl-bts" class="fl-bts" hidden aria-label="Behind the scenes">
+    <h2>Staff view: the exit screen</h2>
+    <div class="card">
+      <table class="simple">
+        <thead><tr><th scope="col">Time out</th><th scope="col">Laptop</th><th scope="col">Bag shelf</th><th scope="col">Check</th></tr></thead>
+        <tbody>
+          <tr><td>10:41</td><td>Grey Dell, ends 4F2</td><td>14</td><td>Matches</td></tr>
+          <tr><td>10:43</td><td>None</td><td>3</td><td>Nothing to check</td></tr>
+          <tr><td>10:44</td><td>Black HP, ends 9A1</td><td>22</td><td>Matches</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Security sees the laptop on screen. No book to read by hand.</p>
     </div>
-    <div class="lane a">
-      <h3>After <span class="pill change">1 record, 1 visit</span></h3>
-      <ol class="chips" aria-label="Entry steps after">
-        <li>Tap card or QR</li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Laptop? Yes</li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Bag to shelf 14</li>
-      </ol>
-      <p class="time">Target: under 30 seconds. Not measured yet.</p>
-    </div>
-    <table class="simple" aria-label="What happens to each record">
-      <thead><tr><th scope="col">Record today</th><th scope="col">After</th></tr></thead>
-      <tbody>
-        <tr><td>Visitor register</td><td>Card tap. Paper stays as fallback</td></tr>
-        <tr><td>Fingerprint reader</td><td>Retired</td></tr>
-        <tr><td>Laptop token</td><td>Saved laptop, one tap</td></tr>
-        <tr><td>Bag token</td><td>Numbered shelf</td></tr>
-        <tr><td>Reading-room register</td><td>Dropped</td></tr>
-      </tbody>
-    </table>
-  </section>
 
-  <details class="report">
-    <summary>For the report</summary>
-    <h3>Today vs after</h3>
-    <ul>
-      <li>Today: one visit, four or five records.</li>
-      <li>Today: 6 of 11 had a delay or confusion at entry.</li>
-      <li>After: one tap, one record, a stated purpose and time limit.</li>
-      <li>After: laptop saved once, bag on a numbered shelf.</li>
-    </ul>
-    <h3>Who benefits</h3>
-    <ul>
-      <li>Students: nothing to write, no token to lose.</li>
-      <li>Security: one record, laptop matched on screen.</li>
-      <li>Desk staff: a clear script for exceptions.</li>
-      <li>Library: hourly totals, no names.</li>
-    </ul>
-    <h3>How we'd know</h3>
-    <ul>
+    <h2>When something's not right</h2>
+    <div class="card"><ul>
+      <li><b>No card:</b> show the QR in the app, or the desk looks up the roll number.</li>
+      <li><b>Reader down:</b> the paper register comes back for that hour. Staff key it in later.</li>
+      <li><b>Visitor:</b> a day pass from the desk, same record.</li>
+    </ul></div>
+
+    <h2>What changed</h2>
+    <div class="card">
+      <table class="simple">
+        <thead><tr><th scope="col">Record today</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><td>Visitor register</td><td>Card tap. Paper stays as fallback</td></tr>
+          <tr><td>Fingerprint reader</td><td>Retired</td></tr>
+          <tr><td>Laptop token</td><td>Saved laptop, one tap</td></tr>
+          <tr><td>Bag token</td><td>Numbered shelf</td></tr>
+          <tr><td>Reading-room register</td><td>Dropped</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How we'd know</h2>
+    <div class="card"><ul>
       <li>Time five students through entry. Target: under 30 seconds.</li>
-      <li>Re-ask the entry question. Baseline: 6 of 11 delayed.</li>
+      <li>Re-ask the entry question. Baseline: 6 of 11 had a delay.</li>
       <li>Bags with no route back. Baseline: 1 of 11 lost a token.</li>
-    </ul>
-  </details>
+      <li>Desk sees hourly totals only, never names.</li>
+    </ul></div>
+  </section>
 
-  <footer class="footer">Prototype for PD1.402 Service Design, IIITH. Demo data only; no real student data.</footer>
+  <footer class="footer">Prototype for PD1.402 Service Design. Demo data only; no real student data.</footer>
 </main>
 
-<div class="sr-only" aria-live="polite" id="live"></div>
-<div class="toast" id="toast" hidden></div>
+<div class="sr-only" aria-live="polite" id="fl-live"></div>
 
+<script src="../assets/flow.js"></script>
 <script>
 (function () {
   'use strict';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function now() { return new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase(); }
-
-  var live = $('#live'), toast = $('#toast'), toastTimer;
-  function say(msg, show) {
-    live.textContent = '';
-    setTimeout(function () { live.textContent = msg; }, 30);
-    if (show) {
-      toast.textContent = msg; toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
+  function qr() {
+    var h = '', seed = 7;
+    for (var r = 0; r < 21; r++) for (var c = 0; c < 21; c++) {
+      var f = (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7), d;
+      if (f) { var rr = r % 14, cc = c % 14; d = rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr > 1 && rr < 5 && cc > 1 && cc < 5); }
+      else { seed = (seed * 37 + 11) % 101; d = seed % 3 === 0; }
+      h += '<i' + (d ? ' class="d"' : '') + '></i>';
     }
+    return '<div class="qr" role="img" aria-label="Your entry QR code">' + h + '</div>';
   }
 
-  /* ---------- State ---------- */
-  var S = {
-    step: 0, exc: null,
-    laptop: { make: 'Dell', model: 'Latitude 5440', serial: '7Q2', colour: 'Grey' },
-    saved: true, editing: false,
-    tapped: false, tapTime: '', showQr: false, laptopToday: null, quickAdd: false,
-    bagDone: false, hasBag: true, lostShelf: false, out: false, outTime: '',
-    staffLooked: false
-  };
-  function lapName(l) { return l ? esc(l.make + ' ' + l.model) + ', serial ends ' + esc(l.serial) : ''; }
+  var reader = '<svg viewBox="0 0 240 150" role="img" aria-label="Card reader beside the gate, with an ID card above it">' +
+    '<rect class="k-reader" x="70" y="60" width="100" height="84" rx="14"/>' +
+    '<rect class="k-pad" x="84" y="72" width="72" height="60" rx="10"/>' +
+    '<path class="k-wave" d="M108 92a14 14 0 0 1 0 20M116 86a24 24 0 0 1 0 32M124 80a34 34 0 0 1 0 44"/>' +
+    '<g class="tap-card"><rect class="k-card" x="86" y="22" width="68" height="44" rx="6"/><rect class="k-card-band" x="87" y="23" width="66" height="12" rx="5"/>' +
+    '<text class="k-ink2" x="94" y="54">ID CARD</text></g></svg>';
 
-  var STEPS = [
-    { name: 'Set up once', dev: 'phone', label: 'Touchpoint: Your phone (one-time web setup)' },
-    { name: 'At the gate', dev: 'kiosk', label: 'Touchpoint: Turnstile screen at library entrance' },
-    { name: 'Laptop', dev: 'kiosk', label: 'Touchpoint: Turnstile screen at library entrance' },
-    { name: 'Bag', dev: 'kiosk', label: 'Touchpoint: Turnstile screen at library entrance' },
-    { name: 'Inside', dev: 'phone', label: 'Touchpoint: Library web page on your phone' },
-    { name: 'Leaving', dev: 'kiosk', label: 'Touchpoint: Turnstile screen at library exit' }
-  ];
-
-  /* ---------- Before / After per step ---------- */
-  var NOTES = [
-    { title: 'Set up once', before: 'Laptop details handwritten at the gate, every visit.', after: 'Save your laptop once. Delete it any time.',
-      fix: 'Laptop details written again every visit', owner: 'Security sets the rule. IT hosts the record.', fallback: 'A paper laptop card in your ID holder.' },
-    { title: 'At the gate', before: 'Register, fingerprint, token: which one counts?', after: 'Tap your card or show the QR. Done.',
-      fix: 'One visit recorded four or five ways', owner: 'Library sets the purpose. IT runs the reader.', fallback: 'Paper register at the desk.' },
-    { title: 'Laptop', before: 'Write make and serial again. Take a token.', after: 'One tap: yes, my laptop.',
-      fix: 'The laptop token is one more record to lose', owner: 'Security owns the laptop rule.', fallback: 'Show the paper laptop card.' },
-    { title: 'Bag', before: 'A paper token. Lose it, no way back.', after: 'Shelf 14, saved on your visit.',
-      fix: 'Lost token, no route back to your bag', owner: 'Property counter (security).', fallback: 'Painted shelf numbers and a paper sheet.' },
-    { title: 'Inside', before: 'Sign the reading-room register too.', after: 'No second register. Free seats shown live.',
-      fix: 'The upstairs register repeats the gate record', owner: 'Library keeps the hours board current.', fallback: 'A printed hours board and a seat board.' },
-    { title: 'Leaving', before: 'Guard checks your laptop against handwriting.', after: 'Tap out. Laptop matched on screen.',
-      fix: 'Exit check against handwritten details', owner: 'Security, reading the same record.', fallback: 'Paper laptop card and a ticked sheet.' }
-  ];
-  var EXC_NOTES = {
-    noid: { title: 'Forgot my ID card', before: 'Sign the register and hope it works out.', after: 'Give your roll number. Staff log the visit.',
-      fix: 'No clear route when something is missing', owner: 'Desk staff.', fallback: 'Paper register if the system is down too.' },
-    scanner: { title: 'Scanner not working', before: 'The reader is broken and nobody says so.', after: 'A clear sign: sign the register at the desk.',
-      fix: 'Nobody owns entry failures', owner: 'IT fixes it. Desk staff type up the paper.', fallback: 'The paper register at the desk.' },
-    visitor: { title: 'Visitor', before: 'The visitor step isn\'t written down anywhere.', after: 'The desk gives a day pass QR.',
-      fix: 'Visitor step unwritten', owner: 'Desk staff issue passes.', fallback: 'A printed day pass.' }
-  };
-  var STAFF_NOTES = {
-    exit: { title: 'Security exit screen', before: 'Compare each laptop with handwriting.', after: 'Green means matched. Amber means ask politely.',
-      fix: 'One visit recorded four or five ways', owner: 'Security reads it. IT hosts it.', fallback: 'Paper sheet by roll number.' },
-    board: { title: 'Desk totals', before: 'Nobody adds up the registers.', after: 'Hourly totals, no names.',
-      fix: 'The library can\'t see demand', owner: 'Desk staff. Totals go to the committee.', fallback: 'A tally on the paper register.' },
-    record: { title: 'What the record is for', before: 'Nobody knows what each record is for.', after: 'Purpose and time limit, posted at the door.',
-      fix: 'Records with no stated purpose', owner: 'Library writes it. Security and IT sign off.', fallback: 'The same notice, printed at the gate.' }
-  };
-
-  /* Before / After strip, with the detail tucked away */
-  function strip(el, n) {
-    var d = el.querySelector('details.why'), open = !!(d && d.open);
-    el.innerHTML = '<div class="bstrip"><p class="today"><b>Before</b> ' + esc(n.before) + '</p>' +
-      '<span class="arr" aria-hidden="true">&rarr;</span>' +
-      '<p class="after"><b>After</b> ' + esc(n.after) + '</p></div>' +
-      '<details class="why"' + (open ? ' open' : '') + '><summary>Why it matters</summary><ul>' +
-      '<li><b>Fixes:</b> ' + esc(n.fix) + '</li><li><b>Owner:</b> ' + esc(n.owner) + '</li><li><b>If it fails:</b> ' + esc(n.fallback) + '</li></ul></details>';
-  }
-  function renderNotes(el, n) { strip(el, n); }
-
-  /* ---------- Fake QR ---------- */
-  function qr(seed) {
-    var h = 0, out = '', i, x, y, d;
-    for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-    function finder(x, y) {
-      var c = [[0, 0], [14, 0], [0, 14]];
-      for (var k = 0; k < 3; k++) {
-        var dx = x - c[k][0], dy = y - c[k][1];
-        if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
-          return (dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx > 1 && dx < 5 && dy > 1 && dy < 5)) ? 1 : 0;
-        }
-      }
-      return -1;
+  function shelves() {
+    var s = '<svg viewBox="0 0 300 200" role="img" aria-label="Bag shelves numbered 1 to 18. Shelf 14 is lit green with your bag on it">' +
+      '<rect class="sh-frame" x="4" y="4" width="292" height="192" rx="6"/>';
+    for (var i = 0; i < 18; i++) {
+      var col = i % 6, row = Math.floor(i / 6), x = 12 + col * 47, y = 12 + row * 62, n = i + 1, on = n === 14;
+      s += '<rect class="sh-box' + (on ? ' on' : '') + '" x="' + x + '" y="' + y + '" width="41" height="54" rx="4"/>' +
+        '<text class="sh-num' + (on ? ' on' : '') + '" x="' + (x + 20) + '" y="' + (y + 18) + '">' + n + '</text>';
+      if (on) s += '<rect class="sh-bag" x="' + (x + 9) + '" y="' + (y + 26) + '" width="23" height="22" rx="5"/>';
     }
-    for (y = 0; y < 21; y++) for (x = 0; x < 21; x++) {
-      d = finder(x, y);
-      if (d < 0) { h = (h * 1103515245 + 12345) >>> 0; d = (h >>> 16) & 1; }
-      out += '<i' + (d ? ' class="d"' : '') + '></i>';
-    }
-    return '<div class="qr" role="img" aria-label="Demo QR code">' + out + '</div>';
+    return s + '</svg>';
   }
 
-  /* ---------- Student screens ---------- */
-  function laptopForm(prefix, l) {
-    l = l || { make: '', model: '', serial: '', colour: 'Grey' };
-    var colours = ['Grey', 'Black', 'Silver', 'Blue', 'White', 'Other'];
-    return '<label for="' + prefix + '-make">Make</label><input id="' + prefix + '-make" name="make" required value="' + esc(l.make) + '" autocomplete="off">' +
-      '<label for="' + prefix + '-model">Model</label><input id="' + prefix + '-model" name="model" required value="' + esc(l.model) + '" autocomplete="off">' +
-      '<label for="' + prefix + '-serial">Serial, last 3 or 4 characters</label><input id="' + prefix + '-serial" name="serial" required maxlength="4" minlength="3" value="' + esc(l.serial) + '" autocomplete="off" aria-describedby="' + prefix + '-serial-hint"><span class="muted" id="' + prefix + '-serial-hint">On the sticker underneath.</span>' +
-      '<label for="' + prefix + '-colour">Colour</label><select id="' + prefix + '-colour" name="colour">' +
-      colours.map(function (c) { return '<option' + (c === l.colour ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>';
-  }
-  function readForm(f) {
-    return { make: f.make.value.trim(), model: f.model.value.trim(), serial: f.serial.value.trim().toUpperCase(), colour: f.colour.value };
-  }
-  function status(right) { return '<div class="statusbar"><span>' + now() + '</span><span>' + right + '</span></div>'; }
-
-  var SCREENS = [
-    function () {
-      var h = status('Library page');
-      if (S.saved && !S.editing) {
-        return h + '<h3 id="scr-title" tabindex="-1">Laptop saved</h3>' +
-          '<div class="box ok"><p class="big">' + lapName(S.laptop) + '</p><p>' + esc(S.laptop.colour) + '</p></div>' +
-          '<div class="row" style="margin-top:12px"><button type="button" class="btn" data-act="edit">Edit</button><button type="button" class="btn ghost" data-act="delete">Delete my laptop</button></div>' +
-          '<div class="stack"><button type="button" class="btn primary block" data-act="next">Go to the gate</button></div>';
-      }
-      if (!S.saved && S.laptop === null && !S.editing) {
-        return h + '<h3 id="scr-title" tabindex="-1">Laptop deleted</h3><p class="muted">Nothing saved.</p>' +
-          '<div class="stack"><button type="button" class="btn primary block" data-act="edit">Save a laptop</button><button type="button" class="btn block" data-act="next">Go to the gate</button></div>';
-      }
-      return h + '<h3 id="scr-title" tabindex="-1">Save your laptop once</h3>' +
-        '<form id="setup-form" novalidate>' + laptopForm('su', S.laptop) +
-        '<p class="muted">Only for the exit check. Delete any time.</p>' +
-        '<div class="stack"><button type="submit" class="btn primary block">Save laptop</button></div></form>';
-    },
-    function () {
-      var h = status('Gate');
-      if (!S.tapped) {
-        if (S.showQr) {
-          return h + '<h3 id="scr-title" tabindex="-1">Scan your ID QR at the reader</h3>' +
-            '<div class="box" style="text-align:center"><p><strong>Student A (2025XXXX01)</strong></p>' + qr('2025XXXX01') + '<p class="muted">Hold phone or ID card QR to the gate scanner</p></div>' +
-            '<div class="stack"><button type="button" class="btn primary block" data-act="tap">Scan QR now</button></div>';
-        }
-        return h + '<h3 id="scr-title" tabindex="-1">Welcome</h3>' +
-          '<p class="big">Tap your ID card</p><p class="muted">Or show your QR.</p>' +
-          '<div class="row"><button type="button" class="btn primary" data-act="tap">Tap card</button><button type="button" class="btn" data-act="qr">Show QR</button></div>';
-      }
-      return h + '<h3 id="scr-title" tabindex="-1">Hi, Student A</h3>' +
-        '<div class="box ok"><p class="big">You\'re checked in</p><p>' + esc(S.tapTime) + '</p></div>' +
-        '<div class="stack"><button type="button" class="btn primary block" data-act="next">Continue to laptop check</button></div>';
-    },
-    function () {
-      var h = status('Gate');
-      if (S.quickAdd) {
-        return h + '<h3 id="scr-title" tabindex="-1">Quick add a laptop</h3><form id="quick-form" novalidate>' + laptopForm('qa', null) +
-          '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="keep" style="width:auto;min-height:0"> Save it for next time</label>' +
-          '<div class="row" style="margin-top:12px"><button type="submit" class="btn primary">Use this laptop</button><button type="button" class="btn ghost" data-act="cancel-quick">Cancel</button></div></form>';
-      }
-      if (S.laptopToday !== null) {
-        var msg = S.laptopToday ? 'Laptop noted: <strong>' + lapName(S.laptopToday) + '</strong>' : 'No laptop today.';
-        return h + '<h3 id="scr-title" tabindex="-1">All set</h3><div class="box ok"><p>' + msg + '</p></div>' +
-          '<div class="stack"><button type="button" class="btn primary block" data-act="next">Continue</button><button type="button" class="linkbtn" data-act="redo-laptop">Change that</button></div>';
-      }
-      if (S.saved && S.laptop) {
-        return h + '<h3 id="scr-title" tabindex="-1">Taking your laptop in?</h3>' +
-          '<p class="big">' + lapName(S.laptop) + '</p>' +
-          '<div class="stack"><button type="button" class="btn go block" data-act="lap-yes">Yes</button>' +
-          '<button type="button" class="btn block" data-act="lap-no">No laptop today</button>' +
-          '<button type="button" class="btn ghost block" data-act="lap-other">A different laptop</button></div>';
-      }
-      return h + '<h3 id="scr-title" tabindex="-1">Taking a laptop in?</h3>' +
-        '<div class="stack"><button type="button" class="btn primary block" data-act="lap-other">Yes, quick add it</button><button type="button" class="btn block" data-act="lap-no">No laptop today</button></div>';
-    },
-    function () {
-      var h = status('Gate');
-      var body = h + '<h3 id="scr-title" tabindex="-1">Leave your bag here</h3>' +
-        '<p class="big" style="font-size:34px">Shelf 14</p>' +
-        '<p class="muted">No token. It\'s on your visit.</p>';
-      if (S.lostShelf) {
-        body += '<div class="box"><p>Tap your card again, or tell the counter your roll number.</p></div>';
-      } else {
-        body += '<button type="button" class="linkbtn" data-act="lost">Lost your shelf number?</button>';
-      }
-      if (S.bagDone) body += '<div class="box ok" role="status"><p>Bag on shelf 14. Go on in.</p></div>';
-      body += '<div class="stack"><button type="button" class="btn primary block" data-act="bag">' + (S.bagDone ? 'Continue' : 'Done, bag\'s on the shelf') + '</button>' +
-        '<button type="button" class="btn ghost block" data-act="nobag">No bag today</button></div>';
-      return body;
-    },
-    function () {
-      var free = 31, total = 54;
-      var lapTxt = S.laptopToday ? lapName(S.laptopToday) : (S.laptopToday === false ? 'None today' : (S.saved && S.laptop ? lapName(S.laptop) : 'None today'));
-      return status('Library page') + '<h3 id="scr-title" tabindex="-1">You\'re in</h3>' +
-        '<div class="box ok"><p>In at ' + esc(S.tapTime || now()) + '</p>' +
-        '<p>Laptop: ' + lapTxt + '</p>' +
-        '<p>Bag: ' + (S.hasBag ? 'Shelf 14' : 'No bag left on shelf') + '</p></div>' +
-        '<div class="box"><p class="big">' + free + ' of ' + total + ' seats free</p>' +
-        '<div class="meter" role="img" aria-label="' + free + ' of ' + total + ' seats free"><span style="width:' + Math.round(free / total * 100) + '%"></span></div>' +
-        '<p class="muted">Reading room open 24x7 | Library open Mon-Sat 9 AM to midnight (1 AM in exams), Sun/holidays 10 AM to 5 PM | Counter 10 AM to 8 PM</p></div>' +
-        '<details class="why" style="margin-top:10px"><summary>First visit? Top 10 quick rules</summary><ol style="margin:4px 0 8px;padding-left:18px;font-size:13px">' +
-        '<li>Tap ID card at entry; bags go on numbered shelves.</li><li>Personal books belong in the 1st-floor reading room (24x7), not main stacks.</li><li>Silence inside; step out for calls or food.</li><li>Stepping away in exam weeks? Write your back-by time (45 min limit).</li><li>Borrow at counter (10 AM-8 PM Mon-Sat); B.Tech 4 books / PG 5 books for 14 days.</li><li>Return books 24x7 in the entrance book drop.</li><li>Reserve books on loan via OPAC; 5 counter days to collect.</li><li>Can\'t open a paper or need ILL/braille? Use Ask Once.</li><li>Off-campus database access works via institute VPN.</li><li>Scan a zone QR sticker to report a dead socket or fault.</li></ol></details>' +
-        '<div class="row" style="margin-top:12px"><a class="btn" href="find-it.html">Find It</a><a class="btn" href="hold-it.html">Hold It</a><a class="btn" href="ask-once.html">Ask Once</a></div>';
-    },
-    function () {
-      var h = status('Exit');
-      if (!S.out) {
-        return h + '<h3 id="scr-title" tabindex="-1">Heading out?</h3><p class="big">Tap your ID card</p>' +
-          '<div class="row"><button type="button" class="btn primary" data-act="tapout">Tap out</button></div>';
-      }
-      var lapUsed = S.laptopToday || (S.laptopToday === null && S.saved ? S.laptop : null);
-      return h + '<h3 id="scr-title" tabindex="-1">See you soon</h3>' +
-        (lapUsed ? '<div class="box ok"><p><span class="pill change">Laptop matched</span></p><p>' + lapName(lapUsed) + '</p></div>' : '<div class="box"><p>No laptop this visit.</p></div>') +
-        '<div class="box"><p class="big">' + (S.hasBag ? 'Pick up bag: Shelf 14' : 'Bag: none on shelf') + '</p></div>' +
-        '<p class="muted">Out at ' + esc(S.outTime) + '</p>' +
-        '<div class="stack"><button type="button" class="btn block" data-act="restart">Start over</button></div>';
-    }
-  ];
-  var EXC_SCREENS = {
-    noid: function () {
-      var h = status('Desk');
-      return h + '<h3 id="scr-title" tabindex="-1">No card? Tell the desk your roll number</h3><p class="muted">Staff look up your pre-saved laptop by roll number:</p>' +
-        '<label for="roll">Your roll number</label><input id="roll" value="2025XXXX01" autocomplete="off">' +
-        '<div class="stack"><button type="button" class="btn primary block" data-act="lookup">Look up</button></div>' +
-        (S.staffLooked ? '<div class="box ok" role="status"><p><strong>Found Student A</strong></p><p>Visit logged at ' + esc(now()) + '.</p>' +
-          (S.laptop && S.saved ? '<p>Laptop: ' + lapName(S.laptop) + '</p>' : '') + '</div>' : '') + backBtn();
-    },
-    scanner: function () {
-      return status('Gate') + '<h3 id="scr-title" tabindex="-1">Scanner down</h3>' +
-        '<div class="box warn"><p class="big">Please sign the register at the desk</p><p>That\'s all you need to do.</p></div>' + backBtn();
-    },
-    visitor: function () {
-      return status('Desk') + '<h3 id="scr-title" tabindex="-1">Visiting today?</h3><p>Get a day pass at the desk.</p>' +
-        '<div class="box" style="text-align:center"><p><strong>Day pass V-0412</strong></p>' + qr('V-0412') + '<p class="muted">Valid until closing. Demo.</p></div>' + backBtn();
-    }
-  };
-  function backBtn() { return '<div class="stack"><button type="button" class="btn block" data-act="back-flow">Back to the steps</button></div>'; }
-
-  var stepsEl = $('#steps'), screen = $('#screen'), device = $('#device'), devlabel = $('#devlabel');
-  var notesStudent = $('#notes-student');
-
-  function renderSteps() {
-    stepsEl.innerHTML = STEPS.map(function (s, i) {
-      var cls = (!S.exc && i === S.step) ? 'on' : (i < S.step ? 'done' : '');
-      return '<li class="' + cls + '"><button type="button" data-goto="' + i + '"' + ((!S.exc && i === S.step) ? ' aria-current="step"' : '') + '>' + (i + 1) + '. ' + esc(s.name) + '</button></li>';
-    }).join('');
-  }
-  function render(focus) {
-    renderSteps();
-    var dev, label, html, notes, stepText;
-    if (S.exc) {
-      dev = S.exc === 'scanner' ? 'kiosk' : 'kiosk';
-      label = S.exc === 'scanner' ? 'Touchpoint: Turnstile screen at library entrance' : 'Touchpoint: Circulation desk screen (staff logs you in)';
-      html = EXC_SCREENS[S.exc]();
-      notes = EXC_NOTES[S.exc]; stepText = 'Exception';
-    } else {
-      dev = STEPS[S.step].dev; label = STEPS[S.step].label;
-      html = SCREENS[S.step]();
-      notes = NOTES[S.step]; stepText = 'Step ' + (S.step + 1) + ' of ' + STEPS.length;
-    }
-    device.className = 'device ' + dev;
-    devlabel.textContent = label;
-    screen.innerHTML = html;
-    renderNotes(notesStudent, notes, stepText);
-    $('#prev').disabled = !S.exc && S.step === 0;
-    $('#next').disabled = !S.exc && S.step === STEPS.length - 1;
-    $('#next').textContent = S.exc ? 'Back to the flow' : 'Next step';
-    if (focus) { var t = $('#scr-title'); if (t) t.focus(); }
-  }
-  function go(i) {
-    S.exc = null; S.step = Math.max(0, Math.min(STEPS.length - 1, i));
-    render(true);
-    say('Step ' + (S.step + 1) + ' of ' + STEPS.length + ': ' + STEPS[S.step].name);
-  }
-
-  $('#prev').addEventListener('click', function () { if (S.exc) go(S.step); else go(S.step - 1); });
-  $('#next').addEventListener('click', function () { if (S.exc) go(S.step); else go(S.step + 1); });
-  stepsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-goto]'); if (b) go(+b.getAttribute('data-goto')); });
-  $$('[data-exc]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      S.exc = b.getAttribute('data-exc'); S.staffLooked = false;
-      render(true); say('Exception: ' + EXC_NOTES[S.exc].title);
-    });
+  Flow.start({
+    reset: function () { return { qr: false, laptop: true, out: false }; },
+    steps: [
+      { key: 'gate', label: 'At the gate', where: 'Gate screen, at the library door', device: 'kiosk',
+        before: 'Sign a register, then a fingerprint reader that often fails.',
+        after: 'One tap with the ID card you already carry.',
+        html: function (st) {
+          if (st.qr) return '<h2>Show your QR</h2><p class="sub">Hold your phone to the reader.</p>' + qr() +
+            '<button type="button" class="btn primary big" data-go="next">Scan QR</button>' +
+            '<button type="button" class="link" data-set="qr:false">Use my card instead</button>';
+          return '<h2>Welcome. Tap your ID card.</h2>' + reader +
+            '<button type="button" class="btn primary big" data-go="next">Tap card</button>' +
+            '<button type="button" class="link" data-set="qr:true">No card with me</button>';
+        } },
+      { key: 'laptop', label: 'Laptop', where: 'Gate screen', device: 'kiosk',
+        before: 'Write the laptop in a book, every visit.',
+        after: 'Laptop saved once. One tap to confirm.',
+        html: function () {
+          return '<h2>Hi, Student A</h2><p class="sub">Laptop with you today?</p>' +
+            '<div class="rowk"><span>Saved laptop</span><b>Grey Dell, ends 4F2</b></div>' +
+            '<button type="button" class="btn primary big" data-set="laptop:true" data-go="next">Yes, this laptop</button>' +
+            '<button type="button" class="btn big" data-set="laptop:false" data-go="next">No laptop today</button>';
+        } },
+      { key: 'bag', label: 'Bag', where: 'Bag shelves, next to the gate', device: 'scene',
+        before: 'A paper bag token. Lose it, no way back.',
+        after: 'A numbered shelf, saved on your visit.',
+        html: function () {
+          return '<h2>Bag goes on shelf 14</h2><p class="sub">The gate screen told you the number.</p>' + shelves() +
+            '<button type="button" class="btn primary big" data-go="next">Bag is on shelf 14</button>';
+        } },
+      { key: 'inside', label: 'Inside', where: 'Your phone', device: 'phone',
+        before: 'One visit, four or five records.',
+        after: 'One visit record. Nothing to carry.',
+        html: function (st) {
+          return '<span class="pill change tag">You\'re in</span><h2>Today\'s visit</h2>' +
+            '<div class="rowk"><span>In at</span><b>10:02</b></div>' +
+            '<div class="rowk"><span>Bag</span><b>Shelf 14</b></div>' +
+            '<div class="rowk"><span>Laptop</span><b>' + (st.laptop ? 'Grey Dell, 4F2' : 'None') + '</b></div>' +
+            '<div class="grow"></div>' +
+            '<button type="button" class="btn primary big" data-go="next">Head out</button>';
+        } },
+      { key: 'exit', label: 'Leaving', where: 'Exit screen, at the door', device: 'kiosk',
+        before: 'Security reads the laptop book by hand.',
+        after: 'Tap out. Laptop and shelf checked on screen.',
+        html: function (st) {
+          if (!st.out) return '<h2>Leaving? Tap your card.</h2>' + reader +
+            '<button type="button" class="btn primary big" data-set="out:true">Tap card</button>';
+          return '<h2>Bye, Student A</h2>' +
+            '<div class="rowk"><span>Laptop</span><b class="ok">' + (st.laptop ? 'Matches' : 'None taken in') + '</b></div>' +
+            '<div class="rowk"><span>Your bag</span><b>Shelf 14</b></div>' +
+            '<p class="bigtext" aria-hidden="true">&#10003;</p>' +
+            '<button type="button" class="btn go big" data-go="restart">Start again</button>';
+        } }
+    ]
   });
-
-  screen.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target, l = readForm(f);
-    if (!l.make || !l.model || l.serial.length < 3) { say('Please fill in make, model and at least 3 characters of the serial.', true); return; }
-    if (f.id === 'setup-form') {
-      S.laptop = l; S.saved = true; S.editing = false;
-      render(true); say('Laptop saved. You won\'t need to write it at the gate again.', true);
-    } else if (f.id === 'quick-form') {
-      S.laptopToday = l; S.quickAdd = false;
-      if (f.keep.checked) { S.laptop = l; S.saved = true; }
-      render(true); say('Laptop added for today' + (f.keep.checked ? ' and saved.' : '.'), true);
-    }
-  });
-
-  screen.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]'); if (!b) return;
-    var a = b.getAttribute('data-act');
-    switch (a) {
-      case 'next': go(S.step + 1); break;
-      case 'edit': S.editing = true; if (!S.laptop) S.laptop = { make: '', model: '', serial: '', colour: 'Grey' }; render(true); break;
-      case 'delete': S.laptop = null; S.saved = false; S.laptopToday = null; render(true); say('Laptop deleted from your library page.', true); break;
-      case 'qr':
-        S.showQr = true; render(true); say('Showing your ID QR code. Scan it at the gate.'); break;
-      case 'tap':
-        S.tapped = true; S.showQr = false; S.tapTime = now(); render(true);
-        say('Checked in. Welcome, Student A (' + S.tapTime + ').', true); break;
-      case 'lap-yes': S.laptopToday = S.laptop; render(true); say('Laptop noted. No token needed.', true); break;
-      case 'lap-no': S.laptopToday = false; render(true); say('No laptop today. Noted.'); break;
-      case 'lap-other': S.quickAdd = true; render(true); break;
-      case 'cancel-quick': S.quickAdd = false; render(true); break;
-      case 'redo-laptop': S.laptopToday = null; render(true); break;
-      case 'lost': S.lostShelf = true; render(false); say('Lost your shelf number? Tap your card again or tell the counter your roll number.'); break;
-      case 'bag':
-        S.bagDone = true; S.hasBag = true;
-        if (S.laptopToday === null && S.saved && S.laptop) S.laptopToday = S.laptop;
-        syncStaffRow();
-        say('Bag on shelf 14. Go on in.', true);
-        go(S.step + 1);
-        break;
-      case 'nobag':
-        S.bagDone = true; S.hasBag = false;
-        if (S.laptopToday === null && S.saved && S.laptop) S.laptopToday = S.laptop;
-        syncStaffRow();
-        say('No bag today. Go on in.', true);
-        go(S.step + 1);
-        break;
-      case 'tapout':
-        S.out = true; S.outTime = now();
-        if (S.laptopToday === null && S.saved && S.laptop) S.laptopToday = S.laptop;
-        syncStaffRow();
-        render(true);
-        say('Tapped out. ' + (S.laptopToday ? 'Laptop matched. ' : '') + (S.hasBag ? 'Pick up your bag from shelf 14.' : ''), true); break;
-      case 'restart':
-        S.tapped = false; S.showQr = false; S.laptopToday = null; S.quickAdd = false; S.bagDone = false; S.hasBag = true; S.lostShelf = false; S.out = false;
-        go(0); break;
-      case 'lookup': S.staffLooked = true; render(false); say('Found Student A. Visit logged by the desk.', true); $('[data-act="lookup"]', screen).focus(); break;
-      case 'back-flow': go(S.step); break;
-    }
-  });
-
-  /* ---------- Staff view ---------- */
-  var RECS = [
-    { roll: '2025XXXX01 (You)', name: 'Dell Latitude 5440, ends 7Q2 | Shelf 14', time: '7:41 PM', st: 'ok' },
-    { roll: '2025XXXX07', name: 'HP ProBook 440, ends 3K9 | Shelf 08', time: '7:44 PM', st: 'ok' },
-    { roll: '2025XXXX12', name: 'Entry record: Dell Inspiron, ends 8M1 (Guard sees a Lenovo in hand)', time: '7:46 PM', st: 'warn' },
-    { roll: '2025XXXX19', name: 'No laptop on this visit | Shelf 11', time: '7:50 PM', st: 'none' },
-    { roll: '2025XXXX23', name: 'Lenovo ThinkPad E14, ends 5T0 | No bag', time: '7:52 PM', st: 'ok' }
-  ];
-  function syncStaffRow() {
-    var lap = S.laptopToday || (S.laptopToday === null && S.saved ? S.laptop : null);
-    RECS[0].time = S.outTime || S.tapTime || '7:41 PM';
-    RECS[0].st = lap ? 'ok' : 'none';
-    RECS[0].name = (lap ? (lap.make + ' ' + lap.model + ', ends ' + lap.serial) : 'No laptop on this visit') + ' | ' + (S.hasBag ? 'Shelf 14' : 'No bag');
-    renderStaff(false);
-  }
-  var HOURS = [['9 AM', 6], ['10 AM', 14], ['11 AM', 22], ['12 PM', 18], ['1 PM', 11], ['2 PM', 19], ['3 PM', 26], ['4 PM', 31], ['5 PM', 28], ['6 PM', 35], ['7 PM', 30]];
-  var staffTab = 'exit';
-  var STAFF_LABEL = { exit: 'Security desk at the exit', board: 'Circulation desk board', record: 'Notice at the gate and on the library page' };
-  function staffScreen() {
-    if (staffTab === 'exit') {
-      return '<div class="statusbar"><span>Exit, demo data</span><span>' + now() + '</span></div>' +
-        '<h3 id="staff-title" tabindex="-1" style="margin-top:0">Leaving now</h3>' +
-        RECS.map(function (r, i) {
-          var pill = r.st === 'ok' ? '<span class="pill change">Laptop matched</span>' : r.st === 'warn' ? '<span class="pill warn">Check laptop</span>' : '<span class="pill">No laptop</span>';
-          var extra = r.st === 'warn' ? '<div class="script"><strong>Guard check:</strong> "Entry record shows Dell 8M1. Please show serial or purchase/hostel proof to log the Lenovo."' +
-            '<div class="row" style="margin-top:8px"><button type="button" class="btn" data-res="' + i + '">Verified ID &amp; serial, log exit</button></div></div>' : '';
-          return '<div class="rec"><div><strong>' + esc(r.roll) + '</strong> <span class="muted">' + esc(r.time) + '</span><br>' + esc(r.name) + '</div><div>' + pill + '</div>' + extra + '</div>';
-        }).join('') +
-        '<p class="muted"><span class="pill fail">Retired</span> Fingerprint reader</p>';
-    }
-    if (staffTab === 'board') {
-      var max = 40;
-      return '<div class="statusbar"><span>Desk board</span><span>Totals only, demo data</span></div>' +
-        '<h3 id="staff-title" tabindex="-1" style="margin-top:0">Entries per hour</h3>' +
-        '<div class="bars" role="list">' + HOURS.map(function (h) {
-          return '<div role="listitem"><span>' + h[0] + '</span><span class="b" style="width:' + Math.round(h[1] / max * 100) + '%" aria-hidden="true"></span><span>' + h[1] + '</span></div>';
-        }).join('') + '</div>' +
-        '<div class="row" style="margin-top:12px"><div class="box ok" style="flex:1 1 140px"><p class="big">23</p><p>in the reading room</p></div>' +
-        '<div class="box" style="flex:1 1 140px"><p class="big">31 of 54</p><p>seats free</p></div></div>';
-    }
-    return '<h3 id="staff-title" tabindex="-1" style="margin-top:0">Your visit record</h3>' +
-      '<dl class="kv">' +
-      '<dt>For</dt><dd>Headcount and the exit laptop check.</dd>' +
-      '<dt>Holds</dt><dd>Roll number, times, laptop, shelf.</dd>' +
-      '<dt>Seen by</dt><dd>Security and desk staff.</dd>' +
-      '<dt>Kept</dt><dd>30 days (proposed). Laptop: this semester.</dd>' +
-      '<dt>Never for</dt><dd>Attendance or tracking you inside.</dd>' +
-      '<dt>Fingerprints</dt><dd><span class="pill fail">Retired</span> None taken.</dd>' +
-      '</dl>';
-  }
-  function renderStaff(focus) {
-    $('#staff-screen').innerHTML = staffScreen();
-    $('#staff-label').textContent = STAFF_LABEL[staffTab];
-    var n = STAFF_NOTES[staffTab];
-    renderNotes($('#notes-staff'), n, 'Staff view');
-    if (focus) $('#staff-title').focus();
-  }
-  $$('[data-staff]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      staffTab = b.getAttribute('data-staff');
-      $$('[data-staff]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      renderStaff(true); say('Showing ' + STAFF_NOTES[staffTab].title);
-    });
-  });
-  $('#staff-screen').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-res]'); if (!b) return;
-    var r = RECS[+b.getAttribute('data-res')];
-    r.st = 'ok'; r.name = 'Lenovo IdeaPad, ends 2H6 (verified by guard at exit)';
-    renderStaff(true); say('Resolved. The new laptop is on the visit record.', true);
-  });
-
-  /* ---------- View switcher ---------- */
-  $$('[data-view]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.getAttribute('data-view');
-      $$('[data-view]').forEach(function (x) {
-        var on = x === b; x.setAttribute('aria-pressed', String(on));
-        $('#view-' + x.getAttribute('data-view')).hidden = !on;
-      });
-      say({ student: 'Student view', staff: 'Staff view', changed: 'What changed' }[v]);
-    });
-  });
-
-  render(false);
-  renderStaff(false);
 })();
 </script>
 </body>

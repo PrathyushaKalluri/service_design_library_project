@@ -4,716 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hold It prototype</title>
-<meta name="description" content="Hold It: step away from your reading-room desk without losing it. Back-by time on the desk, fixed staff rounds, a logged held-items shelf. Clickable prototype with student and staff views.">
+<meta name="description" content="Hold It: a flip timer clip on the chair holds your seat and desk while you step away. Green while time is left, red when it runs out.">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/flow.css">
 <style>
-  .viewbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 20px; }
-  .steps li { padding: 0; }
-  .steps li button { font: inherit; font-size: 13px; color: inherit; background: transparent; border: 0; padding: 4px 10px; border-radius: 999px; cursor: pointer; min-height: 32px; }
-  .devlabel { display: table; margin: 0 auto 10px; font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); }
-  .phys-card { border: 2px dashed var(--brand); border-radius: 14px; background: var(--surface); padding: 16px; margin-top: 10px; }
-  .screen h3 { margin-top: 4px; }
-  .screen .big { font-size: 22px; font-weight: 700; margin: 4px 0; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .row .btn { flex: 1 1 140px; }
-  .stack { display: grid; gap: 8px; margin-top: 12px; }
-  .box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); font-size: 14px; margin-top: 12px; }
-  .box.ok { background: var(--change-soft); border-color: transparent; }
-  .box.warn { background: var(--warn-soft); border-color: transparent; }
-  .box.bad { background: var(--fail-soft); border-color: transparent; }
-  .box p { margin: 4px 0; }
-  .nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .notes .card h3 { font-size: 16px; }
-  .fact { font-size: 14px; margin: 10px 0 0; }
-  .fact b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
-  .linkbtn { font: inherit; font-size: 14px; background: none; border: 0; color: var(--brand); text-decoration: underline; cursor: pointer; padding: 6px 0; min-height: 32px; }
-  /* SVG scenes */
-  .scene { display: block; width: 100%; max-width: 440px; height: auto; margin: 4px auto; }
-  .sceneinfo { text-align: center; }
-  .scene .floor { fill: var(--bg); }
-  .scene .desk { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
-  .scene .desk.me { stroke: var(--brand); stroke-width: 3; }
-  .scene .desk.acc { stroke: var(--change); stroke-dasharray: 5 3; }
-  .scene .chair { fill: var(--line); }
-  .scene .chair.on { fill: var(--brand); }
-  .scene .lbl { fill: var(--ink-2); font: 600 11px var(--font); }
-  .scene .lbl.s { font-size: 9px; font-weight: 400; }
-  .scene .item { fill: var(--ink-3); }
-  .scene .laptop { fill: var(--ink-2); }
-  .scene .bottle { fill: var(--brand); }
-  .scene .corner { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.5; }
-  .scene .ink { fill: var(--brand); font: 700 13px var(--font); }
-  .scene .ink.sm { font-size: 10px; font-weight: 600; fill: var(--ink-2); }
-  .scene .socket { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
-  .scene .pin { fill: var(--ink-2); }
-  .scene .slip { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; }
-  .scene .slipt { fill: var(--ink); font: 600 10px var(--font); }
-  .scene .card { fill: var(--surface); stroke: var(--brand); stroke-width: 1.5; }
-  .sceneinfo { font-size: 13px; color: var(--ink-3); margin: 0; }
-  fieldset { border: 0; padding: 0; margin: 8px 0 0; }
-  legend { font-size: 14px; font-weight: 600; padding: 0; }
-  .radio { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 6px 0; }
-  .radio input { width: auto; min-height: 0; }
-  .limit { display: flex; gap: 10px; align-items: center; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; margin-top: 12px; font-size: 14px; }
-  .limit strong { font-size: 20px; }
-  /* Staff map */
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; padding: 0; margin: 0 0 10px; font-size: 13px; }
-  .legend li { display: flex; gap: 6px; align-items: center; }
-  .sw { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 2px solid var(--line); }
-  .map { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
-  .seat { font: inherit; font-size: 12px; min-height: 44px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; padding: 2px; line-height: 1.15; }
-  .seat b { display: block; font-size: 11px; }
-  .st-use { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-  .st-away { background: var(--change-soft); border-color: var(--change); color: var(--change); }
-  .st-exp { background: var(--fail-soft); border-color: var(--fail); color: var(--fail); }
-  .st-none { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
-  .st-free { border-style: dashed; color: var(--ink-3); }
-  .seat.acc { box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 4px var(--change); }
-  .seat[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 1px; }
-  .door { text-align: center; border: 3px solid var(--ink); border-radius: 12px; padding: 16px; background: var(--surface); }
-  .door .huge { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 4px 0; }
-  .tablewrap { overflow-x: auto; }
-  .lane { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface); margin-bottom: 12px; }
-  .lane h3 { margin: 0 0 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; list-style: none; padding: 0; margin: 0; }
-  .chips li { padding: 8px 10px; border-radius: 10px; font-size: 14px; font-weight: 600; }
-  .chips li.arrow { padding: 0 2px; color: var(--ink-3); font-weight: 400; }
-  .lane.t .chips li:not(.arrow) { background: var(--fail-soft); color: var(--fail); }
-  .lane.a .chips li:not(.arrow) { background: var(--change-soft); color: var(--change); }
-  .chips li small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
-  .time { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
-  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .grid4 .card h3 { margin-top: 0; font-size: 16px; }
-  .grid4 .card p { margin: 0; font-size: 14px; color: var(--ink-2); }
-  .nots { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-  @media (max-width: 900px) { .proto { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 420px) {
-    .stage { padding: 12px; }
-    .device.desktop, .device.kiosk { border-width: 6px; }
-    .device .screen { padding: 12px; }
-    .door .huge { font-size: 32px; }
-  }
-
-  /* Side-by-side on wide screens so Before/After notes stay above the fold */
-  @media (min-width: 960px) { .proto { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; } .notes { position: sticky; top: 76px; } }
-  .notes { gap: 0; }
-  .bstrip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
-  .bstrip p { margin: 0; font-size: 15px; }
-  .bstrip b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
-  .bstrip .today b { color: var(--fail); }
-  .bstrip .after b { color: var(--change); }
-  .bstrip .arr { align-self: center; color: var(--ink-3); font-size: 20px; }
-  @media (max-width: 560px) { .bstrip { grid-template-columns: minmax(0, 1fr); } .bstrip .arr { display: none; } }
-  details.why, details.report { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 2px 12px; background: var(--surface); font-size: 14px; }
-  details.report { margin-top: 32px; font-size: 15px; }
-  details.why summary, details.report summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--ink-2); }
-  details.why ul, details.report ul { margin: 2px 0 10px; padding-left: 18px; }
-  details.report h3 { font-size: 15px; margin: 12px 0 4px; }
-  .hintline { color: var(--ink-3); font-size: 14px; margin: 0 0 8px; }
+  .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .seat { font: inherit; font-weight: 700; min-height: 64px; border-radius: 12px; border: 2px solid var(--change); background: var(--change-soft); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 16px; }
+  .seat small { font-weight: 600; font-size: 11px; color: var(--ink-3); }
+  .seat:disabled { cursor: default; border-color: var(--line); background: var(--bg); color: var(--ink-3); }
+  .seat.acc { border-style: dashed; border-color: var(--brand); background: var(--brand-soft); }
+  .seat .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--change); } .dot.r { background: var(--fail); } .dot.h { background: var(--ink-3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--ink-2); margin: 0; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .c-desk { fill: #a8865f; } .c-leg { fill: #6b5236; }
+  .c-chair { fill: #2f3a48; } .c-chairleg { fill: #1d2430; }
+  .c-lap { fill: #9aa4b4; } .c-lapscr { fill: #596373; }
+  .c-bag { fill: #b7791f; }
+  .t-clip { fill: #8f98a5; stroke: #1d2430; stroke-width: 2; }
+  .t-body { fill: #fdfdfb; stroke: #1d2430; stroke-width: 3; }
+  .t-tick { stroke: #1d2430; stroke-width: 2; }
+  .t-track { fill: none; stroke: #dde2e8; stroke-width: 10; }
+  .t-ring { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .3s; }
+  .t-ring.g { stroke: #0e8a6a; } .t-ring.r { stroke: #c0392b; } .t-ring.h { stroke: #0b4f9c; }
+  .t-num { fill: #18202b; font: 800 26px system-ui, sans-serif; text-anchor: middle; }
+  .t-unit { fill: #4a5566; font: 700 10px system-ui, sans-serif; text-anchor: middle; letter-spacing: .06em; }
+  .t-flag { stroke: #1d2430; stroke-width: 2; }
+  .t-flag.g { fill: #0e8a6a; } .t-flag.r { fill: #c0392b; } .t-flag.h { fill: #0b4f9c; }
+  .tray { fill: #6b5236; } .tray-in { fill: #8a6a4a; }
+  .tray-lab { fill: #fff; font: 700 12px system-ui, sans-serif; text-anchor: middle; }
+  .door { fill: var(--surface); stroke: var(--ink-3); stroke-width: 3; }
+  .door-lab { fill: var(--ink-2); font: 700 12px system-ui, sans-serif; text-anchor: middle; }
+  .slip { fill: #fff59d; stroke: #1d2430; stroke-width: 2; }
+  .slip-t { fill: #1d2430; font: 700 12px system-ui, sans-serif; }
+  .demo { margin: 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+  .status { text-align: center; font-weight: 700; font-size: 18px; margin: 0; }
+  .status.g { color: var(--change); } .status.r { color: var(--fail); }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <a class="brand" href="../index.html">IIITH Library redesign</a>
-  <nav aria-label="Prototypes">
-    <a href="../index.html">Explainer</a>
-    <a href="../journey-3d.html">3D journey</a>
+  <a class="brand" href="../index.html">Library redesign</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Overview</a>
+    <a href="../story.html">Story</a>
     <a href="tap-in.html">Tap In</a>
     <a href="find-it.html">Find It</a>
-    <a href="ask-once.html">Ask Once</a>
     <a href="hold-it.html" aria-current="page">Hold It</a>
+    <a href="ask-once.html">Ask Once</a>
   </nav>
 </header>
 
 <main id="main" class="wrap">
-  <h1>Hold It</h1>
-  <p class="lede">Step away from your desk without losing it.</p>
-  <p class="hintline">Click through the steps.</p>
+  <div class="fl-head"><h1>Hold It</h1><p>Step away without losing your seat. Nothing to write.</p></div>
 
-  <div class="viewbar">
-    <div class="switcher" role="group" aria-label="Choose a view">
-      <button type="button" data-view="student" aria-pressed="true" aria-controls="view-student">Student view</button>
-      <button type="button" data-view="staff" aria-pressed="false" aria-controls="view-staff">Staff view (backstage)</button>
-      <button type="button" data-view="changed" aria-pressed="false" aria-controls="view-changed">What changed</button>
-    </div>
-  </div>
-
-  <!-- STUDENT VIEW -->
-  <section id="view-student" aria-labelledby="h-student">
-    <h2 id="h-student" class="sr-only">Student view</h2>
-    <div class="proto">
-      <div class="stage">
-        <ol class="steps" id="steps" aria-label="Steps"></ol>
-        <p class="devlabel" id="devlabel">Physical touchpoint: Reading-room carrel 14 (no app or desk computer)</p>
-        <div id="row-wrap"></div>
-        <div id="desk-wrap"></div>
-        <div class="phys-card">
-          <div class="screen" id="screen" style="padding:0;min-height:0"></div>
-        </div>
-        <div class="nav">
-          <button type="button" class="btn ghost" id="prev">Back</button>
-          <button type="button" class="btn primary" id="next">Next step</button>
-        </div>
-      </div>
-      <aside class="notes" aria-label="Notes for this step" id="notes-student"></aside>
-    </div>
+  <section class="fl-stage" aria-label="Hold It prototype">
+    <div class="fl-top"><button type="button" class="fl-back" id="fl-back">Back</button><p class="fl-count" id="fl-count"></p></div>
+    <div class="fl-bar" id="fl-bar" aria-hidden="true"><span></span></div>
+    <p class="fl-where" id="fl-where"></p>
+    <div class="device scene" id="fl-device"><div class="screen" id="fl-screen"></div></div>
+    <div class="fl-ba" id="fl-ba"></div>
   </section>
 
-  <!-- STAFF VIEW -->
-  <section id="view-staff" aria-labelledby="h-staff" hidden>
-    <h2 id="h-staff" class="sr-only">Staff view</h2>
-    <div class="proto">
-      <div class="stage">
-        <div class="switcher" role="group" aria-label="Staff screens" style="margin-bottom:16px">
-          <button type="button" data-staff="round" aria-pressed="true">The round</button>
-          <button type="button" data-staff="log" aria-pressed="false">Held-items log</button>
-          <button type="button" data-staff="door" aria-pressed="false">Seat total at the door</button>
-        </div>
-        <p class="devlabel" id="staff-label"></p>
-        <div class="device desktop"><div class="screen" id="staff-screen"></div></div>
-        <ul class="nots" aria-label="What Hold It doesn't use">
-          <li><span class="pill">No app</span></li>
-          <li><span class="pill">No booking</span></li>
-          <li><span class="pill">No sensors tied to people</span></li>
-          <li><span class="pill">No penalties</span></li>
-        </ul>
-      </div>
-      <aside class="notes" aria-label="Notes for this staff screen" id="notes-staff"></aside>
-    </div>
-  </section>
+  <p class="fl-more"><button type="button" id="fl-more" aria-expanded="false" aria-controls="fl-bts">Behind the scenes</button></p>
 
-  <!-- WHAT CHANGED -->
-  <section id="view-changed" aria-labelledby="h-changed" hidden>
-    <h2 id="h-changed">Stepping away, before and after</h2>
-    <div class="lane t">
-      <h3>Today <span class="pill fail">A notice, and nobody behind it</span></h3>
-      <ol class="chips" aria-label="Stepping away today">
-        <li>Need dinner or a call<small>no food or phones in the room</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Leave things on the desk<small>10 of 11 do</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>No time anywhere<small>could be 5 minutes or 3 hours</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>"Do not reserve seats"<small>nobody acts on it</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Left overnight<small>security collects at closing, no shared log</small></li>
-      </ol>
-      <p class="time">Nobody can tell a short break from an abandoned desk.</p>
-    </div>
-    <div class="lane a">
-      <h3>After <span class="pill change">Permission to step away</span></h3>
-      <ol class="chips" aria-label="Stepping away after">
-        <li>Write "back by 7:40"<small>on the corner or a card</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Within the posted limit<small>45 or 60 min, agreed each exam season</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Back in time<small>nothing happens</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Late<small>a slip says shelf H3, logged 8:05</small></li><li class="arrow" aria-hidden="true">&rarr;</li>
-        <li>Collect at the desk<small>describe your things, take them back</small></li>
-      </ol>
-      <p class="time">Fixes the hold, not the seat count.</p>
-    </div>
-    <div class="tablewrap">
-    <table class="simple" aria-label="What changes, part by part">
-      <thead><tr><th scope="col">Part</th><th scope="col">Today</th><th scope="col">After</th></tr></thead>
-      <tbody>
-        <tr><td>The rule</td><td>Notice, no owner</td><td>Posted away limit</td></tr>
-        <tr><td>The signal</td><td>A bag, no time</td><td>A back-by time</td></tr>
-        <tr><td>Who checks</td><td>Nobody</td><td>Desk staff, fixed rounds</td></tr>
-        <tr><td>Your things</td><td>Security at closing</td><td>Logged shelf at the desk</td></tr>
-        <tr><td>Seat demand</td><td>Never counted</td><td>Hourly total at the door</td></tr>
-        <tr><td>Closing</td><td>No warning</td><td>At 30 and 10 minutes</td></tr>
-        <tr><td>Power</td><td>Some dead sockets</td><td>Audit, chargers to borrow</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </section>
+  <section id="fl-bts" class="fl-bts" hidden aria-label="Behind the scenes">
+    <h2>Staff view: the round</h2>
+    <div class="card"><ul>
+      <li>Rounds at fixed times, on the half hour, posted at the door.</li>
+      <li>Green timer or "here": walk past.</li>
+      <li>Red timer: items go to the held-items shelf by the door. A slip on the desk says where.</li>
+      <li>Accessible seats: exempt. Never swept.</li>
+      <li>Spare timers go back in the tray at closing.</li>
+    </ul></div>
 
-  <details class="report">
-    <summary>For the report</summary>
-    <h3>Today vs after</h3>
-    <ul>
-      <li>Today: a "Do not reserve seats" notice nobody acts on.</li>
-      <li>Today: 10 of 11 leave things on the desk.</li>
-      <li>Today: left things wait for security at closing.</li>
-      <li>After: write a back-by time and go. Permission, not penalty.</li>
-      <li>After: fixed rounds, a logged shelf, hourly seat totals.</li>
-    </ul>
-    <h3>Who benefits</h3>
-    <ul>
-      <li>Students stepping away: keep the desk, know where things go.</li>
-      <li>Students looking: a time shows it's a short break.</li>
-      <li>Accessible-seat users: never swept.</li>
-      <li>Desk staff: a clear rule and a script.</li>
-    </ul>
-    <h3>How we'd know</h3>
-    <ul>
+    <h2>Held-items shelf log</h2>
+    <div class="card">
+      <table class="simple">
+        <thead><tr><th scope="col">Seat</th><th scope="col">Round</th><th scope="col">Items</th><th scope="col">Collected</th></tr></thead>
+        <tbody>
+          <tr><td>14</td><td>9:30</td><td>Laptop, bag</td><td>9:41</td></tr>
+          <tr><td>22</td><td>10:00</td><td>Notebook, bottle</td><td>Not yet</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Seat, time and items. No names.</p>
+    </div>
+
+    <h2>What changed</h2>
+    <div class="card">
+      <table class="simple">
+        <thead><tr><th scope="col">Part</th><th scope="col">Today</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><td>Rule</td><td>"Do not reserve seats" notice</td><td>Away limit, 45 minutes, agreed with students</td></tr>
+          <tr><td>Signal</td><td>Items on a desk, no time</td><td>Flip timer clip on the chair: green, then red</td></tr>
+          <tr><td>Who checks</td><td>Nobody</td><td>Staff round at fixed times</td></tr>
+          <tr><td>Your things</td><td>Wait for security at closing</td><td>Held-items shelf with a log, slip on the desk</td></tr>
+          <tr><td>Software</td><td>None</td><td>None. It's a physical service</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How we'd know</h2>
+    <div class="card"><ul>
       <li>Exit card "Found a seat?": baseline 4 of 9 sometimes didn't.</li>
       <li>Held items per round: few, nothing lost.</li>
       <li>Away over an hour: baseline 2 of 11. Fewer.</li>
-    </ul>
-  </details>
+    </ul></div>
+  </section>
 
-  <footer class="footer">Prototype for PD1.402 Service Design, IIITH. Demo data only; no real student data.</footer>
+  <footer class="footer">Prototype for PD1.402 Service Design. Demo data only; no real student data.</footer>
 </main>
 
-<div class="sr-only" aria-live="polite" id="live"></div>
-<div class="toast" id="toast" hidden></div>
+<div class="sr-only" aria-live="polite" id="fl-live"></div>
 
+<script src="../assets/flow.js"></script>
 <script>
 (function () {
   'use strict';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  /* minutes since midnight to "7:40 PM" */
-  function fmt(m, short) {
-    m = ((m % 1440) + 1440) % 1440;
-    var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
-    return h12 + ':' + (mm < 10 ? '0' : '') + mm + (short ? '' : ' ' + ap);
-  }
-  function toInput(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
-  function fromInput(v) { var p = /^(\d{1,2}):(\d{2})/.exec(v || ''); return p ? (+p[1]) * 60 + (+p[2]) : NaN; }
+  var C = 2 * Math.PI * 30, DEMO_MS = 18000, TICK = 250;
 
-  var live = $('#live'), toast = $('#toast'), toastTimer;
-  function say(msg, show) {
-    live.textContent = '';
-    setTimeout(function () { live.textContent = msg; }, 30);
-    if (show) {
-      toast.textContent = msg; toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.hidden = true; }, 3200);
+  // mode: h (here), g (counting down), r (time's up)
+  function timer(mode, mins, x, y) {
+    var frac = mode === 'h' ? 1 : Math.max(0, mins / 45), ticks = '';
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6;
+      ticks += '<line class="t-tick" x1="' + (Math.sin(a) * 40).toFixed(1) + '" y1="' + (-Math.cos(a) * 40).toFixed(1) + '" x2="' + (Math.sin(a) * 45).toFixed(1) + '" y2="' + (-Math.cos(a) * 45).toFixed(1) + '"/>';
     }
+    var label = mode === 'h' ? '<text class="t-num" x="0" y="6" style="font-size:20px">HERE</text>'
+      : '<text class="t-num" x="0" y="6" data-num>' + Math.ceil(mins) + '</text><text class="t-unit" x="0" y="19">MIN</text>';
+    return '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<rect class="t-clip" x="-12" y="-66" width="24" height="26" rx="4"/>' +
+      '<rect class="t-flag ' + mode + '" x="-20" y="-58" width="40" height="10" rx="3" data-flag/>' +
+      '<circle class="t-body" r="48"/>' + ticks +
+      '<circle class="t-track" r="30"/>' +
+      '<circle class="t-ring ' + mode + '" r="30" transform="rotate(-90)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(2) + '" data-ring/>' +
+      label + '</g>';
   }
 
-  var ROUNDS = [18 * 60, 19 * 60, 20 * 60, 21 * 60];
-  var LEAVE = 19 * 60; /* you step away at 7:00 PM */
-
-  /* ---------- State ---------- */
-  var S = {
-    step: 0, sat: false, cable: false, socketBad: false,
-    limit: 45, method: 'corner', backBy: null,
-    onTimeBack: false, collected: false, warn: 0
-  };
-  function roundAfter(t) { for (var i = 0; i < ROUNDS.length; i++) if (ROUNDS[i] > t) return ROUNDS[i]; return ROUNDS[ROUNDS.length - 1] + 60; }
-  function lateTimes() {
-    var b = S.backBy || (LEAVE + 40), r = roundAfter(b);
-    return { round: r, logged: r + 5, back: r + 15 };
+  function chair(mode, mins, seat, extra) {
+    var desc = mode === 'h' ? 'Timer clip on the chair back shows HERE.' : mode === 'g' ? 'Timer clip on the chair back is green, ' + Math.ceil(mins) + ' minutes left.' : 'Timer clip on the chair back is red. Time is up.';
+    return '<svg viewBox="0 0 300 270" role="img" aria-label="Seat ' + seat + ': desk with a laptop, chair with a bag. ' + desc + '">' +
+      '<rect class="c-desk" x="10" y="110" width="280" height="14" rx="3"/><rect class="c-leg" x="20" y="124" width="10" height="140"/><rect class="c-leg" x="270" y="124" width="10" height="140"/>' +
+      '<path class="c-lapscr" d="M28 108 L36 70 H98 L90 108z"/><rect class="c-lap" x="22" y="104" width="80" height="6" rx="2"/>' +
+      (extra || '') +
+      '<rect class="c-chairleg" x="98" y="228" width="8" height="38"/><rect class="c-chairleg" x="194" y="228" width="8" height="38"/>' +
+      '<rect class="c-chair" x="90" y="82" width="120" height="132" rx="18"/>' +
+      '<rect class="c-chair" x="80" y="210" width="140" height="20" rx="6"/>' +
+      '<rect class="c-bag" x="214" y="226" width="40" height="38" rx="8"/>' +
+      timer(mode, mins, 150, 150) + '</svg>';
   }
 
-  var STEPS = [
-    { name: 'Sit down' }, { name: 'Step away' }, { name: 'Outcome A: Back on time' }, { name: 'Outcome B: If running late' }, { name: 'Closing' }
-  ];
-
-  /* ---------- Before / After per step ---------- */
-  var NOTES = [
-    { before: 'Not every desk reaches a working socket.', after: 'Power at every carrel. Cables to borrow.',
-      fix: 'Missing power, nothing to borrow', owner: 'CFS adds power. Circulation lends chargers.', fallback: 'Power strips and a paper loan sheet.' },
-    { before: 'A bag holds the seat, with no time.', after: 'Write "back by" and go.',
-      fix: 'A seat rule with nobody behind it', owner: 'Librarian sets the limit with students.', fallback: 'The paper card is the tool. No app.' },
-    { before: 'You worry the whole break.', after: 'Nothing happens. Wipe the corner.',
-      fix: 'A seat rule with nobody behind it', owner: 'Desk staff never touch a valid time.', fallback: 'Same card. Nothing to fail.' },
-    { before: 'Security collects at closing. Claim next day.', after: 'A slip says shelf H3. Collect at the desk.',
-      fix: 'Lost property with no daytime route', owner: 'Desk staff run the shelf.', fallback: 'A paper log on the shelf.' },
-    { before: 'No closing warning.', after: 'Warnings at 30 and 10 minutes.',
-      fix: 'No closing warning', owner: 'Desk staff read the script.', fallback: 'Walk the room. Flick the lights.' }
-  ];
-  var STAFF_NOTES = {
-    round: { title: 'The round', before: 'No round. The notice is the whole process.', after: 'Fixed rounds. Only expired desks get moved.',
-      fix: 'A seat rule with nobody behind it', owner: 'Desk staff walk it. Librarian owns the rule.', fallback: 'A printed map on a clipboard.' },
-    log: { title: 'Held-items log', before: 'No shared log with the library.', after: 'Seat, time, items. Never names.',
-      fix: 'Lost property with no daytime route', owner: 'Desk staff keep it.', fallback: 'It is a paper sheet already.' },
-    door: { title: 'Seat total at the door', before: 'Nobody counts seat demand.', after: 'Free seats posted hourly. Never who.',
-      fix: 'Seat demand invisible to the library', owner: 'Desk staff count on the round.', fallback: 'A whiteboard at the door.' }
-  };
-
-  /* Before / After strip, with the detail tucked away */
-  function strip(el, n) {
-    var d = el.querySelector('details.why'), open = !!(d && d.open);
-    el.innerHTML = '<div class="bstrip"><p class="today"><b>Before</b> ' + esc(n.before) + '</p>' +
-      '<span class="arr" aria-hidden="true">&rarr;</span>' +
-      '<p class="after"><b>After</b> ' + esc(n.after) + '</p></div>' +
-      '<details class="why"' + (open ? ' open' : '') + '><summary>Why it matters</summary><ul>' +
-      '<li><b>Fixes:</b> ' + esc(n.fix) + '</li><li><b>Owner:</b> ' + esc(n.owner) + '</li><li><b>If it fails:</b> ' + esc(n.fallback) + '</li></ul></details>';
-  }
-  function renderNotes(el, n) { strip(el, n); }
-
-  /* ---------- Desk state for the pictures ---------- */
-  function deskState() {
-    /* returns { seated, items, time, slip } */
-    var st = S.step;
-    if (st === 0) return { seated: S.sat, items: S.sat, time: null, slip: null };
-    if (st === 1) return { seated: !S.backBy, items: true, time: S.backBy, slip: null };
-    if (st === 2) return { seated: S.onTimeBack, items: true, time: S.onTimeBack ? null : S.backBy, slip: null };
-    if (st === 3) { var l = lateTimes(); return { seated: S.collected, items: S.collected, time: null, slip: S.collected ? null : 'H3 ' + fmt(l.logged, true) }; }
-    return { seated: true, items: true, time: null, slip: null };
-  }
-
-  function rowSvg() {
-    var d = deskState(), nums = [11, 12, 13, 14, 15, 16], out = '';
-    var others = { 11: 'acc', 12: 'use', 13: 'free', 15: 'away', 16: 'use' };
-    nums.forEach(function (n, i) {
-      var x = 8 + i * 58, me = n === 14, acc = n === 11;
-      out += '<rect class="desk' + (me ? ' me' : '') + (acc ? ' acc' : '') + '" x="' + x + '" y="18" width="50" height="40" rx="4"/>';
-      var on = me ? d.seated : (others[n] === 'use' || others[n] === 'acc');
-      out += '<circle class="chair' + (on ? ' on' : '') + '" cx="' + (x + 25) + '" cy="72" r="9"/>';
-      if (me && d.items) out += '<rect class="laptop" x="' + (x + 10) + '" y="30" width="20" height="14" rx="2"/><circle class="bottle" cx="' + (x + 39) + '" cy="28" r="4"/>';
-      if (others[n] === 'away') out += '<rect class="item" x="' + (x + 12) + '" y="32" width="16" height="12" rx="2"/>';
-      if (me && d.time) out += '<rect class="corner" x="' + (x + 30) + '" y="40" width="18" height="16" rx="2"/>';
-      if (me && d.slip) out += '<rect class="slip" x="' + (x + 14) + '" y="28" width="24" height="18" rx="2"/>';
-      if (others[n] === 'away') out += '<rect class="corner" x="' + (x + 30) + '" y="40" width="18" height="16" rx="2"/>';
-      out += '<text class="lbl" x="' + (x + 25) + '" y="12" text-anchor="middle">' + (acc ? 'A ' : '') + n + '</text>';
-    });
-    var desc = 'Top-down view of carrels 11 to 16. Carrel 11 is an accessible seat. Carrel 15 is away with a back-by time. Your carrel, 14: ' +
-      (d.slip ? 'empty, with a slip saying your things are on shelf H3.' : d.seated ? 'you\'re sitting there.' : d.time ? 'your things are there with back by ' + fmt(d.time) + ' on the corner.' : d.items ? 'your things are there.' : 'free.');
-    return '<svg class="scene" viewBox="0 0 360 90" role="img" aria-label="' + esc(desc) + '">' +
-      '<rect class="floor" x="0" y="0" width="360" height="90" rx="8"/>' + out + '</svg>';
-  }
-
-  function deskSvg() {
-    var d = deskState(), cardMode = S.method === 'card';
-    var g = '<rect class="desk me" x="10" y="10" width="340" height="150" rx="8"/>';
-    /* socket, bottom-left */
-    g += '<rect class="socket" x="22" y="118" width="30" height="30" rx="4"/><rect class="pin" x="31" y="126" width="3" height="8"/><rect class="pin" x="40" y="126" width="3" height="8"/><circle class="pin" cx="37" cy="141" r="2"/>';
-    g += '<text class="ink sm" x="58" y="138">' + (S.socketBad ? 'Socket reported' : 'Power') + '</text>';
-    if (S.cable) g += '<text class="ink sm" x="58" y="150">Cable C-07</text>';
-    /* write-on corner, top-right */
-    if (!cardMode || !d.time) {
-      g += '<path class="corner" d="M250 10 H342 a8 8 0 0 1 8 8 V78 H250 Z"/>';
-      g += '<text class="ink sm" x="258" y="26">Write-on corner</text>';
-      if (d.time && !cardMode) g += '<text class="ink" x="258" y="52">back by</text><text class="ink" x="258" y="70">' + fmt(d.time, true) + '</text>';
-    } else {
-      g += '<rect class="card" x="256" y="18" width="86" height="58" rx="4"/><text class="ink sm" x="264" y="34">Back-by card</text><text class="ink" x="264" y="54">back by</text><text class="ink" x="264" y="70">' + fmt(d.time, true) + '</text>';
+  var tray = (function () {
+    var s = '<svg viewBox="0 0 300 220" role="img" aria-label="Timer tray on a ledge beside the reading-room door, holding eight flip timer clips">' +
+      '<rect class="door" x="10" y="10" width="110" height="200" rx="4"/><text class="door-lab" x="65" y="40">READING</text><text class="door-lab" x="65" y="56">ROOM</text>' +
+      '<rect class="tray" x="134" y="120" width="160" height="60" rx="8"/><rect class="tray-in" x="142" y="126" width="144" height="40" rx="6"/>' +
+      '<text class="tray-lab" x="214" y="196" style="fill:var(--ink-2)">TIMERS</text>';
+    for (var i = 0; i < 8; i++) {
+      var cx = 156 + (i % 4) * 38, cy = 136 + Math.floor(i / 4) * 20 - 18 * (i < 4 ? 1 : 0);
+      s += '<g transform="translate(' + cx + ' ' + (cy + 10) + ') scale(.32)"><rect class="t-clip" x="-12" y="-66" width="24" height="26" rx="4"/><circle class="t-body" r="48"/><circle class="t-ring h" r="30" style="stroke-dasharray:none"/></g>';
     }
-    if (d.items) {
-      g += '<rect class="laptop" x="110" y="44" width="80" height="54" rx="4"/><rect class="item" x="200" y="96" width="44" height="34" rx="3"/><rect class="item" x="206" y="90" width="40" height="8" rx="2"/>';
-      g += '<circle class="bottle" cx="80" cy="54" r="12"/>';
-    }
-    if (d.slip) {
-      g += '<rect class="slip" x="94" y="48" width="150" height="74" rx="4"/>' +
-        '<text class="slipt" x="104" y="66">Your things are held</text>' +
-        '<text class="slipt" x="104" y="82">at the desk, shelf H3</text>' +
-        '<text class="slipt" x="104" y="98">Logged ' + fmt(lateTimes().logged) + '</text>' +
-        '<text class="slipt" x="104" y="114">Ground floor desk</text>';
-    }
-    var desc = 'Close-up of desk 14. A power socket in the bottom-left corner' + (S.cable ? ', with borrowed cable C-07' : '') + '. ' +
-      (d.time ? (cardMode ? 'A back-by card' : 'The write-on corner') + ' says back by ' + fmt(d.time) + '. ' : 'The write-on corner is blank. ') +
-      (d.items ? 'Notebooks, textbook and a water bottle on the desk.' : d.slip ? 'A slip on the empty desk: your things are held at the desk, shelf H3, logged ' + fmt(lateTimes().logged) + '.' : 'The desk is empty.');
-    return '<svg class="scene" viewBox="0 0 360 170" role="img" aria-label="' + esc(desc) + '">' + g + '</svg>';
-  }
-
-  /* ---------- Student screens ---------- */
-  function status(right) { return '<div class="statusbar"><span>Desk 14, reading room</span><span>' + esc(right) + '</span></div>'; }
-  function limitSign() {
-    return '<div class="limit" role="note"><span>Away limit</span> <strong>' + S.limit + ' min</strong></div>';
-  }
-
-  var SCREENS = [
-    function () {
-      var h = status(fmt(LEAVE - 90));
-      if (!S.sat) {
-        return h + '<h3 id="scr-title" tabindex="-1">Pick a desk</h3>' +
-          '<p class="big">Desk 14 is free</p><p class="muted">Power and a write-on corner.</p>' +
-          '<div class="stack"><button type="button" class="btn primary block" data-act="sit">Sit at desk 14</button></div>';
-      }
-      return h + '<h3 id="scr-title" tabindex="-1">You\'re at desk 14</h3>' +
-        '<div class="box ok"><p>Socket works.</p></div>' +
-        (S.cable ? '<div class="box ok" role="status"><p><strong>Cable C-07 borrowed at circulation desk</strong></p><p>Issued on your ID card. Return it before you leave.</p></div>'
-          : '<div class="row" style="margin-top:12px"><button type="button" class="btn" data-act="cable">Borrow a charger cable at the desk</button></div>') +
-        (S.socketBad ? '<div class="box warn" role="status"><p>Zone QR scanned: dead socket logged in the library fault log.</p></div>'
-          : '<button type="button" class="linkbtn" data-act="socket">Scan zone QR sticker: socket not working?</button>') +
-        '<div class="stack"><button type="button" class="btn primary block" data-act="next">Study for a while</button></div>';
-    },
-    function () {
-      var h = status(fmt(LEAVE));
-      if (S.backBy) {
-        return h + '<h3 id="scr-title" tabindex="-1">Go and eat</h3>' +
-          '<div class="box ok"><p class="big">Back by ' + esc(fmt(S.backBy)) + '</p><p>Your desk is held.</p></div>' +
-          '<div class="stack"><button type="button" class="btn primary block" data-act="next">Head out</button><button type="button" class="linkbtn" data-act="redo">Change the time</button></div>';
-      }
-      var max = LEAVE + S.limit, def = Math.min(LEAVE + 40, max);
-      return h + '<h3 id="scr-title" tabindex="-1">Stepping away?</h3>' +
-        '<p style="margin-top:0">Write when you\'ll be back.</p>' +
-        limitSign() +
-        '<form id="away-form" novalidate>' +
-        '<fieldset><legend>Show it with</legend>' +
-        '<label class="radio"><input type="radio" name="method" value="corner"' + (S.method === 'corner' ? ' checked' : '') + '> The write-on corner</label>' +
-        '<label class="radio"><input type="radio" name="method" value="card"' + (S.method === 'card' ? ' checked' : '') + '> A back-by card</label></fieldset>' +
-        '<label for="backby">Back by</label><input id="backby" name="backby" type="time" step="300" min="' + toInput(LEAVE + 5) + '" max="' + toInput(max) + '" value="' + toInput(def) + '" aria-describedby="backby-hint">' +
-        '<span class="muted" id="backby-hint">Up to ' + fmt(max) + '. Carry your laptop/valuables with you; on each hourly round, any back-by time more than ' + S.limit + ' min ahead of the round is invalid.</span>' +
-        '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-add="20">+20 min</button><button type="button" class="btn ghost" data-add="' + S.limit + '">+' + S.limit + ' min</button></div>' +
-        '<div id="away-err"></div>' +
-        '<div class="stack"><button type="submit" class="btn primary block">Write it and go</button></div></form>' +
-        '<div class="row" style="margin-top:12px"><button type="button" class="btn ghost" data-limit="' + (S.limit === 45 ? 60 : 45) + '">Demo: try a ' + (S.limit === 45 ? 60 : 45) + ' minute limit</button></div>';
-    },
-    function () {
-      var back = S.backBy - 5;
-      if (!S.onTimeBack) {
-        return status(fmt(back)) + '<h3 id="scr-title" tabindex="-1">Back at ' + esc(fmt(back)) + '</h3>' +
-          '<p>You\'re early.</p>' +
-          '<div class="stack"><button type="button" class="btn go block" data-act="sitback">Sit back down</button></div>';
-      }
-      return status(fmt(back)) + '<h3 id="scr-title" tabindex="-1">Nothing happened</h3>' +
-        '<div class="box ok"><p class="big">Your desk, your things</p><p>' + (S.method === 'card' ? 'Flip the card back.' : 'Wipe the corner.') + '</p></div>' +
-        '<div class="stack"><button type="button" class="btn primary block" data-act="next">Compare with Outcome B: What if you ran late?</button></div>';
-    },
-    function () {
-      var l = lateTimes();
-      if (!S.collected) {
-        return status(fmt(l.back)) + '<h3 id="scr-title" tabindex="-1">Back at ' + esc(fmt(l.back)) + '</h3>' +
-          '<div class="box warn"><p><strong>Paper slip left on your desk</strong></p><p class="big">Held at ground-floor desk, shelf H3</p><p>Logged ' + esc(fmt(l.logged)) + '</p></div>' +
-          '<label for="describe">At the ground-floor desk, tell staff what you left</label><input id="describe" value="2 notebooks, textbook, blue water bottle" autocomplete="off">' +
-          '<div class="stack"><button type="button" class="btn primary block" data-act="collect">Match description &amp; collect from shelf H3</button></div>';
-      }
-      return status(fmt(l.back + 5)) + '<h3 id="scr-title" tabindex="-1">Got them back</h3>' +
-        '<div class="box ok"><p class="big">Matched shelf H3</p><p>No fine. No mark against you.</p></div>' +
-        '<div class="stack"><button type="button" class="btn primary block" data-act="next">Later that night</button></div>';
-    },
-    function () {
-      var h = status(S.warn === 2 ? '10 min to closing' : S.warn === 1 ? '30 min to closing' : 'Late evening');
-      var msg = S.warn === 0 ? '' : S.warn === 1
-        ? '<div class="box warn" role="status"><p class="big">Closing in 30 minutes</p><p>Borrowed cables back, please.</p></div>'
-        : '<div class="box bad" role="status"><p class="big">Closing in 10 minutes</p><p>Please take everything with you.</p></div>';
-      return h + '<h3 id="scr-title" tabindex="-1">Closing time</h3>' + msg +
-        '<p class="muted" style="margin:8px 0 4px">Simulate staff/assistant announcements in the room:</p>' +
-        '<div class="row"><button type="button" class="btn" data-warn="1"' + (S.warn === 1 ? ' aria-pressed="true"' : '') + '>Hear 30-min warning</button><button type="button" class="btn" data-warn="2"' + (S.warn === 2 ? ' aria-pressed="true"' : '') + '>Hear 10-min warning</button></div>' +
-        (S.warn === 2 ? '<div class="box"><p><strong>One-question exit card at the door: Did you find a seat tonight?</strong></p><div class="row"><button type="button" class="btn" data-exit="yes">Drop in Yes box</button><button type="button" class="btn" data-exit="no">Drop in No box</button></div></div>' : '') +
-        '<div class="stack"><button type="button" class="btn block" data-act="restart">Start over</button></div>';
-    }
-  ];
-
-  var stepsEl = $('#steps'), screen = $('#screen'), notesStudent = $('#notes-student');
-  var STEP_NUMS = ['1', '2', '3a', '3b', '4'];
-  function renderSteps() {
-    stepsEl.innerHTML = STEPS.map(function (s, i) {
-      var cls = i === S.step ? 'on' : (i < S.step ? 'done' : '');
-      return '<li class="' + cls + '"><button type="button" data-goto="' + i + '"' + (i === S.step ? ' aria-current="step"' : '') + '>' + STEP_NUMS[i] + '. ' + esc(s.name) + '</button></li>';
-    }).join('');
-  }
-  function render(focus) {
-    renderSteps();
-    $('#row-wrap').innerHTML = rowSvg();
-    $('#desk-wrap').innerHTML = deskSvg() + '<p class="sceneinfo">Your row, then desk 14 up close.</p>';
-    screen.innerHTML = SCREENS[S.step]();
-    renderNotes(notesStudent, NOTES[S.step], 'Step ' + (S.step + 1) + ' of ' + STEPS.length);
-    $('#prev').disabled = S.step === 0;
-    $('#next').disabled = S.step === STEPS.length - 1;
-    if (focus) { var t = $('#scr-title'); if (t) t.focus(); }
-  }
-  function ensure(i) {
-    /* fill in earlier steps' choices when jumping ahead */
-    if (i >= 1) S.sat = true;
-    if (i >= 2 && !S.backBy) S.backBy = LEAVE + 40;
-  }
-  function go(i) {
-    S.step = Math.max(0, Math.min(STEPS.length - 1, i));
-    ensure(S.step);
-    render(true);
-    say('Step ' + (S.step + 1) + ' of ' + STEPS.length + ': ' + STEPS[S.step].name);
-  }
-  $('#prev').addEventListener('click', function () { go(S.step - 1); });
-  $('#next').addEventListener('click', function () { go(S.step + 1); });
-  stepsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-goto]'); if (b) go(+b.getAttribute('data-goto')); });
-
-  screen.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target; if (f.id !== 'away-form') return;
-    var t = fromInput(f.backby.value), max = LEAVE + S.limit, err = $('#away-err');
-    S.method = f.querySelector('input[name="method"]:checked').value;
-    if (isNaN(t) || t <= LEAVE) {
-      err.innerHTML = '<div class="box warn" role="alert"><p>Pick a time after ' + fmt(LEAVE) + '.</p></div>'; f.backby.focus(); return;
-    }
-    if (t > max) {
-      err.innerHTML = '<div class="box warn" role="alert"><p>That\'s more than ' + S.limit + ' minutes. Pick a time up to ' + fmt(max) + ', or take your things with you. The desk will be free when you\'re back.</p></div>'; f.backby.focus(); return;
-    }
-    S.backBy = t; S.onTimeBack = false; S.collected = false;
-    SEATS[13].t = t; SEATS[13].st = t < ROUND ? 'exp' : 'away';
-    renderStaff(false);
-    render(true); say('Written: back by ' + fmt(t) + '. Your desk is held.', true);
-  });
-  screen.addEventListener('change', function (e) {
-    if (e.target.name === 'method') { S.method = e.target.value; $('#desk-wrap').innerHTML = deskSvg() + '<p class="sceneinfo">Your row, then desk 14 up close.</p>'; }
-  });
-
-  screen.addEventListener('click', function (e) {
-    var add = e.target.closest('[data-add]');
-    if (add) { var inp = $('#backby'); inp.value = toInput(LEAVE + (+add.getAttribute('data-add'))); inp.focus(); say('Back by ' + fmt(LEAVE + (+add.getAttribute('data-add')))); return; }
-    var lim = e.target.closest('[data-limit]');
-    if (lim) { S.limit = +lim.getAttribute('data-limit'); render(false); $('[data-limit]', screen).focus(); say('Away limit set to ' + S.limit + ' minutes for this demo.'); return; }
-    var w = e.target.closest('[data-warn]');
-    if (w) { S.warn = +w.getAttribute('data-warn'); render(false); $('[data-warn="' + S.warn + '"]', screen).focus(); say(S.warn === 1 ? 'Closing in 30 minutes. Borrowed cables back to the desk, please.' : 'Closing in 10 minutes. Please take everything with you.', true); return; }
-    var x = e.target.closest('[data-exit]');
-    if (x) { say('Thanks. Your card says ' + x.getAttribute('data-exit') + '. It only counts totals.', true); return; }
-    var b = e.target.closest('[data-act]'); if (!b) return;
-    switch (b.getAttribute('data-act')) {
-      case 'sit': S.sat = true; render(true); say('You\'re at desk 14. Socket works.', true); break;
-      case 'cable': S.cable = true; render(false); $('#scr-title').focus(); say('Laptop cable C-07 lent. Bring it back before you leave.', true); break;
-      case 'socket': S.socketBad = true; render(false); $('#scr-title').focus(); say('Dead socket noted in the fault log.', true); break;
-      case 'next': go(S.step + 1); break;
-      case 'redo': S.backBy = null; render(true); break;
-      case 'sitback': S.onTimeBack = true; render(true); say('Back in time. Nothing happened. Wipe the corner.', true); break;
-      case 'collect':
-        var d = $('#describe').value.trim();
-        if (!d) { say('Describe what you left so staff can match it.', true); $('#describe').focus(); return; }
-        S.collected = true;
-        var h3 = LOG.filter(function (r) { return r.seat === 14; })[0];
-        if (h3) h3.done = true; else LOG.push({ shelf: 'H3', seat: 14, time: lateTimes().logged, items: d, done: true });
-        SEATS[13].st = 'use'; SEATS[13].t = null;
-        renderStaff(false);
-        render(true); say('Your description matched shelf H3. Things collected.', true); break;
-      case 'restart':
-        S.sat = false; S.cable = false; S.socketBad = false; S.backBy = null; S.onTimeBack = false; S.collected = false; S.warn = 0; S.method = 'corner';
-        go(0); break;
-    }
-  });
-
-  /* ---------- Staff view ---------- */
-  var STATUS = {
-    use: { cls: 'st-use', code: 'U', name: 'In use' },
-    away: { cls: 'st-away', code: 'A', name: 'Away, time still valid' },
-    exp: { cls: 'st-exp', code: 'X', name: 'Away, time passed' },
-    none: { cls: 'st-none', code: 'N', name: 'Items, no time' },
-    free: { cls: 'st-free', code: '', name: 'Free' }
-  };
-  var ROUND = 20 * 60; /* this is the 8 PM round */
-  var SEATS = [];
-  (function () {
-    var use = [1, 4, 5, 8, 9, 12, 16, 19, 22, 27, 30, 33, 38, 41, 47];
-    var away = { 15: 20 * 60 + 20, 24: 20 * 60 + 35, 36: 20 * 60 + 10, 44: 20 * 60 + 40 };
-    var exp = { 14: 19 * 60 + 40, 29: 19 * 60 + 25 };
-    var none = { 7: 'Black backpack, 3 notebooks', 51: 'Phone charger, water bottle' };
-    var expItems = { 14: '2 notebooks, textbook, blue water bottle', 29: 'Calculator, printed notes' };
-    for (var n = 1; n <= 54; n++) {
-      var s = { n: n, acc: n <= 2, st: 'free', t: null, items: '' };
-      if (use.indexOf(n) >= 0) s.st = 'use';
-      if (away[n]) { s.st = 'away'; s.t = away[n]; }
-      if (exp[n]) { s.st = 'exp'; s.t = exp[n]; s.items = expItems[n]; }
-      if (none[n]) { s.st = 'none'; s.items = none[n]; }
-      SEATS.push(s);
-    }
+    return s + '</svg>';
   })();
-  var LOG = [
-    { shelf: 'H1', seat: 33, time: 19 * 60 + 5, items: 'Blue umbrella, 1 textbook', done: true },
-    { shelf: 'H2', seat: 40, time: 19 * 60 + 5, items: 'Headphones, notebook', done: false }
-  ];
-  var POSTED = [[18 * 60, 35], [19 * 60, 31]];
-  var staffTab = 'round', picked = null;
-  function freeCount() { return SEATS.filter(function (s) { return s.st === 'free'; }).length; }
-  function nextShelf() { return 'H' + (LOG.length + 1); }
-  function seatLabel(s) {
-    var st = STATUS[s.st], t = 'Desk ' + s.n + (s.acc ? ', accessible seat' : '') + ', ' + st.name;
-    if (s.st === 'away') t += ', back by ' + fmt(s.t);
-    if (s.st === 'exp') t += ', said back by ' + fmt(s.t);
-    return t;
-  }
-  var STAFF_LABEL = { round: 'Touchpoint: Staff / evening assistant clipboard or tablet (8 PM round)', log: 'Touchpoint: Held-items log at ground-floor desk', door: 'Touchpoint: Whiteboard at the reading-room door & website' };
 
-  function roundScreen() {
-    var c = { use: 0, away: 0, exp: 0, none: 0, free: 0 };
-    SEATS.forEach(function (s) { c[s.st]++; });
-    var html = '<div class="statusbar"><span>Reading room, 54 seats</span><span>Round at ' + fmt(ROUND) + '</span></div>' +
-      '<h3 id="staff-title" tabindex="-1" style="margin-top:0">8 PM round</h3>' +
-      '<p class="muted" style="margin-top:0">Tap a red or amber desk. Demo data.</p>' +
-      '<ul class="legend">' + ['use', 'away', 'exp', 'none', 'free'].map(function (k) {
-        return '<li><span class="sw ' + STATUS[k].cls + '" aria-hidden="true">' + STATUS[k].code + '</span>' + STATUS[k].name + ' (' + c[k] + ')</li>';
-      }).join('') + '<li><span class="sw seat acc" aria-hidden="true" style="min-height:0"></span>Accessible, never swept</li></ul>' +
-      '<div class="map" role="group" aria-label="Reading room desks">' + SEATS.map(function (s) {
-        var st = STATUS[s.st];
-        return '<button type="button" class="seat ' + st.cls + (s.acc ? ' acc' : '') + '" data-seat="' + s.n + '" aria-pressed="' + (picked === s.n) + '" aria-label="' + esc(seatLabel(s)) + '">' + s.n + '<b aria-hidden="true">' + (s.acc ? 'Acc' : st.code) + '</b></button>';
-      }).join('') + '</div>';
-    html += '<div id="seat-panel">' + seatPanel() + '</div>';
-    return html;
-  }
-  function seatPanel() {
-    if (picked === null) return '<div class="box"><p>Pick a desk to see what to do.</p></div>';
-    var s = SEATS[picked - 1];
-    if (s.acc) return '<div class="box ok" role="status"><p><strong>Desk ' + s.n + ': accessible seat</strong></p><p>Never swept.</p></div>';
-    if (s.st === 'use') return '<div class="box" role="status"><p><strong>Desk ' + s.n + ': in use</strong></p><p>Walk on.</p></div>';
-    if (s.st === 'free') return '<div class="box" role="status"><p><strong>Desk ' + s.n + ': free</strong></p><p>Nothing to do.</p></div>';
-    if (s.st === 'away') return '<div class="box ok" role="status"><p><strong>Desk ' + s.n + ': back by ' + fmt(s.t) + '</strong></p><p>Still valid. Leave it.</p></div>';
-    var why = s.st === 'exp' ? 'Said back by ' + fmt(s.t) + '. That\'s passed.' : 'Items, no time written.';
-    return '<form class="box ' + (s.st === 'exp' ? 'bad' : 'warn') + '" id="move-form" novalidate><p><strong>Desk ' + s.n + '</strong>: ' + why + '</p>' +
-      '<p>Move to shelf <strong>' + nextShelf() + '</strong>, leave a slip.</p>' +
-      '<label for="mv-items">Items, described</label><input id="mv-items" value="' + esc(s.items) + '" autocomplete="off" aria-describedby="mv-hint">' +
-      '<span class="muted" id="mv-hint">Never write names.</span>' +
-      '<p class="muted">Seat ' + s.n + ', logged ' + fmt(ROUND + 5) + '.</p>' +
-      '<div class="row"><button type="submit" class="btn primary">Move to shelf ' + nextShelf() + '</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div></form>';
-  }
-  function logScreen() {
-    return '<div class="statusbar"><span>Held-items log</span><span>Tonight, demo data</span></div>' +
-      '<h3 id="staff-title" tabindex="-1" style="margin-top:0">Held items</h3>' +
-      '<p class="muted" style="margin-top:0">Seat, time, items. Never names.</p>' +
-      '<div class="tablewrap"><table class="simple"><thead><tr><th scope="col">Shelf</th><th scope="col">Seat</th><th scope="col">Logged</th><th scope="col">Items</th><th scope="col">Collected</th></tr></thead><tbody>' +
-      LOG.map(function (r, i) {
-        return '<tr><td>' + esc(r.shelf) + '</td><td>' + r.seat + '</td><td>' + fmt(r.time) + '</td><td>' + esc(r.items) + '</td><td>' +
-          (r.done ? '<span class="pill change">Collected</span>' : '<button type="button" class="btn" data-collect="' + i + '">Mark collected</button>') + '</td></tr>';
-      }).join('') + '</tbody></table></div>' +
-      '<p class="muted">Unclaimed at closing: to security, with the log.</p>';
-  }
-  function doorScreen() {
-    var latest = POSTED[POSTED.length - 1];
-    return '<div class="statusbar"><span>Reading-room door</span><span>Totals only</span></div>' +
-      '<h3 id="staff-title" tabindex="-1" style="margin-top:0">Seat total, posted hourly</h3>' +
-      '<div class="door" role="status"><p class="muted" style="margin:0">Posted at ' + fmt(latest[0]) + '</p><p class="huge">' + latest[1] + ' of 54 free</p><p style="margin:0">Away limit tonight: 45 minutes</p></div>' +
-      '<div class="row" style="margin-top:12px"><button type="button" class="btn primary" data-post>Post the ' + fmt(ROUND) + ' total (' + freeCount() + ' free now)</button></div>' +
-      '<div class="tablewrap"><table class="simple" style="margin-top:12px"><thead><tr><th scope="col">Posted</th><th scope="col">Free seats</th></tr></thead><tbody>' +
-      POSTED.map(function (p) { return '<tr><td>' + fmt(p[0]) + '</td><td>' + p[1] + ' of 54</td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="muted">A count, never who.</p>';
-  }
-  function renderStaff(focus) {
-    var sc = $('#staff-screen');
-    sc.innerHTML = staffTab === 'round' ? roundScreen() : staffTab === 'log' ? logScreen() : doorScreen();
-    $('#staff-label').textContent = STAFF_LABEL[staffTab];
-    renderNotes($('#notes-staff'), STAFF_NOTES[staffTab], 'Staff view');
-    if (focus) $('#staff-title').focus();
-  }
-  $$('[data-staff]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      staffTab = b.getAttribute('data-staff');
-      $$('[data-staff]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      renderStaff(true); say('Showing ' + STAFF_NOTES[staffTab].title);
-    });
-  });
-  var staffScreenEl = $('#staff-screen');
-  staffScreenEl.addEventListener('click', function (e) {
-    var s = e.target.closest('[data-seat]');
-    if (s) {
-      picked = +s.getAttribute('data-seat'); renderStaff(false);
-      var f = $('#mv-items'); if (f) f.focus(); else $('[data-seat="' + picked + '"]', staffScreenEl).focus();
-      say(seatLabel(SEATS[picked - 1]) + '.'); return;
-    }
-    if (e.target.closest('[data-cancel]')) { var p = picked; picked = null; renderStaff(false); $('[data-seat="' + p + '"]', staffScreenEl).focus(); return; }
-    var c = e.target.closest('[data-collect]');
-    if (c) { var r = LOG[+c.getAttribute('data-collect')]; r.done = true; renderStaff(true); say('Shelf ' + r.shelf + ' collected. Ticked in the log.', true); return; }
-    if (e.target.closest('[data-post]')) {
-      var last = POSTED[POSTED.length - 1];
-      if (last[0] === ROUND) last[1] = freeCount(); else POSTED.push([ROUND, freeCount()]);
-      renderStaff(true); say('Posted at the door: ' + freeCount() + ' of 54 free.', true);
-    }
-  });
-  staffScreenEl.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (e.target.id !== 'move-form' || picked === null) return;
-    var s = SEATS[picked - 1], items = $('#mv-items').value.trim();
-    if (!items) { say('Describe the items first.', true); $('#mv-items').focus(); return; }
-    var shelf = nextShelf();
-    LOG.push({ shelf: shelf, seat: s.n, time: ROUND + 5, items: items, done: false });
-    s.st = 'free'; s.t = null; s.items = '';
-    var n = s.n; picked = null; renderStaff(false);
-    $('#seat-panel').innerHTML = '<div class="box ok" role="status"><p><strong>Desk ' + n + ' freed</strong></p><p>Items on shelf ' + shelf + '. Slip left on the desk.</p></div>';
-    $('[data-seat="' + n + '"]', staffScreenEl).focus();
-    say('Desk ' + n + ' freed. Items on shelf ' + shelf + '. Slip left on the desk.', true);
-  });
+  var slip = '<rect class="slip" x="150" y="84" width="130" height="24" rx="2" transform="rotate(-4 215 96)"/><text class="slip-t" x="158" y="101" transform="rotate(-4 215 96)">Items: shelf by door</text>';
 
-  /* ---------- View switcher ---------- */
-  $$('[data-view]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var v = b.getAttribute('data-view');
-      $$('[data-view]').forEach(function (x) {
-        var on = x === b; x.setAttribute('aria-pressed', String(on));
-        $('#view-' + x.getAttribute('data-view')).hidden = !on;
-      });
-      say({ student: 'Student view', staff: 'Staff view', changed: 'What changed' }[v]);
-    });
-  });
+  function seats(st) {
+    var list = [
+      { n: 11, s: 'g' }, { n: 12, s: 'here' }, { n: 13, s: 'r' }, { n: 14 },
+      { n: 15, s: 'here' }, { n: 16 }, { n: 17, s: 'g' }, { n: 18, s: 'here' },
+      { n: 'A1', acc: true }, { n: 'A2', acc: true, s: 'taken' }, { n: 19, s: 'here' }, { n: 20 }
+    ];
+    return '<div class="seats" role="group" aria-label="Seats">' + list.map(function (x) {
+      if (x.acc) return '<button type="button" class="seat acc"' + (x.s ? ' disabled' : ' data-set="seat:' + x.n + ',acc:true" data-go="next"') + ' aria-label="Accessible seat ' + x.n + (x.s ? ', taken' : ', free, no timer needed') + '">' + x.n + '<small>' + (x.s ? 'Taken' : 'Accessible') + '</small></button>';
+      if (!x.s) return '<button type="button" class="seat" data-set="seat:' + x.n + ',acc:false" data-go="next" aria-label="Seat ' + x.n + ', free">' + x.n + '<small>Free</small></button>';
+      var lab = x.s === 'g' ? 'away, timer green' : x.s === 'r' ? 'away, timer red' : 'taken';
+      return '<button type="button" class="seat" disabled aria-label="Seat ' + x.n + ', ' + lab + '">' + x.n + '<small><span class="dot ' + (x.s === 'here' ? 'h' : x.s) + '"></span> ' + (x.s === 'here' ? 'Taken' : 'Away') + '</small></button>';
+    }).join('') + '</div><p class="legend"><span><span class="dot g"></span>Away, time left</span><span><span class="dot r"></span>Away, time up</span><span><span class="dot h"></span>Someone\'s here</span></p>';
+  }
 
-  render(false);
-  renderStaff(false);
+  Flow.start({
+    reset: function () { return { seat: 14, acc: false, mins: 45, late: false, back: false }; },
+    steps: [
+      { key: 'seat', label: 'Pick a seat', where: 'Reading room, as you walk in', device: 'scene',
+        before: 'A "Do not reserve seats" notice nobody acts on.',
+        after: 'Free seats are obvious. Timers show who\'s just stepped out.',
+        html: function (st) { return '<h2>Pick a free seat</h2>' + seats(st); } },
+      { key: 'take', label: 'Take a timer', where: 'Timer tray at the reading-room door', device: 'scene',
+        before: 'Nothing to show a seat is held.',
+        after: 'One timer clip holds your chair and desk.',
+        html: function (st) {
+          if (st.acc) return '<h2>Seat ' + esc(st.seat) + ' is yours</h2><p class="status g">Accessible seat. No timer needed.</p>' +
+            '<p class="sub center">It\'s never swept, even when you step away.</p><div class="grow"></div>' +
+            '<button type="button" class="btn go big" data-go="restart">Start again</button>';
+          return '<h2>Take a timer from the tray</h2>' + tray +
+            '<button type="button" class="btn primary big" data-go="next">Clip it to seat ' + esc(st.seat) + '</button>';
+        } },
+      { key: 'away', label: 'Step away', where: 'Your seat', device: 'scene',
+        before: 'Leave things and hope.',
+        after: 'Twist the timer once. That\'s it.',
+        html: function (st) {
+          return '<h2>Stepping away?</h2>' + chair('h', 45, st.seat) +
+            '<button type="button" class="btn primary big" data-set="mins:45,late:false" data-go="next">Twist to 45 min</button>';
+        } },
+      { key: 'count', label: 'While you\'re away', where: 'Your seat, while you\'re gone', device: 'scene',
+        before: 'Nobody knows if you\'re coming back.',
+        after: 'Green while time is left. Red when it runs out.',
+        html: function (st) {
+          var m = st.late ? 0 : (window.reduced ? 32 : st.mins), mode = st.late ? 'r' : 'g';
+          return '<h2>It counts down by itself</h2>' + chair(mode, m, st.seat) +
+            '<p class="status ' + mode + '" data-status>' + (st.late ? 'Red: time\'s up' : 'Green: seat held') + '</p>' +
+            (st.late ? '' : '<p class="demo">' + (window.reduced ? 'Demo paused at 32 min.' : 'Demo runs fast: 45 min in 18 seconds.') + '</p>') +
+            '<button type="button" class="btn primary big" data-go="next">I\'m back</button>' +
+            (st.late ? '' : '<button type="button" class="link" data-set="late:true">Skip ahead: stay away too long</button>');
+        },
+        show: function (root, st, api) {
+          if (st.late || window.reduced) return;
+          var ring = root.querySelector('[data-ring]'), num = root.querySelector('[data-num]'), step = 45 * TICK / DEMO_MS;
+          api.every(function () {
+            st.mins = Math.max(0, st.mins - step);
+            ring.setAttribute('stroke-dashoffset', (C * (1 - st.mins / 45)).toFixed(2));
+            num.textContent = Math.ceil(st.mins);
+            if (st.mins <= 0) { st.late = true; api.rerender(); }
+          }, TICK);
+        } },
+      { key: 'back', label: 'Back at your seat', where: 'Your seat', device: 'scene',
+        before: 'Things wait for security at closing.',
+        after: function (st) { return st.late ? 'Fixed rounds. Items on a logged shelf. A slip says where.' : 'Flip it to "here". Or just leave it clipped.'; },
+        html: function (st) {
+          if (st.late && !st.back) return '<h2>A slip on your desk</h2>' + chair('r', 0, st.seat, slip) +
+            '<div class="rowk"><span>Moved at</span><b>9:30 round</b></div><div class="rowk"><span>Held-items shelf</span><b>By the door</b></div>' +
+            '<button type="button" class="btn primary big" data-set="back:true">Collect from the shelf</button>';
+          if (st.back) return '<h2>Seat ' + esc(st.seat) + ' is yours</h2>' + chair('h', 45, st.seat) +
+            '<p class="status g">' + (st.late ? 'Laptop and bag collected.' : 'Welcome back.') + '</p>' +
+            '<button type="button" class="btn go big" data-go="restart">Start again</button>';
+          return '<h2>Welcome back</h2>' + chair('g', window.reduced ? 32 : Math.max(1, st.mins), st.seat) +
+            '<button type="button" class="btn primary big" data-set="back:true">Flip to "here"</button>';
+        } }
+    ]
+  });
 })();
 </script>
 </body>

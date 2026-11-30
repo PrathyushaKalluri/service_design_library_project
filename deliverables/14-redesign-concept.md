@@ -38,7 +38,7 @@ So the concept spends nothing on the counter. It fixes the door, the stacks, the
 |---|---|---|---|---|
 | 1 | **Tap In**: one card tap at the door, laptop saved once | SF-01, SF-15, FP-19 to FP-22 | 1 entry, 2 laptop | (entry, F2) |
 | 2 | **Find It**: call numbers you can read, a map from every catalogue record, shelves that match the catalogue | SF-07, SF-28, SF-08, SF-05 | 8 search and wayfinding | 1 reservations, 7 archives |
-| 3 | **Hold It**: a desk with power and a visible "back by" time, a rule with a person behind it | SF-13, SF-06, SF-32, SF-19 | 4 charging and write-on desks, 6 hold a spot | 5 "room hoarding" |
+| 3 | **Hold It**: a desk with power and a flip timer clip on the chair, a rule with a person behind it | SF-13, SF-06, SF-32, SF-19 | 4 charging and write-on desks, 6 hold a spot | 5 "room hoarding" |
 | 4 | **Ask Once**: one request route for papers, ILL, purchases, holds, theses, access help and accessible formats, each with a status | SF-30, SF-24, SF-29, SF-17, SF-20, SF-31, SF-38, SF-11, SF-21 | 3 audiobook service, braille on request | 3 ILL, 4 databases, 7 archives, 8 repositories |
 | 5 | **Backstage Loop**: one owner per page and process, returns that go back to the shelf fast, a fault log, and numbers that reach decisions | SF-16, SF-02, SF-14, SF-39, SF-23, SF-22 | 5 kiosks (reshaped), 7 backstage | 1 reservations (pickup), all parts (data) |
 
@@ -99,12 +99,12 @@ Each row says what the wish solves, who it helps, whether IIITH can do it, what 
 |---|---|
 | **Fragments it solves** | SF-06 (no place to pause, items stay on the desk), SF-13 (the hold signal needs somewhere to go), SF-19 (chargers left behind), SF-14 (a dead socket has no library fault loop) |
 | **Evidence** | The reading room already has wall and floor sockets. We don't know how many work or whether every carrel reaches one. Students' feeling at leaving: "Where did my charger go?" (journey 4.2 in doc 12). Ashoka has an outlet at every station. RP-52 already proposes power at every desk |
-| **User value** | Power: fewer trips, fewer extension cords across the floor, fewer students leaving a seat to charge. Write-on desk: a place to work a problem and, more usefully, to write "back by 9:40" where everyone can see it |
-| **Who benefits** | Everyone who studies with a laptop; scholars on long sessions most. Desk staff (the write-on corner is what makes the seat rule readable at a glance) |
+| **User value** | Power: fewer trips, fewer extension cords across the floor, fewer students leaving a seat to charge. Write-on desk: a place to work a problem. The hold itself is shown by a flip timer clip on the chair, not by writing a time |
+| **Who benefits** | Everyone who studies with a laptop; scholars on long sessions most. Desk staff (the flip timer clip, green or red, is what makes the seat rule readable at a glance) |
 | **Feasibility** | Power is CFS's (boundary) and needs an electrician, load checks and fire safety sign-off. Write-on film or a laminated corner is cheap and the library can do it. Digital note desks (screens or smart surfaces) are costly, need IT support, break, and store what people write, which is a privacy question |
 | **Risks** | More sockets means more fault reports (so it depends on the fault loop in intervention 5). Whiteboard film ghosts if the marker is wrong and needs wiping at closing. Digital desks fail quietly and nobody owns the repair |
-| **Smallest pilot** | Audit first: count working sockets per carrel in one walk, log dead ones through the new fault log. Add power strips approved by CFS where gaps are. Put writable film on four carrels for two weeks (RP-09) with a "back by" corner printed on it |
-| **Our call** | **Keep power and write-on, drop digital.** Fold both into Hold It: the desk is where the hold is shown |
+| **Smallest pilot** | Audit first: count working sockets per carrel in one walk, log dead ones through the new fault log. Add power strips approved by CFS where gaps are. Put writable film on four carrels for two weeks (RP-09) |
+| **Our call** | **Keep power and write-on, drop digital.** Fold both into Hold It; the hold itself is shown by the flip timer clip on the chair |
 
 #### Wish 5. Kiosks and conveyor belts for issuing and returning books
 
@@ -129,20 +129,20 @@ Each row says what the wish solves, who it helps, whether IIITH can do it, what 
 | **Who benefits** | Everyone in exam weeks. Students who sit exams mid-session (they leave things while writing an exam, R-33). Accessible-seat users (their seats get their own rule) |
 | **Feasibility** | Fully library-owned, near zero cost. Precedents: IIT Delhi lets a seat be reassigned if you're away about an hour or longer; University of Galway is the closest match: in peak pre-exam weeks a student fills in an "I'm taking a study break" timesheet (one sheet lasts 40 breaks), breaks run 5 to 60 minutes, staff patrol, and a desk with no sheet or an expired time can be cleared; UCL treats a seat as free after 30 minutes of inactivity; Bocconi allows a 15-minute pause in its booking app; UConn Health staff start a 15-minute grace period on unattended belongings. NTU keeps over 75% of seats as free seating even with booking. Owner: librarian sets the rule, desk staff do rounds, the library committee accepts liability for the held-items shelf |
 | **Risks** | Rounds feel like policing if staff are curt or inconsistent. Items moved to a shelf can go missing, so the shelf needs a log (seat, time, items, never names). A booking app would move hoarding online (book, don't show), which the brief and our constraints rule out. Point systems like Nankai's turn seats into property |
-| **Smallest pilot** | One exam week: "back by" card or write-on corner, 45 or 60 minute away limit, two fixed staff rounds an evening, held-items shelf with a log, accessible seats exempt, a one-question exit card ("Did you find a seat tonight?") |
+| **Smallest pilot** | One exam week: flip timer clips from a tray at the reading-room door, twisted to a 45 or 60 minute away limit, two fixed staff rounds an evening, held-items shelf with a log, accessible seats exempt, a one-question exit card ("Did you find a seat tonight?") |
 | **Our call** | **Keep, as the heart of Hold It.** Reframe from "stop hoarding" to "step away safely": the card is permission, not punishment |
 
 #### Wish 7. Backstage process improvements
 
 | | |
 |---|---|
-| **Fragments it solves** | 17 of the 50 fragments sit inside the backstage, and 12 of the 15 blueprint fail points start below the line of visibility. The big ones: SF-16 (no owner for hours and rules), SF-17 (acquisition chain with no single log), SF-24 (requests in personal inboxes), SF-14 (faults the library can't see), SF-22 (exam-mode chain unowned), SF-39 (usage data kept, not shared), SF-23 (no student voice) |
-| **Evidence** | Official timings are only on the website, with no hours board at the entrance. A purchased book takes 2 to 3 days in software before it can be issued (R-36), and the requester hears nothing in between. ILL exists but has no log (R-46). The librarian says everything is fine (R-45) because nothing flows back |
+| **Fragments it solves** | 17 of the 50 fragments sit inside the backstage, and 11 of the 14 blueprint fail points start below the line of visibility. The big ones: SF-16 (no owner for rules), SF-17 (acquisition chain with no single log), SF-24 (requests in personal inboxes), SF-14 (faults the library can't see), SF-22 (exam-season chain unowned), SF-39 (usage data kept, not shared), SF-23 (no student voice) |
+| **Evidence** | Rules differ across the website, FAQ and brochure, and nobody owns them. A purchased book takes 2 to 3 days in software before it can be issued (R-36), and the requester hears nothing in between. ILL exists but has no log (R-46). The librarian says everything is fine (R-45) because nothing flows back |
 | **User value** | Indirect but large: answers that agree, requests that don't vanish, a broken socket that gets fixed |
 | **Who benefits** | Staff first (fewer repeated questions, fewer lost emails), then every user |
 | **Feasibility** | Mostly process and naming owners. The tools exist: LIBSYS, the IT Help Portal, email. Owner: librarian, with the library committee for anything that changes rules or budget |
 | **Risks** | Logs that nobody reads. Keep each log to what someone will act on, and publish a few numbers each semester so there's a reason to keep them |
-| **Smallest pilot** | Name one owner for the hours page. Route the next five paper requests through one tracked channel by hand. Start a paper fault book at the counter |
+| **Smallest pilot** | Name one owner for the rules pages. Route the next five paper requests through one tracked channel by hand. Start a paper fault book at the counter |
 | **Our call** | **Keep, as intervention 5.** It's what keeps the other four true after the pilot ends |
 
 #### Wish 8. Easier book search and wayfinding in the stacks
@@ -177,7 +177,7 @@ Each row says what the wish solves, who it helps, whether IIITH can do it, what 
 
 ### 3.1 Name and promise
 
-**Tap, Find, Hold, Ask.** It grows out of the team's draft "Check, Tap, Sit, Ask" (report chapter 10), with "Check" (one answer for hours) moved backstage where it belongs, and "Find" added for the stacks.
+**Tap, Find, Hold, Ask.** It grows out of the team's draft "Check, Tap, Sit, Ask" (report chapter 10), with "Check" moved backstage where it belongs, and "Find" added for the stacks.
 
 > *Tap in once, find any book or paper without asking twice, step away without losing your spot, and always know where your request stands.*
 
@@ -187,7 +187,7 @@ The library already has the expensive parts: RFID tags, LIBSYS, an ID card, sock
 
 ### 3.3 One student's exam evening, after
 
-Ananya, an M.Tech student, arrives at 7:40 PM. She taps her ID card at the door; the screen says "Laptop: grey Dell, ends 4F2. Taking it in?" and she taps yes. Bag to the counter, numbered shelf. She needs a networking text: the OPAC says "on shelf, 004.6 KUR, first floor, range 12" with a "Map it" link, and the shelf-end label matches. It's out, so the OPAC line says "Reserve it, we'll email you." At 8:50 she goes to dinner, writes "back by 9:40" on her desk corner, and leaves her laptop. At 9:30 a staff round walks past, sees a valid time, moves on. A paper she needs isn't in IIITH's subscriptions, so she fills the one request form; she gets a ticket number and, two days later, "asking another library" and then "ready, PDF attached." The friend who joined her at 9 PM, who uses a screen reader, asked once for the same textbook in an accessible format and the request went through the same route.
+Ananya, an M.Tech student, arrives at 7:40 PM. She taps her ID card at the door; the screen says "Laptop: grey Dell, ends 4F2. Taking it in?" and she taps yes. Bag to the counter, numbered shelf. She needs a networking text: the OPAC says "on shelf, 004.6 KUR, first floor, range 12" with a "Map it" link, and the shelf-end label matches. It's out, so the OPAC line says "Reserve it, we'll email you." At 8:50 she goes to dinner, twists the flip timer clip on her chair to 45 minutes, and leaves her laptop. At 9:30 a staff round walks past, sees a green timer, moves on. A paper she needs isn't in IIITH's subscriptions, so she fills the one request form; she gets a ticket number and, two days later, "asking another library" and then "ready, PDF attached." The friend who joined her at 9 PM, who uses a screen reader, asked once for the same textbook in an accessible format and the request went through the same route.
 
 ### 3.4 How the pieces fit
 
@@ -196,7 +196,7 @@ flowchart TB
     P["Promise: tap in once, find it alone, step away safely, know where your request stands"]
     P --> T["1 Tap In<br/>card tap, laptop saved once"]
     P --> F["2 Find It<br/>call number, map link, shelf matches catalogue"]
-    P --> H["3 Hold It<br/>desk with power, back-by time, staff round, held-items shelf"]
+    P --> H["3 Hold It<br/>desk with power, flip timer clip, staff round, held-items shelf"]
     P --> A["4 Ask Once<br/>one route, ticket, statuses<br/>plus accessible reading corner"]
     T --> B["5 Backstage Loop<br/>owners, returns to shelf, fault log, data to decisions"]
     F --> B
@@ -244,11 +244,11 @@ Each one lists what changes in the frontstage, the backstage and support, the ow
 
 ### 4.3 Hold It
 
-**What it is.** A desk you can leave for a while without losing it. In exam weeks, a student stepping away writes a return time on the desk's write-on corner (or a "back by" card). The away limit is agreed with students, 45 or 60 minutes. Staff walk the room at fixed times; an expired time or items with no time get moved to a held-items shelf at the desk, logged by seat, time and items, never by name. Accessible seats have their own rule and are never swept. Every carrel has working power. A seat total (a count, never who) is posted at the door hourly.
+**What it is.** A desk you can leave for a while without losing it. In exam weeks, a student takes a flip timer clip from the tray at the reading-room door and clips it to the chair back; it holds both the chair and the desk. Stepping away, they twist it to the away limit (agreed with students, 45 or 60 minutes). It counts down by itself, green while time is left and red when it runs out; nothing is written. Back at the seat, they flip it to "here". Staff walk the room at fixed times; items at a red seat get moved to a held-items shelf at the desk, logged by seat, time and items, never by name. Accessible seats have their own rule and are never swept. Every carrel has working power. A seat total (a count, never who) is posted at the door hourly.
 
 | Lane | Today | After |
 |---|---|---|
-| Frontstage | "Do not reserve seats" notice; items on desks; no time; no round | Write-on corner or card with a return time; posted away limit; staff round; slip on a freed desk saying where items are; seat total at the door; closing warning |
+| Frontstage | "Do not reserve seats" notice; items on desks; no time; no round | Flip timer clip on the chair, green then red; timer tray at the door; posted away limit; staff round; slip on a freed desk saying where items are; seat total at the door; closing warning |
 | Backstage | No owner, no round, no place for items (SF-13) | Exam-week round schedule; held-items log; hourly tally; one-question exit card |
 | Support | CFS furniture and power; security collects forgotten items at closing | CFS adds power where the socket audit shows gaps; the library committee approves the rule and accepts liability for the shelf; security receives unclaimed items with the log |
 
@@ -278,13 +278,13 @@ Each one lists what changes in the frontstage, the backstage and support, the ow
 
 ### 4.5 Backstage Loop
 
-**What it is.** The set of owners, logs and routines that keep the other four true. An official hours board at the door and on the website (Mon-Sat 9 AM to midnight, Sun and holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7, 1 AM in exams), kept current by a named owner. Exam Mode switched on with one checklist. Returns that reach the shelf the next working morning, starting with a book drop. A fault log the library keeps itself, whatever queue CFS or IT uses. And a data loop: a few numbers each semester to the library committee and a "you said, we did" board.
+**What it is.** The set of owners, logs and routines that keep the other four true. One set of rules across the website, FAQ and brochure, kept current by a named owner. Exam Mode switched on with one checklist for the seat rule. Returns that reach the shelf the next working morning, starting with a book drop. A fault log the library keeps itself, whatever queue CFS or IT uses. And a data loop: a few numbers each semester to the library committee and a "you said, we did" board.
 
 Details are in [section 6](#6-the-backstage-redesign).
 
 - **Fragments:** SF-16, SF-22, SF-02, SF-03, SF-14, SF-37, SF-17, SF-18, SF-39, SF-23.
 - **Owner:** librarian names a role for each loop; the library committee reviews the numbers.
-- **Know it worked:** students at the entrance know the hours and counter cut-off (spot-check 10 students); faults logged and days to fix; days from book arrival to "ready"; one "you said, we did" update per committee meeting.
+- **Know it worked:** students at the entrance know the seat rule and counter cut-off (spot-check 10 students); faults logged and days to fix; days from book arrival to "ready"; one "you said, we did" update per committee meeting.
 
 ---
 
@@ -296,10 +296,10 @@ Details are in [section 6](#6-the-backstage-redesign).
 
 | Stage | Tap In | Find It | Hold It | Ask Once | Backstage Loop |
 |---|---|---|---|---|---|
-| **Before** (decide to go, check hours, search) | Laptop registered once, ahead of the first visit | ⭐ OPAC shows floor, range, map link; "start here" page | Seat total online | ⭐ Request a paper, a format or a book from anywhere | ⭐ One hours record; Exam Mode notice |
+| **Before** (decide to go, search) | Laptop registered once, ahead of the first visit | ⭐ OPAC shows floor, range, map link; "start here" page | Seat total online | ⭐ Request a paper, a format or a book from anywhere | ⭐ Exam Mode notice with the seat rule |
 | **Arrive and enter** | ⭐ One tap; laptop confirmed; numbered bag shelf | Printed map and call-number card at the door | Seat total at the door | "Ask here" sign at the desk | Gate totals feed the tally |
 | **Find** | | ⭐ Shelf-end labels; book where the catalogue says | | Missing book becomes a request, not a dead end | Weekly RFID shelf read |
-| **Use and study** | | | ⭐ Power at the desk; write-on corner; away limit; staff round | Accessible corner; database help routed | Fault log for sockets, lights, chairs |
+| **Use and study** | | | ⭐ Power at the desk; flip timer clip; away limit; staff round | Accessible corner; database help routed | Fault log for sockets, lights, chairs |
 | **Borrow and return** | | "On loan? Reserve it" | | Hold-ready email with a deadline in counter hours | ⭐ Book drop; returns to shelf next morning |
 | **Leave** | ⭐ Same record read at exit for the laptop | | ⭐ Closing warning; held-items shelf; unclaimed items to security with the log | | |
 | **After** | | | Exit card question | ⭐ Status emails until the request is filled | ⭐ Semester numbers; "you said, we did" |
@@ -311,16 +311,16 @@ flowchart LR
     subgraph FS["Frontstage: what the user meets"]
         T1["Card tap and laptop yes"]
         F1["OPAC map link, shelf labels"]
-        H1["Back-by corner, staff round, seat total"]
+        H1["Flip timer clip, staff round, seat total"]
         A1["One form, ticket, accessible corner"]
-        B1["Book drop, one hours page"]
+        B1["Book drop, one rules page"]
     end
     subgraph BS["Backstage: library staff"]
         T2["Gate record with purpose and retention"]
         F2["Range table, weekly RFID shelf read"]
         H2["Round schedule, held-items log, tally"]
         A2["Shared request log with owners"]
-        B2["Hours owner, returns routine, fault log, semester numbers"]
+        B2["Rules owner, returns routine, fault log, semester numbers"]
     end
     subgraph SP["Support: other units and partners"]
         T3["Security laptop rule, IT hosting"]
@@ -340,7 +340,7 @@ flowchart LR
 
 ## 6. The backstage redesign
 
-Twelve of fifteen fail points start below the line of visibility (doc 12, section 7.7). So most of the redesign is here, even though users will mostly notice it as things that stop going wrong.
+Eleven of fourteen fail points start below the line of visibility (doc 12, section 7.7). So most of the redesign is here, even though users will mostly notice it as things that stop going wrong.
 
 ### 6.1 Acquisition to shelf
 
@@ -418,7 +418,7 @@ The library can't see demand today, so "everything is fine" (R-45) while some st
 | Faults and days to fix | Fault log | CFS and IT conversations |
 | Accessible-format requests | Ask Once log | Corner equipment and staffing |
 
-Each semester: three to five of these go to the library committee and onto a public page (RP-44), with a "you said, we did (and didn't)" board after each meeting (RP-43). The hours record and Exam Mode checklist live in the same place, each with a named owner and a "last checked" date.
+Each semester: three to five of these go to the library committee and onto a public page (RP-44), with a "you said, we did (and didn't)" board after each meeting (RP-43). The rules page and Exam Mode checklist live in the same place, each with a named owner and a "last checked" date.
 
 ---
 
@@ -432,13 +432,12 @@ Every handoff between a physical and a digital touchpoint is where a service bre
 | 2 | Laptop | Laptop in hand, shown at exit | Saved device on the member record | Laptop card in the ID holder; guard ticks the sheet |
 | 3 | Search to shelf | Shelf-end label, printed map | OPAC record with floor, range, map link | Printed map and call-number card; helper in counter hours |
 | 4 | Catalogue truth | Book on the shelf | RFID shelf read marks missing items in LIBSYS | "Report a problem book" slip at the shelf end |
-| 5 | Step away | Write-on corner or card on the desk | Seat total posted online | The board at the door is the primary version |
+| 5 | Step away | Flip timer clip on the chair | Seat total posted online | The board at the door is the primary version |
 | 6 | Freed seat | Items on the held-items shelf, slip on the desk | Optional: nothing digital at all | Log book at the desk |
 | 7 | Request | Paper slip at the desk, or the accessible corner | Form, ticket, status emails | Staff log the slip for the user and phone or email them |
 | 8 | Return | Book in the drop | RFID check-in, email receipt | Receipt at the counter next working day |
 | 9 | Hold ready | Holds shelf by the entrance | Email with the deadline | Holds list at the counter |
 | 10 | Fault | Note in the zone, paper fault book | QR to the CFS or IT category | Staff raise the ticket from the fault book |
-| 11 | Hours | Official hours board at the door and reading room | Working Hours page on the website | The printed board |
 
 ---
 
@@ -480,7 +479,7 @@ Worth doing once the core is running, or when the new building makes them cheap.
 | **Zone busy display** from door counters and CO2, totals only (RP-35) | Needs the Living Lab and a privacy charter | Hourly tally proves people use the number |
 | **Thesis abstract OCR** with CVIT (RP-34) | Research collaboration | Thesis requests in Ask Once show interest |
 | **Night stewards** after 8 PM (RP-18) | Needs budget | Entries per hour after 8 PM |
-| **Sign-language and read-aloud versions** of the hours, rules and Ask Once pages with IIITH's SignPlug and Bhashini work (RP-37) | Tools are prototypes | Pilot with the researchers and a few users |
+| **Sign-language and read-aloud versions** of the rules and Ask Once pages with IIITH's SignPlug and Bhashini work (RP-37) | Tools are prototypes | Pilot with the researchers and a few users |
 | **Break spot** for food and calls just outside the reading room (RP-11) | Needs space from CFS | Exit cards show dinner breaks drive most away time |
 
 ---
@@ -493,7 +492,7 @@ Worth doing once the core is running, or when the new building makes them cheap.
 | **Automated return sorter (AMH) in the current building** | Payback is argued from back-room staff savings over three to five years at libraries handling far more items than IIITH. A drop plus a labelled trolley does the sorting for a library this size. It stays on the new-building list (section 8), decided on returns volume |
 | **Face recognition as default entry, or any central face database** | Consent can't be free when the alternative is slower, and a central store of faces is a breach waiting to happen. DigiYatra itself avoids central storage. Under the DPDP Act consent must be specific and withdrawable, and the library has no need a card tap doesn't meet |
 | **Repairing the fingerprint reader** | Nobody can say what its record is used for (FP-21). It's slow at a shared pad, unhygienic, fails for some fingers, and duplicates the register. Its failure (R-49) is the chance to retire it |
-| **Digital note desks or smart surfaces** | Costly, fragile, need IT support, and store what students write. Write-on film does the job, including showing a return time |
+| **Digital note desks or smart surfaces** | Costly, fragile, need IT support, and store what students write. Write-on film does the job for notes; the flip timer clip shows the hold |
 | **LED shelf lights** | Need antennas or wiring per shelf and still rely on a person to reshelve. A map link from the OPAC plus accurate shelves gets most of the benefit for a fraction of the cost |
 | **Shelf-reading robots** | Research systems (AuRoSS in Singapore) with no library deployment at IIITH's scale. The RFID handheld does the same job today |
 | **A braille embosser in the library** | Embossers are expensive, loud and need upkeep, and demand is unknown. Braille is still offered: on request, printed by a braille press from a braille-ready file. We build the route, not the press |
@@ -519,8 +518,7 @@ quadrantChart
     quadrant-2 Do first
     quadrant-3 Do when cheap
     quadrant-4 Avoid
-    Back-by seat rule: [0.15, 0.85]
-    One hours owner: [0.08, 0.72]
+    Flip timer seat rule: [0.15, 0.85]
     Ask Once route and log: [0.25, 0.80]
     Card tap entry: [0.40, 0.78]
     Laptop saved once: [0.35, 0.65]
@@ -542,7 +540,7 @@ quadrantChart
 
 | Quadrant | Items | What it means |
 |---|---|---|
-| **Do first** (high impact, low effort) | Back-by seat rule, one hours owner, Ask Once route and log, laptop saved once (paper), card tap pilot, map card and shelf labels, accessible corner and memberships, book drop | Pilot this semester |
+| **Do first** (high impact, low effort) | Flip timer seat rule, Ask Once route and log, laptop saved once (paper), card tap pilot, map card and shelf labels, accessible corner and memberships, book drop | Pilot this semester |
 | **Plan carefully** (high impact, higher effort) | Card tap linked to LIBSYS and security, OPAC map link, power at every desk | Next year, with IT, CFS and the vendor |
 | **Do when cheap** (lower impact, low effort) | RFID shelf read, write-on desks, fault log | Fold into the pilots; they support the core |
 | **Avoid** (low impact, high effort) | Conveyor issue belt, return sorter, LED shelf lights, digital note desks, face entry, a kiosk now | Not now; kiosk and face only reconsidered for the new building on evidence |
@@ -555,7 +553,7 @@ quadrantChart
 timeline
     title Tap, Find, Hold, Ask: rollout
     section Phase 1, pilot this semester
-        Before end-sems : One hours owner and Exam Mode notice : Back-by rule, rounds and held-items shelf in one exam week : Socket audit and four write-on carrels
+        Before end-sems : Exam Mode seat rule notice : Flip timer clips, rounds and held-items shelf in one exam week : Socket audit and four write-on carrels
         Any week : Retire the fingerprint reader : Laptop card and card scan pilot at the door : Printed map, call-number card and shelf labels : Ask Once form and shared log : Sugamya and Bookshare membership, one screen-reader PC : Book drop and fault book
     section Phase 2, next academic year
         With IT, security, CFS and LIBSYS : Card tap on one gate record with laptop confirmation : OPAC map link from the range table : Weekly RFID shelf reads : Power where the audit found gaps : Request statuses by email from the log : Federated login and DELNET if the numbers support them : Semester numbers to the committee

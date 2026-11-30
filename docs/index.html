@@ -4,856 +4,629 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tap, Find, Hold, Ask</title>
-<meta name="description" content="The IIITH library redesign end to end: the problem in numbers, an interactive map of the library by persona, five interventions and the to-be service blueprint.">
+<meta name="description" content="One student's library visit in eight moments: every physical object, screen, staff process and rule the redesign changes, with a floor plan and a filterable catalogue.">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   :root {
-    --iso-top: #ffffff; --iso-l: #d9dfe7; --iso-r: #c3ccd7; --iso-stroke: #9aa5b3;
-    --iso-slab: #eef1f5; --iso-slab-l: #cfd6df; --iso-slab-r: #b9c3cf;
-    --iso-shelf: #c9d8ec; --iso-shelf-l: #9fb7d6; --iso-shelf-r: #87a2c6;
-    --iso-desk: #f1e4cc; --iso-desk-l: #d9c5a1; --iso-desk-r: #c7b08a;
-    --iso-new: #cfeee4; --iso-new-l: #9fd8c5; --iso-new-r: #85c7b2;
-    --iso-wall: #e4e8ee; --iso-wall-l: #cdd4dd; --iso-wall-r: #bcc5d1;
+    --phys: #c2570c; --phys-soft: #fdeedf;
+    --app: #1d5fbf; --app-soft: #e4edfa;
+    --staff: #7a3fb8; --staff-soft: #f1e8fa;
+    --rule: #0b7f7a; --rule-soft: #ddf3f1;
+    --draw: #6b7686; --paper: #ffffff; --wood: #ead9bd;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --iso-top: #2a323d; --iso-l: #222932; --iso-r: #1b2129; --iso-stroke: #3a4452;
-      --iso-slab: #1f262f; --iso-slab-l: #181e25; --iso-slab-r: #141920;
-      --iso-shelf: #2b4363; --iso-shelf-l: #22364f; --iso-shelf-r: #1b2b40;
-      --iso-desk: #4a3f2d; --iso-desk-l: #3b3224; --iso-desk-r: #30291d;
-      --iso-new: #1f4a3e; --iso-new-l: #183a31; --iso-new-r: #132e27;
-      --iso-wall: #262d37; --iso-wall-l: #1e242c; --iso-wall-r: #191e25;
+      --phys: #f59a4f; --phys-soft: #3a2414; --app: #78aef5; --app-soft: #16263b;
+      --staff: #c29af0; --staff-soft: #2b1f3b; --rule: #4fd1c5; --rule-soft: #12302e;
+      --draw: #8f9aab; --paper: #1d242d; --wood: #4a3f2d;
     }
   }
   :root[data-theme="dark"] {
-    --iso-top: #2a323d; --iso-l: #222932; --iso-r: #1b2129; --iso-stroke: #3a4452;
-    --iso-slab: #1f262f; --iso-slab-l: #181e25; --iso-slab-r: #141920;
-    --iso-shelf: #2b4363; --iso-shelf-l: #22364f; --iso-shelf-r: #1b2b40;
-    --iso-desk: #4a3f2d; --iso-desk-l: #3b3224; --iso-desk-r: #30291d;
-    --iso-new: #1f4a3e; --iso-new-l: #183a31; --iso-new-r: #132e27;
-    --iso-wall: #262d37; --iso-wall-l: #1e242c; --iso-wall-r: #191e25;
+    --phys: #f59a4f; --phys-soft: #3a2414; --app: #78aef5; --app-soft: #16263b;
+    --staff: #c29af0; --staff-soft: #2b1f3b; --rule: #4fd1c5; --rule-soft: #12302e;
+    --draw: #8f9aab; --paper: #1d242d; --wood: #4a3f2d;
   }
   html { scroll-behavior: smooth; }
-  section { scroll-margin-top: 72px; }
-  main > section + section { padding-top: 48px; }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--change); margin: 0; }
-  .sec-head { max-width: 72ch; }
-  .sec-head h2 { margin-top: 4px; font-size: clamp(22px, 3vw, 30px); }
+  section { scroll-margin-top: 64px; }
+  .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Type chips */
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px 3px 7px; border-radius: 999px; }
+  .chip .ic { width: 15px; height: 15px; }
+  .t-phys { color: var(--phys); background: var(--phys-soft); }
+  .t-app { color: var(--app); background: var(--app-soft); }
+  .t-staff { color: var(--staff); background: var(--staff-soft); }
+  .t-rule { color: var(--rule); background: var(--rule-soft); }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 16px; }
-  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-  .hero h1 { font-size: clamp(34px, 6vw, 60px); letter-spacing: -.02em; }
-  .hero h1 span { color: var(--change); }
-  .promise { font-size: clamp(18px, 2.2vw, 22px); font-weight: 600; color: var(--ink); max-width: 36ch; margin: 8px 0 16px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; padding: 0; list-style: none; }
-  .video {
-    position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 2px dashed var(--line);
-    background: linear-gradient(135deg, var(--brand-soft), var(--change-soft));
-    display: grid; place-items: center; text-align: center; padding: 16px;
-    transform: perspective(900px) rotateY(-8deg) rotateX(4deg); box-shadow: var(--shadow);
-  }
-  .video .play { width: 64px; height: 64px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; margin: 0 auto 10px; box-shadow: var(--shadow); }
-  .video p { margin: 0; font-weight: 600; }
-  @media (max-width: 860px) { .video { transform: none; } }
-  .toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 40px; padding: 0; list-style: none; font-size: 14px; }
-  .toc a { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink-2); }
-  .toc a:hover { color: var(--brand); border-color: var(--brand); }
+  .hero { display: grid; gap: 20px; padding: 16px 0 8px; }
+  .hero h1 { font-size: clamp(32px, 6vw, 56px); margin: 0; letter-spacing: -.01em; }
+  .hero .lede { margin: 0; }
+  .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .legend li { border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; }
+  .legend b { display: block; font-size: 15px; }
+  .legend span { font-size: 13px; color: var(--ink-2); }
+  .legend .ic { width: 24px; height: 24px; margin-top: 2px; }
+  @media (max-width: 760px) { .legend { grid-template-columns: 1fr 1fr; } }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta a { text-decoration: none; }
+  .five { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--ink-2); }
+  .five span.n { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-weight: 600; color: var(--ink); }
 
-  /* Stats */
-  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-  .stat .n { font-size: 34px; font-weight: 800; line-height: 1; color: var(--fail); }
-  .stat .n small { font-size: 16px; font-weight: 600; color: var(--ink-3); }
-  .stat p { margin: 8px 0 0; font-size: 15px; }
-  .stat.ok .n { color: var(--change); }
-  .dots { display: flex; gap: 4px; margin-top: 10px; }
-  .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); display: block; }
-  .dots i.on { background: var(--fail); }
-  .stat.ok .dots i.on { background: var(--change); }
+  /* Journey stepper */
+  .stepper { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 16px; }
+  .stepper a { display: inline-flex; gap: 6px; align-items: center; text-decoration: none; font-size: 14px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; min-height: 36px; }
+  .stepper a b { width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 13px; }
 
-  /* Isometric library */
-  .explore { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-  @media (max-width: 960px) { .explore { grid-template-columns: 1fr; } }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 0 0 16px; }
-  .controls .lbl { font-size: 13px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
-  .switcher.mode button[data-mode="before"][aria-pressed="true"] { color: var(--fail); }
-  .switcher.mode button[data-mode="after"][aria-pressed="true"] { color: var(--change); }
-  .iso-wrap { position: relative; }
-  .iso-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .iso-wrap polygon { stroke: var(--iso-stroke); stroke-width: .6; stroke-linejoin: round; }
-  .f-top { fill: var(--iso-top); } .f-l { fill: var(--iso-l); } .f-r { fill: var(--iso-r); }
-  .slab .f-top { fill: var(--iso-slab); } .slab .f-l { fill: var(--iso-slab-l); } .slab .f-r { fill: var(--iso-slab-r); }
-  .shelf .f-top { fill: var(--iso-shelf); } .shelf .f-l { fill: var(--iso-shelf-l); } .shelf .f-r { fill: var(--iso-shelf-r); }
-  .desk .f-top { fill: var(--iso-desk); } .desk .f-l { fill: var(--iso-desk-l); } .desk .f-r { fill: var(--iso-desk-r); }
-  .wall .f-top { fill: var(--iso-wall); } .wall .f-l { fill: var(--iso-wall-l); } .wall .f-r { fill: var(--iso-wall-r); }
-  .new .f-top { fill: var(--iso-new); } .new .f-l { fill: var(--iso-new-l); } .new .f-r { fill: var(--iso-new-r); }
-  .new { transition: opacity .4s ease; }
-  .is-before .new { opacity: .18; }
-  .floor-label { fill: var(--ink-2); font: 700 15px var(--font); }
-  .floor-label.end { text-anchor: end; }
-  .stair-link { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
-  #ff { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-  .js .iso-wrap:not(.lifted) #ff { transform: none; }
-  @media (max-width: 640px) { .floor-label { display: none; } }
-  .hs {
-    position: absolute; transform: translate(-50%, -50%);
-    display: inline-flex; align-items: center; gap: 6px;
-    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
-    background: var(--surface); color: var(--ink); border: 2px solid var(--brand); border-radius: 999px;
-    padding: 3px 10px 3px 3px; box-shadow: var(--shadow); white-space: nowrap; z-index: 2;
-  }
-  .hs .num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; }
-  .hs[aria-pressed="true"] { background: var(--brand); color: #fff; z-index: 3; }
-  .hs[aria-pressed="true"] .num { background: #fff; color: var(--brand); }
-  .hs.newspot { border-color: var(--change); }
-  .hs.newspot .num { background: var(--change); }
-  .hs.newspot[aria-pressed="true"] { background: var(--change); }
-  .hs.newspot[aria-pressed="true"] .num { background: #fff; color: var(--change); }
-  .is-before .hs.newspot { border-style: dashed; }
-  .hs { padding: 3px; }
-  .hs .txt { display: none; }
-  @media (min-width: 761px) { .hs[aria-pressed="true"], .hs:hover { padding-right: 12px; z-index: 4; } .hs[aria-pressed="true"] .txt, .hs:hover .txt { display: inline; } }
-  @media (max-width: 520px) { .hs { padding: 1px; border-width: 2px; } .hs .num { width: 22px; height: 22px; font-size: 12px; } }
+  /* Moment card */
+  .moment { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin: 0 0 24px; }
+  .moment-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .moment-head .num { width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; flex: none; }
+  .moment-head h3 { margin: 0; font-size: 21px; }
+  .moment-head .tag { font-size: 13px; color: var(--ink-3); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .scene { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+  .scene-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .scene-bar .muted { font-size: 13px; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  [data-view="today"] .v-after, [data-view="after"] .v-today { display: none; }
+  .callouts { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .callouts li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 14px; align-items: start; }
+  .callouts .cn { width: 26px; height: 26px; border-radius: 50%; background: var(--phys); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 13px; }
+  .callouts.today .cn { background: var(--fail); }
+  .callouts b { display: block; }
+  .callouts span { color: var(--ink-2); }
+
+  /* SVG drawing classes */
+  .s-ln { fill: none; stroke: var(--draw); stroke-width: 2; }
+  .s-fl { fill: var(--paper); stroke: var(--draw); stroke-width: 2; }
+  .s-wd { fill: var(--wood); stroke: var(--draw); stroke-width: 2; }
+  .s-new { fill: var(--phys-soft); stroke: var(--phys); stroke-width: 2.5; }
+  .s-old { fill: var(--fail-soft); stroke: var(--fail); stroke-width: 2; stroke-dasharray: 5 3; }
+  .s-scr { fill: var(--app-soft); stroke: var(--app); stroke-width: 2.5; }
+  .s-tx { fill: var(--ink); font: 600 13px var(--font); }
+  .s-sm { fill: var(--ink-2); font: 11px var(--font); }
+  .s-bad { fill: var(--fail); font: 600 12px var(--font); }
+  .s-ph { fill: var(--phys); font: 700 13px var(--font); }
+  .s-dot { fill: var(--ink); }
+  .s-co circle { fill: var(--phys); stroke: var(--surface); stroke-width: 2; }
+  .s-co text { fill: #fff; font: 700 13px var(--font); text-anchor: middle; }
+  .s-co line { stroke: var(--phys); stroke-width: 1.5; }
+  .s-fg { fill: var(--draw); }
+
+  /* Devices (small) */
+  .screenbox { display: grid; gap: 14px; }
+  .dev { margin: 0 auto; background: var(--surface); border: 9px solid #1d2430; overflow: hidden; width: 100%; }
+  .dev.phone { max-width: 260px; border-radius: 28px; }
+  .dev.kiosk { max-width: 320px; border-radius: 12px; border-width: 12px; }
+  .dev.pc { max-width: 340px; border-radius: 8px; border-width: 7px; }
+  .dev-label { text-align: center; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  .scr { padding: 12px; font-size: 13px; display: grid; gap: 8px; min-height: 230px; align-content: start; }
+  .scr .bar { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); }
+  .side .scr h4, .scr h4 { margin: 0; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  .scr .row { background: var(--bg); border-radius: 8px; padding: 8px; }
+  .scr .ok { color: var(--change); font-weight: 700; }
+  .scr .b { display: inline-block; background: var(--brand); color: #fff; border-radius: 8px; padding: 6px 10px; font-weight: 600; font-size: 13px; }
+  .scr .b.g { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+  .scr .track { display: grid; gap: 4px; padding: 0; margin: 0; list-style: none; }
+  .scr .track li::before { content: "\25CF"; margin-right: 6px; color: var(--change); }
+  .scr .track li.wait { color: var(--ink-3); }
+  .scr .track li.wait::before { color: var(--line); }
+  .scr .demo { font-size: 10px; color: var(--ink-3); text-align: center; }
+  .noscreen { border: 2px dashed var(--line); border-radius: 12px; padding: 24px 16px; text-align: center; color: var(--ink-2); }
+  .noscreen b { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+  .howto { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 6px; }
+  .howto li { counter-increment: s; display: flex; gap: 10px; align-items: center; font-size: 15px; }
+  .howto li::before { content: counter(s); width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--brand); color: var(--brand); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .lines { display: grid; gap: 6px; font-size: 14px; }
+  .lines div { display: flex; gap: 8px; align-items: flex-start; }
+  .lines .chip { flex: none; }
+  .side h4 { margin: 4px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+  .side { display: grid; gap: 14px; }
+
+  /* Floor plan */
+  .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .plan { grid-template-columns: 1fr; } }
+  .floor { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .floor h3 { margin: 0 0 6px; font-size: 15px; }
+  .fp { position: relative; aspect-ratio: 4 / 3; }
+  .fp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--surface); background: var(--phys); color: #fff; font: 700 13px var(--font); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.3); padding: 0; }
+  .pin[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
+  .pin:hover { transform: translate(-50%, -50%) scale(1.12); }
+  #plan[data-view="today"] .pin { display: none; }
+  #pinCard { margin-top: 16px; }
+  .pinlist { columns: 3 220px; font-size: 14px; padding-left: 0; list-style: none; margin: 12px 0 0; }
+  .pinlist li { break-inside: avoid; margin-bottom: 4px; }
+  .pinlist button { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 2px 0; text-align: left; }
+  .pinlist button b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--phys); color: #fff; font-size: 12px; margin-right: 6px; }
+
+  /* Catalogue */
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filters button { font: inherit; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+  .item.flash { outline: 3px solid var(--c); outline-offset: 2px; }
+  .item-top { display: flex; gap: 10px; align-items: center; }
+  .item-ico { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--cs); color: var(--c); }
+  .item-ico .ic { width: 26px; height: 26px; }
+  .item h3 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .item p { margin: 0; font-size: 14px; }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; margin: 0; }
+  .meta dt { color: var(--ink-3); }
+  .meta dd { margin: 0; }
+  .item .foot { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); }
+  .tag.nb { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .count { font-size: 14px; color: var(--ink-3); margin: 0 0 10px; }
+
+  .notdoing { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .notdoing li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .notdoing b { display: block; }
+  .footer .cta { margin: 10px 0; }
+  .video { border: 2px dashed var(--line); border-radius: 12px; padding: 14px; color: var(--ink-2); font-size: 14px; margin: 10px 0; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .hs .num, :root:not([data-theme="light"]) .hs[aria-pressed="true"] { color: #0f141a; }
+    :root:not([data-theme="light"]) .moment-head .num, :root:not([data-theme="light"]) .stepper a b { color: #0f141a; }
   }
-  :root[data-theme="dark"] .hs .num, :root[data-theme="dark"] .hs[aria-pressed="true"] { color: #0f141a; }
-  .legend-list { columns: 2; column-gap: 20px; font-size: 14px; color: var(--ink-2); margin: 12px 0 0; padding-left: 20px; }
-  @media (max-width: 520px) { .legend-list { columns: 1; } }
-  .spot-card { position: sticky; top: 72px; }
-  .spot-card .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-  .spot-card dl { margin: 0; display: grid; gap: 10px; }
-  .spot-card dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
-  .spot-card dd { margin: 2px 0 0; }
-  .spot-card .behind { border-top: 1px dashed var(--line); padding-top: 10px; }
-  .spot-card .fixes { margin: 12px 0 0; font-size: 14px; }
-  .spot-nav { display: flex; gap: 8px; margin-top: 14px; }
-  @media (max-width: 960px) { .spot-card { position: static; } }
-
-  /* Interventions */
-  .ivs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-  .iv { display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
-  .iv .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--change-soft); color: var(--change); font-weight: 800; font-size: 18px; transform: perspective(200px) rotateX(18deg) rotateZ(-6deg); box-shadow: 0 6px 0 -2px var(--line); }
-  .iv h3 { margin: 0; font-size: 20px; }
-  .iv .one { margin: 0; color: var(--ink); font-size: 17px; font-weight: 600; }
-  .iv h4 { margin: 4px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
-  .iv p { margin: 0; font-size: 15px; }
-  .iv ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
-  .iv .btn { margin-top: auto; align-self: flex-start; text-decoration: none; }
-
-  /* Blueprint */
-  .bp-scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); -webkit-overflow-scrolling: touch; }
-  table.bp { border-collapse: separate; border-spacing: 0; min-width: 980px; font-size: 13px; }
-  table.bp th, table.bp td { padding: 8px; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; }
-  table.bp thead th { background: var(--brand-soft); color: var(--brand); font-size: 13px; position: sticky; top: 0; }
-  table.bp tbody th { width: 120px; background: var(--bg); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); position: sticky; left: 0; z-index: 1; }
-  table.bp td.chg { background: var(--change-soft); }
-  table.bp td.chg::before { content: "\2605"; color: var(--change); font-weight: 700; margin-right: 4px; }
-  table.bp tr.line td { padding: 4px 8px; border-bottom: 0; background: transparent; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-  table.bp tr.line td span { display: block; border-top: 2px dashed currentColor; padding-top: 3px; }
-  tr.l-int td { color: var(--brand); } tr.l-vis td { color: var(--fail); } tr.l-in td { color: var(--warn); }
-  .ico { display: inline-flex; vertical-align: -3px; margin-left: 3px; color: var(--ink-3); }
-  .ico svg { width: 16px; height: 16px; }
-  .bp-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--ink-2); margin: 12px 0; align-items: center; }
-  .bp-legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--change-soft); border: 1px solid var(--change); vertical-align: -2px; margin-right: 4px; }
-  .scroll-hint { font-size: 13px; color: var(--ink-3); display: none; }
-  @media (max-width: 1180px) { .scroll-hint { display: block; } }
-
-  /* Not doing + rollout */
-  .nots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .nots .card h3 { font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
-  .nots .card h3::before { content: "\2715"; color: var(--fail); font-size: 14px; }
-  .nots .card p { margin: 0; font-size: 15px; color: var(--ink-2); }
-  .phases { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: ph; }
-  @media (max-width: 860px) { .phases { grid-template-columns: 1fr; } }
-  .phases li { position: relative; padding-top: 30px; }
-  .phases li::before { counter-increment: ph; content: counter(ph); position: absolute; top: 0; left: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; transform: translateY(-30%); }
-  .phases .card { height: 100%; }
-  .phases h3 { margin-top: 8px; }
-  .phases ul { padding-left: 18px; margin: 6px 0; font-size: 14px; }
-  .phases .gate { font-size: 13px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 8px; margin: 8px 0 0; }
-
-  details.more { margin: 8px 0 0; }
-  details.more summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: 14px; min-height: 32px; display: flex; align-items: center; }
-  details.more[open] summary { margin-bottom: 6px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links a.btn { text-decoration: none; }
-
-  /* Scroll reveal: a gentle 2.5D tilt into place */
-  .js .reveal { transform: perspective(1000px) translateY(14px) rotateX(6deg); transform-origin: 50% 0; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .js .reveal { transform: none; }
-    .js .iso-wrap:not(.lifted) #ff { transform: none; }
-    .video { transform: none; }
+  :root[data-theme="dark"] .moment-head .num, :root[data-theme="dark"] .stepper a b { color: #0f141a; }
+  @media (max-width: 480px) {
+    .moment { padding: 14px; }
+    .legend li { padding: 10px; }
   }
 </style>
-<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="index.html">IIITH Library redesign</a>
-  <nav aria-label="Prototypes">
-    <a href="index.html" aria-current="page">Explainer</a>
-    <a href="journey-3d.html">3D journey</a>
+  <nav aria-label="Site">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="story.html">Story</a>
     <a href="prototypes/tap-in.html">Tap In</a>
     <a href="prototypes/find-it.html">Find It</a>
-    <a href="prototypes/ask-once.html">Ask Once</a>
     <a href="prototypes/hold-it.html">Hold It</a>
+    <a href="prototypes/ask-once.html">Ask Once</a>
   </nav>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-phys" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Zm0 0v18M3 7.5l9 4.5 9-4.5"/></symbol>
-  <symbol id="i-human" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></symbol>
-  <symbol id="i-digi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 20h8M12 16v4"/></symbol>
-</svg>
-
 <main id="main" class="wrap">
-
-  <!-- 1. Hero -->
   <section class="hero" aria-labelledby="title">
-    <div>
-      <p class="eyebrow">IIITH Library service redesign</p>
-      <h1 id="title">Tap, Find, <span>Hold</span>, Ask</h1>
-      <p class="promise">Tap in once, find any book or paper without asking twice, step away without losing your spot, and always know where your request stands.</p>
-      <p class="lede"><strong>The counter works. The edges don't.</strong> So we fixed the edges.</p>
-      <details class="more">
-        <summary>What are the edges?</summary>
-        <p>Issuing a book takes under five minutes. Around it: a door that records one visit four or five ways, a laptop written down every visit, a "don't reserve seats" notice nobody stands behind, call numbers nobody explains, and paper requests students don't know exist. Each fix gets an owner and a log. No app, and nobody gets tracked.</p>
-      </details>
-      <ul class="chips" aria-label="Design rules">
-        <li class="pill change">No app needed</li>
-        <li class="pill change">Paper fallback always</li>
-        <li class="pill change">Totals, never names</li>
-        <li class="pill">Two floors, 54 reading seats</li>
-      </ul>
-    </div>
-    <div class="video">
-      <div>
-        <a href="journey-3d.html" class="play" aria-label="Open 3D walkthrough" style="text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Zm0 0v18M3 7.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="color:var(--brand)"/></svg></a>
-        <p style="margin-bottom:6px">Walk the redesigned library in 3D</p>
-        <p class="muted" style="margin:0 0 12px;font-weight:400">Every physical setup change, screen, staff routine and rule, stop by stop.</p>
-        <a class="btn primary" href="journey-3d.html" style="text-decoration:none">Open 3D journey</a>
-      </div>
+    <p class="muted" style="margin:0">Library service redesign, one student's evening visit</p>
+    <h1 id="title">Tap, Find, Hold, Ask</h1>
+    <p class="lede">Eight moments in one visit, and every object you'd touch, screen you'd see, staff habit and rule that changes to make each one work.</p>
+    <ul class="legend" aria-label="Four types of change, used everywhere on this page" id="legend"></ul>
+    <div class="five" aria-label="Five interventions">Five interventions: <span class="n">Tap In</span><span class="n">Find It</span><span class="n">Hold It</span><span class="n">Ask Once</span><span class="n">Backstage Loop</span></div>
+    <div class="cta">
+      <a class="btn primary" href="#visit">Start the visit</a>
+      <a class="btn" href="#floorplan">Floor plan</a>
+      <a class="btn" href="#catalogue">All interventions</a>
     </div>
   </section>
-  <nav aria-label="On this page">
-    <ul class="toc">
-      <li><a href="#problem">The problem</a></li>
-      <li><a href="#explore">Walk the library</a></li>
-      <li><a href="#interventions">Five interventions</a></li>
-      <li><a href="#blueprint">Blueprint</a></li>
-      <li><a href="#not-doing">Not doing</a></li>
-      <li><a href="#rollout">Rollout</a></li>
-      <li><a href="#more">Read more</a></li>
+
+  <section id="visit" aria-labelledby="visit-h">
+    <h2 id="visit-h">One visit, eight moments</h2>
+    <p class="muted">Student A comes in after class. Flip each scene between <b>Today</b> and <b>After</b>; the numbers mark what changes.</p>
+    <ol class="stepper" id="stepper" aria-label="Moments in order"></ol>
+    <div id="moments"></div>
+  </section>
+
+  <section id="floorplan" aria-labelledby="fp-h">
+    <h2 id="fp-h">Floor plan: where every object goes</h2>
+    <div class="scene-bar" style="border:0;padding:0 0 10px">
+      <p class="muted" style="margin:0">Select a numbered pin to see what it is.</p>
+      <div class="switcher" role="group" aria-label="Floor plan view">
+        <button type="button" data-plan="today" aria-pressed="false">Today</button>
+        <button type="button" data-plan="after" aria-pressed="true">After</button>
+      </div>
+    </div>
+    <div id="plan" class="plan" data-view="after">
+      <div class="floor"><h3>Ground floor: gate, stacks, desks</h3><div class="fp" id="fp-g"></div></div>
+      <div class="floor"><h3>First floor: reading room, 54 seats</h3><div class="fp" id="fp-f"></div></div>
+    </div>
+    <div id="pinCard" aria-live="polite"></div>
+    <ul class="pinlist" id="pinlist" aria-label="All pins"></ul>
+  </section>
+
+  <section id="catalogue" aria-labelledby="cat-h">
+    <h2 id="cat-h">Every intervention</h2>
+    <div class="filters" role="group" aria-label="Filter by type" id="filters"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="not" aria-labelledby="not-h">
+    <h2 id="not-h">What we're not doing</h2>
+    <ul class="notdoing">
+      <li><b>No face recognition</b>Card tap or ID QR only. No face database.</li>
+      <li><b>No fixing the fingerprint reader</b>Nobody uses its record. We retire it.</li>
+      <li><b>No seat-booking app</b>It moves hoarding online. Seats stay free.</li>
+      <li><b>No fines or points</b>The problem is a missing round, not students.</li>
+      <li><b>No tracking people</b>Cameras, Wi-Fi or sensors tied to names: no. Counts only.</li>
+      <li><b>No conveyor belts or LED shelves</b>Issue is already quick. A map link does the job.</li>
+      <li><b>No braille embosser</b>Braille comes from a braille press, on request.</li>
+      <li><b>No return sorter here</b>A drop and a trolley suit this building. Sorter waits for the new one.</li>
     </ul>
-  </nav>
-
-  <!-- 2. Problem in numbers -->
-  <section id="problem" aria-labelledby="problem-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">The problem in numbers</p>
-      <h2 id="problem-h">What 11 students told us</h2>
-      <p>Counts from our survey, not percentages.</p>
-    </div>
-    <div class="stats" id="stats">
-      <!-- filled by script from STATS; static fallback below -->
-    </div>
-    <noscript><p>6 of 11 were delayed or confused at entry. 10 of 11 leave items on the desk when they step away. 6 of 11 didn't know they could ask for a paper. 7 of 11 went to Google first. 6 of 11 didn't know theses exist. 3 of 11 found the racks hard. 9 of 11 were rarely or never disturbed by noise.</p></noscript>
-  </section>
-
-  <!-- 3. Isometric library -->
-  <section id="explore" aria-labelledby="explore-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Walk the library</p>
-      <h2 id="explore-h">Walk the library</h2>
-      <p>Pick a person. Pick a stop. Flip Before and After.</p>
-    </div>
-    <div class="controls">
-      <div><span class="lbl" id="persona-lbl">Who</span>
-        <div class="switcher" role="group" aria-labelledby="persona-lbl" id="personas"></div>
-      </div>
-      <div><span class="lbl" id="mode-lbl">When</span>
-        <div class="switcher mode" role="group" aria-labelledby="mode-lbl" id="modes">
-          <button type="button" data-mode="before" aria-pressed="false">Before: today</button>
-          <button type="button" data-mode="after" aria-pressed="true">After: redesign</button>
-        </div>
-      </div>
-    </div>
-    <div class="explore">
-      <figure class="stage" style="margin:0">
-        <div class="iso-wrap" id="iso">
-          <svg id="iso-svg" role="img" aria-labelledby="iso-title"><title id="iso-title">Isometric drawing of the two-floor library: the ground floor with the gate, property shelves, circulation desk, stacks, a listening and accessible corner, an exchange and donation corner and a book drop; the first floor with the 54-seat reading room.</title></svg>
-          <div id="hotspots" role="group" aria-label="Stops in the library"></div>
-        </div>
-        <figcaption class="muted">Illustrative, not to scale. Green stops are new. Arrow keys move between stops.</figcaption>
-        <ol class="legend-list" id="legend"></ol>
-      </figure>
-      <div class="card spot-card" id="spot-card" aria-live="polite" aria-atomic="true"></div>
-    </div>
-  </section>
-
-  <!-- 4. Interventions -->
-  <section id="interventions" aria-labelledby="iv-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">The redesign</p>
-      <h2 id="iv-h">Five interventions</h2>
-      <p>Something you see, with an owner behind it.</p>
-    </div>
-    <div class="ivs">
-      <article class="card iv reveal">
-        <div class="ic" aria-hidden="true">1</div>
-        <h3>Tap In</h3>
-        <p class="one">One card tap. Laptop saved once.</p>
-        <details class="more"><summary>What changes</summary>
-        <h4>For users</h4>
-        <p>Tap your ID card, or show the QR from it. The screen says "Laptop: grey Dell, ends 7Q2. Taking it in?" and one tap confirms. Bag to a numbered shelf. A top 10 rules card on your first visit.</p>
-        <h4>Backstage</h4>
-        <p>The broken fingerprint reader is retired. One gate record with a written purpose and retention period. Security reads the same record at exit. Hourly totals feed the seat tally.</p>
-        <h4>Fragments fixed</h4>
-        <ul><li>One visit recorded four or five ways</li><li>Fingerprint reader that doesn't work, still a step</li><li>Laptop written down every visit</li><li>Entry tech owned by three units</li><li>No onboarding</li></ul></details>
-        <a class="btn primary" href="prototypes/tap-in.html">Try the prototype</a>
-      </article>
-      <article class="card iv reveal">
-        <div class="ic" aria-hidden="true">2</div>
-        <h3>Find It</h3>
-        <p class="one">A map from every record. Shelves that match.</p>
-        <details class="more"><summary>What changes</summary>
-        <h4>For users</h4>
-        <p>Every catalogue record shows floor and range with a Map it link, and the shelf-end label matches. A "start here" page for digital searches. Theses in one search. Accessible mode with spoken directions, braille and large-print labels, and staff fetch on request.</p>
-        <h4>Backstage</h4>
-        <p>A range table with an owner. One RFID shelf read a week, so "available" means it's on the shelf. One thesis handoff and one count. Reading lists matched before term.</p>
-        <h4>Fragments fixed</h4>
-        <ul><li>Call number not explained</li><li>Catalogue says available, shelf empty</li><li>Seven front doors to discovery</li><li>Stacks can't be found without sight</li><li>Theses with two owners and four counts</li></ul></details>
-        <a class="btn primary" href="prototypes/find-it.html">Try the prototype</a>
-      </article>
-      <article class="card iv reveal">
-        <div class="ic" aria-hidden="true">3</div>
-        <h3>Hold It</h3>
-        <p class="one">Write a back-by time. Step away.</p>
-        <details class="more"><summary>What changes</summary>
-        <h4>For users</h4>
-        <p>A desk with power, or a charger to borrow. In exam weeks, write a back-by time on the desk corner and go. The away limit, 45 or 60 minutes, is agreed with students. If time runs out, your things go to a held-items shelf and a slip tells you where.</p>
-        <h4>Backstage</h4>
-        <p>Fixed staff rounds in exam weeks. A held-items log by seat, time and items, never names. Hourly seat totals. A socket audit into the fault log. A night help card.</p>
-        <h4>Fragments fixed</h4>
-        <ul><li>Seat rule with no owner</li><li>No place to pause, so items stay</li><li>Library can't see seat demand</li><li>Not every desk has power</li><li>Lost property with no daytime route</li></ul></details>
-        <a class="btn primary" href="prototypes/hold-it.html">Try the prototype</a>
-      </article>
-      <article class="card iv reveal">
-        <div class="ic" aria-hidden="true">4</div>
-        <h3>Ask Once</h3>
-        <p class="one">One form. A ticket. A status.</p>
-        <details class="more"><summary>What changes</summary>
-        <h4>For users</h4>
-        <p>Papers, inter-library loans, a book to buy, a hold, a thesis, a database that won't load from home, a book in another format, a donation. One form, a ticket number, and emails as it moves. Audiobooks for every student, headphones on loan, braille on request.</p>
-        <h4>Backstage</h4>
-        <p>One shared request log with a queue owner and a named backup. Memberships with accessible-format libraries and a braille press route. A holds shelf by the entrance. An evacuation plan with a refuge point.</p>
-        <h4>Fragments fixed</h4>
-        <ul><li>Paper requests and inter-library loans nobody can see</li><li>Requests stuck in personal inboxes</li><li>Purchase requests that go silent</li><li>No route to braille or accessible formats</li><li>Donations and kit with no way in</li></ul></details>
-        <a class="btn primary" href="prototypes/ask-once.html">Try the prototype</a>
-      </article>
-      <article class="card iv reveal">
-        <div class="ic" aria-hidden="true">5</div>
-        <h3>Backstage Loop</h3>
-        <p class="one">An owner and a log behind each fix.</p>
-        <details class="more"><summary>What changes</summary>
-        <h4>For users</h4>
-        <p>Mostly things that stop going wrong: official hours on a board at the door and online, a book drop for when the counter's shut, returned books back by the next morning, a reminder before the due date, and a "you said, we did" board.</p>
-        <h4>Backstage</h4>
-        <p>An official hours board and an Exam Mode checklist. A morning drop check-in. A fault log with a Friday chase. One loan record. Monthly totals, never individuals, on one page for the library committee.</p>
-        <h4>Fragments fixed</h4>
-        <ul><li>No owned source of hours and rules</li><li>Counter shut while the building's open</li><li>Faults with no library loop</li><li>Returns to shelf with no routine</li><li>No student voice in decisions</li></ul></details>
-        <a class="btn primary" href="prototypes/tap-in.html">Try the prototype (staff view)</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- 5. Blueprint -->
-  <section id="blueprint" aria-labelledby="bp-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">How it runs</p>
-      <h2 id="bp-h">The to-be service blueprint</h2>
-      <p>Seven stages. Green starred cells change. Icons show who or what hands over.</p>
-    </div>
-    <div class="bp-legend">
-      <span><span class="sw" aria-hidden="true"></span>Changed by the redesign (marked with a star)</span>
-      <span><span class="ico"><svg aria-hidden="true"><use href="#i-phys"/></svg></span> Physical</span>
-      <span><span class="ico"><svg aria-hidden="true"><use href="#i-human"/></svg></span> Human</span>
-      <span><span class="ico"><svg aria-hidden="true"><use href="#i-digi"/></svg></span> Digital</span>
-    </div>
-    <p class="scroll-hint">Scroll the table sideways to see every stage.</p>
-    <div class="bp-scroll" tabindex="0" role="region" aria-label="To-be service blueprint, scrolls sideways">
-      <table class="bp" id="bp"></table>
-    </div>
-  </section>
-
-  <!-- 6. Not doing and rollout -->
-  <section id="not-doing" aria-labelledby="nd-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Choices</p>
-      <h2 id="nd-h">What we chose not to do, and why</h2>
-      <p>Ideas we dropped, and the one-line reason.</p>
-    </div>
-    <div class="nots">
-      <div class="card reveal"><h3>Conveyor belts for issue</h3><p>Issue already takes under 5 minutes.</p></div>
-      <div class="card reveal"><h3>Face scans as default entry</h3><p>A card tap does the job. No store of faces.</p></div>
-      <div class="card reveal"><h3>Digital note desks</h3><p>Costly and fragile. Write-on film works.</p></div>
-      <div class="card reveal"><h3>LED shelf lights</h3><p>A map link does most of it, far cheaper.</p></div>
-      <div class="card reveal"><h3>A seat-booking app</h3><p>It just moves seat hoarding online.</p></div>
-      <div class="card reveal"><h3>A braille embosser</h3><p>Costly and loud. A braille press prints on request.</p></div>
-    </div>
-  </section>
-
-  <section id="rollout" aria-labelledby="ro-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Getting there</p>
-      <h2 id="ro-h">Rollout in three phases</h2>
-      <p>Paper first. Measure. Keep what works.</p>
-    </div>
-    <ol class="phases">
-      <li class="reveal"><div class="card">
-        <h3>Pilot this semester</h3>
-        <p>Cards, maps, a back-by rule and one request form.</p>
-        <details class="more"><summary>Everything in phase 1</summary>
-        <ul>
-          <li>Retire the fingerprint reader; card scan and a paper laptop card</li>
-          <li>Printed map, call-number card, shelf labels</li>
-          <li>Back-by rule, rounds and held-items shelf in one exam week</li>
-          <li>Socket audit, charger lending, night help card</li>
-          <li>Shared request log; audiobooks, headphones, braille on request</li>
-          <li>Exchange and donation corners, book drop, fault book</li>
-        </ul>
-        <p class="gate"><strong>Gate:</strong> quicker entry, seats freed without complaints, a month of request log.</p>
-        </details>
-      </div></li>
-      <li class="reveal"><div class="card">
-        <h3>Next academic year</h3>
-        <p>Make it permanent: card tap, map link, status emails.</p>
-        <details class="more"><summary>Everything in phase 2</summary>
-        <ul>
-          <li>Card tap on one gate record with laptop confirmation</li>
-          <li>Map link with accessible mode; weekly RFID shelf reads</li>
-          <li>Power where the audit found gaps</li>
-          <li>Status emails, kinder hold rules, pre-due reminders</li>
-          <li>Faster approvals, licensed audiobooks, thesis repository</li>
-        </ul>
-        <p class="gate"><strong>Gate:</strong> a semester of numbers and the library committee's sign-off.</p>
-        </details>
-      </div></li>
-      <li class="reveal"><div class="card">
-        <h3>New library building</h3>
-        <p>Build in only what the pilots proved.</p>
-        <details class="more"><summary>Everything in phase 3</summary>
-        <ul>
-          <li>Card-tap gate with a laptop lane</li>
-          <li>Power at every desk; step-free accessible corner by the entrance</li>
-          <li>A break spot and a talk-allowed corner</li>
-          <li>Kiosk, holds lockers, return sorter only if numbers justify them</li>
-        </ul>
-        <p class="gate"><strong>Gate:</strong> every item trialled first, with a use count.</p>
-        </details>
-      </div></li>
-    </ol>
-  </section>
-
-  <!-- 7. Links -->
-  <section id="more" aria-labelledby="more-h">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Read more</p>
-      <h2 id="more-h">The full story</h2>
-      <p>Ecosystem, 50 fragments, journeys and every decision.</p>
-    </div>
-    <div class="links">
-      <a class="btn primary" href="https://github.com/PrathyushaKalluri/service_design_library_project/blob/main/deliverables/12-library-service-ecosystem-and-blueprint.md">Read the full document on GitHub</a>
-      <a class="btn" href="https://github.com/PrathyushaKalluri/service_design_library_project/blob/main/deliverables/14-redesign-concept.md">The redesign concept in detail</a>
-      <a class="btn ghost" href="prototypes/tap-in.html">Tap In</a>
-      <a class="btn ghost" href="prototypes/find-it.html">Find It</a>
-      <a class="btn ghost" href="prototypes/ask-once.html">Ask Once</a>
-      <a class="btn ghost" href="prototypes/hold-it.html">Hold It</a>
-    </div>
   </section>
 
   <footer class="footer">
-    <p>Prototype for PD1.402 Service Design, IIITH. Demo data only; no real student data. Survey counts come from our survey of 11 students; the laptop, ranges and times on this page are illustrative.</p>
+    <div class="video"><b>Video walkthrough:</b> link to be added</div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/PrathyushaKalluri/service_design_library_project/blob/main/deliverables/12-library-service-ecosystem-and-blueprint.md">Master document on GitHub</a>
+      <a class="btn" href="https://github.com/PrathyushaKalluri/service_design_library_project/blob/main/deliverables/14-redesign-concept.md">Redesign concept in detail</a>
+    </div>
+    <p>Prototype for PD1.402 Service Design, IIITH. Demo data only; no real student data. Names, roll numbers, laptop, ranges, times and ticket numbers on this page are made up.</p>
   </footer>
 </main>
+<div id="live" class="sr-only" aria-live="polite"></div>
 
 <script>
 (function () {
-  'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- 2. Stats ---------- */
-  var STATS = [
-    [6, 'got delayed or confused at the door'],
-    [10, 'leave their things to step away'],
-    [6, "didn't know they could ask for a paper"],
-    [7, 'went to Google first'],
-    [6, "didn't know theses exist"],
-    [3, 'found the racks hard'],
-    [9, 'rarely or never bothered by noise. Not a problem.', true]
-  ];
-  var statsEl = document.getElementById('stats');
-  STATS.forEach(function (s) {
-    var d = document.createElement('div');
-    d.className = 'stat reveal' + (s[2] ? ' ok' : '');
-    var dots = '';
-    for (var i = 0; i < 11; i++) dots += '<i' + (i < s[0] ? ' class="on"' : '') + '></i>';
-    d.innerHTML = '<div class="n">' + s[0] + ' <small>of 11</small></div><p>' + s[1] + '</p><div class="dots" aria-hidden="true">' + dots + '</div>';
-    statsEl.appendChild(d);
-  });
-
-  /* ---------- 3. Isometric library ---------- */
-  var S = 20, C = Math.cos(Math.PI / 6);
-  var NS = 'http://www.w3.org/2000/svg';
-  var svg = document.getElementById('iso-svg');
-  var pts = [];
-  function P(x, y, z) { return [(x - y) * C * S, (x + y) * 0.5 * S - z * S]; }
-  function poly(g, arr, cls) {
-    var p = document.createElementNS(NS, 'polygon');
-    p.setAttribute('points', arr.map(function (a) { pts.push(a); return a[0].toFixed(1) + ',' + a[1].toFixed(1); }).join(' '));
-    p.setAttribute('class', cls);
-    g.appendChild(p);
-  }
-  function box(g, b) {
-    var x = b[0], y = b[1], z = b[2], w = b[3], d = b[4], h = b[5];
-    var grp = document.createElementNS(NS, 'g');
-    if (b[6]) grp.setAttribute('class', b[6]);
-    poly(grp, [P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], 'f-r');
-    poly(grp, [P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], 'f-l');
-    poly(grp, [P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], 'f-top');
-    g.appendChild(grp);
-  }
-  function drawAll(g, list, ox, oy, oz) {
-    list.map(function (b) { return [b[0] + ox, b[1] + oy, b[2] + oz, b[3], b[4], b[5], b[6]]; })
-      .sort(function (a, b) { return (a[0] + a[3] / 2 + a[1] + a[4] / 2) - (b[0] + b[3] / 2 + b[1] + b[4] / 2); })
-      .forEach(function (b) { box(g, b); });
-  }
-  function text(g, xy, str, cls) {
-    var t = document.createElementNS(NS, 'text');
-    t.setAttribute('x', xy[0]); t.setAttribute('y', xy[1]); t.setAttribute('class', cls);
-    t.textContent = str; g.appendChild(t);
-  }
-
-  // First floor (drawn first, it sits behind): offset in y and raised
-  var FY = -12, FZ = 3;
-  var first = [];
-  for (var i = 0; i < 18; i++) {
-    first.push([0.6 + i * 0.72, 0.3, 0, 0.6, 0.55, 0.75, 'desk']);   // carrel
-    first.push([0.72 + i * 0.72, 1.0, 0, 0.36, 0.36, 0.4, '']);     // chair
-  }
-  for (var r = 0; r < 2; r++) for (var c = 0; c < 3; c++) {
-    var tx = 1.2 + c * 4.2, ty = 3.0 + r * 3.6;
-    first.push([tx, ty, 0, 2.8, 1.2, 0.6, 'desk']);
-    for (var k = 0; k < 3; k++) {
-      first.push([tx + 0.3 + k * 0.85, ty - 0.6, 0, 0.36, 0.36, 0.4, '']);
-      first.push([tx + 0.3 + k * 0.85, ty + 1.45, 0, 0.36, 0.36, 0.4, '']);
-    }
-  }
-  // 18 carrel chairs + 36 table chairs = 54 seats
-  var ground = [
-    [7.5, 0.8, 0, 5.5, 0.5, 1.8, 'shelf'], [7.5, 2.4, 0, 5.5, 0.5, 1.8, 'shelf'],
-    [7.5, 4.0, 0, 5.5, 0.5, 1.8, 'shelf'], [7.5, 5.6, 0, 5.5, 0.5, 1.8, 'shelf'],
-    [0.4, 4.2, 0, 2.6, 2.4, 0.04, 'new'],
-    [0.8, 4.8, 0, 1.8, 0.9, 0.6, 'new'], [0.9, 5.9, 0, 0.4, 0.4, 0.4, 'new'], [1.8, 5.9, 0, 0.4, 0.4, 0.4, 'new'],
-    [10.2, 7.4, 0, 2.6, 2.2, 0.04, 'new'],
-    [10.4, 7.6, 0, 2.2, 0.5, 1.3, 'new'], [11.5, 8.6, 0, 0.8, 0.7, 0.6, 'new'],
-    [0.6, 7.6, 0, 2.0, 0.6, 1.1, 'shelf'],
-    [4.4, 5.2, 0, 3.2, 1.0, 1.0, 'desk'], [4.4, 3.9, 0, 0.8, 1.3, 1.0, 'desk'],
-    [3.4, 9.5, 0, 0.25, 0.6, 1.1, 'wall'], [4.7, 9.5, 0, 0.25, 0.6, 1.1, 'wall'], [3.95, 9.75, 0, 0.3, 0.25, 0.9, 'shelf'],
-    [6.2, 9.5, 0, 0.9, 0.8, 1.0, 'new']
-  ];
-  for (var s2 = 0; s2 < 5; s2++) ground.push([2.2, 3.0 - (s2 + 1) * 0.5, 0, 1.4, 0.5, 0.3 * (s2 + 1), '']);
-
-  var ff = document.createElementNS(NS, 'g'); ff.setAttribute('id', 'ff');
-  var gf = document.createElementNS(NS, 'g'); gf.setAttribute('id', 'gf');
-  box(ff, [0, FY, FZ - 0.35, 14, 10, 0.35, 'slab']);
-  box(ff, [0, FY, FZ, 14, 0.15, 1.3, 'wall']);
-  box(ff, [0, FY, FZ, 0.15, 10, 1.3, 'wall']);
-  drawAll(ff, first, 0, FY, FZ);
-  text(ff, P(-0.6, FY + 3, FZ), 'First floor: reading room, 54 seats', 'floor-label end');
-
-  box(gf, [0, 0, -0.4, 14, 10, 0.4, 'slab']);
-  box(gf, [0, 0, 0, 14, 0.15, 1.6, 'wall']);
-  box(gf, [0, 0, 0, 0.15, 10, 1.6, 'wall']);
-  drawAll(gf, ground, 0, 0, 0);
-  text(gf, P(-0.6, 3, 0), 'Ground floor', 'floor-label end');
-
-  var link = document.createElementNS(NS, 'path');
-  var a1 = P(2.9, 0.3, 1.6), a2 = P(2.9, FY + 9.6, FZ);
-  link.setAttribute('d', 'M' + a1[0] + ',' + a1[1] + ' L' + a2[0] + ',' + a2[1]);
-  link.setAttribute('class', 'stair-link');
-  svg.appendChild(ff); svg.appendChild(gf); svg.appendChild(link);
-
-  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  pts.forEach(function (p) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
-  minX -= 16; maxX += 16; minY -= 40; maxY += 30;
-  var VW = maxX - minX, VH = maxY - minY;
-  svg.setAttribute('viewBox', minX.toFixed(1) + ' ' + minY.toFixed(1) + ' ' + VW.toFixed(1) + ' ' + VH.toFixed(1));
-
-  var SPOTS = [
-    { id: 'gate', name: 'Gate and entry', stage: 'Enter', at: [4.1, 9.8, 1.9], iv: 'Tap In', fixes: 'one visit recorded four or five ways; a fingerprint reader that doesn\'t work; a laptop written down every visit' },
-    { id: 'bags', name: 'Property shelves', stage: 'Enter', at: [1.6, 7.9, 2.0], iv: 'Tap In and Hold It', fixes: 'lost property with no daytime route' },
-    { id: 'stacks', name: 'Stacks', stage: 'Find', at: [10.2, 3.0, 2.6], iv: 'Find It', fixes: 'call number not explained; catalogue says available, shelf empty; stacks can\'t be found without sight' },
-    { id: 'reading', name: 'Reading room, first floor', stage: 'Study and step away', at: [7, FY + 5.2, FZ + 1.4], iv: 'Hold It', fixes: 'a seat rule with no owner; no place to pause, so items stay; seat demand the library can\'t see; desks without power' },
-    { id: 'desk', name: 'Circulation desk', stage: 'Borrow and ask', at: [6.0, 5.7, 1.8], iv: 'Ask Once', fixes: 'paper requests nobody can see; requests in personal inboxes; many contacts and no "ask here"' },
-    { id: 'listen', name: 'Listening and accessible corner', stage: 'Ask and study', at: [1.7, 5.2, 1.4], iv: 'Ask Once', fixes: 'no audiobooks and nowhere to listen; no route to braille or accessible formats; accessibility that nobody owns', isNew: true },
-    { id: 'swap', name: 'Exchange and donation corner', stage: 'Study and leave', at: [11.5, 7.9, 2.0], iv: 'Ask Once', fixes: 'donations and kit with no way in', isNew: true },
-    { id: 'drop', name: 'Book drop', stage: 'Return and leave', at: [6.65, 9.9, 1.8], iv: 'Backstage Loop', fixes: 'counter shut while the building\'s open; returns with no routine back to the shelf; a hold clock that runs while the counter\'s shut', isNew: true }
-  ];
-
-  var PERSONAS = [
-    { id: 'ug', name: 'UG student' }, { id: 'rs', name: 'Research scholar' }, { id: 'vi', name: 'Visually impaired student' },
-    { id: 'staff', name: 'Desk staff' }, { id: 'guard', name: 'Security guard' }
-  ];
-
-  // [sees, does, feels, behind the scenes]
-  var D = {
-    gate: {
-      ug: { b: ['A register, a fingerprint pad that doesn\'t work, and a laptop sheet.', 'Signs in, tries the pad, writes the laptop make and serial again.', 'Mildly annoyed. It\'s the same few minutes every visit.', 'One visit gets recorded four or five ways, and nobody can say what each record is for.'],
-            a: ['A card reader and a screen: "Laptop: grey Dell, ends 7Q2. Taking it in?"', 'Taps the ID card and confirms the laptop with one tap.', 'In within seconds. Nothing to write.', 'One gate record with a written purpose and a retention period. Hourly totals feed the seat tally.'] },
-      rs: { b: ['The same register and laptop sheet as everyone, late in the evening.', 'Writes the same laptop details for the hundredth time.', 'Resigned. Long days start with paperwork.', 'Laptop details live on paper sheets nobody searches.'],
-            a: ['The same card reader, with the laptop already saved from the first visit.', 'Taps in, confirms the laptop, heads upstairs.', 'Like the library knows them.', 'The laptop is saved once on the member record. Staff can look it up by roll number if a card\'s forgotten.'] },
-      vi: { b: ['A handwritten register and a fingerprint pad that are hard to find and use without sight.', 'Asks someone else to fill in the register.', 'Dependent on others before they\'ve even entered.', 'No library document says anything about access for blind or low-vision users.'],
-            a: ['A card reader that beeps, and a guard who reads the laptop prompt aloud if asked.', 'Taps the card and says yes to the laptop.', 'Independent from the first step.', 'The same gate record for everyone. Help from staff is a written step, not a favour.'] },
-      staff: { b: ['Students crowding the entrance at busy times.', 'Answers "where do I sign?" and "is the pad working?"', 'Stretched. The door isn\'t their job, but it lands on them.', 'Entry tech is owned by three units, so nobody fixes the reader.'],
-            a: ['A short queue moving at card-tap speed.', 'Opens the paper register only when someone forgets their card.', 'Calmer. Fewer questions at the door.', 'The fingerprint reader is retired. The paper register stays as the fallback.'] },
-      guard: { b: ['A laptop sheet full of handwriting to match against each bag at exit.', 'Reads serial numbers by eye and ticks the sheet.', 'Slow, and never sure the sheet is right.', 'The laptop rule sits with security, but the records are on loose paper.'],
-            a: ['The same gate record on a screen at exit: laptop make and the end of the serial.', 'Glances at the laptop and the screen, and waves them through.', 'Confident, without holding anyone up.', 'Security reads the record the student made at entry. If the screen\'s down, the guard ticks a paper sheet.'] }
-    },
-    bags: {
-      ug: { b: ['Open shelves for bags, no numbers.', 'Leaves the bag and hopes it\'s still there later.', 'A little uneasy about valuables.', 'Lost property has no daytime route. Things reach security eventually.'],
-            a: ['Numbered shelves and a sign saying what to keep with you.', 'Leaves the bag on shelf 14 and remembers the number.', 'Settled.', 'Daytime lost and found runs from the held-items shelf and its log.'] },
-      rs: { b: ['Bag shelves that are full by evening.', 'Squeezes the bag in wherever there\'s a gap.', 'Rushed.', 'Nobody owns the shelves, so nobody notices when they run out.'],
-            a: ['Numbered shelves, with room to spare.', 'Picks a number and goes up.', 'Fine.', 'Shelf use shows up in the hourly totals, never with names.'] },
-      vi: { b: ['Unmarked shelves that all feel the same.', 'Asks a guard where to leave the bag.', 'Unsure they\'ll find it again.', 'Nothing at the entrance is labelled for touch.'],
-            a: ['Braille and large-print numbers on every shelf.', 'Finds shelf 14 by touch, or a guard says the number.', 'Sure of where the bag is.', 'The labels are part of the accessible wayfinding kit.'] },
-      staff: { b: ['Items left on the shelves at closing.', 'Carries them to security with no record.', 'Uneasy when someone comes back asking.', 'There\'s no daytime route for lost property.'],
-            a: ['Unclaimed items and a log page.', 'Logs the place, time and items, then hands over to security at closing.', 'Covered. There\'s a paper trail.', 'The held-items log records place, time and items, never names.'] },
-      guard: { b: ['Bags piling up by the entrance.', 'Watches the shelves while checking laptops.', 'Spread thin.', 'Two jobs at one door, with no written split.'],
-            a: ['Numbered shelves and a tidier entrance.', 'Receives unclaimed items with the log at closing.', 'Clear about what\'s theirs to do.', 'Unclaimed items reach security with a log page, ready for lost and found.'] }
-    },
-    stacks: {
-      ug: { b: ['Call numbers like 005.133 KER and shelves with no clear map.', 'Wanders the racks, then gives up and asks a helper.', 'Lost, and a bit embarrassed.', 'Call numbers aren\'t explained anywhere, and the catalogue sometimes says available when the shelf\'s empty.'],
-            a: ['The catalogue says "ground floor, range G8" with a Map it link, and the shelf-end label matches.', 'Walks straight to the range.', 'Capable. Found it alone.', 'A range table with an owner, and an RFID shelf read every week so "available" is true.'] },
-      rs: { b: ['Theses and reference books, and four library pages giving four different thesis counts.', 'Searches twice, then asks.', 'Doubtful anything useful is here.', 'Theses have two owners and four counts.'],
-            a: ['Theses in one search, with their Shodhganga link.', 'Finds the thesis online, or its shelf on the map.', 'Knows what exists.', 'One thesis handoff at award and one count.'] },
-      vi: { b: ['Rows of shelves that can\'t be told apart without sight.', 'Needs someone to come and find the book.', 'Dependent, so often they don\'t ask at all.', 'Nobody owns accessibility, so the stacks were never made findable without sight.'],
-            a: ['Accessible mode: spoken step-by-step directions, plus braille and large-print shelf-end labels.', 'Follows the directions, or asks staff to fetch the book.', 'Independent, with help one request away.', 'Staff fetch on request in counter hours. The labels come from the same range table.'] },
-      staff: { b: ['Students asking where a call number is.', 'Walks people to shelves all evening.', 'Interrupted.', 'No map, no explainer, no range table.'],
-            a: ['Far fewer "where is it?" questions.', 'Runs the weekly RFID shelf read and marks missing books.', 'Ahead of the problem.', 'Missing books stop showing as available in the catalogue.'] },
-      guard: { b: ['Not usually in the stacks.', 'Points lost students towards the desk.', 'Asked things that aren\'t their job.', 'Nobody at the door can explain a call number.'],
-            a: ['A call-number card and floor map by the door.', 'Points at the map instead of guessing.', 'Useful.', 'The printed map is the fallback for the digital one.'] }
-    },
-    reading: {
-      ug: { b: ['A "do not reserve seats" notice, and desks covered in bags with nobody there.', 'Leaves the laptop on the desk to grab dinner, and hopes.', 'Anxious about the seat and the laptop.', 'The seat rule has no owner, no time limit and no round. Staff can\'t see seat demand.'],
-            a: ['A desk with power and a back-by card.', 'Writes "back by 9:40" and goes to dinner.', 'Free to step away.', 'Fixed staff rounds in exam weeks, and hourly seat totals, never names.'] },
-      rs: { b: ['A desk without a working socket.', 'Hunts for a socket, or another desk.', 'Frustrated, battery draining.', 'Faults go into other units\' queues the library can\'t see.'],
-            a: ['Power at the desk, or a charger to borrow.', 'Plugs in and settles in.', 'Ready for a long night.', 'A socket audit feeds the fault log, and power goes in where facilities approve it.'] },
-      vi: { b: ['No accessible seat and no clear route up.', 'Takes any seat near the stairs.', 'Out of place.', 'Accessibility isn\'t anyone\'s job.'],
-            a: ['An accessible seat kept near the stairs, and the listening corner downstairs.', 'Uses whichever suits that day.', 'Expected, not squeezed in.', 'Accessible seats, and an evacuation plan with a refuge point.'] },
-      staff: { b: ['A notice they can\'t enforce.', 'Says nothing, or ends up arguing with one student.', 'Stuck with a rule that has no backing.', 'No time limit, no round, nowhere to put held items.'],
-            a: ['Back-by cards and a round sheet.', 'Walks the room each hour and moves expired items to the held-items shelf, leaving a slip.', 'Backed by a rule students agreed to.', 'The held-items log: seat, time, items, never names.'] },
-      guard: { b: ['Late-night calls with nobody to call back.', 'Handles anything after hours alone.', 'Unsure who\'s in charge at 2 AM.', 'Night and emergency roles aren\'t named.'],
-            a: ['A night help card in the reading room and posted safety roles.', 'Knows whom to call and when.', 'Clear.', 'Safety roles posted with a named person for the late shift.'] }
-    },
-    desk: {
-      ug: { b: ['A quick counter. Issue takes under five minutes.', 'Issues a book. This part works.', 'Fine.', 'LIBSYS and RFID work, but each loan is kept two or three ways.'],
-            a: ['The same counter, plus an "Ask here" sign.', 'Issues a book and gets an email receipt.', 'Fine, and now knows where to ask.', 'One loan record. The counter itself is left alone because it works.'] },
-      rs: { b: ['No sign that the library can get a paper from another library.', 'Asks a senior, then emails a librarian directly.', 'Unsure it\'ll ever come.', 'Paper requests and inter-library loans run out of one person\'s inbox.'],
-            a: ['One request form and a ticket number.', 'Asks once, then sees "received", "asking another library", "ready".', 'Knows exactly where the request stands.', 'A shared request log with a queue owner and a named backup.'] },
-      vi: { b: ['No way to ask for a book in another format.', 'Doesn\'t ask.', 'Left out.', 'There\'s no route to braille or accessible formats.'],
-            a: ['The same request door, with "a book in another format" as an option.', 'Asks for an accessible copy and gets statuses like anyone else.', 'Included.', 'Accessible formats come through accessible-format libraries, and braille from a braille press on request.'] },
-      staff: { b: ['Requests in emails, slips and memory.', 'Tracks requests from a personal inbox.', 'Worried something\'s slipped through.', 'No shared log and no statuses.'],
-            a: ['A shared queue to work between rounds.', 'Updates each ticket, and the status email goes out.', 'In control of the queue.', 'Every request has an owner and a status. The paper slip is the fallback.'] },
-      guard: { b: ['Students asking if the counter\'s still open.', 'Answers from memory.', 'Repetitive.', 'Timings are only on the website, with no board at the door.'],
-            a: ['An official hours board at the door.', 'Points at it.', 'Easy.', 'The official timings (open Mon-Sat 9 AM to midnight, Sun/holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7) sit on the board and online.'] }
-    },
-    listen: {
-      ug: { b: ['Nothing here today.', 'Finds audiobooks on their own, if at all.', 'Didn\'t know this could exist.', 'The library offers no audiobooks and has nowhere to listen.'],
-            a: ['A listening corner with headphones on loan.', 'Borrows headphones and listens to an audiobook between classes.', 'A new way to read.', 'Free collections now, a licensed platform next year, and audio editions flagged in the catalogue.'] },
-      rs: { b: ['No scanner or screen-reader PC for awkward PDFs.', 'Struggles with a badly scanned chapter.', 'Slowed down.', 'No library document mentions accessibility kit.'],
-            a: ['A scanner and a screen-reader PC in the corner.', 'Turns a scanned chapter into readable text.', 'Practical help, close by.', 'The librarian owns the corner and its kit.'] },
-      vi: { b: ['No corner, no screen reader, no audiobooks.', 'Relies on friends and their own devices.', 'Invisible to the service.', 'Accessibility is unclaimed. The absence is the finding.'],
-            a: ['A step-free corner by the request desk, with a screen-reader PC and audiobooks.', 'Asks for a textbook in an accessible format and reads it here.', 'At home in the library.', 'Memberships with accessible-format libraries and a braille press route. No embosser to look after.'] },
-      staff: { b: ['Nothing to offer when someone asks for another format.', 'Says sorry.', 'Helpless.', 'No route, no partner, no owner.'],
-            a: ['A request route and a corner to point to.', 'Logs the format request in the same queue as everything else.', 'Able to say yes.', 'Requests are tracked end to end. Handling the first one is a pilot milestone.'] },
-      guard: { b: ['No refuge point and no list for an evacuation.', 'Would have to improvise in a fire.', 'Uneasy.', 'There\'s no evacuation plan for disabled users.'],
-            a: ['A refuge point and a voluntary list.', 'Checks the list during a drill.', 'Prepared.', 'The evacuation plan is agreed alongside the accessible corner.'] }
-    },
-    swap: {
-      ug: { b: ['Nowhere to pass on last term\'s calculator or notes.', 'Keeps them, or leaves them in the hostel.', 'A bit wasteful.', 'Donations and kit have no way in.'],
-            a: ['A shelf and board for swapping books, notes, calculators and lab kits.', 'Leaves last term\'s calculator and takes a lab kit.', 'Part of something.', 'Nothing with names or graded work. Unclaimed items are cleared monthly.'] },
-      rs: { b: ['No way to donate books before leaving.', 'Hands books to juniors informally.', 'Unsure the library wants them.', 'No donation route.'],
-            a: ['A donation corner with a slip to fill in.', 'Leaves books with a slip and gets an email saying where they went.', 'Thanked.', 'Acquisition checks for duplicates and condition, then adds them or moves them to the exchange shelf.'] },
-      vi: { b: ['Nothing here.', 'Swaps files with friends directly.', 'Fine, but outside the library.', 'No shared place to exchange things.'],
-            a: ['An exchange board with a braille and large-print header.', 'Asks desk staff what\'s on the shelf this week.', 'Included.', 'Desk staff keep a short list of what\'s there.'] },
-      staff: { b: ['Donated books left at the desk with no note.', 'Stacks them somewhere out of the way.', 'Unsure what to do with them.', 'Nobody owns donations.'],
-            a: ['A clear donation slip.', 'Passes the books and slip to acquisition.', 'Clear.', 'Acquisition uses the duplicate check it already has.'] },
-      guard: { b: ['Things handed over at the gate as gifts.', 'Holds on to them.', 'Confused.', 'Kit and donations have no way in.'],
-            a: ['A sign pointing to the corner.', 'Sends donors to the desk.', 'Easy.', 'The corner has one owner: desk staff.'] }
-    },
-    drop: {
-      ug: { b: ['A counter that shuts at 8 PM while the building stays open.', 'Carries the book back another day, or returns it late.', 'Annoyed at a fine for a shut counter.', 'The counter shuts while the building\'s open, and reminders only come after the due date.'],
-            a: ['A book drop that works when the counter\'s shut, and a reminder before the due date.', 'Drops the book at 11 PM.', 'Done. No extra trip.', 'The drop is checked in each morning with the previous day\'s date, so nobody is late because of a shut counter.'] },
-      rs: { b: ['A held book waiting at the counter, notice sent by some channel they never saw.', 'Misses the hold window.', 'Lost a book they\'d waited for.', 'The hold clock runs while the counter\'s shut.'],
-            a: ['A holds shelf by the entrance and an email with a deadline in counter hours.', 'Picks it up in time.', 'Looked after.', 'A five-day hold window, and the hold-ready email goes out on its own.'] },
-      vi: { b: ['No drop. Returns only at the counter, in counter hours.', 'Asks someone else to return it.', 'Dependent.', 'No out-of-hours return route.'],
-            a: ['A drop by the entrance with a braille label.', 'Returns the book alone.', 'Independent.', 'An email receipt after the morning check-in.'] },
-      staff: { b: ['A pile of returns and no routine for reshelving.', 'Reshelves when there\'s time.', 'Always behind.', 'Returns to the shelf have no routine.'],
-            a: ['A drop to empty each morning and a trolley sorted by floor.', 'Checks in, sorts and reshelves by the next morning.', 'On top of it.', 'Returns back on the shelf by the next morning. Returned holds go straight to the holds shelf.'] },
-      guard: { b: ['Books left at the gate after hours.', 'Keeps them overnight.', 'Responsible for something that isn\'t theirs.', 'No out-of-hours return route.'],
-            a: ['A drop by the entrance.', 'Points people to it.', 'Off the hook.', 'The drop belongs to circulation.'] }
-    }
+  "use strict";
+  var ICON = {
+    phys: '<path d="M12 3 3 7.5v9L12 21l9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    app: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+    staff: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    rule: '<path d="M6 2h9l4 4v16H6Z"/><path d="M9 9h3M9 13h7M9 17h7"/>',
+    reader: '<rect x="7" y="2" width="10" height="20" rx="2"/><rect x="9" y="6" width="6" height="4"/><path d="M10 15h4"/>',
+    shelf: '<rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+    map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>',
+    label: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="14" r=".8"/><circle cx="11" cy="14" r=".8"/><circle cx="8" cy="11" r=".8"/><path d="M14 10h4"/>',
+    drop: '<rect x="3" y="4" width="18" height="16"/><path d="M7 9h10M12 12v5M9.5 14.5 12 17l2.5-2.5"/>',
+    headph: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>',
+    swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+    desk: '<path d="M3 10h18M5 10v10M19 10v10"/><rect x="13" y="5" width="6" height="5"/>',
+    board: '<rect x="3" y="4" width="18" height="13"/><path d="M8 21l4-4 4 4M7 9h4M7 12h7"/>',
+    qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3"/>',
+    seat: '<circle cx="10" cy="4" r="2"/><path d="M10 7v6h6l2 6M10 10H6"/><circle cx="9" cy="17" r="4"/>',
+    laptop: '<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    walk: '<circle cx="13" cy="4" r="2"/><path d="M11 21l2-6-3-3 1-5 4 4h3M8 12l-2 3"/>',
+    log: '<path d="M4 4h12l4 4v12H4Z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
+    book: '<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-7"/><path d="M20 4v14h-7"/>',
+    tray: '<path d="M3 13h5l2 3h4l2-3h5v7H3Z"/><path d="M5 13V5h14v8"/>',
+    kiosk: '<rect x="6" y="2" width="12" height="13" rx="1"/><path d="M9 15v6h6v-6M8 21h8"/>',
+    sorter: '<path d="M3 12h18M7 12l-3 6M12 12v6M17 12l3 6"/><rect x="8" y="3" width="8" height="6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
   };
+  function ic(k) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICON[k] || ICON.phys) + '</svg>'; }
+  var TYPES = {
+    phys: { name: "Physical object", short: "Physical", desc: "Something you can touch or see in the building" },
+    app: { name: "App or screen", short: "Screen", desc: "A web page, gate screen or catalogue. No install" },
+    staff: { name: "Staff process", short: "Staff", desc: "What staff do differently, behind the counter" },
+    rule: { name: "Rule", short: "Rule", desc: "A policy, posted where you'll see it" }
+  };
+  function chip(t, text) { return '<span class="chip t-' + t + '">' + ic(t) + (text || TYPES[t].short) + '</span>'; }
 
-  var state = { persona: 'ug', mode: 'after', spot: 0 };
-  var iso = document.getElementById('iso');
-  var hsWrap = document.getElementById('hotspots');
-  var card = document.getElementById('spot-card');
-  var legend = document.getElementById('legend');
-  var hsBtns = [];
+  document.getElementById("legend").innerHTML = Object.keys(TYPES).map(function (k) {
+    return '<li class="t-' + k + '">' + ic(k) + '<div><b>' + TYPES[k].name + '</b><span>' + TYPES[k].desc + '</span></div></li>';
+  }).join("");
 
-  SPOTS.forEach(function (s, i) {
-    var p = P(s.at[0], s.at[1], s.at[2]);
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'hs' + (s.isNew ? ' newspot' : '');
-    b.style.left = ((p[0] - minX) / VW * 100).toFixed(2) + '%';
-    b.style.top = ((p[1] - minY) / VH * 100).toFixed(2) + '%';
-    b.setAttribute('aria-label', 'Stop ' + (i + 1) + ': ' + s.name + (s.isNew ? ', new in the redesign' : ''));
-    b.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><span class="txt" aria-hidden="true">' + s.name.replace(', first floor', '') + '</span>';
-    b.addEventListener('click', function () { select(i, false); });
-    b.addEventListener('keydown', function (e) {
-      var k = e.key, n = null;
-      if (k === 'ArrowRight' || k === 'ArrowDown') n = (state.spot + 1) % SPOTS.length;
-      else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (state.spot + SPOTS.length - 1) % SPOTS.length;
-      else if (k === 'Home') n = 0;
-      else if (k === 'End') n = SPOTS.length - 1;
-      if (n !== null) { e.preventDefault(); select(n, true); }
-    });
-    hsWrap.appendChild(b); hsBtns.push(b);
-    var li = document.createElement('li');
-    li.textContent = s.name + (s.isNew ? ' (new)' : '');
-    legend.appendChild(li);
-  });
-
-  var pWrap = document.getElementById('personas');
-  PERSONAS.forEach(function (p) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = p.name; b.dataset.p = p.id;
-    b.setAttribute('aria-pressed', p.id === state.persona ? 'true' : 'false');
-    b.addEventListener('click', function () { state.persona = p.id; sync(pWrap, 'p', p.id); render(); });
-    pWrap.appendChild(b);
-  });
-  var mWrap = document.getElementById('modes');
-  Array.prototype.forEach.call(mWrap.querySelectorAll('button'), function (b) {
-    b.addEventListener('click', function () {
-      state.mode = b.dataset.mode; sync(mWrap, 'mode', state.mode);
-      iso.classList.toggle('is-before', state.mode === 'before');
-      render();
-    });
-  });
-  function sync(wrap, key, val) {
-    Array.prototype.forEach.call(wrap.querySelectorAll('button'), function (b) {
-      b.setAttribute('aria-pressed', b.dataset[key] === val ? 'true' : 'false');
-    });
+  /* ---------- drawing helpers ---------- */
+  function R(x, y, w, h, c, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" class="' + c + '"' + (rx ? ' rx="' + rx + '"' : '') + '/>'; }
+  function T(x, y, s, c, a) { return '<text x="' + x + '" y="' + y + '" class="' + (c || "s-tx") + '"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + s + '</text>'; }
+  function L(x1, y1, x2, y2, c) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + (c || "s-ln") + '"/>'; }
+  function CO(n, cx, cy, ox, oy) { return '<g class="s-co">' + (ox != null ? '<line x1="' + cx + '" y1="' + cy + '" x2="' + ox + '" y2="' + oy + '"/>' : '') + '<circle cx="' + cx + '" cy="' + cy + '" r="12"/><text x="' + cx + '" y="' + (cy + 4.5) + '">' + n + '</text></g>'; }
+  function P(x, y) { return '<g class="s-fg"><circle cx="' + x + '" cy="' + (y - 62) + '" r="11"/><path d="M' + (x - 14) + ' ' + y + 'v-34a14 14 0 0 1 28 0v34Z"/></g>'; }
+  function X(x, y) { return '<path d="M' + (x - 7) + ' ' + (y - 7) + 'l14 14M' + (x + 7) + ' ' + (y - 7) + 'l-14 14" stroke="var(--fail)" stroke-width="3"/>'; }
+  function braille(x, y) { var s = ""; for (var i = 0; i < 6; i++) { s += '<circle cx="' + (x + i * 7) + '" cy="' + y + '" r="1.8" class="s-dot"/><circle cx="' + (x + i * 7) + '" cy="' + (y + 6) + '" r="1.8" class="s-dot"/>'; } return s; }
+  var FLOOR = L(0, 272, 480, 272);
+  function svg(title, today, after) {
+    return '<svg viewBox="0 0 480 290" role="img"><title>' + title + '</title>' + FLOOR + '<g class="v-today">' + today + '</g><g class="v-after">' + after + '</g></svg>';
   }
-  function select(i, focus) {
-    state.spot = i; render();
-    if (focus) hsBtns[i].focus();
-  }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function render() {
-    var s = SPOTS[state.spot];
-    var persona = PERSONAS.filter(function (p) { return p.id === state.persona; })[0];
-    var after = state.mode === 'after';
-    var row = D[s.id][state.persona][after ? 'a' : 'b'];
-    hsBtns.forEach(function (b, i) {
-      b.setAttribute('aria-pressed', i === state.spot ? 'true' : 'false');
-      b.tabIndex = i === state.spot ? 0 : -1;
-    });
-    var html = '<p class="muted" style="margin:0">Stop ' + (state.spot + 1) + ' of ' + SPOTS.length + ' · ' + esc(s.stage) + '</p>' +
-      '<h3 style="margin:4px 0 8px">' + esc(s.name) + '</h3>' +
-      '<div class="meta"><span class="pill">' + esc(persona.name) + '</span>' +
-      (after ? '<span class="pill change">After: ' + esc(s.iv) + '</span>' : '<span class="pill fail">Before: today</span>') +
-      (s.isNew ? '<span class="pill change">New corner</span>' : '') + '</div>' +
-      '<dl><div><dt>Sees</dt><dd>' + esc(row[0]) + '</dd></div>' +
-      '<div><dt>Does</dt><dd>' + esc(row[1]) + '</dd></div>' +
-      '<div><dt>Feels</dt><dd>' + esc(row[2]) + '</dd></div>' +
-      '<div class="behind"><dt>Behind the scenes</dt><dd>' + esc(row[3]) + '</dd></div></dl>' +
-      (after ? '<p class="fixes"><strong>Fixes:</strong> ' + esc(s.fixes) + '.</p>' : '') +
-      '<div class="spot-nav"><button type="button" class="btn ghost" data-go="-1" aria-label="Previous stop">Previous</button><button type="button" class="btn" data-go="1" aria-label="Next stop">Next stop</button></div>';
-    card.innerHTML = html;
-    Array.prototype.forEach.call(card.querySelectorAll('[data-go]'), function (b) {
-      b.addEventListener('click', function () {
-        var n = (state.spot + Number(b.dataset.go) + SPOTS.length) % SPOTS.length;
-        state.spot = n; render();
-        card.querySelector('[data-go="' + b.dataset.go + '"]').focus();
-      });
-    });
-  }
-  render();
 
-  /* ---------- 5. Blueprint ---------- */
-  var STAGES = ['Plan', 'Enter', 'Find', 'Study and step away', 'Borrow and return', 'Ask', 'Leave'];
-  // each cell: [text, changed?, icons]
-  var ROWS = [
-    { name: 'Physical evidence', cells: [
-      ['Official hours board', 1, 'pd'], ['Card reader, numbered bag shelves', 1, 'pd'], ['Map, call-number card, braille labels', 1, 'p'],
-      ['Power, back-by card, held-items shelf', 1, 'p'], ['Counter; book drop; holds shelf', 1, 'p'], ['One form; accessible corner', 1, 'pd'], ['Closing warning', 1, 'p'] ] },
-    { name: 'User actions', cells: [
-      ['Checks hours, searches, asks', 1, 'd'], ['Taps card, confirms laptop', 1, 'pd'], ['Follows the map link', 1, 'd'],
-      ['Writes a back-by time', 1, 'p'], ['Issues; drops returns any hour', 0, 'p'], ['Asks once, gets a ticket', 1, 'd'], ['Collects held items', 1, 'p'] ] },
-    { line: 'Line of interaction', cls: 'l-int' },
-    { name: 'Frontstage', cells: [
-      ['Self-service online and at door board (FP1)', 1, 'd'], ['Guard checks screen; paper fallback (FP2)', 1, 'h'], ['Find It map link; staff fetch on request (FP5)', 1, 'hd'],
-      ['Staff round checks back-by times (FP3)', 1, 'h'], ['Counter issue <5 min; hold-ready email (FP7)', 1, 'hd'], ['Status emails; book a librarian (FP9, FP10)', 1, 'hd'], ['Guard matches laptop on exit screen (FP13)', 1, 'hd'] ] },
-    { line: 'Line of visibility', cls: 'l-vis' },
-    { name: 'Backstage', cells: [
-      ['Hours owner updates board; Exam Mode checklist (SF-16)', 1, 'h'], ['One gate record (30-day retention); hourly totals (SF-01)', 1, 'd'], ['Range table owner; weekly RFID shelf read (SF-11)', 1, 'd'],
-      ['Held-items log by seat and time, no names (SF-13)', 1, 'h'], ['Morning drop check-in; 2-3 day processing + hold (SF-02)', 1, 'h'], ['Shared request log, 10-20 ILL/sem tracked (SF-30)', 1, 'd'], ['Monthly totals for LAC & UGC/NAAC; you said, we did (SF-39)', 1, 'h'] ] },
-    { line: 'Line of internal interaction', cls: 'l-in' },
-    { name: 'Support', cells: [
-      ['IT hosts hours page; academic exam calendar', 0, 'd'], ['Security owns laptop rule; IT hosts gate record', 1, 'hd'], ['LIBSYS location note; existing RFID handheld', 0, 'd'],
-      ['CFS fixes audited sockets; LAC approves away limit', 1, 'h'], ['LIBSYS auto-sends 5-day hold and pre-due emails', 1, 'd'], ['ILL partner libraries, accessible libraries, braille press', 1, 'h'], ['LAC reviews monthly totals; CFS/IT close fault tickets', 1, 'h'] ] }
+  /* ---------- the eight moments ---------- */
+  var M = [
+    {
+      id: "arrive", title: "Arrive at the gate", product: "Tap In", try: "prototypes/tap-in.html",
+      svg: svg("The library gate, today and after",
+        R(150, 60, 26, 212, "s-fl") + R(304, 60, 26, 212, "s-fl") + R(146, 46, 188, 16, "s-fl") + T(240, 58, "LIBRARY", "s-sm", "middle") +
+        L(176, 180, 232, 180) + L(304, 180, 248, 180) +
+        R(154, 140, 18, 26, "s-old", 3) + '<circle cx="163" cy="153" r="5" class="s-ln"/>' + T(146, 132, "Fingerprint reader", "s-bad", "end") + T(146, 147, "(broken)", "s-bad", "end") +
+        R(20, 196, 110, 8, "s-wd") + L(30, 204, 30, 272) + L(120, 204, 120, 272) + R(40, 184, 70, 12, "s-old") + T(75, 176, "Visitor register", "s-bad", "middle") +
+        P(400, 272) + T(400, 190, "Sign, then press,", "s-sm", "middle") + T(400, 204, "then queue", "s-sm", "middle"),
+        R(150, 60, 26, 212, "s-fl") + R(304, 60, 26, 212, "s-fl") + R(146, 46, 188, 16, "s-fl") + T(240, 58, "LIBRARY", "s-sm", "middle") +
+        L(176, 180, 232, 180) + L(304, 180, 248, 180) +
+        R(308, 146, 18, 30, "s-new", 3) + R(311, 151, 12, 8, "s-ln") +
+        L(400, 272, 400, 140) + R(360, 84, 84, 58, "s-scr", 6) + T(402, 108, "Hi, Student A", "s-sm", "middle") + T(402, 126, "Laptop? Yes", "s-sm", "middle") +
+        R(154, 100, 18, 26, "s-new") + L(157, 108, 169, 108) + L(157, 114, 169, 114) + L(157, 120, 165, 120) +
+        P(262, 272) +
+        CO(1, 350, 196, 326, 165) + CO(2, 440, 64, 430, 84) + CO(3, 120, 92, 154, 108)),
+      callouts: [["Card reader", "Right gate pillar, 1.1 m high", "Palm-sized box. Replaces register and fingerprint pad"], ["Gate screen", "On a post at eye height", "Small display, says hello and asks about your laptop"], ["Purpose sign", "Left pillar, A4", "Says what the entry record is for and how long it's kept"]],
+      today: ["Sign a register, then press a broken fingerprint pad", "Nobody can say who reads either record"],
+      screen: { kind: "kiosk", label: "Gate screen", html: '<div class="bar"><span>Gate 1</span><span>6:12 PM</span></div><h4>Hi, Student A</h4><div class="row">Roll 2025XXXX01 <span class="ok">In</span></div><div class="row">Taking your saved laptop in?<br><b>Dell Latitude 5440, serial ends 7Q2</b></div><div><span class="b">Yes</span> <span class="b g">No laptop</span></div><p class="demo">Demo data</p>' },
+      steps: ["Tap your ID card on the reader", "Screen asks: laptop with you?", "Tap Yes and walk in"],
+      staff: "Paper register stays at the desk as backup; staff look up by roll number.",
+      rule: "The gate record has a written purpose and a set retention period."
+    },
+    {
+      id: "bag", title: "Drop your bag, keep your laptop", product: "Tap In", try: "prototypes/tap-in.html",
+      svg: svg("The property counter, today and after",
+        R(30, 170, 270, 102, "s-wd") + '<g class="s-fg" opacity=".55"><rect x="50" y="128" width="50" height="42" rx="8"/><rect x="92" y="118" width="44" height="52" rx="8"/><rect x="140" y="132" width="56" height="38" rx="8"/><rect x="200" y="122" width="42" height="48" rx="8"/><rect x="236" y="138" width="50" height="32" rx="8"/></g>' +
+        T(165, 108, "Bags piled, no order", "s-bad", "middle") +
+        '<circle cx="350" cy="206" r="16" class="s-old"/>' + T(350, 211, "17", "s-tx", "middle") + T(350, 240, "Paper token", "s-bad", "middle") + T(350, 254, "easy to lose", "s-bad", "middle") +
+        R(394, 170, 56, 36, "s-old") + L(388, 210, 456, 210) + T(422, 150, "Laptop written", "s-bad", "middle") + T(422, 164, "in by hand", "s-bad", "middle"),
+        (function () { var s = R(30, 70, 260, 202, "s-new"); var n = 1; for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) { var x = 38 + c * 63, y = 78 + r * 64; s += R(x, y, 56, 56, "s-fl") + T(x + 28, y + 18, n, "s-ph", "middle"); if (n === 2 || n === 7 || n === 9) s += '<rect x="' + (x + 10) + '" y="' + (y + 26) + '" width="36" height="26" rx="6" class="s-fg" opacity=".55"/>'; n++; } return s; })() +
+        T(160, 62, "Shelves 1 to 40", "s-ph", "middle") +
+        R(318, 96, 112, 64, "s-new") + T(374, 118, "Lost your", "s-sm", "middle") + T(374, 132, "number? Show", "s-sm", "middle") + T(374, 146, "your ID here", "s-sm", "middle") +
+        R(346, 204, 56, 36, "s-new", 4) + T(374, 226, "LAPTOP", "s-ph", "middle") +
+        CO(1, 300, 54, 280, 74) + CO(2, 446, 86, 428, 100) + CO(3, 430, 222, 402, 222)),
+      callouts: [["Numbered bag shelves", "Property counter wall", "40 open cubbies, 35 x 35 cm each, wood"], ["Lost number sign", "Counter side, A4", "One posted route: show your ID, get your bag"], ["Laptop card", "Slips into your ID holder", "Backup if the screen is down; guard ticks a sheet"]],
+      today: ["Bags piled on a counter with a paper token", "Laptop details written by hand every visit"],
+      screen: { kind: "phone", label: "Library web page on your phone, no install", html: '<div class="bar"><span>My library</span><span>6:13 PM</span></div><h4>Saved laptop</h4><div class="row"><b>Dell Latitude 5440</b><br>Serial ends 7Q2</div><div class="row"><span class="ok">Confirmed at gate, 6:12 PM</span></div><div class="row">Exit check: guard sees the same record</div><p class="demo">Demo data</p>' },
+      steps: ["Save your laptop once, online", "Bag into any free numbered shelf", "Remember one number, nothing to carry"],
+      staff: "Security reads the same gate record at exit, no second sheet.",
+      rule: "Lost number route is posted: show your ID at the counter."
+    },
+    {
+      id: "find", title: "Find a book", product: "Find It", try: "prototypes/find-it.html",
+      svg: svg("Entrance board and shelf ends, today and after",
+        R(170, 60, 80, 212, "s-fl") + R(300, 60, 80, 212, "s-fl") + R(196, 120, 28, 16, "s-old") + T(210, 132, "005?", "s-sm", "middle") +
+        T(275, 40, "Blank shelf ends", "s-bad", "middle") + P(90, 272) + T(90, 186, "Where is", "s-sm", "middle") + T(90, 200, "005.133?", "s-sm", "middle") + T(420, 170, "Ask staff,", "s-bad", "middle") + T(420, 184, "wait", "s-bad", "middle"),
+        R(16, 40, 136, 100, "s-new") + R(26, 52, 56, 34, "s-fl") + R(88, 52, 54, 34, "s-fl") + R(26, 92, 116, 38, "s-fl") + '<circle cx="56" cy="110" r="5" fill="var(--phys)"/>' + T(84, 34, "Floor map", "s-ph", "middle") +
+        R(40, 170, 90, 50, "s-new") + R(50, 160, 30, 40, "s-fl") + R(84, 160, 30, 40, "s-fl") + T(85, 240, "Call-number cards", "s-sm", "middle") +
+        R(200, 60, 100, 212, "s-fl") + R(340, 60, 100, 212, "s-fl") +
+        R(208, 80, 84, 62, "s-new") + T(250, 104, "G4", "s-ph", "middle") + T(250, 120, "005.1 to 005.9", "s-sm", "middle") + braille(232, 128) +
+        R(348, 80, 84, 62, "s-new") + T(390, 104, "G5", "s-ph", "middle") + T(390, 120, "006 to 020", "s-sm", "middle") + braille(372, 128) +
+        CO(1, 166, 30, 150, 44) + CO(2, 146, 190, 130, 190) + CO(3, 318, 160, 290, 140)),
+      callouts: [["Floor map", "Entrance wall, facing the gate", "A1 printed board, both floors, 'you are here'"], ["Call-number card", "Holder under the map and at the stairs", "A5 take-away card: how 005.133 KER reads"], ["Shelf-end label", "End panel of every range", "30 x 20 cm, large print plus a braille strip"]],
+      today: ["Catalogue gives a code, not a place", "Shelf ends are blank, so you ask and wait"],
+      screen: { kind: "pc", label: "Library catalogue, on any PC or phone", html: '<div class="bar"><span>Catalogue</span><span>Search: C programming</span></div><h4>The C Programming Language</h4><div class="row">005.133 KER <span class="ok">On shelf</span></div><div class="row"><b>Ground floor, Range G4, shelf 3</b></div><div><span class="b">Map it</span> <span class="b g">On loan? Reserve it</span></div><p class="demo">Demo data</p>' },
+      steps: ["Search: result shows floor and range", "Match the map at the entrance", "Read the shelf-end label, pick it up"],
+      staff: "Staff read a few ranges a week with the RFID handheld; missing books get marked.",
+      rule: "The range table has a named owner who updates it when shelves move."
+    },
+    {
+      id: "study", title: "Study, then step away", product: "Hold It", try: "prototypes/hold-it.html",
+      svg: svg("A reading room desk, today and after",
+        R(30, 160, 210, 12, "s-wd") + L(40, 172, 40, 272) + L(230, 172, 230, 272) + '<g class="s-fg" opacity=".55"><rect x="60" y="126" width="44" height="34" rx="6"/><rect x="120" y="140" width="60" height="20"/></g>' +
+        T(135, 110, "Things left, no time", "s-bad", "middle") + R(270, 60, 120, 50, "s-fl") + T(330, 82, "Do not", "s-sm", "middle") + T(330, 98, "reserve seats", "s-sm", "middle") + T(330, 128, "Nobody checks", "s-bad", "middle") +
+        R(300, 210, 30, 22, "s-fl", 3) + X(315, 221) + T(315, 252, "No socket", "s-bad", "middle"),
+        R(30, 160, 210, 12, "s-wd") + L(40, 172, 40, 272) + L(230, 172, 230, 272) + '<g class="s-fg" opacity=".55"><rect x="60" y="126" width="44" height="34" rx="6"/></g>' +
+        R(140, 206, 64, 10, "s-fl", 2) + L(148, 216, 148, 272) + L(196, 216, 196, 272) + R(192, 124, 12, 92, "s-fl", 3) +
+        R(192, 148, 12, 10, "s-new", 2) + '<circle cx="198" cy="132" r="17" fill="var(--change-soft)" stroke="var(--change)" stroke-width="3"/>' + T(198, 137, "45", "s-tx", "middle") +
+        '<circle cx="44" cy="52" r="7" fill="var(--change)"/>' + T(58, 56, "Green: time left", "s-sm") + '<circle cx="44" cy="76" r="7" fill="var(--fail)"/>' + T(58, 80, "Red: things go to the shelf", "s-sm") +
+        R(46, 176, 52, 14, "s-new", 3) + '<circle cx="60" cy="183" r="3" class="s-dot"/><circle cx="84" cy="183" r="3" class="s-dot"/>' +
+        R(270, 140, 80, 132, "s-new") + R(278, 150, 64, 34, "s-fl") + R(278, 192, 64, 34, "s-fl") + R(278, 234, 64, 30, "s-fl") + T(310, 170, "Seat 14", "s-sm", "middle") + T(310, 212, "Seat 22", "s-sm", "middle") + T(310, 128, "Held items", "s-ph", "middle") +
+        R(370, 40, 100, 70, "s-new") + T(420, 62, "Free seats", "s-sm", "middle") + T(420, 92, "18 / 54", "s-ph", "middle") +
+        R(380, 146, 80, 52, "s-fl", 4) + T(420, 168, "Away limit", "s-sm", "middle") + T(420, 186, "45 min", "s-tx", "middle") +
+        R(372, 228, 96, 26, "s-new", 4) + '<circle cx="394" cy="241" r="8" class="s-fl"/><circle cx="420" cy="241" r="8" class="s-fl"/><circle cx="446" cy="241" r="8" class="s-fl"/>' + L(420, 254, 420, 272) + T(410, 220, "Timer tray", "s-sm", "middle") +
+        CO(1, 156, 104, 184, 124) + CO(2, 112, 214, 98, 188) + CO(3, 360, 140, 350, 150) + CO(4, 440, 128, 430, 110) + CO(5, 462, 212, 452, 228)),
+      callouts: [["Flip timer clip", "Clipped to every reading room chair back", "Mechanical dial: twist to 45 minutes, it counts down by itself, green then red"], ["Socket strip", "Under the desk lip of each carrel", "Two sockets, added where the audit shows gaps"], ["Held-items shelf", "Reading room desk, by the door", "Open shelf of labelled trays, by seat number"], ["Seat total board", "Outside the reading room door", "A3 whiteboard, updated hourly: a count, never who"], ["Timer tray", "Reading room door", "Take a timer with your seat, leave it when you go"]],
+      today: ["Bags hold seats all evening, no time shown", "A notice nobody enforces; carrels lack power"],
+      screen: null, noscreen: "A twist timer, a shelf and a board. Nothing to install, nothing to book.",
+      steps: ["Take a timer from the tray at the door", "Leaving? Twist it to 45 and go", "Red when time's up: things go to the shelf"],
+      staff: "Rounds at 6, 8 and 10 PM move red-seat items to the shelf; logged by seat and time, no names.",
+      rule: "Away limit 45 minutes, set on the timer; no editing it while away. Accessible seats are never swept."
+    },
+    {
+      id: "ask", title: "Ask for something the library lacks", product: "Ask Once", try: "prototypes/ask-once.html",
+      svg: svg("The request point, today and after",
+        R(40, 50, 90, 40, "s-fl") + T(85, 75, "Email us", "s-sm", "middle") + R(150, 40, 90, 40, "s-fl") + T(195, 65, "Purchase form", "s-sm", "middle") + R(260, 60, 90, 40, "s-fl") + T(305, 85, "Ask librarian", "s-sm", "middle") + R(110, 110, 100, 40, "s-fl") + T(160, 135, "VPN help?", "s-sm", "middle") +
+        T(240, 180, "Many doors, no answer back", "s-bad", "middle") + P(400, 272),
+        R(30, 170, 220, 102, "s-wd") + R(60, 40, 170, 60, "s-new") + T(145, 66, "Ask here", "s-ph", "middle") + T(145, 86, "Can't find it or open it?", "s-sm", "middle") +
+        R(150, 128, 70, 42, "s-scr", 3) + L(185, 170, 185, 160) + R(50, 150, 70, 20, "s-new", 3) + T(85, 165, "Slips", "s-sm", "middle") +
+        R(300, 60, 160, 212, "s-new") + L(300, 120, 460, 120, "s-ln") + L(300, 180, 460, 180, "s-ln") + '<g class="s-fg" opacity=".6"><rect x="312" y="80" width="12" height="40"/><rect x="326" y="86" width="10" height="34"/><rect x="380" y="140" width="12" height="40"/><rect x="394" y="146" width="12" height="34"/><rect x="330" y="200" width="14" height="40"/></g>' + T(380, 50, "Take one, leave one", "s-ph", "middle") +
+        CO(1, 40, 30, 60, 46) + CO(2, 28, 160, 50, 160) + CO(3, 290, 40, 306, 62)),
+      callouts: [["Ask desk", "Ground floor, next to the circulation desk", "Counter with one sign: 'Can't find it or open it? Ask here'"], ["Paper request slips", "Tray on the ask desk", "A6 slips; staff log them for you"], ["Exchange and donation corner", "Ground floor, by the ask desk", "One open bookcase: take one, leave one"]],
+      today: ["Five contacts, each with its own inbox", "You never hear back after you ask"],
+      screen: { kind: "phone", label: "Ask Once page, web or desk PC", html: '<div class="bar"><span>Ask once</span><span>Ticket ASK-0142</span></div><h4>A paper I can\'t open</h4><ul class="track"><li>Received, Mon</li><li>Checking our subscriptions</li><li class="wait">Asking another library</li><li class="wait">Ready for you</li></ul><div class="row">Updates come by email</div><p class="demo">Demo data</p>' },
+      steps: ["Fill one form, or a paper slip", "Get a ticket number", "Status emails until it's ready"],
+      staff: "One request log shared by reference, buying and circulation; each request has an owner.",
+      rule: "If the library buys a book you asked for, the first hold is yours."
+    },
+    {
+      id: "listen", title: "Listen, or get it in braille", product: "Ask Once", try: "prototypes/ask-once.html",
+      svg: svg("The listening and accessible corner, today and after",
+        R(120, 200, 260, 72, "s-fl") + L(120, 236, 380, 236) + T(250, 180, "Steps, no PC, no route", "s-bad", "middle") + T(250, 120, "No audiobooks.", "s-bad", "middle") + T(250, 138, "No accessible formats.", "s-bad", "middle"),
+        R(30, 180, 260, 10, "s-wd") + L(40, 190, 40, 272) + L(280, 190, 280, 272) +
+        R(70, 104, 90, 64, "s-scr", 4) + R(104, 168, 22, 12, "s-fl") + '<path d="M184 172v-14a14 14 0 0 1 28 0v14" class="s-new" fill="none"/>' + R(180, 166, 8, 14, "s-new", 2) + R(208, 166, 8, 14, "s-new", 2) +
+        R(226, 160, 56, 20, "s-new", 3) + T(254, 155, "Scanner", "s-sm", "middle") +
+        R(330, 110, 120, 162, "s-new") + R(342, 130, 96, 30, "s-fl") + braille(360, 140) + T(390, 186, "Braille and", "s-sm", "middle") + T(390, 200, "audiobook", "s-sm", "middle") + T(390, 214, "pickups", "s-sm", "middle") +
+        '<path d="M60 272 l0 0" />' + T(160, 238, "Step-free, wide desk", "s-sm", "middle") +
+        CO(1, 50, 90, 70, 110) + CO(2, 198, 128, 198, 144) + CO(3, 300, 140, 330, 150)),
+      callouts: [["Screen-reader PC", "Ground floor corner, step-free", "One PC with screen reader, wide desk for a wheelchair"], ["Headphones and scanner", "On the same desk", "Lent at the desk; scanner turns print into text"], ["Pickup shelf", "Beside the corner", "Braille copies and lent headphones wait here"]],
+      today: ["No audiobooks for anyone", "No route to braille or accessible formats"],
+      screen: { kind: "phone", label: "Ask Once page, web or desk PC", html: '<div class="bar"><span>Ask once</span><span>Ticket ASK-0151</span></div><h4>Braille copy: Data Structures</h4><ul class="track"><li>Braille-ready file found</li><li>Sent to braille press</li><li class="wait">Expected 12 Dec</li><li class="wait">Ready at the corner</li></ul><div class="row">Or <b>borrow the audiobook</b> now</div><p class="demo">Demo data</p>' },
+      steps: ["Ask for audio, accessible text or braille", "Library finds or makes the file", "Collect it at the corner"],
+      staff: "Librarian sends braille-ready files to a braille press and logs the days.",
+      rule: "Audiobooks are open to every student; accessible formats need no extra form."
+    },
+    {
+      id: "borrow", title: "Borrow and return", product: "Backstage Loop", try: "prototypes/find-it.html",
+      svg: svg("The entrance wall, today and after",
+        R(60, 170, 300, 102, "s-wd") + T(210, 225, "Circulation desk", "s-sm", "middle") + '<g class="s-fg" opacity=".55"><rect x="120" y="150" width="40" height="20"/><rect x="200" y="154" width="50" height="16"/></g>' + P(400, 272) + P(440, 272) +
+        T(210, 120, "Return only at the counter", "s-bad", "middle") + T(210, 138, "Hold ready? Not told where", "s-bad", "middle"),
+        R(20, 60, 140, 212, "s-fl") + R(50, 110, 80, 14, "s-new", 3) + L(56, 117, 124, 117, "s-ln") + T(90, 100, "Book drop", "s-ph", "middle") + R(40, 200, 100, 70, "s-new", 6) +
+        R(200, 70, 130, 202, "s-new") + L(200, 136, 330, 136, "s-ln") + L(200, 202, 330, 202, "s-ln") + T(265, 62, "Holds", "s-ph", "middle") +
+        '<g class="s-fg" opacity=".6"><rect x="212" y="96" width="12" height="40"/><rect x="250" y="104" width="12" height="32"/><rect x="290" y="166" width="12" height="36"/></g>' + R(212, 88, 30, 12, "s-fl") + T(227, 98, "01", "s-sm", "middle") + R(286, 154, 30, 12, "s-fl") + T(301, 164, "37", "s-sm", "middle") +
+        R(370, 180, 90, 56, "s-new", 4) + '<circle cx="385" cy="250" r="12" class="s-ln"/><circle cx="445" cy="250" r="12" class="s-ln"/>' + T(415, 212, "To G floor", "s-sm", "middle") +
+        CO(1, 160, 96, 130, 110) + CO(2, 350, 60, 330, 76) + CO(3, 440, 160, 440, 180)),
+      callouts: [["Book drop", "Wall slot right of the gate", "Steel slot into a lined bin on wheels"], ["Holds shelf", "By the door, before the gate", "Open shelf, slots by last two roll digits"], ["Return trolley", "Behind the desk", "Labelled by floor; returns sorted by hand"]],
+      today: ["Returns only at the counter", "No one tells you where your hold is"],
+      screen: { kind: "phone", label: "Email from the library", html: '<div class="bar"><span>Inbox</span><span>9:05 AM</span></div><h4>Your hold is ready</h4><div class="row"><b>Clean Code</b><br>Holds shelf by the entrance, slot 01</div><div class="row">Collect within 5 days</div><div class="row"><span class="ok">Returned:</span> Algorithms, checked in 9:02 AM</div><p class="demo">Demo data</p>' },
+      steps: ["Drop returns in the slot, any time", "Get an email receipt", "Pick holds from the shelf by the door"],
+      staff: "Returns reach the shelf by the next working morning.",
+      rule: "Holds wait 5 days, then go to the next person."
+    },
+    {
+      id: "leave", title: "Leave, and say what broke", product: "Backstage Loop", try: "prototypes/hold-it.html",
+      svg: svg("The exit and a carrel, today and after",
+        R(20, 160, 180, 12, "s-wd") + L(30, 172, 30, 272) + L(190, 172, 190, 272) + R(140, 120, 40, 40, "s-fl") + X(160, 140) + T(110, 100, "Light broken. Tell who?", "s-bad", "middle") +
+        R(300, 60, 90, 212, "s-fl") + T(345, 50, "Exit", "s-sm", "middle") + '<g class="s-fg" opacity=".55"><rect x="400" y="236" width="40" height="36" rx="6"/><rect x="420" y="222" width="34" height="20" rx="4"/></g>' + T(420, 200, "Left behind", "s-bad", "middle"),
+        R(20, 160, 180, 12, "s-wd") + L(30, 172, 30, 272) + L(190, 172, 190, 272) + R(140, 120, 40, 40, "s-fl") + R(150, 128, 22, 22, "s-new") + '<g class="s-dot"><rect x="153" y="131" width="6" height="6"/><rect x="163" y="131" width="6" height="6"/><rect x="153" y="141" width="6" height="6"/></g>' +
+        R(220, 40, 150, 100, "s-new") + T(295, 62, "You said, we did", "s-ph", "middle") + T(295, 84, "Sockets: 12 fixed", "s-sm", "middle") + T(295, 102, "Map: added", "s-sm", "middle") + T(295, 120, "Drop: added", "s-sm", "middle") +
+        R(330, 170, 130, 102, "s-wd") + R(350, 140, 90, 30, "s-new") + T(395, 160, "Seat 14", "s-sm", "middle") +
+        CO(1, 120, 104, 150, 128) + CO(2, 210, 30, 226, 44) + CO(3, 460, 128, 440, 142)),
+      callouts: [["QR fault sticker", "Every carrel, PC and socket bank", "5 x 5 cm sticker: scan to report"], ["'You said, we did' board", "By the exit", "A2 corkboard, updated after each committee meeting"], ["Held-items collection", "Reading room desk", "Collect from the tray with your seat number"]],
+      today: ["Faults go unreported or vanish in other queues", "Forgotten things pile up at the exit"],
+      screen: { kind: "phone", label: "Fault page from the QR, no install", html: '<div class="bar"><span>Report a problem</span><span>Carrel 14</span></div><h4>What\'s wrong?</h4><div><span class="b">No power</span> <span class="b g">Light</span> <span class="b g">Chair</span></div><div class="row"><span class="ok">Sent.</span> Fault F-031, logged by the library</div><p class="demo">Demo data</p>' },
+      steps: ["Scan the sticker where it's broken", "Pick what's wrong, send", "See the fix on the board"],
+      staff: "Library keeps its own fault log, whatever queue maintenance uses.",
+      rule: "Unclaimed held items go to security with the log at closing."
+    }
   ];
-  var ICON = { p: ['i-phys', 'physical'], h: ['i-human', 'human'], d: ['i-digi', 'digital'] };
-  var bp = document.getElementById('bp');
-  var h = '<caption class="sr-only">To-be service blueprint. Rows are layers of the service; columns are stages of a visit. Starred cells change in the redesign.</caption><thead><tr><th scope="col">Layer</th>';
-  STAGES.forEach(function (s, i) { h += '<th scope="col">' + (i + 1) + '. ' + s + '</th>'; });
-  h += '</tr></thead><tbody>';
-  ROWS.forEach(function (r) {
-    if (r.line) { h += '<tr class="line ' + r.cls + '"><td colspan="8"><span>' + r.line + '</span></td></tr>'; return; }
-    h += '<tr><th scope="row">' + r.name + '</th>';
-    r.cells.forEach(function (c) {
-      var icons = c[2].split('').map(function (k) {
-        return '<span class="ico" title="' + ICON[k][1] + '"><svg aria-hidden="true"><use href="#' + ICON[k][0] + '"/></svg><span class="sr-only">' + ICON[k][1] + '</span></span>';
-      }).join('');
-      h += '<td' + (c[1] ? ' class="chg"' : '') + '>' + (c[1] ? '<span class="sr-only">Changed: </span>' : '') + esc(c[0]) + ' ' + icons + '</td>';
-    });
-    h += '</tr>';
-  });
-  bp.innerHTML = h + '</tbody>';
 
-  /* ---------- Scroll reveal and floor lift ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    Array.prototype.forEach.call(reveals, function (el) { el.classList.add('in'); });
-    iso.classList.add('lifted');
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add(en.target === iso ? 'lifted' : 'in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
-    io.observe(iso);
+  var live = document.getElementById("live");
+  function say(s) { live.textContent = s; }
+
+  document.getElementById("stepper").innerHTML = M.map(function (m, i) {
+    return '<li><a href="#m-' + m.id + '"><b>' + (i + 1) + '</b>' + m.title.split(",")[0] + '</a></li>';
+  }).join("");
+
+  document.getElementById("moments").innerHTML = M.map(function (m, i) {
+    var co = '<ol class="callouts v-after" aria-label="What changes">' + m.callouts.map(function (c, k) { return '<li><span class="cn" aria-hidden="true">' + (k + 1) + '</span><div><b>' + (k + 1) + '. ' + c[0] + '</b><span>' + c[1] + '. ' + c[2] + '.</span></div></li>'; }).join("") + '</ol>';
+    var td = '<ul class="callouts today v-today" aria-label="What goes wrong today">' + m.today.map(function (t) { return '<li><span class="cn" aria-hidden="true">!</span><div>' + t + '</div></li>'; }).join("") + '</ul>';
+    var scr = m.screen ? '<div><div class="dev ' + m.screen.kind + '" role="img" aria-label="' + m.screen.label + ' mock-up"><div class="scr">' + m.screen.html + '</div></div><div class="dev-label">' + chip("app", m.screen.label) + '</div></div>'
+      : '<div class="noscreen"><b>No screen here</b>' + m.noscreen + '</div>';
+    return '<article class="moment" id="m-' + m.id + '" aria-labelledby="mh-' + m.id + '" data-view="after">' +
+      '<div class="moment-head"><span class="num" aria-hidden="true">' + (i + 1) + '</span><div><h3 id="mh-' + m.id + '">' + m.title + '</h3><span class="tag">Moment ' + (i + 1) + ' of 8 &middot; ' + m.product + '</span></div></div>' +
+      '<div class="split"><div>' +
+      '<div class="scene"><div class="scene-bar">' + chip("phys", "The place") + '<div class="switcher" role="group" aria-label="View for ' + m.title + '"><button type="button" data-v="today" aria-pressed="false">Today</button><button type="button" data-v="after" aria-pressed="true">After</button></div></div>' + m.svg + '</div>' + co + td +
+      '</div><div class="side"><div><h4>The screen</h4>' + scr + '</div>' +
+      '<div><h4>How it works</h4><ol class="howto">' + m.steps.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol></div>' +
+      '<div class="lines"><div>' + chip("staff") + '<span>' + m.staff + '</span></div><div>' + chip("rule") + '<span>' + m.rule + '</span></div></div>' +
+      '<div><a class="btn go" href="' + m.try + '">Try it: ' + m.try.replace("prototypes/", "").replace(".html", "").replace("-", " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + ' prototype</a></div>' +
+      '</div></div></article>';
+  }).join("");
+
+  document.getElementById("moments").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-v]"); if (!b) return;
+    var card = b.closest(".moment"), v = b.getAttribute("data-v");
+    card.setAttribute("data-view", v);
+    card.querySelectorAll("button[data-v]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    say((v === "today" ? "Showing today: " : "Showing after: ") + card.querySelector("h3").textContent);
+  });
+
+  /* ---------- catalogue data ---------- */
+  // [id, type, icon, name, where, what changes, owner, cost, phase, intervention, pin {f, x, y}]
+  var C = [
+    ["reader", "phys", "reader", "Gate card reader", "Right gate pillar, 1.1 m high", "Tap your ID once. Register and fingerprint pad go.", "Librarian, IT", "low", "now", "Tap In", ["g", 61, 89]],
+    ["bags", "phys", "shelf", "Numbered bag shelves", "Property counter wall, 40 cubbies", "Bag in any free cubby; no paper token.", "Security", "low", "now", "Tap In", ["g", 19, 74]],
+    ["map", "phys", "map", "Floor map and call-number card", "Entrance wall facing the gate", "See where every range is before you walk.", "Reference section", "low", "now", "Find It", ["g", 50, 76]],
+    ["shelfend", "phys", "label", "Shelf-end labels with braille", "End panel of every range, 30 x 20 cm", "Range and call numbers in large print and braille.", "Reference section", "low", "now", "Find It", ["g", 52, 35]],
+    ["drop", "phys", "drop", "Book drop", "Wall slot right of the gate", "Return any time without the counter.", "Circulation", "medium", "now", "Backstage Loop", ["g", 66, 95]],
+    ["holds", "phys", "shelf", "Holds shelf", "By the door, before the gate", "Your reserved book waits in a numbered slot.", "Circulation", "low", "now", "Ask Once", ["g", 37, 86]],
+    ["corner", "phys", "headph", "Listening and accessible corner", "Ground floor, step-free", "Screen-reader PC, headphones, scanner, pickup shelf.", "Librarian", "medium", "now", "Ask Once", ["g", 84, 22]],
+    ["exchange", "phys", "swap", "Exchange and donation corner", "Ground floor, by the ask desk", "Take one, leave one; donations get logged.", "Library committee", "low", "now", "Ask Once", ["g", 84, 45]],
+    ["askdesk", "phys", "desk", "Ask desk", "Next to the circulation desk", "One place to ask for anything the library lacks.", "Reference section", "low", "now", "Ask Once", ["g", 87, 60]],
+    ["fliptimer", "phys", "clock", "Flip timer clips", "Every reading room chair back; tray at the door", "Twist to 45 minutes when you leave. Green, then red. No writing.", "Librarian", "low", "now", "Hold It", ["f", 37, 37]],
+    ["sockets", "phys", "desk", "Socket strips at carrels", "Under the desk lip of each carrel", "Plug in at every carrel.", "Maintenance", "medium", "now", "Hold It"],
+    ["heldshelf", "phys", "tray", "Held-items shelf", "Reading room desk, by the door", "Moved things wait by seat number, not lost.", "Desk staff", "low", "now", "Hold It", ["f", 85, 85]],
+    ["seatboard", "phys", "board", "Seat total board", "Outside the reading room door, A3", "See free seats before you climb up.", "Desk staff", "low", "now", "Hold It", ["f", 58, 92]],
+    ["qr", "phys", "qr", "QR fault stickers", "Every carrel, PC and socket bank, 5 x 5 cm", "Report a broken thing in ten seconds.", "Librarian", "low", "now", "Backstage Loop", ["f", 82, 20]],
+    ["access", "phys", "seat", "Accessible seats", "Reading room, nearest the door", "Marked seats, wide desk, never swept.", "Librarian", "low", "now", "Hold It", ["f", 22, 76]],
+    ["saidboard", "phys", "board", "'You said, we did' board", "By the exit, A2 corkboard", "See what changed because you asked.", "Librarian", "low", "now", "Backstage Loop", ["g", 22, 92]],
+    ["gatescreen", "app", "kiosk", "Gate screen", "On a post at eye height by the gate", "Greets you and confirms your laptop in one tap.", "IT", "medium", "now", "Tap In"],
+    ["laptop", "app", "laptop", "Saved laptop", "Your library web page", "Save it once; guard sees the same record.", "IT, security", "low", "now", "Tap In"],
+    ["opac", "app", "search", "Catalogue shows floor and range", "Library catalogue, every result", "Floor, range, shelf and a Map it link.", "Reference section", "low", "now", "Find It"],
+    ["reserve", "app", "mail", "Reserve and hold-ready email", "Catalogue and your inbox", "'On loan? Reserve it'; email says which slot.", "Circulation", "low", "now", "Find It"],
+    ["askform", "app", "form", "Ask Once form and status emails", "Web, catalogue and desk PC", "One form, one ticket, updates until it's ready.", "Reference section, IT", "low", "now", "Ask Once"],
+    ["audio", "app", "headph", "Audiobooks and accessible formats", "Library web page", "Borrow audiobooks; accessible copies on request.", "Librarian, library committee", "medium", "now", "Ask Once"],
+    ["faultform", "app", "qr", "QR fault page", "Opens from any sticker", "Pick what's wrong; it lands in the library's log.", "Librarian", "low", "now", "Backstage Loop"],
+    ["receipt", "app", "mail", "Return receipt email", "Your inbox", "Proof the book is back, even from the drop.", "Circulation", "low", "now", "Backstage Loop"],
+    ["rounds", "staff", "walk", "Reading room rounds", "6, 8 and 10 PM, fixed times", "Items on red-timer seats go to the shelf, logged by seat and time.", "Desk staff", "low", "now", "Hold It"],
+    ["reqlog", "staff", "log", "One shared request log", "Reference, buying, circulation", "Every request has an owner and a status.", "Reference section", "low", "now", "Ask Once"],
+    ["shelfread", "staff", "search", "Weekly RFID shelf read", "A few ranges each week", "'On shelf' in the catalogue means on shelf.", "Circulation", "low", "now", "Find It"],
+    ["nextmorning", "staff", "book", "Returns shelved next morning", "Drop, trolley, shelf", "Returned books are findable the next day.", "Circulation", "low", "now", "Backstage Loop"],
+    ["braille", "staff", "label", "Braille on request route", "Librarian to a braille press", "Braille copies with a date you're told up front.", "Librarian", "medium", "now", "Ask Once"],
+    ["faultlog", "staff", "log", "Library's own fault log", "Desk, reviewed monthly", "Faults tracked to fixed, then posted on the board.", "Librarian", "low", "now", "Backstage Loop"],
+    ["backup", "staff", "form", "Paper register as backup", "Circulation desk", "If the reader's down, staff look you up by roll number.", "Desk staff", "low", "now", "Tap In"],
+    ["purpose", "rule", "rule", "Gate record purpose and retention", "Sign on the left gate pillar", "You know what's recorded, why, and for how long.", "Librarian", "low", "now", "Tap In"],
+    ["awaylimit", "rule", "clock", "Away limit 45 minutes", "Set on the timer clip, posted at the door", "Step away without losing your desk. No editing while away.", "Library committee", "low", "now", "Hold It"],
+    ["noname", "rule", "rule", "Held items logged without names", "Held-items log", "Seat, time and items only. Never who.", "Library committee", "low", "now", "Hold It"],
+    ["accrule", "rule", "seat", "Accessible seats never swept", "Accessible seats", "These seats keep their things, always.", "Librarian", "low", "now", "Hold It"],
+    ["firsthold", "rule", "rule", "First hold to the requester; 5-day pickup", "Ask Once and holds shelf", "Asked for it? You read it first.", "Library committee", "low", "now", "Ask Once"],
+    ["lostnum", "rule", "rule", "Lost number route", "Posted at the property counter", "Show your ID, get your bag. No argument.", "Security", "low", "now", "Tap In"],
+    ["kiosk", "app", "kiosk", "After 8 PM self-issue kiosk", "New building, by the gate", "Borrow after the counter closes.", "Circulation, IT", "high", "nb", "Backstage Loop"],
+    ["sorter", "phys", "sorter", "Automated return sorter", "New building, behind the drop", "Sorts returns by floor; decided on volume.", "Circulation", "high", "nb", "Backstage Loop"]
+  ];
+  var PHASE = { now: "Now", next: "Next year", nb: "New building only" };
+  var pinNo = {}; var pins = [];
+  C.forEach(function (c) { if (c[10]) { pins.push(c); pinNo[c[0]] = pins.length; } });
+
+  function card(c, idPrefix) {
+    var t = c[1];
+    return '<article class="item" id="' + idPrefix + c[0] + '" tabindex="-1" data-type="' + t + '" data-phase="' + c[8] + '" style="--c:var(--' + t + ');--cs:var(--' + t + '-soft)">' +
+      '<div class="item-top"><span class="item-ico">' + ic(c[2]) + '</span><div><h3>' + (pinNo[c[0]] ? pinNo[c[0]] + '. ' : '') + c[3] + '</h3>' + chip(t, TYPES[t].name) + '</div></div>' +
+      '<p>' + c[5] + '</p>' +
+      '<dl class="meta"><dt>Where</dt><dd>' + c[4] + '</dd><dt>Owner</dt><dd>' + c[6] + '</dd><dt>Cost</dt><dd>' + c[7].charAt(0).toUpperCase() + c[7].slice(1) + '</dd></dl>' +
+      '<div class="foot"><span class="tag' + (c[8] === "nb" ? " nb" : "") + '">' + PHASE[c[8]] + '</span><span class="tag">' + c[9] + '</span></div></article>';
   }
+
+  var grid = document.getElementById("grid");
+  grid.innerHTML = C.map(function (c) { return card(c, "c-"); }).join("");
+  var FILTERS = [["all", "All"], ["phys", TYPES.phys.name], ["app", TYPES.app.name], ["staff", TYPES.staff.name], ["rule", TYPES.rule.name], ["nb", "New building only"]];
+  var fbox = document.getElementById("filters");
+  fbox.innerHTML = FILTERS.map(function (f, i) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (i === 0) + '">' + (TYPES[f[0]] ? ic(f[0]) : "") + f[1] + '</button>'; }).join("");
+  function applyFilter(f) {
+    var n = 0;
+    grid.querySelectorAll(".item").forEach(function (el) {
+      var show = f === "all" || el.dataset.type === f || (f === "nb" && el.dataset.phase === "nb");
+      el.hidden = !show; if (show) n++;
+    });
+    fbox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
+    document.getElementById("count").textContent = "Showing " + n + " of " + C.length + " changes.";
+  }
+  fbox.addEventListener("click", function (e) { var b = e.target.closest("button[data-f]"); if (b) applyFilter(b.dataset.f); });
+  applyFilter("all");
+
+  /* ---------- floor plan ---------- */
+  var G = '<svg viewBox="0 0 400 300" role="img"><title>Ground floor plan</title>' +
+    R(10, 10, 380, 280, "s-fl") + '<rect x="170" y="284" width="60" height="10" fill="var(--surface)"/>' + T(200, 298, "Entrance", "s-sm", "middle") +
+    [40, 62, 84, 106, 128, 150].map(function (y) { return R(30, y, 170, 12, "s-wd"); }).join("") + T(115, 182, "Stacks", "s-sm", "middle") +
+    R(222, 30, 50, 70, "s-fl") + [40, 50, 60, 70, 80, 90].map(function (y) { return L(222, y, 272, y); }).join("") + T(247, 114, "Stairs up", "s-sm", "middle") +
+    R(250, 196, 120, 24, "s-wd") + T(310, 212, "Circulation desk", "s-sm", "middle") +
+    R(30, 210, 110, 24, "s-wd") + T(85, 226, "Property counter", "s-sm", "middle") +
+    L(170, 264, 192, 264) + L(208, 264, 230, 264) +
+    '<g class="v-today">' + R(176, 240, 20, 14, "s-old") + T(186, 236, "Register, fingerprint", "s-bad", "end") + R(290, 30, 90, 70, "s-ln") + T(335, 70, "Empty", "s-sm", "middle") + '</g>' +
+    '<g class="v-after">' + R(290, 30, 90, 70, "s-new") + T(335, 90, "Listening", "s-sm", "middle") + R(290, 112, 90, 50, "s-new") + T(335, 150, "Exchange", "s-sm", "middle") + R(260, 170, 70, 18, "s-new") + T(295, 183, "Ask desk", "s-sm", "middle") + R(186, 222, 28, 8, "s-new") + R(140, 250, 22, 26, "s-new") + R(256, 280, 16, 8, "s-new") + R(40, 272, 60, 10, "s-new") + R(30, 210, 110, 24, "s-new") + '</g></svg>';
+  var F = '<svg viewBox="0 0 400 300" role="img"><title>First floor plan</title>' +
+    R(10, 10, 380, 280, "s-fl") + '<rect x="200" y="284" width="60" height="10" fill="var(--surface)"/>' + T(230, 298, "Reading room door", "s-sm", "middle") +
+    (function () { var s = ""; for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++) s += R(36 + c * 52, 40 + r * 56, 40, 18, "s-wd"); return s; })() + T(180, 210, "Carrels and desks", "s-sm", "middle") +
+    R(340, 30, 40, 60, "s-fl") + [40, 50, 60, 70, 80].map(function (y) { return L(340, y, 380, y); }).join("") +
+    R(250, 226, 90, 20, "s-wd") + T(295, 241, "Desk", "s-sm", "middle") +
+    '<g class="v-today">' + T(180, 260, "No board, no shelf, no marked seats", "s-bad", "middle") + '</g>' +
+    '<g class="v-after">' + R(60, 222, 40, 18, "s-new") + R(282, 250, 40, 12, "s-new") + R(214, 270, 34, 10, "s-new") + '</g></svg>';
+  document.getElementById("fp-g").innerHTML = G;
+  document.getElementById("fp-f").innerHTML = F;
+  pins.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pin"; b.textContent = i + 1;
+    b.style.left = c[10][1] + "%"; b.style.top = c[10][2] + "%";
+    b.setAttribute("aria-label", (i + 1) + ": " + c[3] + ", " + c[4]);
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "pinCard");
+    b.title = c[3]; b.dataset.id = c[0];
+    document.getElementById(c[10][0] === "g" ? "fp-g" : "fp-f").appendChild(b);
+  });
+  document.getElementById("pinlist").innerHTML = pins.map(function (c, i) { return '<li><button type="button" data-id="' + c[0] + '"><b>' + (i + 1) + '</b>' + c[3] + '</button></li>'; }).join("");
+  function openPin(id) {
+    var c = C.filter(function (x) { return x[0] === id; })[0];
+    document.querySelectorAll(".pin").forEach(function (p) { p.setAttribute("aria-expanded", String(p.dataset.id === id)); });
+    document.getElementById("pinCard").innerHTML = '<div style="max-width:420px">' + card(c, "p-") + '<p class="muted"><a href="#c-' + id + '" data-goto="' + id + '">Show in the catalogue</a></p></div>';
+  }
+  document.getElementById("floorplan").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-id]"); if (b) { openPin(b.dataset.id); return; }
+    var p = e.target.closest("button[data-plan]");
+    if (p) {
+      var plan = document.getElementById("plan"); plan.dataset.view = p.dataset.plan;
+      plan.querySelectorAll("svg").forEach(function (s) { s.parentNode.dataset.view = p.dataset.plan; });
+      document.querySelectorAll("button[data-plan]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === p)); });
+      if (p.dataset.plan === "today") document.getElementById("pinCard").innerHTML = "";
+      say(p.dataset.plan === "today" ? "Floor plan: today. No new objects." : "Floor plan: after, " + pins.length + " numbered pins.");
+    }
+    var g = e.target.closest("a[data-goto]");
+    if (g) {
+      applyFilter("all");
+      var el = document.getElementById("c-" + g.dataset.goto);
+      el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 2500);
+      setTimeout(function () { el.focus({ preventScroll: true }); }, 50);
+    }
+  });
+  document.querySelectorAll(".fp").forEach(function (f) { f.dataset.view = "after"; });
 })();
 </script>
 </body>

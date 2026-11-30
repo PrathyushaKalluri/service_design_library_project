@@ -22,7 +22,7 @@ Live once GitHub Pages is on (Settings → Pages → main / docs): https://prath
 
 | Page | File |
 |---|---|
-| Explainer | [docs/index.html](docs/index.html) |
+| Overview: eight moments, floor plan, all interventions | [docs/index.html](docs/index.html) |
 | 3D journey (stop by stop: physical setup, app, staff work) | [docs/journey-3d.html](docs/journey-3d.html) |
 | Tap In: card or QR entry, saved laptop | [docs/prototypes/tap-in.html](docs/prototypes/tap-in.html) |
 | Find It: catalogue, map to the shelf, accessible mode | [docs/prototypes/find-it.html](docs/prototypes/find-it.html) |
