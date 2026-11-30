@@ -1,0 +1,114 @@
+% =====================================================================
+% Stage 4, landscape pages: as-is journey map and as-is service blueprint
+% Included through \afterpage in 04-define.tex
+% =====================================================================
+
+% one row of the journey map: \jrow{top y}{height}{label}{fill}{eight cell texts}
+\newcommand{\jrow}[5]{%
+  \fill[#4] (0,#1) rectangle (24.1,#1-#2);
+  \node[anchor=north west,text width=2.25cm,font=\sffamily\scriptsize\bfseries,inner sep=1pt] at (0.08,#1-0.08) {#3};
+  \foreach \t [count=\i] in {#5}
+    {\node[anchor=north west,text width=2.5cm,align=left,font=\sffamily\tiny,inner sep=1pt] at ({2.5+(\i-1)*2.7+0.08},#1-0.08) {\t};}
+}
+
+\begin{landscape}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% phases
+\fill[softblue] (2.5,0) rectangle (5.15,-0.42);
+\fill[softgreen] (5.25,0) rectangle (21.35,-0.42);
+\fill[softyellow] (21.45,0) rectangle (24.1,-0.42);
+\node[font=\sffamily\scriptsize\bfseries,text=navy] at (3.85,-0.21) {BEFORE};
+\node[font=\sffamily\scriptsize\bfseries,text=deepgreen] at (13.3,-0.21) {DURING};
+\node[font=\sffamily\scriptsize\bfseries,text=amber!80!black] at (22.75,-0.21) {AFTER};
+% stage headers
+\foreach \s [count=\i] in {Plan the visit,Enter,Find a resource,Find a seat,Study and step away,Borrow or return,Ask for what is not held,Leave}
+  {\node[fill=navy,text=white,font=\sffamily\scriptsize\bfseries,text width=2.5cm,align=center,minimum height=0.6cm,inner sep=1pt] at ({2.5+(\i-1)*2.7+1.33},-0.83) {\s};}
+% emotion band
+\fill[softgreen!70] (2.5,-1.22) rectangle (24.1,-2.75);
+\fill[softred!70] (2.5,-2.75) rectangle (24.1,-4.28);
+\draw[white,line width=1pt] (2.5,-2.75) -- (24.1,-2.75);
+\node[anchor=north west,font=\sffamily\scriptsize\bfseries,text width=2.25cm,inner sep=1pt] at (0.08,-1.3) {How it feels};
+\node[anchor=north west,font=\sffamily\tiny,text=deepgreen] at (0.08,-1.85) {calm, in control};
+\node[anchor=north west,font=\sffamily\tiny,text=deepred] at (0.08,-3.75) {anxious, losing time};
+\draw[navy,line width=1.2pt] plot[smooth,tension=0.55] coordinates {(3.85,-2.50) (6.55,-3.18) (9.25,-3.31) (11.95,-3.80) (14.65,-3.62) (17.35,-1.70) (20.05,-3.18) (22.75,-2.25)};
+\foreach \x/\y in {3.85/-2.50,6.55/-3.18,9.25/-3.31,11.95/-3.80,14.65/-3.62,17.35/-1.70,20.05/-3.18,22.75/-2.25}
+  {\fill[navy] (\x,\y) circle (0.07);}
+\begin{scope}[font=\sffamily\tiny,align=center,text width=2.3cm]
+\node[above=2pt] at (3.85,-2.50) {Hours are posted; the search starts on Google};
+\node[below=2pt] at (6.55,-3.18) {Register? Fingerprint? Token?};
+\node[above=2pt] at (9.25,-3.31) {A code, then a helper};
+\node[below=1pt] at (11.95,-3.80) {Seats held by bags};
+\node[above=2pt] at (14.65,-3.62) {Will my seat still be here?};
+\node[below=2pt] at (17.35,-1.70) {Issued in under 5 minutes};
+\node[below=2pt] at (20.05,-3.18) {Email sent, no status};
+\node[above=2pt] at (22.75,-2.25) {Bag back, token returned};
+\end{scope}
+\begin{scope}[every node/.style={fill=deepred,text=white,font=\sffamily\bfseries\tiny,inner sep=1.5pt,rounded corners=1pt}]
+\node at (5.9,-3.0) {F1};
+\node at (8.6,-3.75) {F2};
+\node at (11.3,-3.55) {F3};
+\node at (15.3,-3.95) {F3};
+\end{scope}
+% rows
+\jrow{-4.38}{1.22}{Doing}{softyellow!55}{{Checks the hours on the notice board or website; searches, often on Google first},{Signs the register, tries the fingerprint reader, gives laptop details, leaves the bag, takes a token},{Searches the catalogue or asks staff; gets a call number; waits for a helper or walks to the rack},{Walks the reading room looking for a free carrel},{Studies own notes; steps out to eat or take a call},{Brings the book and ID card to the counter before 8 PM; renews with the book in hand},{Emails the librarian for a paper, or fills the book request form},{Returns the token, collects the bag, leaves}}
+\jrow{-5.6}{0.92}{Touchpoints}{white}{{Notice board, brochure, website, Google},{Register, fingerprint reader, laptop token, property counter},{Catalogue (OPAC), call number, racks, range labels},{Carrels, notices},{Desk, sockets, notices},{Counter, book card, fingerprint reader},{Email, request form},{Gate, bag counter}}
+\jrow{-6.52}{0.58}{Meets}{softgrey!55}{{Nobody},{Gate and security staff},{Reference staff, rack helpers},{Nobody},{Nobody},{Circulation staff},{The librarian, by email},{Gate staff}}
+\jrow{-7.1}{0.82}{Wonders}{white}{{What does the library have on this topic?},{Register or fingerprint? Where does my bag go?},{What does this number mean? Which floor?},{Is that seat taken?},{Will my seat still be here when I return?},{Can I renew without bringing the book?},{Did they get my email? When will it come?},{Did I leave anything behind?}}
+\jrow{-7.92}{0.98}{What goes wrong}{softred!55}{{Several starting points; services unknown \textcolor{deepred}{\textbf{F2}}},{Queue, doubt, lost token \textcolor{deepred}{\textbf{F1}}},{Racks hard for 3 of 11; a helper is needed \textcolor{deepred}{\textbf{F2}}},{Seats held by belongings \textcolor{deepred}{\textbf{F3}}},{Nobody acts on held seats \textcolor{deepred}{\textbf{F3}}},{Counter closed after 8 PM; renewal needs the book},{No acknowledgement and no status},{Items left behind wait for the next day}}
+\jrow{-8.9}{0.92}{Hidden behind it}{softlilac!55}{{Catalogue, theses list and e-journal pages kept apart},{Three owners of the entry records},{Cataloguing, call numbers, shelving},{No seat process at all},{No release or held-items process},{One loan on a card, in LIBSYS and by fingerprint},{Download, loan network, committee, vendor, processing},{Security's store and log}}
+\jrow{-9.82}{0.92}{Workaround}{white}{{Google; ask seniors},{Wait; ask staff},{Ask a helper; or give up and use Google},{Go elsewhere (3), to the hostel (1), or sit at a held seat (1)},{Leave items on the desk (10 of 11)},{Come back the next day},{Find it elsewhere (4 of 11)},{Collect items the next day}}
+\jrow{-10.74}{0.5}{Feeling}{softgrey!55}{{Unsure},{Slowed down},{Lost},{Frustrated},{Anxious},{Satisfied},{Waiting},{Relieved}}
+\foreach \i in {1,...,7} {\draw[white,line width=1.2pt] ({2.5+\i*2.7-0.05},-1.22) -- ({2.5+\i*2.7-0.05},-11.24);}
+\end{tikzpicture}
+\captionof{figure}{As-is journey map: one student, one evening in the library, with the three failure points}
+\label{fig:journey}
+
+\clearpage
+% ------------------------------- as-is blueprint, part A -------------------------------
+\centering\scriptsize
+\captionof{table}{As-is service blueprint, part A: before the visit and its start}\label{tab:asisA}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.8cm}YYYY@{}}
+\toprule
+Layer & 1 Plan the visit & 2 Enter & 3 Find a resource & 4 Find a seat\\
+\midrule
+\cellcolor{softgrey}Physical evidence & Notice board and brochure with the hours; the library website and catalogue; Google & Gates, visitor's register, fingerprint reader (often out of order), laptop token, property counter & Catalogue screen, a call number on a slip, stacks with range labels, e-journal pages, the theses list & 54 carrels, wall and floor sockets, the ``Do not reserve seats'' notice\\
+\cellcolor{softyellow}Student actions & Checks the hours; searches for material, 7 of 11 on Google first & Writes their name, tries the fingerprint, gives laptop details, leaves the bag, takes a token & Searches the catalogue or asks staff; gets a call number; walks to the rack or waits for a helper & Walks the room for a free carrel; goes elsewhere if none is free\\
+\lineinteraction{5}
+\cellcolor{softgreen}Frontstage actions & \emph{No frontstage}: self-service pages & Gate staff take the bag, note the laptop and issue the token; security watches the register & Reference staff search; helpers fetch the book from the rack & \emph{No frontstage}: the notice is the only ``actor''\\
+\linevisibility{5}
+\cellcolor{softlilac}Backstage actions & Library staff keep the website and catalogue & Register, token log and fingerprint record kept separately; the purpose of each is not written & Cataloguing, call numbers and shelving; e-resource administration & \emph{No seat process}: no count, no time limit, no round\\
+\lineinternal{5}
+\cellcolor{softblue}Support processes & Web hosting (IT) & IT's fingerprint system; the security agency & LIBSYS10 catalogue; publishers; IT network and VPN & CFS furniture, power and cleaning; classrooms opened in exams by the academic office\\
+\midrule
+Handoff & \hD\hto\hP{} page to building & \hP\hto\hS\hto\hD{} register, staff, fingerprint & \hD\hto\hS\hto\hP{} catalogue, helper, rack & \hP{} only: no handoff exists\\
+Failure point & \fp{2} several starting points; services unknown & \fp{1} four records, three owners & \fp{2} a number, not a place & \fp{3} seats held, nobody acts\\
+Wait point & None & Queue at the register and token & Waiting for a helper & Walking the room for a seat\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+% ------------------------------- as-is blueprint, part B -------------------------------
+\centering\scriptsize
+\captionof{table}{As-is service blueprint, part B: the rest of the visit and after}\label{tab:asisB}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{2.8cm}YYYY@{}}
+\toprule
+Layer & 5 Study and step away & 6 Borrow, renew, return & 7 Ask for what is not held & 8 Leave\\
+\midrule
+\cellcolor{softgrey}Physical evidence & Books, bag, bottle and laptop on empty carrels; the ``not responsible for loss'' notice & Counter (10 AM to 8 PM), paper book card, ID card, fingerprint reader, overdue email & Book request form, the library's email; no page for papers or inter-library loan & Token, bag counter, exit; items left at closing go to security\\
+\cellcolor{softyellow}Student actions & Leaves items to hold the seat; away 15 to 60 minutes or longer & Hands over the book and ID; returns or renews with the book before 8 PM & Emails the librarian or fills the form; waits & Returns the token, collects the bag, leaves; claims forgotten items the next day\\
+\lineinteraction{5}
+\cellcolor{softgreen}Frontstage actions & \emph{No frontstage} & Circulation staff issue, return and renew & The librarian replies by email; the book appears on the shelf & Security returns items after checking ownership\\
+\linevisibility{5}
+\cellcolor{softlilac}Backstage actions & \emph{No release or held-items process} & Loan kept in LIBSYS, on a paper card and by fingerprint; staff inform a student when a reserved book comes back; overdue notice after the due date & Download from IIITH's subscriptions or borrow through the loan network (about 10 to 20 a semester); for books: compile, check duplicates, committee list, order, technical processing (up to about 5 days) & Security collects items at closing\\
+\lineinternal{5}
+\cellcolor{softblue}Support processes & Library rules: ``not responsible for loss'' & LIBSYS10 circulation and RFID; payment gateway and finance & Advisory committee, vendors, finance, other libraries & Security agency\\
+\midrule
+Handoff & \hP{} only & \hP\hto\hS\hto\hD{} book, staff, LIBSYS and card & \hD\hto\hS\hto\hD{} email, librarian, PDF & \hP\hto\hS{} store, guard\\
+Failure point & \fp{3} a rule with no owner & Counter closed while the building is open; renewal needs the book & No status from request to arrival & Next-day claim only\\
+Wait point & Walking back early to guard the seat & Holds and returns wait for counter hours & Committee, supply and processing & The next day for forgotten items\\
+\bottomrule
+\end{tabularx}
+\end{landscape}

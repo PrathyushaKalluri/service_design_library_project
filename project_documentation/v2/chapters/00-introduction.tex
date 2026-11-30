@@ -1,0 +1,200 @@
+﻿% =====================================================================
+% Stage 0: Introduction and framing
+% =====================================================================
+\chapter{Introduction and framing}
+\label{ch:intro}
+
+\stageintro{Set out the service we studied, its limits, our first reading of the brief and the way we worked.}
+{Reading the brief, first visits to the library, and two framing tools: the product to system ladder and the parts of a service.}
+{The scope and boundaries of the project, a first question for each part of the brief, and the plan of stages.}
+
+\section{Background}
+
+IIIT Hyderabad is a residential, research-led institute, and its library is part of the daily life of almost every student. It serves undergraduate and postgraduate students, research scholars, faculty and staff. It runs on two floors with open stacks, a reading room for self-study, desktop computers for electronic resources and a circulation counter where books are issued and returned. It also runs a large digital library that students can open anywhere on campus, and from outside the campus through the institute's VPN. Table~\ref{tab:numbers} gives a sense of its size.
+
+\begin{table}[htbp]\centering\small
+\caption{The library in numbers}
+\label{tab:numbers}
+\begin{tabular}{@{}r L{6.2cm} L{5.2cm}@{}}
+\toprule
+\textbf{Number} & \textbf{What it counts} & \textbf{Source}\\
+\midrule
+49,344 & Printed books & Library website, Library Collections\\
+26,244 & E-books & Library website, Library Collections\\
+5,767 & E-journals & Library website, Library Collections\\
+55,827 & E-conference proceedings & Library website, Library Collections\\
+1,749 & MS and PhD theses & Library website, Library Collections\\
+54 & Seats in the reading room & Library Manual 2026\\
+6 & People on the library team & Library website, Library Team\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What a student meets is a gate, a counter, shelves and a desk. Behind them, many people and systems keep the library running: a librarian, three assistant librarians, a library assistant and an intern; a Library Advisory Committee of faculty that approves what the library buys; the LIBSYS10 library software; RFID tags on the books, in use since 2018; and institute units that run the network, the furniture, the power and the security staff at the gate.
+
+\section{The brief and the service in scope}
+
+The brief for this project read:
+
+\begin{quote}\itshape
+Redesign the multi-touchpoint service journey for utilizing campus library resources, from physical book reservations and group study room bookings to inter-library loans and digital research database access. The challenge: students face friction during exam periods with room hoarding, noise conflicts between quiet study zones and group discussion areas, and confusing procedures for accessing physical archives or digital research repositories.
+\end{quote}
+
+The brief names many services and one moment of pressure, the exam period. We set our scope as everything the IIITH Library does for a student, from the moment they need something from the library to the moment they leave with it (Table~\ref{tab:scope}). Other institute units appear in our work only where a library service depends on them. We call them \emph{boundary units}: we map their link to the library, but we do not redesign their work.
+
+\begin{table}[htbp]\centering\small
+\caption{Scope of the project}
+\label{tab:scope}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{2.8cm}Y@{}}
+\toprule
+Dimension & Definition\\
+\midrule
+Service & Everything the library runs for its users: entry, finding and borrowing books, the reading room, digital resources, and requests for things the library does not hold\\
+Places & The entrance and gate, the stacks on two floors, the reading room, the counter, the desktop area, the library website and catalogue\\
+People & Students of every programme, research scholars, faculty, library staff, gate and security staff\\
+Time & A normal day, with special attention to end-semester exam weeks\\
+Boundary units & IT (network, VPN, fingerprint reader), Campus Facilities and Services (furniture, power, cleaning, security staff), the academic office, finance, publishers and vendors\\
+Out of scope & Group study rooms in other buildings, hostel study spaces, and the internal work of the boundary units\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=3.4mm,font=\sffamily\scriptsize]
+\node[box=softgreen,text width=1.95cm] (s) {\textbf{Start trigger}\\[1pt]A student needs a book, a paper or a seat};
+\node[box,minimum height=0.9cm,right=of s] (a) {Plan};
+\node[box,minimum height=0.9cm,right=of a] (b) {Enter};
+\node[box,minimum height=0.9cm,right=of b] (c) {Find};
+\node[box,minimum height=0.9cm,right=of c] (d) {Study};
+\node[box,minimum height=0.9cm,right=of d] (e) {Borrow};
+\node[box,minimum height=0.9cm,right=of e] (f) {Ask};
+\node[box,minimum height=0.9cm,right=of f] (g) {Leave};
+\node[box=navy,text=white,text width=1.95cm,right=of g] (t) {\textbf{End trigger}\\[1pt]The student leaves with what they came for};
+\foreach \x/\y in {s/a,a/b,b/c,c/d,d/e,e/f,f/g,g/t} \draw[arr] (\x) -- (\y);
+\draw[arr,dashed] (f.south) |- ++(0,-0.55) -| node[pos=0.25,below,font=\sffamily\tiny]{a request stays open until it is closed} (t.south);
+\end{tikzpicture}
+\caption{Working service boundaries. Stage 4 confirms them}
+\label{fig:boundaries}
+\end{figure}
+
+\section{Framing: from a product to a system}
+
+A library can be read at four levels (Figure~\ref{fig:ladder}). Each level asks a wider question, and the level we choose decides which solutions look sensible.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily]
+\def\w{3.6}\def\g{0.25}
+\foreach \i/\h/\c in {0/1.5/softgrey,1/2.0/softyellow,2/2.5/softblue,3/3.0/softlilac}
+  {\fill[\c] (\i*\w+\i*\g,0) rectangle ++(\w,\h);}
+\node[align=center,text width=3.3cm] at (0.5*\w,1.05) {\textbf{\small PRODUCT}\\[2pt]\scriptsize\itshape What are we making?};
+\node[align=center,text width=3.3cm] at (1.5*\w+\g,1.55) {\textbf{\small EXPERIENCE}\\[2pt]\scriptsize\itshape How does it feel?};
+\node[align=center,text width=3.3cm] at (2.5*\w+2*\g,2.05) {\textbf{\small SERVICE}\\[2pt]\scriptsize\itshape How does the whole journey work?};
+\node[align=center,text width=3.3cm] at (3.5*\w+3*\g,2.55) {\textbf{\small SYSTEM}\\[2pt]\scriptsize\itshape What makes the journey possible?};
+\node[note,anchor=north,text width=3.3cm,align=center] at (0.5*\w,-0.12) {A book, a desk, a gate, the catalogue screen};
+\node[note,anchor=north,text width=3.3cm,align=center] at (1.5*\w+\g,-0.12) {``Is my seat still there?'' ``Where is this book?''};
+\node[note,anchor=north,text width=3.3cm,align=center] at (2.5*\w+2*\g,-0.12) {Plan, enter, find, study, borrow, ask, leave};
+\node[note,anchor=north,text width=3.3cm,align=center] at (3.5*\w+3*\g,-0.12) {Committee, software, purchase rules, network, power, security};
+\draw[arr,color=navy] (0.2,1.85) -- (4*\w+3*\g-0.2,3.35) node[midway,above,sloped,font=\sffamily\scriptsize,text=navy] {zoom out};
+\end{tikzpicture}
+\caption{The library read at four levels, from a product to a system}
+\label{fig:ladder}
+\end{figure}
+
+A student who cannot find a book seems to need a better search screen. But the cause may sit in a call number that nobody explains, a shelf label that is hard to read, or a helper who is busy elsewhere. A student who cannot find a seat seems to need a booking app, but the cause may be a seat rule that nobody acts on. So we studied the library as a system first, and decided to design products only where the system needs them.
+
+\section{The parts of the service}
+
+A service is made of people, processes, technology, touchpoints, information, rules and time working together. Table~\ref{tab:equation} is our first reading of the library in these terms, written before any research. Stage 3 returns to it with evidence.
+
+\begin{table}[htbp]\centering\small
+\caption{The library service in seven parts (first reading)}
+\label{tab:equation}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{2.6cm}Y@{}}
+\toprule
+Part & In the IIITH Library\\
+\midrule
+People & Students, counter staff, rack helpers, gate and security staff, the librarian, the advisory committee\\
+Processes & Entering, searching, issuing, returning, renewing, reserving, requesting a book or a paper, buying and processing new books\\
+Technology & LIBSYS10, the online catalogue (OPAC), RFID tags, the fingerprint reader, the website, e-journal platforms, the VPN\\
+Touchpoints & Gate, visitor register, bag counter, laptop token, catalogue, shelves, counter, reading-room desks, notices, email\\
+Information & Hours, rules, call numbers, due dates, reservation notices, replies to requests\\
+Rules & ID card for every service, loan limits, fines, seat notices, purchase approvals, licence terms\\
+Time & Building hours, counter hours, loan periods, exam weeks, the time a request takes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{First reading of the brief}
+
+The brief was written for a campus library in general. Before research, we split it into eight parts and wrote down the first question we wanted answered for each (Table~\ref{tab:briefparts}). This kept two things apart: a service that does not exist at IIITH, and a service that exists but works poorly. Stage 4 returns to each part with an answer.
+
+\begin{table}[htbp]\centering\small
+\caption{The brief in eight parts, with the first question we asked}
+\label{tab:briefparts}
+\begin{tabularx}{\textwidth}{@{}L{0.4cm}L{4.6cm}Y@{}}
+\toprule
+& \textbf{Part of the brief} & \textbf{First question}\\
+\midrule
+1 & Physical book reservations & Can a student reserve a book here, and how do they learn that it is ready?\\
+2 & Group study room bookings & Does the library have group rooms, or are they elsewhere on campus?\\
+3 & Inter-library loans & Does IIITH get books or papers from other libraries, and can students see that it does?\\
+4 & Digital research database access & Do students know about the e-journals, and what happens when access fails off campus?\\
+5 & Exam-period room hoarding & Are rooms or seats really held in exams, and who acts on it?\\
+6 & Noise between quiet and group zones & Is noise a real conflict here, and are there group zones inside the library?\\
+7 & Access to physical archives & How does a student find and read a thesis or a reference-only book?\\
+8 & Access to digital repositories & Where does a student start a search, and how many starting points are there?\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Approach}
+
+We worked in nine stages that move from understanding to making (Figure~\ref{fig:diamond}). The first four stages open up the problem and then narrow it down; the next four open up possible solutions and then narrow them down. This is the shape often drawn as a double diamond. Table~\ref{tab:stageplan} lists the methods and the output of each stage.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1cm,y=1cm]
+\fill[softblue] (0,0) -- (3.75,1.55) -- (7.5,0) -- (3.75,-1.55) -- cycle;
+\fill[softgreen] (7.7,0) -- (11.55,1.55) -- (15.4,0) -- (11.55,-1.55) -- cycle;
+\draw[white,line width=1.2pt] (3.75,1.55) -- (3.75,-1.55);
+\draw[white,line width=1.2pt] (11.55,1.55) -- (11.55,-1.55);
+\node[font=\sffamily\bfseries\scriptsize,text=navy] at (1.9,1.75) {DISCOVER};
+\node[font=\sffamily\bfseries\scriptsize,text=navy] at (5.6,1.75) {DEFINE};
+\node[font=\sffamily\bfseries\scriptsize,text=deepgreen] at (9.6,1.75) {DEVELOP};
+\node[font=\sffamily\bfseries\scriptsize,text=deepgreen] at (13.5,1.75) {DELIVER};
+\draw[midgrey,line width=0.6pt] (0.2,0) -- (15.2,0);
+\foreach \x/\n/\t/\p in {0.75/1/{Discover the context}/above,1.95/2/{Research people and experiences}/below,3.15/3/{Map the service ecosystem}/above,6.4/4/{Identify insights and define opportunities}/below,8.6/5/{Envision the future}/above,10.1/6/{Ideate the service}/below,12.0/7/{Develop journeys and blueprints}/above,13.5/8/{Prototype and simulate}/below}
+  {\node[circle,fill=navy,text=white,font=\sffamily\bfseries\scriptsize,inner sep=1.2pt,minimum size=13pt] (n\n) at (\x,0) {\n};
+   \node[\p=3pt of n\n,text width=1.75cm,align=center,font=\sffamily\tiny] {\t};}
+\node[circle,draw=navy,dashed,fill=white,text=navy,font=\sffamily\bfseries\scriptsize,inner sep=1.2pt,minimum size=13pt] (n9) at (14.85,0) {9};
+\node[above=3pt of n9,text width=1.5cm,align=center,font=\sffamily\tiny] {Validate and refine (next)};
+\draw[arr,dashed,color=amber] (n7.north) to[bend right=35] node[midway,above,font=\sffamily\tiny,text=amber]{loop back when evidence changes} (n3.north);
+\end{tikzpicture}
+\caption{Our nine stages placed on the double diamond. Stages 1 to 8 are covered in this report}
+\label{fig:diamond}
+\end{figure}
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Stage plan}
+\label{tab:stageplan}
+\begin{tabularx}{\textwidth}{@{}L{2cm}YL{4.6cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{Main methods} & \textbf{Output}\\
+\midrule
+1 Discover & Desk research, review of rules, the Help Portal, benchmarking, a scan of IIITH research & Context, lessons from other libraries, opportunities and threats\\
+2 Research & Librarian interview, academic office conversation, observation and photographs, walkthroughs, student survey & Evidence from both sides of the counter, research wall\\
+3 Map & Actor inventory, ecosystem map, role matrix, value flows, five dimensions, service elements & Ecosystem maps with frictions, missing flows and gaps\\
+4 Define & Affinity mapping, insights, personas, as-is journey and blueprint, fragment ranking, How Might We questions & Three failure points, problem statement, design questions\\
+5 Envision & Audit of today's service, vision, design principles, measures & Agreed vision and principles\\
+6 Ideate & Ideas from questions, wishes, journeys and other libraries; idea portfolio; selection questions & Five interventions and the service architecture\\
+7 Develop & To-be journey, to-be blueprint, handoffs, backstage processes, rollout plan & A blueprint ready for prototyping\\
+8 Prototype & Interactive prototypes, desktop walkthroughs by the team & Working prototypes, changes from seven walkthroughs\\
+9 Validate & Tests with students and library staff & The next step, not part of this report\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The stages were not a straight line. The survey and the librarian interview changed our first blueprint, and noise, one of the brief's three challenges, dropped out once we checked it. An early concern about opening hours was also set aside: the hours are printed in the brochure and posted on the notice board, and they were not a problem. Each chapter ends with what we found and the questions we carried forward, so these turns stay visible.
+
+\section{Reading this report}
+
+Each stage chapter opens with its aim, methods and outcome, and ends with its findings and the questions carried forward. Survey results are counts out of 11 responses, never percentages. Our own photographs show no identifiable people. The failure points are marked \fp{1}, \fp{2} and \fp{3}. In blueprints, changes are shaded green, and the letters \hP, \hS{} and \hD{} mark where control passes between a space, a member of staff and a screen. Appendix~\ref{app:glossary} explains the terms we use.

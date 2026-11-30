@@ -1,0 +1,157 @@
+﻿% =====================================================================
+% Stage 8: Prototype and simulate
+% =====================================================================
+\chapter{Prototype and simulate}
+\label{ch:prototype}
+
+\stageintro{Make the to-be service tangible enough to walk through, and find what breaks before anyone tests it with students.}
+{Prototyping questions; an interactive web prototype suite (an explainer, a 3D journey and four touchpoint prototypes); desktop walkthroughs of seven scenarios, run by the team.}
+{A working prototype suite, seven walkthrough findings, and the changes they led to in the prototype and the blueprint.}
+
+\section{What we wanted to learn}
+
+A prototype is a question made tangible. Before building anything, we wrote down what each part of the prototype had to help us learn (Table~\ref{tab:protoq}).
+
+\begin{table}[htbp]\centering\small
+\caption{Prototyping questions and what we built to answer them}
+\label{tab:protoq}
+\begin{tabularx}{\textwidth}{@{}YL{4.6cm}@{}}
+\toprule
+\textbf{Question} & \textbf{Built to answer it}\\
+\midrule
+Can a student enter with one tap and confirm a laptop without help from staff? & Tap In prototype\\
+Can a student, sighted or not, get from a search to the right shelf alone? & Find It prototype, with an accessible mode\\
+Does a written return time let a student step away calmly, and can staff run a fair round? & Hold It prototype\\
+Can one request route carry papers, loans, purchases and formats, with a status the student understands? & Ask Once prototype\\
+Do the staff steps behind each touchpoint fit together at normal times, at peak times and when something fails? & The staff view in each prototype, and the 3D journey\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What we built}
+
+We built an interactive prototype suite as web pages, using demo data only and no real student data.
+
+\begin{itemize}
+\item \textbf{An explainer page} that tells the redesign end to end: the problem in numbers, the journey, the blueprint and the five interventions.
+\item \textbf{A 3D journey.} A model of the ground floor, the reading room and the back office, with a step-by-step walk through eight stops of a visit. It follows five people: a student (A), a research scholar (B), a student who uses a screen reader (C), a member of desk staff (D) and a security guard (E). At each stop it shows the physical setup, the screen the person sees and the staff work behind it, with a view of before and after.
+\item \textbf{Four touchpoint prototypes}: Tap In, Find It, Hold It and Ask Once. Each has a \emph{student view}, a \emph{staff view} of the backstage, and a \emph{what changed} view that sets today against the redesign.
+\end{itemize}
+
+The prototypes are clickable pages, not working systems. Physical parts of the service, such as the write-on desk corner, the signs and the shelf labels, appear as drawings inside the pages. This was enough to walk through each scenario step by step and see where it broke.
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/tapin-gate.jpg}
+\caption{Student view: one tap of the ID card at the gate}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/tapin-staff.jpg}
+\caption{Staff view: one gate record, with the laptop on the same line}
+\end{subfigure}
+\caption{Tap In prototype}
+\label{fig:tapin}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/findit-map.jpg}
+\caption{``Map it'': the floor, the range and a route to the shelf}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/findit-access.jpg}
+\caption{The same step in accessible mode, with high contrast}
+\end{subfigure}
+\caption{Find It prototype}
+\label{fig:findit}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/holdit-corner.jpg}
+\caption{Student view: the desk and its write-on ``back by'' corner}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/holdit-staff.jpg}
+\caption{Staff view: the reading room during a round}
+\end{subfigure}
+\caption{Hold It prototype}
+\label{fig:holdit}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/askonce-form.jpg}
+\caption{One form for anything the library can get}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/askonce-tracker.jpg}
+\caption{``My requests'': every request with its status}
+\end{subfigure}
+
+\vspace{6pt}
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/askonce-staff.jpg}
+\caption{Staff view: one shared log, with an owner and a status for each request}
+\end{subfigure}
+\caption{Ask Once prototype}
+\label{fig:askonce}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/journey3d.jpg}
+\caption{The 3D journey: stops, markers and the staff work at each one}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/prototype/explainer.jpg}
+\caption{The explainer page: the redesign end to end}
+\end{subfigure}
+\caption{The 3D journey and the explainer page}
+\label{fig:journey3d}
+\end{figure}
+
+\section{How the walkthroughs ran}
+
+We tested the prototype suite ourselves before showing it to anyone else, using desktop walkthroughs. In a desktop walkthrough a team steps through a service scenario on a small scale, one step at a time, with team members playing each role. We chose seven scenarios that cover normal times, the exam peak and moments when something fails. For each one, one of us played the student and another played the member of staff or the guard, and we stepped through the prototype screen by screen. We noted every point where a step was unclear, impossible or wrong, changed the prototype or the blueprint, and walked the scenario again.
+
+\section{Seven scenarios and what changed}
+
+Table~\ref{tab:walkthroughs} records the seven scenarios, what went wrong in the first version, and what we changed in response.
+
+\begin{longtable}{@{}L{0.6cm}L{3.2cm}L{2cm}L{4cm}L{4.2cm}@{}}
+\caption{Desktop walkthrough scenarios, what we found and what we changed}\label{tab:walkthroughs}\\
+\toprule
+& \textbf{Scenario} & \textbf{Roles} & \textbf{What went wrong in the first version} & \textbf{What we changed}\\
+\midrule\endfirsthead
+\toprule
+& \textbf{Scenario} & \textbf{Roles} & \textbf{What went wrong} & \textbf{What we changed}\\
+\midrule\endhead
+\bottomrule\endfoot
+T1 & Entry with a laptop and a backpack on a peak exam evening & Exam-week regular, gate guard & A first-time visitor could not tell whether their laptop was already saved, and ``no bag today'' still assigned a bag shelf & The saved laptop is shown on the tap; a one-time registration at the gate desk is the fallback; a proper ``no bag today'' state\\
+T2 & Stepping away for dinner for 35 minutes and for 65 minutes & Exam-week regular, desk staff on a round & The desk looked like a screen rather than a physical corner, and an unattended laptop was shown being moved to the open shelf & The desk corner became a physical write-on surface; laptops go to a locked cupboard, never the open shelf; on time and late became two clear outcomes\\
+T3 & Borrowing and renewing a textbook at 9:30 PM, after the counter has closed & Student & The 3D journey mentioned a kiosk but did not show how it would work & The kiosk flow for the new building is shown step by step: tap the ID card, place the book on the reader, get a receipt\\
+T4 & A blind student finding a book, and asking for Braille chapters & The listener & The accessible mode hid the floor map, leaving low-vision users with no visual orientation & The high-contrast map stays visible beside spoken directions, Braille shelf labels and a one-tap fetch; the Drishti and braille press route was added to Ask Once\\
+T5 & A research scholar blocked by a paywall off campus at 11:30 PM & The paper hunter & The scholar could not tell whether to raise an IT ticket for the VPN or email the librarian & A joint library and IT ``reading from home'' guide inside Ask Once, with a one-step fallback to a paper request\\
+T6 & Donating a textbook at the end of a semester, and following its processing & A graduating student, acquisition staff & The timeline showed a later step finished before an earlier one, and the processing time shown was wrong & The steps now follow in order, and the processing time shown was corrected\\
+T7 & Staff moving tickets and freeing expired seats in the back office & Counter assistant & The staff tables were fixed pages, so the walkthrough could not show a staff action & The staff views became interactive: freeing a seat or moving a ticket updates both the staff and the student view\\
+\end{longtable}
+
+\section{What the walkthroughs cannot tell us}
+
+The walkthroughs were run by the team, on a prototype the team built. They found what was missing, unclear or broken in the flow, and they changed the design. They cannot tell us whether students will trust a written return time, whether staff can fit the rounds into a real exam evening, or whether a request route will be used once it exists. Those answers need real students and library staff, which is the next stage of the project.
+
+\section{Findings}
+
+\begin{findings}
+8.1 & The prototype suite makes every intervention tangible: four touchpoint prototypes with student and staff views, a 3D journey and an explainer page. & Prototype suite\\
+8.2 & Seven walkthroughs found problems in every area, from a laptop that could not be confirmed to staff views that could not act. & Walkthroughs T1 to T7\\
+8.3 & The walkthroughs changed the design itself: laptops go to a locked cupboard, the map stays visible in accessible mode, and library and IT share one ``reading from home'' route. & Walkthroughs T2, T4, T5\\
+8.4 & The prototypes have not yet been tried by students or library staff. & This stage\\
+\end{findings}
+
+\subsection*{Questions carried into the next stage}
+\begin{enumerate}[label=\arabic*.]
+\item Do students understand and trust each touchpoint when they meet it without explanation?
+\item Can library staff run the rounds, the shared log and the morning routine within their real working hours?
+\end{enumerate}

@@ -1,0 +1,233 @@
+﻿% =====================================================================
+% Stage 6: Ideate the service architecture
+% =====================================================================
+\chapter{Ideate the service architecture}
+\label{ch:ideate}
+
+\stageintro{Generate many ways to answer the How Might We questions, then choose and combine the strongest into services that work together.}
+{Ideas from the How Might We questions, from the team's own wishes as library users, from the journey and the ecosystem map, from other libraries and from IIITH research; six selection questions; an idea portfolio.}
+{60 improvement points with a decision for each, five interventions, and the service architecture that connects them.}
+
+\section{Where the ideas came from}
+
+We drew ideas from five sources, so that no single point of view shaped the design.
+
+\begin{itemize}
+\item \textbf{How Might We questions.} Each of the nine questions in Table~\ref{tab:hmw} was the prompt for a round of ideas.
+\item \textbf{Our own wishes.} We use the library ourselves, and we began with eight wishes for it. We did not accept them as given: each one was tested against the evidence (Table~\ref{tab:wishes}).
+\item \textbf{The journey and the ecosystem map.} We walked the as-is journey stage by stage and asked what each stage would look like if its failure point were gone. On the ecosystem map we asked who could own each gap.
+\item \textbf{Other libraries.} Mechanisms that work elsewhere, such as IIT Delhi's one-hour seat rule, book drops, and Strathclyde's ``You said, we did'' log.
+\item \textbf{IIITH research.} The Drishti Library, Akhar, SignPlug and the language and OCR groups, for the inclusion gap.
+\end{itemize}
+
+\begin{table}[htbp]\centering\small
+\caption{The team's eight wishes, tested against the evidence}
+\label{tab:wishes}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{4.2cm}@{}}
+\toprule
+\textbf{Wish} & \textbf{What the evidence says} & \textbf{Our call}\\
+\midrule
+1 Easier entry: a tap of the ID card, a QR code or the face & 7 of 11 met a delay or doubt; the fingerprint reader is often out of order; no other library we studied asks for four records at the door & Keep, reshaped: a card tap now; face entry only as an opt-in for the new building, after a privacy review\\
+2 A laptop that is remembered & Laptop details are written down on every visit, and all 11 respondents have entered with a laptop & Keep: register a laptop once and confirm it on the tap\\
+3 Audiobooks and Braille & No accessibility service in any document; accessible-format libraries and IIITH's Drishti Library exist; no survey data from disabled students & Keep: audiobooks for every student, and Braille on request through a braille press\\
+4 Charging points and write-on desks & Wall and floor sockets exist, but nobody has counted which desks reach power; a write-on corner can show a return time & Keep power and the write-on corner; drop digital note desks\\
+5 Kiosks and conveyor belts for issue and return & Every issue took under 5 minutes, the library held back kiosks because there is no queue, and the counter closes at 8 PM & Reshape: a book drop now and one kiosk in the new building, judged by the hours it adds; drop conveyor belts\\
+6 Saving a spot for a while & 10 of 11 leave items; 4 of 9 could not always find a seat, while 5 of 9 always did & Keep, as the heart of Hold It: permission to step away, not a punishment\\
+7 Better backstage processes & Requests in personal inboxes, repairs in other units' queues, no counts of demand & Keep, as the Backstage Loop\\
+8 Easier search and wayfinding & 3 of 11 found the racks hard; 4 did not know the catalogue; 7 of 11 start with Google & Keep, as Find It: a map link and shelf labels that match\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Sixty improvement points}
+
+From these sources we wrote 60 improvement points. Each one starts at a fragment and names the fix, an owner, a fallback for anyone who cannot use the digital route, and a measure we would check again later. Table~\ref{tab:ipgroups} groups them; Appendix~\ref{app:ips} lists all 60 with the decision for each.
+
+\begin{table}[htbp]\centering\small
+\caption{The 60 improvement points, by where they act}
+\label{tab:ipgroups}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}Yr@{}}
+\toprule
+\textbf{Area} & \textbf{Examples} & \textbf{Points}\\
+\midrule
+The door & Retire the fingerprint reader; register a laptop once; one gate record; a rules card on the first visit & 6\\
+Finding & A call-number card and floor map; a ``Map it'' link with an accessible mode; a weekly shelf read; a start-here page; searchable thesis abstracts & 9\\
+Seats and desks & A back-by rule with staff rounds and a held-items shelf; an hourly seat count; a socket check; charger lending; a break spot & 9\\
+Requests and formats & One request door with a ticket; a paper and loan page; audiobooks; Braille on request; a holds shelf; single sign-on & 17\\
+Backstage & A book drop and a returns routine; a fault log; one loan record; faster approvals; monthly counts; student assistants in exam weeks & 15\\
+The new building & A card-tap gate designed in; a kiosk after 8 PM; a talk-allowed corner; a return sorter & 4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Choosing}
+
+\subsection{Six questions for every idea}
+
+Sixty points are too many to build at once, and some pull against each other. We put each one through the same six questions, kept plain on purpose so that the library could use them without us.
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Does it fix a fragment that students actually feel?} It has to change something a student meets.
+\item \textbf{How strong is the evidence?} A survey count, a photograph, something we saw or were told, or a clear absence in the library's own documents.
+\item \textbf{How many people does it reach, and how often?} Every visit beats once a term, unless the harm to a smaller group is high.
+\item \textbf{What does it cost?} Staff time, printing and a form come first; hardware only after a paper trial shows that people use it.
+\item \textbf{Can the library own it?} Or propose it to a named boundary unit and stop there.
+\item \textbf{Does it respect privacy and access?} Totals, never individuals; no step that a disabled student cannot use; a fallback for every digital step.
+\end{enumerate}
+
+An idea that passed all six was \emph{selected}. An idea with clear value that fails on cost or ownership today, or needs numbers first, was kept for \emph{later}, with a trigger that says when to revisit it. An idea that broke principle P6 (count, never watch) or P8 (a fallback for every screen) was out, whatever its other merits. We also set aside ideas that rested on a gap we could not confirm.
+
+\subsection{Idea portfolio}
+
+Figure~\ref{fig:portfolio} places the main ideas by their value to students and how easily the library could deliver them. The positions are team judgements.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=8.2cm,y=6.6cm,font=\sffamily\scriptsize]
+\fill[softblue!70] (0,0.5) rectangle (0.5,1);
+\fill[softgreen] (0.5,0.5) rectangle (1,1);
+\fill[softgrey!70] (0,0) rectangle (0.5,0.5);
+\fill[softyellow!70] (0.5,0) rectangle (1,0.5);
+\draw[midgrey] (0,0) rectangle (1,1);
+\node[anchor=north west,font=\sffamily\scriptsize\bfseries,text=navy] at (0.01,0.99) {Plan and invest};
+\node[anchor=north east,font=\sffamily\scriptsize\bfseries,text=deepgreen] at (0.99,0.99) {Do now};
+\node[anchor=south west,font=\sffamily\scriptsize\bfseries,text=midgrey] at (0.01,0.01) {Drop};
+\node[anchor=south east,font=\sffamily\scriptsize\bfseries,text=amber!80!black] at (0.99,0.01) {Easy extras};
+\draw[arr] (0,-0.06) -- (1,-0.06) node[midway,below,font=\sffamily\scriptsize] {easier for the library to deliver};
+\draw[arr] (-0.04,0) -- (-0.04,1) node[midway,above,rotate=90,font=\sffamily\scriptsize] {value to students};
+\foreach \x/\y/\n/\c in {0.76/0.90/1/deepgreen,0.86/0.64/2/deepgreen,0.92/0.60/3/deepgreen,0.70/0.76/4/deepgreen,0.90/0.70/5/deepgreen,0.66/0.86/6/deepgreen,0.80/0.80/7/deepgreen,0.82/0.56/8/deepgreen,0.60/0.74/9/deepgreen,0.55/0.62/10/deepgreen,0.42/0.86/11/navy,0.38/0.80/12/navy,0.44/0.68/13/navy,0.14/0.62/14/navy,0.22/0.56/15/navy,0.10/0.76/16/navy,0.36/0.12/17/deepred,0.28/0.05/18/deepred,0.06/0.10/19/deepred,0.12/0.26/20/deepred,0.18/0.20/21/deepred,0.70/0.30/22/amber}
+  {\node[circle,fill=\c,text=white,inner sep=0.5pt,minimum size=11pt,font=\sffamily\bfseries\tiny] at (\x,\y) {\n};}
+\begin{scope}[shift={(1.06,0.99)},every node/.style={anchor=north west,font=\sffamily\scriptsize,inner sep=1pt}]
+\foreach \n/\t [count=\i] in {1/{Back-by rule, rounds, held-items shelf},2/{Write down what each entry record is for},3/{Retire the fingerprint reader},4/{Laptop registered once},5/{Call-number card and floor map},6/{One request door with a ticket},7/{Paper and loan page with one route},8/{Book drop},9/{Braille and formats on request},10/{Audiobooks for every student},11/{``Map it'' link with accessible mode},12/{One tap on one gate record},13/{Socket check, then power},14/{Kiosk after 8 PM (new building)},15/{Single sign-on for e-resources},16/{New building: gate, power, corners},17/{Seat-booking app},18/{Cameras or sensors tied to people},19/{Conveyor belts for issue},20/{Face entry as the default},21/{Digital note desks},22/{Exchange and donation corners}}
+  {\node at (0,{-(\i-1)*0.0455}) {\textbf{\n}\enspace\t};}
+\end{scope}
+\end{tikzpicture}
+\caption{Idea portfolio: value to students against ease of delivery (team judgement). Green: selected; blue: later; red: not chosen; amber: optional extra}
+\label{fig:portfolio}
+\end{figure}
+
+\subsection{What we decided}
+
+Of the 60 points, \textbf{41 were selected} and grouped under five interventions: 6 for Tap In, 6 for Find It, 6 for Hold It, 12 for Ask Once and 11 for the Backstage Loop. \textbf{10 were kept for later}, each with a trigger, mostly for the new building or for when the numbers support them. \textbf{2 were kept as optional extras}: a resource exchange shelf and a book donation corner, which the team added from its own wishes and which our evidence does not test. \textbf{7 were set aside} because they rested on a gap we could not confirm, or on hours that turned out not to be a problem. Table~\ref{tab:notchosen} records what we deliberately did not choose.
+
+\begin{table}[htbp]\centering\small
+\caption{Ideas we did not choose, and why}
+\label{tab:notchosen}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
+\toprule
+\textbf{Idea} & \textbf{Why not}\\
+\midrule
+A seat-booking app & It moves seat holding online: students book and do not come. It serves the student with a phone and a plan over the student who walks in (P5, P8)\\
+Cameras, Wi-Fi tracking or seat sensors tied to people & Tracking who sits where would break trust in a place students use for hours; totals are enough (P6)\\
+Fines or points for held seats & The problem is a rule with no backstage, not bad students; items are left for many reasons, including sitting an exam\\
+Conveyor belts for issue & Issue already takes under five minutes\\
+A self-service kiosk now & There is no queue; a kiosk is reconsidered for the new building and judged by the service hours it adds after 8 PM\\
+Face recognition as the default entry & Consent is not free when the other lane is slower, and a card tap meets the need\\
+Repairing the fingerprint reader & Nobody could tell us what its record is for; its failure is the chance to retire it\\
+Digital note desks, LED shelf lights, shelf-reading robots & Costly and fragile; a write-on corner, a map link and the RFID reader the library already has do most of the job\\
+A braille embosser in the library & Expensive, loud and in need of upkeep; Braille comes from a press on request\\
+A noise redesign or a group-room booking system & Noise is not a problem, and group rooms are not a library service\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Five interventions}
+
+The selected points were not meant to stand alone. We combined them into five interventions that follow the student's visit (Figure~\ref{fig:props}, on a landscape page). Four of them are steps of a visit: \textbf{Tap In}, \textbf{Find It}, \textbf{Hold It} and \textbf{Ask Once}. The fifth, the \textbf{Backstage Loop}, runs behind all four and keeps them true after the pilot ends. Together they make up \textbf{Tap, Find, Hold, Ask}.
+
+\afterpage{\input{chapters/06-ideate-props}}
+
+Each intervention pairs one thing the student sees with one owner and one record behind it. The counter already works, so the concept spends nothing on it. No step needs an app: every digital step has a paper or staff fallback, because the people least able to use a new screen are often the ones who need the service most.
+
+The \textbf{listening and accessible reading corner} sits with Ask Once. It is a step-free place on the ground floor with a screen-reader computer, a scanner and headphones to borrow, and it is where audiobooks, Braille and other formats are requested. The library would join accessible-format libraries such as Sugamya Pustakalaya and Bookshare as a member organisation, use IIITH's Drishti Library for course books, and send Braille-ready files to a braille press when a student asks for Braille.
+
+\section{Service architecture}
+
+The five interventions share one set of people, processes, technology and rules (Figure~\ref{fig:architecture}). Two threads hold them together. The \textbf{ID card} is the single key at the gate and in every request. And \textbf{one shared log}, kept by named owners, records each visit, each held item and each request once, so that counts can reach the committee without naming anyone.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.975,transform shape,font=\sffamily\tiny,
+  cell/.style={draw=#1,fill=white,rounded corners=1.5pt,text width=2.75cm,align=center,minimum height=1.05cm,inner sep=2pt},
+  lane/.style={fill=bar!70,text=white,rounded corners=1.5pt,text width=1.8cm,align=center,minimum height=1.05cm,font=\sffamily\scriptsize\bfseries}]
+\foreach \c/\t/\col [count=\i] in {navy/Tap In/navy,deepgreen/Find It/deepgreen,softlilac!45!navy/Hold It/softlilac!45!navy,amber!85!black/Ask Once/amber!85!black}
+  {\node[fill=\c,text=white,rounded corners=1.5pt,text width=2.75cm,align=center,minimum height=0.7cm,font=\sffamily\scriptsize\bfseries] (h\i) at ({1.5+\i*3.2},0) {\t};}
+\foreach \r/\l in {1/Touchpoints,2/People,3/Processes,4/Technology,5/Rules}
+  {\node[lane] at (1.05,{-\r*1.25}) {\l};}
+% touchpoints
+\node[cell=navy] at (4.7,-1.25) {Gate reader, ``Tap'' sign, numbered bag shelves, rules card};
+\node[cell=deepgreen] at (7.9,-1.25) {Map link, shelf labels, call-number card, start-here page};
+\node[cell=softlilac!45!navy] at (11.1,-1.25) {Write-on corner, held-items slip, seat count, ``If full, try''};
+\node[cell=amber!85!black] at (14.3,-1.25) {One form, ticket, status emails, holds shelf, listening corner};
+% people
+\node[cell=navy] at (4.7,-2.5) {Gate staff as the fallback};
+\node[cell=deepgreen] at (7.9,-2.5) {Reference staff and helpers; owner of the shelf list};
+\node[cell=softlilac!45!navy] at (11.1,-2.5) {Desk staff on rounds in exam weeks};
+\node[cell=amber!85!black] at (14.3,-2.5) {A queue owner and a named backup};
+% processes
+\node[cell=navy] at (4.7,-3.75) {One gate record; laptop registered once};
+\node[cell=deepgreen] at (7.9,-3.75) {Shelf-range list; weekly RFID read};
+\node[cell=softlilac!45!navy] at (11.1,-3.75) {Rounds; held-items log; hourly count};
+\node[cell=amber!85!black] at (14.3,-3.75) {One request log with steps and statuses};
+% technology
+\node[cell=navy] at (4.7,-5.0) {ID card and RFID gate (IT, security)};
+\node[cell=deepgreen] at (7.9,-5.0) {LIBSYS10 catalogue; handheld RFID reader};
+\node[cell=softlilac!45!navy] at (11.1,-5.0) {Desk power (CFS); no tracking technology};
+\node[cell=amber!85!black] at (14.3,-5.0) {Help Portal or a web form; email; accessible-format libraries};
+% rules
+\node[cell=navy] at (4.7,-6.25) {A written purpose and deletion time for the entry record};
+\node[cell=deepgreen] at (7.9,-6.25) {An owner for the shelf list};
+\node[cell=softlilac!45!navy] at (11.1,-6.25) {Agreed away limit; care of the shelf; accessible desks exempt};
+\node[cell=amber!85!black] at (14.3,-6.25) {Copyright rules for formats; a reply within two working days};
+% backstage loop band
+\node[fill=midgrey!80!black,text=white,rounded corners=1.5pt,text width=13.0cm,align=center,minimum height=0.9cm,font=\sffamily\scriptsize] at (9.5,-7.45) {\textbf{BACKSTAGE LOOP, across all four:} book drop and a morning returns routine \textperiodcentered{} a fault log \textperiodcentered{} one loan record and reminders \textperiodcentered{} faster approvals \textperiodcentered{} monthly counts and ``you said, we did''};
+% threads
+\draw[navy,dashed,line width=0.9pt,-{Stealth[length=5pt]}] (h1.north) -- ++(0,0.45) -| node[pos=0.25,above,font=\sffamily\scriptsize\bfseries,text=navy] {one ID card} (h4.north);
+\end{tikzpicture}
+\caption{Service architecture: five interventions on one set of people, processes, technology and rules}
+\label{fig:architecture}
+\end{figure}
+
+\section{Do the interventions cover the problem?}
+
+Finally we checked that every failure point and gap has at least one intervention that answers it (Figure~\ref{fig:coverage2}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.9cm,y=0.55cm,font=\sffamily\scriptsize]
+\foreach \c/\n in {1/Tap In,2/Find It,3/Hold It,4/Ask Once,5/{Backstage Loop}}
+  {\node[text width=1.6cm,align=center,anchor=south] at (\c,0.5) {\textbf{\n}};}
+\foreach \r/\lab/\vals in {
+ 0/{\fp{1} One visit, four records}/{y,u,u,u,p},
+ 1/{\fp{2} A number, not a place}/{u,y,u,p,p},
+ 2/{\fp{3} A seat rule with nobody behind it}/{p,u,y,u,p},
+ 3/{Counter hours}/{u,u,u,p,y},
+ 4/{Requests with no front door}/{u,p,u,y,p},
+ 5/{Not for everyone}/{u,p,p,y,u},
+ 6/{Seat demand unseen}/{p,u,y,u,y},
+ 7/{No welcome or onboarding}/{y,p,u,u,u}}
+ {\node[anchor=east] at (0.45,-\r) {\lab};
+  \foreach \v [count=\c] in \vals {\pic at (\c,-\r) {bm\v};}
+  \draw[softgrey] (0.5,-\r-0.5) -- (5.5,-\r-0.5);}
+\begin{scope}[shift={(1.3,-9.3)}]
+ \pic at (0,0) {bmy}; \node[anchor=west] at (0.08,0) {answers it directly};
+ \pic at (1.5,0) {bmp}; \node[anchor=west] at (1.58,0) {helps};
+\end{scope}
+\end{tikzpicture}
+\caption{Which intervention answers each failure point and gap}
+\label{fig:coverage2}
+\end{figure}
+
+\section{Findings}
+
+\begin{findings}
+6.1 & Of 60 improvement points, 41 were selected, 10 kept for later with a trigger, 2 kept as optional extras and 7 set aside. & Six selection questions\\
+6.2 & The selected points form five interventions: Tap In, Find It, Hold It, Ask Once and the Backstage Loop. & Selection, portfolio\\
+6.3 & The kiosk was reshaped: a book drop now, and a kiosk in the new building only if it adds service hours. & Survey, interview\\
+6.4 & Seat booking, tracking and fines were rejected because they fail the principles. & Principles P5, P6, P8\\
+6.5 & Two threads join the interventions into one service: the ID card and one shared log. & Service architecture\\
+\end{findings}
+
+\subsection*{Questions carried into Stage 7}
+\begin{enumerate}[label=\arabic*.]
+\item What does a student's evening look like with all five interventions in place?
+\item What exactly changes behind each touchpoint, who owns it, and what happens when it fails?
+\item In what order should the changes be made?
+\end{enumerate}

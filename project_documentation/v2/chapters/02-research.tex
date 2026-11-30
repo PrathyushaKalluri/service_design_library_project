@@ -1,0 +1,551 @@
+﻿% =====================================================================
+% Stage 2: Research people and experiences
+% =====================================================================
+\chapter{Research people and experiences}
+\label{ch:research}
+
+\stageintro{Learn how students and library staff experience the service today, on both sides of the counter.}
+{An interview with the librarian and follow-up answers from library staff, a conversation with the academic office, observation with photographs, walkthroughs of entry and borrowing, and a survey of 11 students.}
+{Evidence from every side of the service, a research wall, and the questions taken into mapping.}
+
+\section{Who we wanted to hear from}
+
+Two questions guided this stage: who is the customer, and who else experiences the service? A library visit is a study session for a student, but it is also a shift for the counter staff, a duty for the gate staff, and sometimes a ticket for IT or for Campus Facilities and Services (Figure~\ref{fig:whoelse}). Table~\ref{tab:groups} lists the groups we researched and how we reached them.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=2.6mm]
+\node[box=softyellow,text width=1.62cm,minimum height=1.1cm] (a) {\textbf{Student}\\the customer};
+\node[box,text width=1.62cm,minimum height=1.1cm,right=of a] (b) {Counter and reference staff};
+\node[box,text width=1.62cm,minimum height=1.1cm,right=of b] (c) {Gate and property counter staff};
+\node[box=softlilac,text width=1.62cm,minimum height=1.1cm,right=of c] (d) {Acquisition and cataloguing staff};
+\node[box=softgrey,text width=1.62cm,minimum height=1.1cm,right=of d] (e) {IT and CFS};
+\node[box=softgrey,text width=1.62cm,minimum height=1.1cm,right=of e] (f) {Vendors and publishers};
+\node[box=softgrey,text width=1.62cm,minimum height=1.1cm,right=of f] (g) {Advisory committee};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arr] (\x) -- (\y);
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},navy] (a.south west) ++(0,-0.12) -- ($(c.south east)+(0,-0.12)$) node[midway,below=5pt,font=\sffamily\scriptsize\bfseries,text=navy] {meet the student};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},midgrey] (d.south west) ++(0,-0.12) -- ($(g.south east)+(0,-0.12)$) node[midway,below=5pt,font=\sffamily\scriptsize\bfseries,text=midgrey] {never meet the student, but shape the visit};
+\end{tikzpicture}
+\caption{Who else experiences a library visit}
+\label{fig:whoelse}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Stakeholder groups and what we set out to explore}
+\label{tab:groups}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{3.6cm}@{}}
+\toprule
+\textbf{Group} & \textbf{What we explored} & \textbf{How we reached them}\\
+\midrule
+B.Tech and dual-degree students & Finding books, borrowing, studying in exam weeks, entry, knowing what the library offers & Survey, our own visits\\
+M.Tech students & The same, and the reading room in end-semester weeks & Survey, our own visits\\
+Research scholars and faculty & Papers, inter-library loan, book requests & Librarian interview, documents\\
+Librarian and library staff & What happens behind the counter, the systems, the decisions & Interview, follow-up answers\\
+Academic office & Who runs the spaces next to the library & Conversation\\
+Security, IT, CFS & Their part in entry, network, power and repairs & Documents, Help Portal, interview\\
+Other libraries & How they run the same services & Benchmarking (Stage 1)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Research plan}
+
+We wrote research questions from the gaps that desk research left open and chose a method for each (Table~\ref{tab:rq}). We also checked that, together, the methods would cover every layer of the service, from what a student sees to the support processes behind it (Figure~\ref{fig:coverage}).
+
+\begin{table}[htbp]\centering\small
+\caption{Research questions and the methods used for each}
+\label{tab:rq}
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}YL{4.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Research question} & \textbf{Method}\\
+\midrule
+RQ1 & Which parts of the brief exist as services at IIITH, and which do not? & Desk research, librarian interview\\
+RQ2 & What happens behind the counter after a student asks for something? & Librarian interview, follow-up answers\\
+RQ3 & How do students enter, find, borrow, study and leave? & Survey, observation, walkthroughs\\
+RQ4 & Which services do students know about, use and find hard? & Survey\\
+RQ5 & What happens to seats and belongings, especially in exam weeks? & Survey, observation, photographs\\
+RQ6 & How do students learn the library's rules? & Survey\\
+RQ7 & Is noise between quiet and group study a real problem here? & Survey, librarian interview\\
+RQ8 & How does a student get something the library does not hold? & Librarian interview, survey, documents\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.95cm,y=0.62cm,font=\sffamily\scriptsize]
+\foreach \c/\n in {1/{Observation and photographs},2/{Student survey},3/{Our walkthroughs},4/{Librarian interview and follow-ups},5/{Academic office conversation},6/{Desk research and Help Portal}}
+  {\node[text width=1.75cm,align=center,anchor=south] at (\c,0.55) {\n};}
+\foreach \r/\lab/\col/\vals in {
+  0/{Physical evidence}/softgrey/{y,p,p,u,u,p},
+  1/{Customer actions}/softyellow/{p,y,y,u,u,u},
+  2/{Frontstage actions}/softgreen/{p,p,y,p,u,u},
+  3/{Backstage actions}/softlilac/{u,u,u,y,u,p},
+  4/{Support processes}/softblue/{u,u,u,p,y,y}}
+ {\fill[\col] (0.45,-\r+0.42) rectangle (6.55,-\r-0.42);
+  \node[anchor=east] at (0.4,-\r) {\lab};
+  \foreach \v [count=\c] in \vals {\pic at (\c,-\r) {bm\v};}}
+\draw[dashed,navy] (0.45,-1.5) -- (6.55,-1.5) node[right,font=\sffamily\tiny,text=navy] {interaction};
+\draw[dashed,deepred] (0.45,-2.5) -- (6.55,-2.5) node[right,font=\sffamily\tiny,text=deepred] {visibility};
+\draw[dashed,midgrey] (0.45,-3.5) -- (6.55,-3.5) node[right,font=\sffamily\tiny,text=midgrey] {internal};
+\begin{scope}[shift={(1.5,-5.4)}]
+ \pic at (0,0) {bmy}; \node[anchor=west] at (0.1,0) {main source};
+ \pic at (1.3,0) {bmp}; \node[anchor=west] at (1.4,0) {supporting source};
+ \pic at (2.75,0) {bmu}; \node[anchor=west] at (2.85,0) {not covered};
+\end{scope}
+\end{tikzpicture}
+\caption{Which method informed which layer of the service. The dashed lines are the three lines of a service blueprint}
+\label{fig:coverage}
+\end{figure}
+
+Table~\ref{tab:records} lists who took part in each method and what we kept as a record.
+
+\begin{table}[htbp]\centering\small
+\caption{Participants, methods and records}
+\label{tab:records}
+\begin{tabularx}{\textwidth}{@{}L{3cm}L{4.6cm}Y@{}}
+\toprule
+\textbf{Method} & \textbf{Who took part} & \textbf{Record}\\
+\midrule
+Interview & The librarian, in person, in the library & Notes of each question and answer\\
+Follow-up answers & Library staff & Notes on technical processing, inter-library loan, book exhibitions and inspections\\
+Conversation & The academic office & Notes, and an email sent to all students\\
+Observation & Team members, on several visits & Photographs of notices, desks and screens, with no identifiable people\\
+Walkthroughs & Team members acting as students & Notes of each step at the door and at the counter\\
+Survey & 11 students: 6 B.Tech or dual degree, 5 M.Tech & An anonymous online form; counts for each question\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Interview with the librarian}
+
+Only the people who run the backstage can describe it, so we interviewed the librarian in person. Our first attempt taught us something. When we asked in general terms whether the library had any problems, the answer was that everything is fine. A provider rarely sees a problem when asked in the abstract. We changed our approach and asked about what happens in particular cases, using the gaps that desk research had left. Follow-up answers from library staff later added detail. Table~\ref{tab:interview} summarises what we learned.
+
+\begin{longtable}{@{}L{5cm}L{10cm}@{}}
+\caption{What we asked the library, and what we learned}\label{tab:interview}\\
+\toprule
+\textbf{Question} & \textbf{What we learned}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Question} & \textbf{What we learned}\\
+\midrule\endhead
+\bottomrule\endfoot
+Which software issues books? & LIBSYS10, the software that most libraries use.\\
+How can someone read a research paper? & Through the library website. On the campus network most papers open without a login. Outside the campus the VPN is needed.\\
+What happens when access fails? & It is rarely an issue. When someone cannot get a paper, they email the library, and staff download the paper and forward it.\\
+How do book recommendations arrive? & By email or through the website form. Both reach the same mailbox and are treated the same way.\\
+Are requested books bought or borrowed? & Requested books are bought. Inter-library loan means taking an item from another library through the library's network. It is used when an item cannot be bought, or for resources such as theses, and it handles about 10 to 20 requests a semester.\\
+How long before a new book can be issued? & There is no fixed time. Technical processing, a kind of asset management, takes up to about five days in general.\\
+Do you learn from other libraries? & Yes. Libraries visit each other. RFID, adopted in 2018, came from such visits.\\
+How are repairs done? & The library raises tickets, the same as everyone else.\\
+Can a student reserve a book? & Yes, if the book is issued and no copy is left. When it comes back, staff inform the student.\\
+What does the committee do? & It meets often, with library staff and faculty, and discusses purchases and other decisions.\\
+Do you monitor the use of e-resources? & Yes. Usage is monitored, discussed and analysed every year.\\
+Are there noise problems? & Usually not. Noise from students gathering outside lasts a few minutes and is cleared at once.\\
+\end{longtable}
+
+In other conversations the library told us three more things. It had considered self-service kiosks for issue and return, and held back because there is no queue at the counter; the new library building may include them. It holds a book exhibition every year. And inspections by bodies such as UGC and NAAC check the library's standards. Table~\ref{tab:changed} shows how these answers changed our understanding.
+
+\begin{table}[htbp]\centering\small
+\caption{What the interview and follow-ups changed in our understanding}
+\label{tab:changed}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}YY@{}}
+\toprule
+\textbf{Topic} & \textbf{Before} & \textbf{After}\\
+\midrule
+Inter-library loan & Not described on any library page or in the manual & Exists and works through the library's network, about 10 to 20 requests a semester\\
+Paper requests & Unclear how a student gets a paper they cannot open & The student emails the library; staff download it and send it. No form, no status\\
+Book requests & Two channels that might be handled differently & Both land in the same mailbox and are treated the same way\\
+New books & We had heard of a delay of about two weeks before a new book can be issued & Up to about five days of technical processing, with no fixed time\\
+Reservations & How the ``ready'' notice reaches a student was not written anywhere & Staff inform the student when the book comes back\\
+Noise & Named in the brief as a conflict & No complaints; brief noise from outside is cleared at once\\
+Repairs & Unclear who fixes library facilities & The library raises tickets with other units like everyone else\\
+Self-service & RFID in place, no kiosk & Kiosks considered and held back because there is no queue\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conversation with the academic office}
+
+Students often study in the workspace and classrooms next to the library, so we asked the academic office who runs those spaces. The office told us that it has no authority over library matters. Its role near the library is to book the ground and first floor workspace for the placement cell's online assessments, and to open classrooms for students during examinations when the workspace is full.
+
+We also saw an email sent to all students on one such day, asking them to collect personal belongings left in the workspace before an assessment (Figure~\ref{fig:email}). It showed us two things. Leaving belongings to hold a place is a campus-wide habit, not only a library one. And the spaces around the library belong to other units, so we treat them as boundary units.
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=6.2cm]{figures/photos/workspace-email.jpg}
+\caption{Email asking students to collect belongings left in the workspace next to the library (sender details hidden)}
+\label{fig:email}
+\end{figure}
+
+\section{Observation and walkthroughs}
+
+We observed the library on several visits and photographed notices, spaces and screens, following one rule: no photograph shows a person who could be identified (Figure~\ref{fig:photos}). We also walked through two processes ourselves, as students: entering the library and issuing a book.
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/photos/notice-do-not-reserve.jpg}
+\caption{Library notice: do not reserve seats, do not leave belongings, the library is not responsible for loss}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/photos/carrels-held.jpg}
+\caption{Reading-room carrels holding books, a bag, a bottle and a laptop, with nobody seated}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/photos/rr-instructions.jpg}
+\caption{Reading-room instructions: silence, no phones or food, sign the register}
+\end{subfigure}
+
+\vspace{6pt}
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/photos/bags-firstaid.jpg}
+\caption{Bags left on a table beside the wall sockets}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/photos/ebook-read.jpg}
+\caption{An e-book page with a ``Read'' button, opened inside the library}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/photos/campus-ip-login.jpg}
+\caption{A publisher platform recognising the campus network}
+\end{subfigure}
+\caption{Physical evidence observed in the library}
+\label{fig:photos}
+\end{figure}
+
+\subsection{Entering the library}
+
+To enter, a student writes their name in the visitor's register and places a finger on the fingerprint reader, which is often out of order. They leave their bag at the property counter. If they carry a laptop, its details are written down and they collect a laptop token from the security staff, which they return on the way out. The reading room has a register of its own. One visit is therefore recorded up to four times, by three owners: the library, the security agency, and IT, which maintains the fingerprint system (Figure~\ref{fig:gates}).
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.48\textwidth}\centering
+\includegraphics[width=\linewidth,height=5cm,keepaspectratio]{figures/photos/web-entry-gates.jpg}
+\caption{Entry gates inside the entrance}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}\centering
+\includegraphics[width=\linewidth,height=5cm,keepaspectratio]{figures/photos/web-counter.jpg}
+\caption{A counter computer running the library software}
+\end{subfigure}
+\caption{The entrance and the counter (photographs from the library website)}
+\label{fig:gates}
+\end{figure}
+
+\subsection{Issuing a book}
+
+Issuing a book works, and it is quick. But our walkthrough showed two things behind it (Figure~\ref{fig:issue}). The student depends on staff to get from the catalogue to the shelf: staff search, give the student a code, and a helper finds the book on the rack. And the same loan is recorded three ways: on a paper book card, in LIBSYS and by fingerprint.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,x=1cm,y=1cm]
+\fill[softyellow] (0,0) rectangle (15.6,1.3);
+\fill[softgreen] (0,-1.5) rectangle (15.6,-0.1);
+\fill[softlilac] (0,-3.1) rectangle (15.6,-1.7);
+\node[anchor=west,font=\sffamily\scriptsize\bfseries,text width=1.7cm] at (0.1,0.65) {Student};
+\node[anchor=west,font=\sffamily\scriptsize\bfseries,text width=1.7cm] at (0.1,-0.8) {Counter staff and helpers};
+\node[anchor=west,font=\sffamily\scriptsize\bfseries,text width=1.7cm] at (0.1,-2.4) {Records};
+\draw[dashed,deepred] (0,-1.6) -- (15.6,-1.6);
+\node[box=white,text width=1.8cm] (s1) at (2.9,0.65) {Asks staff to find a book};
+\node[box=white,text width=1.9cm] (h1) at (4.9,-0.8) {Staff search; student gets a code};
+\node[box=white,text width=1.8cm] (h2) at (7.0,-0.8) {Helper finds the book on the rack};
+\node[box=white,text width=1.9cm] (s2) at (8.8,0.65) {Brings the book and ID card to the counter};
+\node[box=softred,text width=1.6cm] (r1) at (9.9,-2.4) {Paper book card};
+\node[box=softred,text width=1.6cm] (r2) at (11.8,-2.4) {Entry in LIBSYS};
+\node[box=softred,text width=1.6cm] (r3) at (13.7,-2.4) {Fingerprint};
+\node[box=white,text width=1.8cm] (s3) at (13.6,0.65) {Takes the book and ID card back};
+\draw[arr] (s1) -- (h1); \draw[arr] (h1) -- (h2); \draw[arr] (h2) -- (s2);
+\draw[arr] (s2) -- (r1); \draw[arr] (r1) -- (r2); \draw[arr] (r2) -- (r3); \draw[arr] (r3) -- (s3);
+\node[font=\sffamily\scriptsize\bfseries,text=deepred] at (11.8,-3.35) {one loan, recorded three ways};
+\end{tikzpicture}
+\caption{Issuing a book, as we walked through it}
+\label{fig:issue}
+\end{figure}
+
+\section{Student survey}
+
+\subsection{Purpose and design}
+
+The survey was our window into the student's side of the service: what students do, which services they know, and where they meet friction. We asked about \emph{last real experiences} rather than opinions, because people describe what happened more reliably than what they would like. The full questionnaire is in Appendix~\ref{app:instruments} and every count is in Appendix~\ref{app:results}.
+
+\begin{table}[htbp]\centering\small
+\caption{Structure of the student survey}
+\label{tab:surveydesign}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}YL{3.4cm}@{}}
+\toprule
+\textbf{Section} & \textbf{What it asked} & \textbf{Service layer}\\
+\midrule
+About you & Consent, programme, how often they visit & Who the customer is\\
+Library services & For 19 services: did not know it existed, knew but have not used, used it and it was hard, neutral or easy & Physical evidence, customer actions\\
+Entry and borrowing & Time to enter; what delayed or confused them at entry or exit; their last book issue & Customer actions, frontstage\\
+Getting resources & First source last time; needing something the library did not have & Customer actions\\
+Digital access & What happened with e-resources; who they would ask if access failed & Customer actions, support\\
+Seats and study & Finding a seat in the last exams; stepping away; time away; noise & Customer actions, frontstage\\
+Rules & How they learnt the rules & Physical evidence\\
+Open question & One time a library service did not work & All layers\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The form was anonymous and voluntary. It collected no names, email addresses or roll numbers, and it was shared in class and batch groups. It received \textbf{11 responses}: 6 from B.Tech or dual-degree students and 5 from M.Tech students, and all 11 agreed to take part. The sample mixes heavy and light users of the library (Figure~\ref{fig:visits}). Because it is small, this report gives counts and never percentages.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=5.5cm,height=3.3cm,xmax=4,
+  ytick={1,...,6},yticklabels={Never,1 or 2 times,About monthly,About weekly,Several times a week,Almost daily}]
+\addplot coordinates {(1,1) (1,2) (3,3) (1,4) (3,5) (2,6)};
+\end{axis}
+\end{tikzpicture}
+\caption{How often respondents visited the library this semester}
+\label{fig:visits}
+\end{figure}
+
+\subsection{Which services students know and use}
+
+The services grid gave the clearest single picture of the library from the student's side (Figure~\ref{fig:grid}). Three readings stand out.
+
+\begin{itemize}
+\item \textbf{Where students use a service, it mostly works.} Only two services were ever called hard: finding a book on the racks (3) and entry with a laptop (1).
+\item \textbf{Finding a book on the racks is the hardest step.} Of the 6 students who had done it, 3 found it hard.
+\item \textbf{The far side of the library is invisible.} 6 did not know about theses or about asking staff for a paper, 5 did not know that a book on loan can be reserved, and 4 did not know about the catalogue, VPN access or the book purchase request.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked,bar width=7pt,scale only axis,width=9.6cm,height=9.4cm,xmin=0,xmax=11,
+  y dir=reverse,ytick={1,...,19},enlarge y limits={abs=0.6},
+  yticklabels={{Website, FAQ and hours},Entry without a laptop,Entry with a laptop,Catalogue search (OPAC),Finding a book on the racks,Asking staff for help,Issuing at the counter,Reserving a book on loan,Reading room,Desktop computers,E-books and e-magazines,E-journals on campus,E-resources off campus (VPN),Theses and reference-only books,Requesting a book purchase,Asking staff for a paper,Returning books,Renewing books,Paying fines},
+  axis x line*=bottom,axis y line*=left,xmajorgrids,grid style={softgrey},
+  xtick={0,1,...,11},xlabel={number of respondents (11 in all)},
+  tick label style={font=\sffamily\scriptsize},label style={font=\sffamily\scriptsize},
+  legend style={at={(0.5,1.01)},anchor=south,legend columns=3,draw=none,font=\sffamily\scriptsize,/tikz/every even column/.append style={column sep=8pt}}]
+\addplot+[fill=deepred!55,draw=none] coordinates {(2,1) (1,2) (0,3) (4,4) (1,5) (1,6) (0,7) (5,8) (0,9) (1,10) (2,11) (1,12) (4,13) (6,14) (4,15) (6,16) (0,17) (0,18) (0,19)};
+\addplot+[fill=softgrey!70!midgrey,draw=none] coordinates {(6,1) (3,2) (0,3) (5,4) (4,5) (7,6) (5,7) (5,8) (1,9) (9,10) (8,11) (10,12) (6,13) (3,14) (6,15) (4,16) (5,17) (6,18) (8,19)};
+\addplot+[fill=amber,draw=none] coordinates {(0,1) (0,2) (1,3) (0,4) (3,5) (0,6) (0,7) (0,8) (0,9) (0,10) (0,11) (0,12) (0,13) (0,14) (0,15) (0,16) (0,17) (0,18) (0,19)};
+\addplot+[fill=bar!45,draw=none] coordinates {(2,1) (2,2) (3,3) (1,4) (1,5) (0,6) (1,7) (0,8) (4,9) (0,10) (0,11) (0,12) (0,13) (0,14) (0,15) (0,16) (1,17) (0,18) (1,19)};
+\addplot+[fill=deepgreen!75,draw=none] coordinates {(1,1) (5,2) (7,3) (1,4) (2,5) (3,6) (5,7) (1,8) (6,9) (1,10) (1,11) (0,12) (1,13) (2,14) (1,15) (1,16) (5,17) (5,18) (2,19)};
+\legend{Did not know it existed,Knew but have not used,Used: hard,Used: neutral,Used: easy}
+\end{axis}
+\end{tikzpicture}
+\caption{How 11 students experience 19 library services}
+\label{fig:grid}
+\end{figure}
+
+\subsection{Entering the library}
+
+Most students get in within a minute or two, but the door is rarely smooth (Figure~\ref{fig:entry}). Only 4 of 11 had no delay or confusion at entry or exit. The other \sv{7} met at least one problem, and several met more than one.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.6cm,height=3cm,xmax=5,
+  ytick={1,...,5},yticklabels={No problem at all,Queue at the register or token,Bag counter full or unclear,Register or fingerprint?,Lost the laptop token},
+  title={What delayed or confused them}]
+\addplot coordinates {(4,1) (4,2) (3,3) (3,4) (1,5)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.6cm,height=1.9cm,xmax=8,
+  ytick={1,2,3},yticklabels={Under 1 minute,1 to 2 minutes,3 to 5 minutes},
+  title={Time to enter, last visit}]
+\addplot coordinates {(7,1) (3,2) (1,3)};
+\end{axis}
+\end{tikzpicture}
+\caption{Entry and exit problems (more than one answer allowed), and how long entry took}
+\label{fig:entry}
+\end{figure}
+
+\subsection{Finding and borrowing}
+
+Borrowing is the part of the library that works. Of the 7 respondents who had issued a book, all finished in under 5 minutes: 3 in under 2 minutes and 4 in 2 to 5 minutes. Only two problems were reported: one student did not have the physical ID card, and one found the book already issued and did not know how to reserve it.
+
+But the counter is not where most students start. Asked where they went first the last time they needed something to study from, \sv{7} said Google or the open web, and only 2 went to library books (Figure~\ref{fig:sources}). Asked whether they had ever needed a book or paper the library did not have, 6 said never, 4 found it elsewhere and 1 did not know the library could be asked. Nobody in the sample had made a request to the library. If e-resources or the VPN failed, only 4 would ask library staff; 5 would ask nobody or did not know whom to ask.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.8cm,height=2.3cm,xmax=8,
+  ytick={1,...,4},yticklabels={Google or the open web,Library books,GitHub or documentation,Friends or seniors},
+  title={First source, last time}]
+\addplot coordinates {(7,1) (2,2) (1,3) (1,4)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.8cm,height=2.3cm,xmax=5,
+  ytick={1,...,4},yticklabels={Library staff,Don't know,Friends or seniors,Nobody},
+  title={Whom they would ask if access failed}]
+\addplot[fill=amber,draw=none] coordinates {(4,1) (3,2) (2,3) (2,4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Students start with Google, and many would not know whom to ask when digital access fails}
+\label{fig:sources}
+\end{figure}
+
+\subsection{Seats, belongings and noise}
+
+In the last exam period, 9 of the 11 went to the library. Of these 9, \textbf{4 could not always find a seat}: 3 sometimes and 1 often (Figure~\ref{fig:seats}). When that happened, 3 went to another place on campus, 1 went back to the hostel and 1 sat at a seat with someone else's belongings on it.
+
+Stepping away tells the other half of the story. Only 1 student takes everything when stepping away; \textbf{10 of 11} leave some or all of their things. Most are away for 15 to 60 minutes, and 2 for more than an hour.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.8cm,height=2.3cm,xmax=6,
+  ytick={1,...,4},yticklabels={Always found one,Sometimes not,Often not,Did not go},
+  title={Found a seat in the last exam weeks}]
+\addplot coordinates {(5,1) (3,2) (1,3) (2,4)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.8cm,height=1.7cm,xmax=8,
+  ytick={1,2,3},yticklabels={Leave some items,Leave everything,Take everything},
+  title={When stepping away from the seat}]
+\addplot[fill=deepred!70,draw=none] coordinates {(7,1) (3,2) (1,3)};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{8pt}
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.8cm,height=2.8cm,xmax=6,
+  ytick={1,...,5},yticklabels={Under 15 minutes,15 to 60 minutes,1 to 3 hours,More than 3 hours,Not applicable},
+  title={Time away when items are left}]
+\addplot[fill=amber,draw=none] coordinates {(3,1) (5,2) (1,3) (1,4) (1,5)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=3.8cm,height=2.3cm,xmax=7,
+  ytick={1,...,4},yticklabels={Never,Rarely,Sometimes,Often},
+  title={Disturbed by noise in the library}]
+\addplot[fill=deepgreen!75,draw=none] coordinates {(3,1) (6,2) (2,3) (0,4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Seats, stepping away and noise}
+\label{fig:seats}
+\end{figure}
+
+We then read the seat answers row by row. All 4 students who could not always find a seat in exams leave things on their own desk when they step away, and 2 of them are away for more than an hour. Three of the four visit the library several times a week or almost daily. In our sample, the heaviest users are both the people hurt by held seats and the people holding them. Nobody is behaving badly: each student protects their own seat because no fair rule protects it for them.
+
+Noise, one of the brief's three challenges, did not show up as a problem. 6 of 11 said noise disturbed them rarely, 3 never and 2 sometimes; nobody said often. This matches the librarian's account.
+
+\subsection{How students learn the rules}
+
+Students learn the library's rules mostly from signs and friends (Figure~\ref{fig:rules}). Three learnt a rule when staff corrected them, and 2 never really learnt them. Only 2 learnt them at an orientation and 1 from the website.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[hbar,scale only axis,width=5cm,height=3.6cm,xmax=7,
+  ytick={1,...,7},yticklabels={Signs in the library,Friends,Staff corrected me,Orientation,Never really learnt,Brochure,Website or FAQ}]
+\addplot coordinates {(6,1) (4,2) (3,3) (2,4) (2,5) (1,6) (1,7)};
+\end{axis}
+\end{tikzpicture}
+\caption{How students learnt the library's rules (more than one answer allowed)}
+\label{fig:rules}
+\end{figure}
+
+\subsection{Limits of the survey}
+
+The survey is small and self-selected, so we read it as a set of signals that point to where the service breaks, not as a measurement of the whole student body. It reached no research scholars or faculty, who are the main users of papers and inter-library loan; for them we rely on the librarian and the documents. It reached no student with a disability. The open question returned no stories, so the reasons behind the counts come from our observation, the photographs and the interview.
+
+\section{Research wall}
+
+To see all the evidence at once, we built a research wall: one board with the most important pieces from every source side by side (Figure~\ref{fig:wall}). In Stage 4 we sort these cards into themes.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\tiny,
+  card/.style={draw=#1!70!black,fill=#1,text width=2.15cm,align=left,inner sep=2.5pt,rounded corners=1pt},
+  head/.style={fill=#1,text=white,text width=2.15cm,align=center,inner sep=3pt,font=\sffamily\scriptsize\bfseries,rounded corners=1pt}]
+\def\colw{2.55}
+% column 1 documents
+\node[head=navy] (h1) at (0,0) {Documents};
+\node[card=softblue,below=1.5mm of h1] (a1) {Counter 10 AM to 8 PM; building to midnight, 1 AM in exams};
+\node[card=softblue,below=1.5mm of a1] (a2) {No page on inter-library loan, paper requests or accessibility};
+\node[card=softblue,below=1.5mm of a2] (a3) {Help Portal ``Books'': no tickets};
+\node[card=softblue,below=1.5mm of a3] (a4) {Request form promises supply times, gives no status};
+\node[card=softblue,below=1.5mm of a4] (a5) {Seat notice with no process behind it};
+% column 2 observation
+\node[head=amber] (h2) at (\colw,0) {Observation};
+\node[card=softyellow,below=1.5mm of h2] (b1) {Register, fingerprint reader (often out of order), token and bag counter at the door};
+\node[card=softyellow,below=1.5mm of b1] (b2) {Helper finds the book from the call number};
+\node[card=softyellow,below=1.5mm of b2] (b3) {One loan on a paper card, in LIBSYS and by fingerprint};
+\node[card=softyellow,below=1.5mm of b3] (b4) {Carrels with books, bag, bottle and laptop, nobody seated};
+\node[card=softyellow,below=1.5mm of b4] (b5) {Bags left beside wall sockets};
+% column 3 librarian
+\node[head=deepgreen] (h3) at (2*\colw,0) {Librarian and staff};
+\node[card=softgreen,below=1.5mm of h3] (c1) {``Everything is fine'' when asked in general};
+\node[card=softgreen,below=1.5mm of c1] (c2) {Paper problems come by email; staff download and send};
+\node[card=softgreen,below=1.5mm of c2] (c3) {Inter-library loan through the library network, 10 to 20 a semester};
+\node[card=softgreen,below=1.5mm of c3] (c4) {New books: up to about 5 days of processing};
+\node[card=softgreen,below=1.5mm of c4] (c5) {Kiosks held back: there is no queue};
+% column 4 academic office
+\node[head=midgrey] (h4) at (3*\colw,0) {Academic office};
+\node[card=softgrey,below=1.5mm of h4] (d1) {No authority over the library};
+\node[card=softgrey,below=1.5mm of d1] (d2) {Books the workspace for placement tests; opens classrooms in exams};
+\node[card=softgrey,below=1.5mm of d2] (d3) {Email: collect belongings left in the workspace};
+% column 5 survey
+\node[head=deepred] (h5) at (4*\colw,0) {Survey};
+\node[card=softred,below=1.5mm of h5] (e1) {7 of 11 met a delay or doubt at entry};
+\node[card=softred,below=1.5mm of e1] (e2) {3 of 11 found the racks hard; 7 went to Google first};
+\node[card=softred,below=1.5mm of e2] (e3) {10 of 11 leave items when stepping away};
+\node[card=softred,below=1.5mm of e3] (e4) {4 of 9 exam-time visitors could not always find a seat};
+\node[card=softred,below=1.5mm of e4] (e5) {6 of 11 did not know about theses or paper requests};
+\node[card=softred,below=1.5mm of e5] (e6) {Every issue took under 5 minutes};
+% column 6 other libraries
+\node[head=bar] (h6) at (5*\colw,0) {Other libraries};
+\node[card=softblue,below=1.5mm of h6] (f1) {IIT Delhi: one-hour seat rule with a person};
+\node[card=softblue,below=1.5mm of f1] (f2) {Book drops and kiosks add hours, not speed};
+\node[card=softblue,below=1.5mm of f2] (f3) {A power outlet at every desk};
+\node[card=softblue,below=1.5mm of f3] (f4) {Inter-library loan pages with a form and a network};
+\end{tikzpicture}
+\caption{Our research wall: the key evidence from every source on one board}
+\label{fig:wall}
+\end{figure}
+
+\section{Checking the evidence against itself}
+
+A finding is stronger when more than one kind of source supports it. Table~\ref{tab:triangulation} lists the claims that rest on at least two kinds of evidence, and Table~\ref{tab:disagree} lists where our sources disagree.
+
+\begin{table}[htbp]\centering\small
+\caption{Claims supported by more than one kind of source}
+\label{tab:triangulation}
+\begin{tabularx}{\textwidth}{@{}L{6cm}Y@{}}
+\toprule
+\textbf{Claim} & \textbf{Sources that agree}\\
+\midrule
+Entry asks for several records and slows students down & Survey (7 of 11), our walkthrough, the brochure's code of conduct\\
+Getting from the catalogue to the shelf needs a helper & Survey (3 of 11 found the racks hard; 4 did not know the catalogue), our issue walkthrough\\
+Students leave things on desks to hold seats & Survey (10 of 11), photographs of held carrels, the seat notice, the academic office's email\\
+Paper requests and inter-library loan are real but cannot be seen & Librarian and staff (10 to 20 loans a semester), survey (6 of 11 did not know they could ask), website (no page)\\
+The counter works & Survey (every issue under 5 minutes), the library's own reason for not buying kiosks\\
+Noise is not a problem & Survey (9 of 11 rarely or never disturbed), librarian\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Accounts that disagree}
+\label{tab:disagree}
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+\textbf{One account} & \textbf{Another account} & \textbf{Possible reason}\\
+\midrule
+The librarian: ``everything is fine'' & Students report slow entry and held seats & The library has no way to see seat demand or entry delays: no counts and no tickets\\
+5 of the 9 exam-time visitors always found a seat, and some of us felt that held seats bother few people & 4 of 9 could not always find a seat, and the photographs show held carrels & The pain falls on the heaviest users at peak times; it needs a count during exam weeks\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What already works}
+
+A redesign must not break what works: fast borrowing, staff who help when asked, a silence norm that holds, a librarian who fetches papers and borrows from other libraries, LIBSYS10 and RFID since 2018, learning from other libraries, a yearly review of e-resource use and a yearly book exhibition.
+
+\section{Findings}
+
+\begin{findings}
+2.1 & Entry asks for up to four records, and the fingerprint reader is often out of order. 7 of 11 students met a delay or doubt at the door. & Walkthrough, survey\\
+2.2 & Getting from the catalogue to the shelf needs a helper. Finding a book on the racks is the service most often called hard (3 of 11), 4 did not know the catalogue, and 7 of 11 start with Google. & Survey, walkthrough\\
+2.3 & 10 of 11 students leave things on the desk when they step away, and 4 of 9 exam-time visitors could not always find a seat. The same students are on both sides. & Survey, photographs\\
+2.4 & Inter-library loan and paper requests work through the librarian's email, about 10 to 20 loans a semester, but 6 of 11 did not know they could ask for a paper. & Interview, survey\\
+2.5 & Borrowing is fast: every issue took under 5 minutes, and the library held back kiosks because there is no queue. & Survey, interview\\
+2.6 & Noise is not a problem: 9 of 11 are rarely or never disturbed, and the library has had no complaints. & Survey, interview\\
+2.7 & Students learn rules from signs (6), friends (4) and being corrected (3); only 2 at an orientation. & Survey\\
+2.8 & Group study rooms are not a library service; they are in other buildings run by other units. & Interview, academic office\\
+2.9 & The library cannot see seat demand or the status of requests, so ``everything is fine'' looks true from the office. & Interview, Help Portal\\
+\end{findings}
+
+\subsection*{Questions carried into Stage 3}
+\begin{enumerate}[label=\arabic*.]
+\item Who owns each step of a visit, and where does one owner hand over to another?
+\item Whose goals pull against each other?
+\item Which information never reaches the person who needs it, and which needs have no owner at all?
+\end{enumerate}

@@ -1,0 +1,45 @@
+% =====================================================================
+% Reimagining the IIITH Library: project documentation (version 2)
+% Team 10, AmongUs. Compile with XeLaTeX or Tectonic:
+%   tectonic -X compile main.tex
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+
+% ---------- project details (edit here) ----------
+\newcommand{\projecttitle}{Reimagining the IIITH Library}
+\newcommand{\projectsubtitle}{Tap, Find, Hold, Ask: a service design project on how students use the campus library}
+\newcommand{\teamname}{Team 10, AmongUs}
+\newcommand{\memberone}{Prathyusha Kalluri \quad 2025204001}
+\newcommand{\membertwo}{Shada Praneeth Reddy \quad 2025204006}
+\newcommand{\faculty}{Prof. Raman Saxena}
+\newcommand{\course}{PD1.402 Service Design}
+\newcommand{\institute}{International Institute of Information Technology, Hyderabad}
+
+\hypersetup{pdftitle={\projecttitle: project documentation},pdfauthor={\teamname}}
+
+\begin{document}
+
+\pagenumbering{roman}
+\input{chapters/00-front}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{chapter}{-1}
+\input{chapters/00-introduction}
+\input{chapters/01-discover}
+\input{chapters/02-research}
+\input{chapters/03-map}
+\input{chapters/04-define}
+\input{chapters/05-envision}
+\input{chapters/06-ideate}
+\input{chapters/07-develop}
+\input{chapters/08-prototype}
+\input{chapters/09-conclusion}
+
+\appendix
+\renewcommand{\chaptername}{Appendix}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\input{chapters/A-appendices}
+
+\end{document}

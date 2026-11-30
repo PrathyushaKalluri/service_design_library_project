@@ -1,0 +1,170 @@
+﻿% =====================================================================
+% Stage 5: Envision the future
+% =====================================================================
+\chapter{Envision the future}
+\label{ch:envision}
+
+\stageintro{Agree what the future library should feel like, the rules every idea must follow, and how we would know that it works.}
+{An audit of today's service against five qualities of a good campus learning service, a set of shifts from today to tomorrow, a vision statement, design principles, and measures with today's starting points.}
+{A shared vision, nine design principles and a set of measures.}
+
+\section{How good is today's service?}
+
+Before imagining the future, we checked today's library against five qualities that a good campus learning service should have. We used only what our research showed (Table~\ref{tab:audit}). This told us which qualities the redesign must strengthen most, and what it must not break.
+
+\begin{table}[htbp]\centering\small
+\caption{Today's library checked against five qualities of a good campus learning service}
+\label{tab:audit}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{1.6cm}YY@{}}
+\toprule
+\textbf{Quality} & \textbf{Today} & \textbf{What we found} & \textbf{What the future service must do}\\
+\midrule
+Student-centred & Partly met & The counter serves students well. But rules are learnt by being corrected, the door is designed around records, and students have no visible way to raise a need & Design every step from the student's side: one step at the door, one place to ask\\
+Learning-centred & Partly met & A large collection is already paid for, but most students do not know large parts of it and 7 of 11 start with Google. The way from catalogue to shelf needs a helper & Bring the collection to the moment of need: a way to the shelf, and a visible path to anything that is not on it\\
+Inclusive and accessible & \textbf{Not met} & No document describes any service for students who cannot read print. Rules, guides and theses exist only in English & Accessible by default, using IIITH's own audiobook, Braille, sign-language and language research\\
+Wellbeing and belonging & Partly met & Long hours and a silence norm that works. But students guard seats, worry about their things and cannot return or renew after 8 PM & Let students stay, step away and come back without anxiety, at a desk that supports long hours\\
+Lifelong learning & Partly met & Visitors with letters can read on site; membership ends with the no-dues certificate & Keep the door open: the same search and request routes can later serve alumni where licences allow\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Inclusion is the weakest quality: it is not partly met but absent. The other four are each half met, and in each case the half that works is the counter and the collection, while the half that fails is the edge of the service around them. The vision therefore has to keep the core, rebuild the edges, and add inclusion as a full part of the service rather than an extra.
+
+\section{From today to tomorrow}
+
+Table~\ref{tab:shifts} sets out the shifts the future service has to make, each one rooted in a finding from the earlier stages.
+
+\begin{table}[htbp]\centering\small
+\caption{Eight shifts from today to tomorrow}
+\label{tab:shifts}
+\begin{tabularx}{\textwidth}{@{}YL{0.5cm}Y@{}}
+\toprule
+\textbf{Today} & & \textbf{Tomorrow}\\
+\midrule
+One visit recorded four ways, with a fingerprint reader that often fails & \hto & One tap, one record, with the laptop known\\
+A call number, and a helper to find the shelf & \hto & A place on a map, and a shelf label that matches\\
+Several starting points for a search & \hto & One place to start\\
+A seat notice with nobody behind it & \hto & A fair away limit, a staff round and a safe shelf for things\\
+Requests by email, with no status & \hto & One door for every request, with a ticket and a status\\
+A counter that closes at 8 PM & \hto & A book drop now, and self-service in the new building\\
+English print only & \hto & Audiobooks, Braille and other formats on request\\
+Demand that nobody sees & \hto & Counts, never names, that reach the committee\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Service vision}
+
+\begin{quote}
+\large\bfseries Tap in once, find any book or paper without asking twice, step away without losing your seat, and always know where your request stands, whoever you are and however you read.
+\end{quote}
+
+The vision is built around four steps of a visit, and a loop behind them that keeps each step true (Figure~\ref{fig:vision}). \textbf{Tap In} is the door. \textbf{Find It} is the way from a search to the shelf. \textbf{Hold It} is the desk and the seat. \textbf{Ask Once} is the route for anything the shelf does not hold. Around them, the \textbf{Backstage Loop} gives every step an owner and a record, and sends what it learns back to the people who decide.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+\draw[softblue,line width=16pt] (0,0) circle (3.2);
+\node[font=\sffamily\tiny\bfseries,text=navy,fill=softblue,inner sep=1pt] at (0,3.2) {BACKSTAGE LOOP: an owner and a record behind every step};
+\node[font=\sffamily\tiny\bfseries,text=navy,fill=softblue,inner sep=1pt] at (0,-3.2) {counts and ``you said, we did'' go back to the committee};
+\node[circle,fill=amber,text=white,minimum size=1.8cm,align=center,font=\sffamily\scriptsize\bfseries] (st) at (0,0) {Every\\student};
+\node[circle,fill=navy,text=white,minimum size=1.55cm,align=center,font=\sffamily\scriptsize\bfseries] (t) at (90:2.0) {Tap In};
+\node[circle,fill=navy,text=white,minimum size=1.55cm,align=center,font=\sffamily\scriptsize\bfseries] (f) at (0:2.0) {Find It};
+\node[circle,fill=navy,text=white,minimum size=1.55cm,align=center,font=\sffamily\scriptsize\bfseries] (h) at (270:2.0) {Hold It};
+\node[circle,fill=navy,text=white,minimum size=1.55cm,align=center,font=\sffamily\scriptsize\bfseries] (a) at (180:2.0) {Ask Once};
+\draw[arr,color=amber,line width=1pt] (t) to[bend left=30] (f);
+\draw[arr,color=amber,line width=1pt] (f) to[bend left=30] (h);
+\draw[arr,color=amber,line width=1pt] (h) to[bend left=30] (a);
+\draw[arr,color=amber,line width=1pt] (a) to[bend left=30] (t);
+\node[text width=3.2cm,align=left,anchor=west] at (4.0,1.4) {\textbf{Tap in once}\\one card tap at the door, with the laptop on the same record};
+\node[text width=3.2cm,align=left,anchor=west] at (4.0,-1.4) {\textbf{Find without asking twice}\\a floor, a range and a map for every book};
+\node[text width=3.2cm,align=right,anchor=east] at (-4.0,-1.4) {\textbf{Step away safely}\\power at the desk, a fair away limit, a safe shelf for things};
+\node[text width=3.2cm,align=right,anchor=east] at (-4.0,1.4) {\textbf{Know where it stands}\\one door for every request, with a ticket and a status};
+\end{tikzpicture}
+\caption{The vision as one loop around the student}
+\label{fig:vision}
+\end{figure}
+
+Table~\ref{tab:promises} turns the vision into what every student can count on at each step.
+
+\begin{table}[htbp]\centering\small
+\caption{What every student can count on, step by step}
+\label{tab:promises}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}Y@{}}
+\toprule
+\textbf{Step} & \textbf{The promise}\\
+\midrule
+Before the visit & The library's search shows where a book is and whether a copy is free. A request can be made from anywhere\\
+At the door & One tap with the ID card. The laptop is already known\\
+At the shelf & The catalogue gives a floor, a range and a map, and the label on the shelf matches. Anyone who cannot use the map can ask for the book to be fetched\\
+At the desk & Power for the laptop. A fair time away with the seat kept, and things kept safe if that time runs out\\
+After the counter closes & Books can be returned any time through the book drop\\
+When something is not held & Ask once, get a ticket number, and see the status until the request is closed\\
+For every student & Audiobooks, Braille and other formats on request\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design principles}
+
+Design principles turn a vision into rules a team can check every idea against. Each of ours comes directly from something we found in Stages 1 to 4 (Table~\ref{tab:principles}).
+
+\begin{table}[htbp]\centering\small
+\caption{Nine design principles}
+\label{tab:principles}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}YY@{}}
+\toprule
+\textbf{Principle} & \textbf{Because} & \textbf{In practice}\\
+\midrule
+\textbf{P1} One tap, one record & A visit is recorded four ways and a loan three ways today & Record each event once, with the ID card, and let every unit use that record\\
+\textbf{P2} Show the way, not just the number & The catalogue gives a call number and students need a helper & Every result says where the item is and how to get it\\
+\textbf{P3} Every rule has an owner & ``Do not reserve seats'' is a notice with nothing behind it & No rule goes on a wall without a person, a time and a way to recover behind it\\
+\textbf{P4} Ask once, see the status & Requests travel by email and the requester hears nothing & Every request gets a number, an owner and a status the student can see\\
+\textbf{P5} Fair to both students & The student who steps away and the student who is looking are often the same person on different days & Keep a seat for a fair time, then free it, and keep the person's things safe and easy to get back\\
+\textbf{P6} Count, never watch & The library cannot see demand, but tracking individuals would break trust & Keep totals, such as seats in use or requests filled; never record who sat where\\
+\textbf{P7} Accessible by default & No service exists for students who cannot read print, and IIITH builds the tools that could provide one & Every service has an accessible path from the start\\
+\textbf{P8} A fallback for every screen & The people least able to use a new screen often need the service most & Every digital step has a paper or staff fallback; no step needs a smartphone\\
+\textbf{P9} Build on what works & Issue takes under five minutes, the silence norm works, and RFID and LIBSYS are in place & Keep the counter, the silence norm and the existing systems; change the edges around them\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The principles also say what the new service will not do. It will not build a seat-booking app, because booking moves seat holding online and serves the student with a phone and a plan over the student who walks in. It will not use cameras, sensors or logs that record who sat where. It will not fine students for leaving things, because the problem is a rule with no backstage, not bad students. And it will not redesign the work of other units; where a fix needs them, we name the dependency and stop.
+
+\section{Measures of success}
+
+A vision needs a way to tell whether the future service delivers it. For each part of the vision we chose a measure and recorded today's starting point from our own research (Table~\ref{tab:measures}). We did not set target numbers; targets should be agreed with the library once the measures are running.
+
+\begin{table}[htbp]\centering\small
+\caption{How we would know the vision is working, with today's starting point}
+\label{tab:measures}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}YL{3cm}L{1.4cm}@{}}
+\toprule
+\textbf{Part of the vision} & \textbf{Measure} & \textbf{Today} & \textbf{Should go}\\
+\midrule
+One tap & Records made per visit; students meeting a delay or doubt at entry & 4 records; 7 of 11 & Down\\
+A place, not a number & Students who find it hard to find a book on the racks; students who start with Google & 3 of 11; 7 of 11 & Down\\
+Know what exists & Students who did not know about theses, paper requests and reservations & 6, 6 and 5 of 11 & Down\\
+Ask once & Requests that show their status to the requester & None today & Up\\
+A fair seat & Students who could not find a seat in exam weeks; desks held past the away limit at fixed checks & 4 of 9; not counted today & Down\\
+Stay at the desk & Desks with working power & Not counted today & Up\\
+After hours & Returns made outside counter hours & Not possible today & Up\\
+For everyone & Requests for accessible formats served & No service today & Up\\
+Staff time & Ways each loan is recorded & 3 & Down\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Findings}
+
+\begin{findings}
+5.1 & Inclusion is absent, so accessibility becomes a full part of the future service, not an add-on. & Five-quality audit\\
+5.2 & The vision: tap in once, find without asking twice, step away without losing your seat, and know where your request stands, for every student. & Stages 1 to 4\\
+5.3 & Nine principles; P1 to P4 answer the three failure points and the request gap, while P6 and P8 rule out any idea that watches students or needs a smartphone. & Failure points, frictions\\
+5.4 & Each measure has today's baseline from our survey and observation; targets are left to the library. & Survey, walkthroughs\\
+\end{findings}
+
+\subsection*{Questions carried into Stage 6}
+\begin{enumerate}[label=\arabic*.]
+\item Which ideas answer the How Might We questions while passing all nine principles?
+\item How do the chosen ideas connect into one service, rather than a set of separate fixes?
+\end{enumerate}

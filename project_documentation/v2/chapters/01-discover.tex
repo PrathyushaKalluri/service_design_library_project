@@ -1,0 +1,297 @@
+﻿% =====================================================================
+% Stage 1: Discover the context
+% =====================================================================
+\chapter{Discover the context}
+\label{ch:discover}
+
+\stageintro{Understand how the library is set up before studying the people in it: what it offers, how it is organised and ruled, and how other libraries run the same services.}
+{Desk research on the library's website, manual and brochure; a look at the institute Help Portal; benchmarking of 20 libraries in India and abroad; a scan of 16 IIITH research groups.}
+{The context of the service, lessons from other libraries, opportunities and threats, and the questions we took to people in Stage 2.}
+
+\section{Areas of investigation}
+
+We began with questions, not solutions. Table~\ref{tab:areas} lists the areas we looked into, the question we asked of each and where we looked for the answer.
+
+\begin{table}[htbp]\centering\small
+\caption{Areas of investigation and the questions asked}
+\label{tab:areas}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{2.6cm}YL{4cm}@{}}
+\toprule
+Area & \textbf{Question} & \textbf{Main sources}\\
+\midrule
+Services & What does the library offer, and which parts of the brief exist here at all? & Website, manual, brochure\\
+People and roles & Who runs the library, who decides and who supports it? & Manual, team page\\
+Rules & Which rules shape a student's visit? & Rules page, FAQ, manual, notices\\
+Technology & Which systems run the service, and who owns them? & Manual, brochure, Help Portal\\
+Spaces and time & Which spaces and hours exist, and what changes in exams? & Hours page, brochure, photographs\\
+Requests & How does a student get something the library does not hold? & Book request form, manual\\
+Inclusion & Who is not served by the library today? & All documents, read for what is missing\\
+Other libraries & How do other libraries run the same services? & Websites of 20 libraries\\
+Campus research & What could IIITH's own research add to the library? & Pages of 16 research groups\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Desk research: what we read}
+
+Desk research means studying information that already exists, before going out to meet people. A library is rich ground for it, because it publishes its rules, hours, collections and procedures. Table~\ref{tab:docs} lists what we read, and Figure~\ref{fig:brochure} shows the printed brochure.
+
+\begin{table}[htbp]\centering\small
+\caption{Documents studied in desk research}
+\label{tab:docs}
+\begin{tabularx}{\textwidth}{@{}L{4cm}Y@{}}
+\toprule
+\textbf{Document} & \textbf{What it gave us}\\
+\midrule
+Library website, 24 pages & Collections and counts, e-resources, the theses list, rules and services, working hours, FAQ, the book request form, the online catalogue (OPAC), new arrivals, events, the library team\\
+Library Manual 2026, 14 pages & Aims, the advisory committee, the five sections, how books are bought and processed, circulation rules, the reading room, stock verification\\
+Printed brochure & Opening hours, code of conduct, IT facilities, services, collection counts\\
+Institute Help Portal & The library's own project, and the institute units the library depends on\\
+Research analytics portal (IRINS) & How IIITH research output and faculty profiles are listed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth,height=5cm,keepaspectratio]{figures/photos/brochure-1.jpg}
+\caption{About the library, collections, e-resources}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering
+\includegraphics[width=\linewidth,height=5cm,keepaspectratio]{figures/photos/brochure-2.jpg}
+\caption{Opening hours, IT facilities, code of conduct}
+\end{subfigure}
+\caption{The printed library brochure}
+\label{fig:brochure}
+\end{figure}
+
+\section{How the library is organised}
+
+The library is run by a small team and governed by a committee of faculty (Figure~\ref{fig:org}). The Library Advisory Committee is appointed by the Director and chaired by the faculty member in charge of the library. The manual asks it to meet at least three times a semester. It approves every purchase of print and electronic resources, reviews budgets and staff strength, and recommends plans to the management. The library's standards are also checked during inspections by bodies such as UGC and NAAC.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=5mm]
+\node[box=softgrey,text width=3cm] (dir) {\textbf{Director}\\appoints the committee};
+\node[box=softblue,text width=4.2cm,below=of dir] (lac) {\textbf{Library Advisory Committee}\\faculty chair and members, with library staff};
+\node[box=navy,text=white,text width=4.2cm,below=of lac] (lib) {\textbf{Librarian}\\three assistant librarians, a library assistant and an intern};
+\node[box=softblue,text width=2.35cm,below=13mm of lib,xshift=-6.6cm] (s1) {\textbf{Acquisition}\\requests, orders, invoices};
+\node[box=softblue,text width=2.35cm,right=4mm of s1] (s2) {\textbf{Cataloguing}\\technical processing, call numbers};
+\node[box=softblue,text width=2.35cm,right=4mm of s2] (s3) {\textbf{Circulation}\\the ``front desk'': issue, return, fines};
+\node[box=softblue,text width=2.35cm,right=4mm of s3] (s4) {\textbf{Reference}\\help desk, theses, reference books};
+\node[box=softblue,text width=2.35cm,right=4mm of s4] (s5) {\textbf{Periodicals}\\journals and magazines};
+\draw[arr] (dir) -- (lac);
+\draw[arr] (lac) -- (lib);
+\draw[midgrey,line width=0.7pt] (lib.south) -- ++(0,-0.5) coordinate (j);
+\draw[midgrey,line width=0.7pt] (s1.north|-j) -- (s5.north|-j);
+\foreach \s in {s1,s2,s3,s4,s5} \draw[arr] (\s.north|-j) -- (\s.north);
+\node[draw=midgrey,dashed,rounded corners=2pt,text width=13.6cm,align=center,below=6mm of s3,inner sep=5pt] (bu) {\textbf{Boundary units the sections depend on:} IT (network, VPN, fingerprint reader, desktops) \textperiodcentered{} Campus Facilities and Services (furniture, power, cleaning, security staff) \textperiodcentered{} finance \textperiodcentered{} vendors and publishers \textperiodcentered{} academic office};
+\end{tikzpicture}
+\caption{How the library is organised, from the Library Manual 2026 and the library team page}
+\label{fig:org}
+\end{figure}
+
+The manual calls the circulation section the \emph{front desk}. It registers users, issues and returns books, keeps user statistics, sends overdue notices, collects fines and issues no-dues certificates. Everything else, from buying a book to preparing it for the shelf, happens out of the student's sight.
+
+\section{The rules students live with}
+
+Table~\ref{tab:rules} lists the main rules that shape a student's visit, as the library publishes them.
+
+\begin{table}[htbp]\centering\small
+\caption{Main service rules, as published by the library}
+\label{tab:rules}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{3cm}Y@{}}
+\toprule
+Topic & Rule\\
+\midrule
+Identity & The ID card is needed for every library service\\
+Entry & Sign the visitor's register; leave bags at the property counter; no personal or issued books in the stacks; no food; silence, with mobiles off\\
+Building hours & Monday to Saturday 9 AM to midnight; Sundays and holidays 10 AM to 5 PM; up to 1 AM during end-semester exams\\
+Reading room & 9 AM to 3 AM (brochure); 54 seats on the first floor\\
+Counter hours & Issue and return only at the circulation counter, 10 AM to 8 PM\\
+Borrowing & B.Tech students 4 books, M.Tech and MS students 5 books, each for 14 days; research scholars and faculty have higher limits\\
+Renewal & Once, and the book must be brought to the counter\\
+Reservation & Through the online catalogue, only for a book that is on loan; collect within 24 hours of the library's notice\\
+Fines & Rs 1 a day for the first 15 days after the due date, then Rs 2 a day\\
+Book requests & Online form or email; up to Rs 2000 a book; supply in about 4 weeks for Indian editions and 6 to 8 weeks for foreign editions\\
+Theses and reference books & Not for loan; read inside the library; photocopying allowed\\
+E-resources & Open on the campus network; off campus through the institute VPN; no bulk downloads\\
+Seats & Notices in the reading room: ``Do not reserve seats'', ``Do not leave belongings unattended'', ``The library is not responsible for any loss''\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Opening hours and counter hours}
+
+The library posts its hours on the notice board, in the brochure and on its website. We placed them on one line (Figure~\ref{fig:hours}). The hours themselves are clear. What the line shows is a gap between the building and the counter: for four hours every evening, and five in exam weeks, a student can be inside the library but cannot borrow, return or renew a book. We found no book drop for returns outside counter hours.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.6cm,y=0.62cm,font=\sffamily\scriptsize]
+% x = hours after 9 AM
+\fill[softred] (11,0.45) rectangle (15,-3.55);
+\foreach \h/\l in {0/9 AM,3/12 PM,6/3 PM,9/6 PM,11/8 PM,15/12 AM,16/1 AM,18/3 AM}
+  {\draw[softgrey!70!midgrey] (\h,0.55) -- (\h,-3.6); \node[above,font=\sffamily\tiny] at (\h,0.55) {\l};}
+\foreach \y/\a/\b/\c/\t/\lab in {0/0/15/softblue/{9 AM to midnight}/{Building, Monday to Saturday},-1/0/16/softblue/{9 AM to 1 AM}/{Building, exam weeks},-2/0/18/softgreen/{9 AM to 3 AM}/{Reading room (brochure)},-3/1/11/softyellow/{10 AM to 8 PM}/{Circulation counter}}
+  {\fill[\c,draw=\c!60!black] (\a,\y+0.3) rectangle (\b,\y-0.3);
+   \node[font=\sffamily\tiny] at ({(\a+\b)/2},\y) {\t};
+   \node[anchor=east] at (-0.3,\y) {\lab};}
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},deepred,line width=0.7pt] (11,-3.75) -- (15,-3.75)
+  node[midway,below=4pt,text=deepred,align=center,font=\sffamily\scriptsize\bfseries] {building open,\\counter closed};
+\end{tikzpicture}
+\caption{The library's published hours on one line}
+\label{fig:hours}
+\end{figure}
+
+\section{How a book reaches the shelf}
+
+Students and faculty can ask the library to buy a book through an online form or by email; both reach the same mailbox. Books are also chosen at a book exhibition that the library holds every year (Figure~\ref{fig:exhibition}). Every purchase waits for the committee's approval and then for the vendor. When a new book arrives, it goes through technical processing, a kind of asset management that prepares the book for the shelf and the software, which takes up to about five days. Figure~\ref{fig:bookflow} shows the whole path. No published step tells the person who asked where their request stands.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,node distance=3.6mm]
+\node[box=softyellow,text width=2.1cm] (i1) {Request by form or email};
+\node[box=softyellow,text width=2.2cm,below=2mm of i1] (i2) {Yearly book exhibition};
+\node[box=softyellow,text width=2.2cm,above=2mm of i1] (i0) {Faculty and course needs};
+\node[box,text width=1.9cm,right=8mm of i1] (a) {Committee approval};
+\node[box,text width=1.9cm,right=of a] (b) {Order to the vendor};
+\node[box,text width=2.3cm,right=of b] (c) {Supply: about 4 weeks (Indian), 6 to 8 weeks (foreign)};
+\node[box,text width=2.1cm,right=of c] (d) {Technical processing: up to about 5 days};
+\node[box=navy,text=white,text width=1.5cm,right=of d] (e) {On the shelf, ready to issue};
+\foreach \i in {i0,i1,i2} \draw[arr] (\i.east) -- (a.west);
+\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[arr] (\x) -- (\y);
+\draw[deepred,dashed,line width=0.8pt] ($(a.west |- c.south)+(0,-0.4)$) -- ($(e.east |- c.south)+(0,-0.4)$)
+  node[pos=0.5,below,text=deepred,font=\sffamily\scriptsize] {no step tells the requester where the request stands};
+\end{tikzpicture}
+\caption{How a book reaches the shelf, from the request form, the manual and the library team}
+\label{fig:bookflow}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.6\textwidth]{figures/photos/book-exhibition.jpg}
+\caption{The library's yearly book exhibition (photograph from the library website)}
+\label{fig:exhibition}
+\end{figure}
+
+\section{The Help Portal}
+
+IIITH runs an institute-wide Help Portal where students and staff raise tickets. The library has its own project on the portal, called ``Books''. When we looked, it showed no tickets at all. The portal also has detailed categories for Campus Facilities and Services (housekeeping, furniture, electrical, air conditioning, security staff) and for IT (network, VPN, biometric and RFID, desktops). These are the units that fix the library's chairs, lights, sockets and computers.
+
+So students do not use the portal to reach the library. Requests and problems arrive by email or at the counter, where they leave no shared record and no status that a student can follow. In the other direction, the library's own repairs sit in queues owned by other units.
+
+\section{Benchmarking}
+
+Comparing services shows principles rather than features to copy. We studied how 20 academic libraries run the services that IIITH runs, starting with Indian peers and then looking abroad. Figure~\ref{fig:bench} compares ten practices across the libraries whose websites described them, and Table~\ref{tab:lessons} records what works, what fails elsewhere and what it means for IIITH.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.93cm,y=0.52cm,font=\sffamily\scriptsize]
+\fill[softyellow] (10.5,0.5) rectangle (11.5,-9.5);
+\foreach \c/\n in {1/IIT Delhi,2/IIIT Delhi,3/IIT Hyderabad,4/Ashoka,5/IIM Ahmedabad,6/NTU Singapore,7/DTU Denmark,8/MIT,9/Stanford,10/Strathclyde,11/IIITH today}
+  {\node[rotate=50,anchor=south west,font=\sffamily\scriptsize] at (\c-0.15,0.55) {\n};}
+\foreach \r/\lab/\vals in {
+ 0/{One card at the door}/{u,y,u,u,p,u,y,u,p,u,n},
+ 1/{Seat rule with a time limit and a person}/{y,u,u,u,u,y,u,u,u,u,n},
+ 2/{Live count of free seats}/{u,y,u,u,u,u,u,u,u,u,n},
+ 3/{Power at every desk}/{u,u,u,y,u,u,u,u,u,p,p},
+ 4/{Book drop outside counter hours}/{y,y,u,u,u,u,u,u,u,u,n},
+ 5/{Self-check kiosk}/{y,u,u,y,y,u,u,u,u,u,n},
+ 6/{Holds lockers}/{u,u,u,u,u,u,u,y,u,u,n},
+ 7/{Inter-library loan with a page or form}/{y,y,p,y,u,u,u,u,u,y,n},
+ 8/{Off-campus login portal}/{y,y,y,y,y,u,u,u,u,u,n},
+ 9/{Public ``you said, we did'' log}/{u,u,p,u,u,u,u,u,u,y,n}}
+ {\node[anchor=east] at (0.45,-\r) {\lab};
+  \foreach \v [count=\c] in \vals {\pic at (\c,-\r) {bm\v};}
+  \draw[softgrey] (0.5,-\r-0.5) -- (11.5,-\r-0.5);}
+\begin{scope}[shift={(1.2,-11)}]
+ \pic at (0,0) {bmy}; \node[anchor=west] at (0.2,0) {yes};
+ \pic at (1.5,0) {bmp}; \node[anchor=west] at (1.7,0) {partly};
+ \pic at (3.2,0) {bmn}; \node[anchor=west] at (3.4,0) {no};
+ \pic at (4.5,0) {bmu}; \node[anchor=west] at (4.7,0) {not stated in what we read};
+\end{scope}
+\end{tikzpicture}
+\caption{Ten practices compared across ten libraries and IIITH today}
+\label{fig:bench}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{What other libraries do, what fails elsewhere, and what it means for IIITH}
+\label{tab:lessons}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}L{1.9cm}YYY@{}}
+\toprule
+Area & \textbf{What other libraries do} & \textbf{What fails elsewhere} & \textbf{Lesson for IIITH}\\
+\midrule
+Entry & One card at the door; lockers or an open bag area & A machine record followed by a human check of the same thing repeats work & Record a visit once\\
+Seats & IIT Delhi lets a seat be given to someone else after about an hour away, with a person who acts on it; NTU keeps more than three quarters of its seats free of booking & Booking systems with penalties turn seats into property and move holding online & Do not build seat booking; write one fair time limit and give it an owner\\
+Finding & Some libraries link each catalogue record to a shelf map & Maps go stale when shelves move and nobody owns the list of shelves & Show the way to the shelf, and name an owner for the shelf list\\
+Self-service & Book drops and kiosks add service hours; email receipts close the loop & Badly placed or broken machines go unused & Judge a kiosk by the hours of service it adds, not by a queue\\
+Inter-library loan & A named page, a request form and a network such as DELNET (membership about Rs 11,500 a year) & No Indian library page we read publishes a turnaround time or a tracker & IIITH already does the work; give it a front door and a status\\
+Off-campus access & Single sign-on portals and simple ``read from home'' guides & Students blame the library for a VPN failure owned by IT & The library can own one clear guide and one route for help\\
+Power & A power outlet at every station (Ashoka); Strathclyde added 132 sockets after student feedback & Furniture planned without power sends students hunting for sockets & Put power in the desk design\\
+Feedback & Strathclyde's dated ``You said, we did'' log lists 58 changes & Silence reads as ``no problems'' & Give students a visible loop\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{IIITH research that could serve the library}
+
+IIITH is a research-led institute, so we also looked inside the campus. We scanned 16 research groups for work a library could use (Table~\ref{tab:iiithresearch}). Several of them address a gap the documents show clearly: the library has no service for students who cannot read print, and its rules and guides exist only in English.
+
+\begin{table}[htbp]\centering\small
+\caption{IIITH research groups whose work fits a library need}
+\label{tab:iiithresearch}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}YL{3.8cm}@{}}
+\toprule
+\textbf{Group and work} & \textbf{What it does} & \textbf{Library need it meets}\\
+\midrule
+CVIT and Product Labs: Drishti Library & Converts higher-education textbooks into audiobooks and Braille-ready files, behind a login for copyright & Books for students with a visual impairment\\
+CVIT: Akhar & An Indic word processor that converts text to Braille & Braille versions of rules and guides\\
+CVIT: SignPlug & A browser plugin that signs selected web text in Indian Sign Language through a 3D avatar & Library website for deaf students\\
+NLTM OCR consortium, led with CVIT & Printed-text OCR for 22 Indian languages through public APIs & Print-only theses and regional books made searchable\\
+LTRC: BhashaVerse and speech lab & Machine translation across 36 Indian languages; speech recognition and synthesis & Guides and thesis abstracts in Indian languages, read aloud\\
+IREL & Summarisation and cross-language search & Plain-language thesis summaries\\
+Smart City Living Lab & Campus sensor platform that counts occupancy in shared spaces & Seat totals without watching anyone\\
+SERC usability lab and CSTAR & Usability studies; privacy research & Testing the new screens; a privacy review\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Opportunities and threats}
+
+We closed this stage by listing what the context offers any redesign and what could stop it (Table~\ref{tab:ot}).
+
+\begin{table}[htbp]\centering\small
+\caption{Opportunities and threats seen at the end of discovery}
+\label{tab:ot}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Opportunities} & \textbf{Threats}\\
+\midrule
+A rich collection that is already paid for: 26,244 e-books, 5,767 e-journals and 1,749 theses & Six listed staff for a building open up to 15 hours a day\\
+LIBSYS10 and RFID tags in place since 2018, ready for self-service & Key parts of the service (network, VPN, power, furniture, security) belong to other units\\
+The library learns from other libraries by visiting them; RFID itself came from such a visit & Every purchase waits for a committee decision\\
+A new library building is planned, so ideas can be tried now and built in later & Students already turn to Google and friends for many needs\\
+Accessibility, OCR and language research on the same campus & Any idea that tracks individual students would lose their trust\\
+E-resource usage is already reviewed every year, and a book exhibition is held every year & Technology bought for a problem students do not have would sit unused\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Findings}
+
+\begin{findings}
+1.1 & The library is well equipped: a large paid collection, LIBSYS10 software and RFID tags since 2018. & Website, manual\\
+1.2 & One visit passes several records at the door: the visitor's register, a fingerprint reader, a laptop token and the property counter. & Brochure, rules page\\
+1.3 & The counter closes at 8 PM while the building stays open until midnight, or 1 AM in exams. There is no book drop. & Hours page, brochure\\
+1.4 & Book requests wait for committee approval and supply, and no published step tells the requester where a request stands. & Request form, manual\\
+1.5 & Inter-library loan and paper requests are not described on any library page. & Website and manual, read for what is missing\\
+1.6 & The ``Do not reserve seats'' notice has no time limit, round or owner behind it in any document. & Notices, manual\\
+1.7 & No document describes a service for students who cannot read print, and IIITH research could provide one. & All documents; research group pages\\
+1.8 & The library's Help Portal project had no tickets; problems reach the library by email or in person. & Help Portal\\
+1.9 & Other libraries record a visit once, give seat rules a person, add hours with drops and kiosks, and give inter-library loan a page and a status. & Websites of 20 libraries\\
+\end{findings}
+
+\subsection*{Questions carried into Stage 2}
+\begin{enumerate}[label=\arabic*.]
+\item What happens behind the counter when a student asks for a book or a paper the library does not have? Does inter-library loan exist?
+\item How do students enter, find a book, study and leave, and where do they meet trouble?
+\item Who acts on held seats, and do students struggle to find one in exam weeks?
+\item Is noise a real problem, as the brief suggests?
+\item Which library services do students know about and use?
+\end{enumerate}

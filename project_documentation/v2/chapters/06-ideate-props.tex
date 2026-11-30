@@ -1,0 +1,54 @@
+﻿% =====================================================================
+% Stage 6, landscape page: the five interventions side by side
+% Included through \afterpage in 06-ideate.tex
+% =====================================================================
+\newcommand{\propcol}[9]{%
+  % #1 x, #2 colour, #3 name, #4 promise, #5 meets, #6 behind, #7 owner and fallback, #8 fixes, #9 built from
+  \fill[#2] (#1,0) rectangle ++(4.63,-2.25);
+  \node[text=white,anchor=north west,text width=4.35cm,inner sep=4pt,align=left] at (#1,0)
+    {{\normalsize\bfseries #3}\\[2pt]{\scriptsize\itshape #4}};
+  \draw[#2,line width=0.8pt] (#1,-2.35) rectangle ++(4.63,-11.55);
+  \node[anchor=north west,text width=4.35cm,inner sep=4pt,align=left,font=\sffamily\scriptsize] at (#1,-2.35)
+    {{\small\bfseries What the student meets}\\[1pt]#5\\[4pt]
+     {\small\bfseries What happens behind}\\[1pt]#6\\[4pt]
+     {\small\bfseries Owner and fallback}\\[1pt]#7\\[4pt]
+     {\small\bfseries Fixes}\\[1pt]#8\\[4pt]
+     {\small\bfseries Built from}\\[1pt]#9};}
+
+\begin{landscape}
+\centering
+\begin{tikzpicture}[font=\sffamily]
+\propcol{0}{navy}{Tap In}{``I walk in with one tap, and my laptop is part of it.''}
+{One tap of the ID card, or a QR code from it, at the gate. The screen shows the laptop registered once and asks ``Taking it in?''. A numbered shelf for the bag. No register to sign and no fingerprint. A card with the top ten rules on the first visit.}
+{One gate record with a written purpose and a time after which it is deleted. The fingerprint reader is retired. Security reads the same record at exit. Hourly totals from the record feed the seat count.}
+{The librarian, with security (laptop rule) and IT (hosting). Fallback: the paper register at the desk; staff look up a laptop by roll number.}
+{\textcolor{deepred}{\textbf{F1}}; no welcome or onboarding}
+{IP-03, IP-10, IP-18, IP-32, IP-33, IP-38}
+\propcol{4.78}{deepgreen}{Find It}{``I search once, and the library tells me where the book is and how to get it.''}
+{Every catalogue record shows the floor and range with a ``Map it'' link, and the shelf label matches. A call-number card at the entrance and stairs. ``On loan? Reserve it'' on the record. A ``start here'' page, with theses in the same search. An accessible mode: spoken directions, Braille and large-print labels, and staff fetch.}
+{A list of shelf ranges with an owner. A weekly RFID read of a few shelves, so the catalogue stays true to the shelf. A short how-to for theses.}
+{The reference section; circulation for shelf reads. Fallback: a printed map and call-number card; helpers fetch in counter hours.}
+{\textcolor{deepred}{\textbf{F2}}; many starting points for search}
+{IP-11, IP-17, IP-23, IP-41, IP-46, IP-53}
+\propcol{9.56}{softlilac!45!navy}{Hold It}{``I can work for hours at a desk with power, and my seat waits a fair time when I step out.''}
+{A desk with working power, or a charger to borrow. In exam weeks, a student who steps away writes a return time on the desk's write-on corner, within a limit of 45 or 60 minutes agreed with students. If the time has passed, a round moves the items to a held-items shelf and leaves a slip. A seat count at the door and an ``If full, try'' board. Accessible desks keep their own rule.}
+{Fixed staff rounds in exam weeks. A held-items log by seat, time and items, never names; laptops go to a locked cupboard. A socket check, then power where it is missing.}
+{The librarian (rule), desk staff (rounds), the committee (care of the shelf), CFS (power). Fallback: the paper card itself; there is no app.}
+{\textcolor{deepred}{\textbf{F3}}; seat demand unseen}
+{IP-04, IP-05, IP-06, IP-14, IP-34, IP-50}
+\propcol{14.34}{amber!85!black}{Ask Once}{``I ask once for anything the library can get me, and I always know where it stands.''}
+{One door for a paper, a loan from another library, a book to buy, a hold, an off-campus access problem, or a book in another format. One form gives a ticket number, and the status comes by email: received, checking our subscriptions, asking another library, ready. A holds shelf and a ``reading from home'' guide. Audiobooks for every student, Braille on request, and a listening corner on the ground floor.}
+{One shared request log with a queue owner and a named backup. Membership of accessible-format libraries, the Drishti route and a braille press.}
+{The reference section; acquisition and circulation for their requests; the librarian for formats; IT for the VPN. Fallback: a paper slip at the desk.}
+{Requests with no front door; inclusion}
+{IP-07, IP-08, IP-09, IP-15, IP-24, IP-39, IP-40, IP-43, IP-44, IP-47, IP-48, IP-49}
+\propcol{19.12}{midgrey!80!black}{Backstage Loop}{``What goes wrong gets noticed, owned and fixed.''}
+{Mostly things that stop going wrong: a book drop that works when the counter is shut, returned books back on the shelf by the next morning, a socket that gets fixed, a reminder before the due date, renewal without the book unless it is reserved, and a ``you said, we did'' board.}
+{The book drop is checked in every morning. A fault log the library keeps itself. Faster approvals inside a term budget. A hold and an email for whoever asked for a new book. One loan record in LIBSYS. Monthly counts, never names, for the committee. An exam-week checklist.}
+{The librarian names a role for each loop; the committee reviews the numbers. Fallback: counter returns, a paper fault book, an issue sheet for outages.}
+{Counter hours; one loan recorded three ways; repairs with no loop}
+{IP-02, IP-12, IP-16, IP-19, IP-21, IP-42, IP-45, IP-51, IP-55, IP-56, IP-57}
+\end{tikzpicture}
+\captionof{figure}{The five interventions of Tap, Find, Hold, Ask}
+\label{fig:props}
+\end{landscape}
