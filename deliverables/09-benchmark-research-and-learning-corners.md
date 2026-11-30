@@ -37,7 +37,7 @@ This matters most for our proposed fragment (F3, DEC-012).
 
 ### 1.2 What students wish their library had
 - **Longer hours and more seats** were the top requests in an IIT Bombay student magazine report. It also listed noise, too few non-STEM books, and broken ACs, sockets and chairs, and said staff numbers had fallen with retirements not replaced.
-- **But 24/7 isn't free.** One university library found too few students at 3 AM to justify the staff, security and power. That's a useful caution for our reading room "24x7 vs 3 AM" contradiction: before extending hours, count who's actually there.
+- **But 24/7 isn't free.** One university library found too few students at 3 AM to justify the staff, security and power. That's a useful caution for late-night staffing: the reading room is open 24x7, so before adding more staffed night hours, count who's actually there.
 - Smaller wishes from suggestion boxes and a Reddit thread on "what should an ideal university library have": cold water or an ice machine, clean shared fridges, quieter areas, more fiction for de-stressing, and e-books students can actually reach.
 - Libraries that answer feedback publicly ("You said, we did" at Newcastle; Stirling even publishes "You said, we didn't" with reasons) build trust. This supports M-30 and M-31.
 

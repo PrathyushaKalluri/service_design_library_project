@@ -21,7 +21,7 @@
     --t-ph: #f0a050; --t-pr: #ad97f2; --t-ru: #4fc7b5; --t-di: #74aef0; --t-pain: #ef7f72;
     --t-ph-soft: #3a2812; --t-pr-soft: #261f3d; --t-ru-soft: #10302b; --t-di-soft: #14263d;
   }
-  .wrap.wide { max-width: 1440px; padding-top: 16px; }
+  .wrap.wide { max-width: 1640px; padding-top: 14px; }
   .j-head h1 { margin-bottom: 4px; }
   .j-head .lede { margin: 0 0 4px; font-size: 16px; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 14px 0 10px; }
@@ -50,8 +50,10 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stagebar .pills button[aria-current="step"] { color: #0f141a; } }
   .stagebar .btn { min-height: 38px; padding: 6px 12px; flex: none; }
 
-  .viewer { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
-  @media (max-width: 960px) { .viewer { grid-template-columns: 1fr; } }
+  .viewer { display: grid; grid-template-columns: minmax(0, 1.25fr) 360px 400px; gap: 12px; align-items: start; }
+  @media (max-width: 1320px) { .viewer { grid-template-columns: minmax(0, 1.15fr) 330px 360px; } }
+  @media (max-width: 1080px) { .viewer { grid-template-columns: minmax(0, 1fr) 360px; } #screenCol { grid-column: 1 / -1; } }
+  @media (max-width: 780px) { .viewer { grid-template-columns: 1fr; } }
   #scene { position: relative; height: min(70vh, 760px); min-height: 440px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg); box-shadow: var(--shadow); touch-action: none; }
   @media (max-width: 960px) { #scene { height: 58vh; min-height: 320px; } }
   #scene canvas { display: block; width: 100%; height: 100%; }
@@ -66,7 +68,9 @@
   .mk { position: absolute; left: -12px; top: -12px; display: flex; align-items: center; gap: 4px; pointer-events: auto; font: inherit; font-size: 12px; line-height: 1.2; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); white-space: nowrap; }
   .mk .dot { width: 24px; height: 24px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--surface) 70%, transparent), 0 2px 6px rgba(0,0,0,.3); }
   .mk .nm { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; box-shadow: var(--shadow); width: max-content; max-width: 180px; white-space: normal; text-align: left; font-weight: 600; }
-  .mk.near .nm { display: block; }
+  .mk.hi .nm, .mk:hover .nm, .mk:focus-visible .nm { display: block; z-index: 10; }
+  .mk.hi .dot { transform: scale(1.22); outline: 3px solid var(--ink); outline-offset: 1px; }
+  .mk.pfocus .dot { box-shadow: 0 0 0 3px var(--brand), 0 2px 6px rgba(0,0,0,.35); }
   .mk.left { left: auto; right: -12px; flex-direction: row-reverse; }
   .mk.dim { opacity: .3; }
   .mk:focus-visible { outline: none; }
@@ -78,7 +82,7 @@
   :root[data-theme="dark"] .who { color: #0f141a; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .who { color: #0f141a; } }
 
-  #info { position: absolute; left: 10px; top: 10px; width: min(340px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: auto; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; font-size: 14px; }
+  #info { position: absolute; left: 10px; bottom: 38px; width: min(350px, calc(100% - 20px)); max-height: calc(100% - 56px); overflow: auto; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; font-size: 14px; }
   #info h3 { margin: 6px 0 8px; font-size: 17px; }
   #info dl { margin: 0; display: grid; gap: 8px; }
   #info dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
@@ -93,7 +97,7 @@
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
   .panel > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style-position: inside; }
   .panel .inner { padding: 0 16px 16px; }
-  @media (min-width: 961px) { #cardPanel { max-height: min(70vh, 760px); overflow: auto; } }
+  @media (min-width: 781px) { #cardPanel, #screenCol { max-height: min(72vh, 780px); overflow: auto; } }
   .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
   #cardTitle { margin: 2px 0 4px; font-size: 22px; }
   .sdfb { display: grid; gap: 10px; margin: 12px 0; }
@@ -137,6 +141,87 @@
   @media (max-width: 520px) { #textver dl { grid-template-columns: 1fr; } #textver dd { margin-bottom: 6px; } }
   .notice { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 12px; border-radius: 8px; font-size: 14px; }
   body.textmode #sceneWrap { display: none; }
+
+  .howto { margin: 10px 0 4px; padding: 12px 16px 12px 34px; background: var(--brand-soft); border-radius: 12px; font-size: 15px; display: grid; gap: 4px; }
+  .more-opts { margin: 0 0 10px; } .more-opts > summary { cursor: pointer; font-size: 14px; color: var(--ink-2); padding: 4px 0; }
+  .grpttl { display: flex; align-items: center; gap: 8px; margin: 16px 0 6px; font-size: 15px; font-weight: 800; }
+  .grpttl small { font-weight: 500; color: var(--ink-3); font-size: 13px; }
+  .chg { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .chg li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+  .chg .top { display: flex; gap: 8px; align-items: flex-start; }
+  .chg .top button { font: inherit; font-weight: 700; font-size: 14px; text-align: left; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+  .chg .ba { margin: 4px 0 0 30px; font-size: 14px; color: var(--ink-2); }
+  .chg .ba .was { color: var(--fail); } .chg .ba .now { color: var(--change); font-weight: 600; }
+  .chg .try { margin: 6px 0 0 30px; font-size: 13px; }
+  .num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 800; flex: none; }
+  .num.t-ph { background: var(--t-ph); } .num.t-pr { background: var(--t-pr); } .num.t-ru { background: var(--t-ru); } .num.t-di { background: var(--t-di); } .num.pain { background: var(--t-pain); }
+  .mk .dot { font-size: 12px; }
+  .whoami { font-size: 13px; color: var(--ink-3); margin: 8px 0 0; }
+  .appbox { margin: 8px 0 0 30px; display: flex; gap: 10px; align-items: flex-start; }
+  .appbox .phone { margin: 0; flex: none; width: 150px; font-size: 11px; padding: 6px; border-width: 4px; border-radius: 14px; background: var(--surface); }
+  .appbox .phone b { display: block; font-size: 12px; color: var(--t-di); margin-bottom: 3px; }
+  .appbox .steps2 { font-size: 13px; margin: 0; padding-left: 16px; color: var(--ink-2); }
+  #glance { margin-top: 24px; } .gl-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .gl-cols section { border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 14px; background: var(--surface); }
+  .gl-cols h3 { display: flex; gap: 8px; align-items: center; font-size: 16px; }
+  .gl-cols ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14px; }
+  .gl-cols .was { color: var(--fail); } .gl-cols .now { color: var(--change); font-weight: 600; }
+
+  .sim-panel { margin: 0 0 14px; border: 2px solid var(--brand); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .sim-head { background: var(--brand-soft); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .sim-head h3 { margin: 0 0 2px; font-size: 15px; color: var(--brand); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .sim-head p { margin: 0; font-size: 12px; color: var(--ink-2); }
+  .sim-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .sim-tabs button { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; min-height: 28px; }
+  .sim-tabs button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  :root[data-theme="dark"] .sim-tabs button[aria-pressed="true"] { color: #0f141a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sim-tabs button[aria-pressed="true"] { color: #0f141a; } }
+  .sim-body { padding: 10px 12px; }
+  .sim-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .sim-step { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); cursor: pointer; transition: border-color .15s, background .15s; }
+  .sim-step.on { border: 2px solid var(--brand); background: var(--brand-soft); }
+  .sim-step.done { border-color: var(--change); }
+  .sim-step .st-top { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .sim-step .st-num { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; background: var(--line); color: var(--ink); flex: none; }
+  .sim-step.on .st-num { background: var(--brand); color: #fff; }
+  .sim-step.done .st-num { background: var(--change); color: #fff; }
+  .sim-step .st-desc { margin: 5px 0 0 30px; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .sim-step .st-phys { margin: 5px 0 0 30px; font-size: 12px; padding: 5px 8px; border-radius: 6px; background: var(--surface); border-left: 3px solid var(--t-ph); color: var(--ink); }
+  .sim-step .st-scr { margin: 5px 0 0 30px; font-family: var(--mono); font-size: 11px; padding: 5px 8px; border-radius: 6px; background: #18202b; color: #eaf3ff; }
+  .sim-nav { display: flex; gap: 6px; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .sim-nav .btn { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+  .hw-spec { margin: 6px 0 0 30px; padding: 6px 9px; border-radius: 8px; background: var(--surface); border: 1px dashed var(--t-ph); font-size: 12px; color: var(--ink-2); }
+  .hw-spec b { color: var(--t-ph); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .act-bubble { font-size: 12px; font-weight: 700; color: #fff; background: #0e8a6a; border: 2px solid #fff; padding: 4px 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.35); max-width: 240px; white-space: normal; text-align: center; pointer-events: none; transform: translateY(-54px); }
+  .act-bubble.before { background: #c0392b; }
+
+  #screenCol .inner { padding: 0 12px 14px; }
+  .tp-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); margin-bottom: 8px; }
+  .tp-badge.before { background: var(--fail-soft); color: var(--fail); }
+  .tp-frame { border: 6px solid #1d2430; border-radius: 16px; background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+  .tp-frame.phone-f { max-width: 300px; margin: 0 auto; border-radius: 24px; border-width: 7px; }
+  .tp-frame.phys-f { border: 3px dashed var(--t-ph); border-radius: 12px; background: var(--bg); }
+  .tp-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #1d2430; color: #cbd5e1; font-size: 11px; font-family: var(--mono); }
+  .tp-frame.phys-f .tp-bar { background: var(--t-ph-soft); color: var(--t-ph); font-family: var(--font); font-weight: 700; }
+  .tp-body { padding: 12px; font-size: 13px; }
+  .tp-body h4 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+  .tp-box { border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; background: var(--bg); margin: 8px 0; font-size: 13px; }
+  .tp-box.ok { background: var(--change-soft); border-color: var(--change); color: var(--ink); }
+  .tp-box.bad { background: var(--fail-soft); border-color: var(--fail); color: var(--ink); }
+  .tp-box.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--ink); }
+  .tp-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tp-btns .btn { min-height: 34px; padding: 5px 10px; font-size: 12px; flex: 1 1 auto; }
+  .tp-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 12px; margin: 6px 0; }
+  .tp-kv dt { color: var(--ink-3); font-weight: 700; }
+  .tp-kv dd { margin: 0; font-weight: 600; }
+  .tp-compare { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 12px; display: grid; gap: 6px; }
+  .tp-compare div { padding: 6px 8px; border-radius: 8px; }
+  .tp-compare .c-was { background: var(--fail-soft); border-left: 3px solid var(--fail); }
+  .tp-compare .c-now { background: var(--change-soft); border-left: 3px solid var(--change); }
+  .rfid-pad { border: 2px dashed #19c2ad; background: #e2f3f0; color: #0b5e53; border-radius: 10px; padding: 8px; text-align: center; font-weight: 700; font-size: 12px; margin: 8px 0; }
+  :root[data-theme="dark"] .rfid-pad { background: #10302b; color: #4fc7b5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rfid-pad { background: #10302b; color: #4fc7b5; } }
+  body.textmode #glance { display: none; }
   body.textmode .viewer { grid-template-columns: 1fr; }
 </style>
 </head>
@@ -156,32 +241,42 @@
 
 <main id="main" class="wrap wide">
   <div class="j-head">
-    <h1>3D journey: the library, end to end</h1>
-    <p class="lede">Every change, shown as what it is: objects, staff work, rules, screens.</p>
-    <p class="muted">Press Next or the arrow keys. Click a marker. Numbers on signs are demo.</p>
+    <h1>3D journey: what changes in the library, and how it works</h1>
+    <p class="lede">A student visit, stop by stop. At each stop you see <b>what to change in the building</b>, <b>what the web and gate screens show (no app install)</b> and <b>what staff do differently</b>.</p>
   </div>
+
+  <ol class="howto" aria-label="How to use this page">
+    <li><b>Pick a stop</b> with Next, or the stop buttons below (Plan the visit, Enter, Find a book...).</li>
+    <li><b>Read the panel on the right.</b> It lists every change at that stop. Each item has a number.</li>
+    <li><b>Find the same number in the 3D model.</b> It sits on the object, screen or spot that changes. Click it for details. Drag to look around.</li>
+    <li><b>Switch Before / After</b> to compare today's library with the redesign.</li>
+  </ol>
 
   <div class="toolbar" role="group" aria-label="View controls">
     <div class="grp" role="group" aria-labelledby="lblMode"><span class="lbl" id="lblMode">View</span>
       <button class="tbtn" data-mode="before" aria-pressed="false">Before (today)</button>
       <button class="tbtn" data-mode="after" aria-pressed="true">After (redesign)</button>
-      <button class="tbtn" id="futureBtn" aria-pressed="false">New building</button>
-    </div>
-    <div class="grp" role="group" aria-labelledby="lblWho"><span class="lbl" id="lblWho">Whose journey</span>
-      <span id="personaBtns" style="display:contents"></span>
+      <button class="tbtn" id="futureBtn" aria-pressed="false" title="Adds a self-service kiosk and a return sorter that only make sense in a new building">New building extras</button>
     </div>
     <div class="grp"><button class="tbtn" id="textBtn" aria-pressed="false" aria-controls="textver">Text version</button></div>
   </div>
 
-  <div class="legend" role="group" aria-label="Show change types">
-    <span class="lbl" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)">Show</span>
-    <button class="all" data-filter="all" aria-pressed="true">All changes</button>
-    <button class="t-ph" data-filter="ph" aria-pressed="false"><span class="dot">P</span>Physical</button>
-    <button class="t-pr" data-filter="pr" aria-pressed="false"><span class="dot">S</span>Process</button>
-    <button class="t-ru" data-filter="ru" aria-pressed="false"><span class="dot">R</span>Rule</button>
-    <button class="t-di" data-filter="di" aria-pressed="false"><span class="dot">D</span>Digital</button>
-    <span class="pain" style="display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2)"><span class="dot">!</span>Pain today</span>
-  </div>
+  <details class="more-opts">
+    <summary>More options: follow a different person, filter by type of change</summary>
+    <div class="toolbar">
+      <div class="grp" role="group" aria-labelledby="lblWho"><span class="lbl" id="lblWho">Whose journey</span>
+        <span id="personaBtns" style="display:contents"></span>
+      </div>
+    </div>
+    <div class="legend" role="group" aria-label="Show change types">
+      <span class="lbl" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)">Show only</span>
+      <button class="all" data-filter="all" aria-pressed="true">All changes</button>
+      <button class="t-ph" data-filter="ph" aria-pressed="false"><span class="dot">P</span>Physical setup</button>
+      <button class="t-di" data-filter="di" aria-pressed="false"><span class="dot">D</span>Web &amp; gate screens</button>
+      <button class="t-pr" data-filter="pr" aria-pressed="false"><span class="dot">S</span>Staff work</button>
+      <button class="t-ru" data-filter="ru" aria-pressed="false"><span class="dot">R</span>Rules</button>
+    </div>
+  </details>
 
   <nav class="stagebar" aria-label="Journey stops">
     <button class="btn" id="prevBtn" aria-label="Previous stop">Prev</button>
@@ -193,23 +288,33 @@
     <div id="sceneWrap">
       <div id="scene">
         <span class="modechip after" id="modeChip" aria-hidden="true">After</span>
-        <p class="hint" aria-hidden="true">Drag to look around. Click a marker.</p>
+        <p class="hint" aria-hidden="true">Numbers match the panels on the right. Drag to look around.</p>
         <div id="info" role="dialog" aria-labelledby="infoTitle" hidden></div>
       </div>
     </div>
+    <details class="panel" id="screenCol" open>
+      <summary>Live touchpoint screen / station</summary>
+      <div class="inner" id="liveScreen" aria-live="polite"></div>
+    </details>
     <details class="panel" id="cardPanel" open>
-      <summary>Stop card</summary>
+      <summary>Step-by-step process &amp; changes</summary>
       <div class="inner" id="card" aria-live="off"></div>
     </details>
   </div>
 
-  <details class="panel bp" id="bpPanel">
+  <details class="panel bp" id="bpPanel" open>
     <summary>Service blueprint for this stop</summary>
     <div class="inner">
       <div class="scroll" tabindex="0" aria-label="Service blueprint, scrolls sideways"><div class="bpgrid" id="bpgrid"></div></div>
       <p class="bpkey">&#9733; changed in the redesign, with its type letter. ! a pain point today. Click a stage heading to fly there. The highlighted outline is the lane of the person you picked.</p>
     </div>
   </details>
+
+  <section id="glance" aria-labelledby="glTitle">
+    <h2 id="glTitle">The whole redesign at a glance</h2>
+    <p class="muted">Everything shown in the 3D model, grouped by what it is. Each line reads: today &rarr; after.</p>
+    <div class="gl-cols" id="glCols"></div>
+  </section>
 
   <section id="textver" hidden aria-labelledby="tvTitle">
     <h2 id="tvTitle">Text version</h2>
@@ -235,11 +340,11 @@
   // Every change. pos is the marker spot in the scene. s = stops where it matters.
   var ITEMS = [
     // Physical or product
-    { id: 'gate', t: 'ph', n: 'Card-tap gate reader', s: [2, 7], pos: [-5, 1.55, 8.1],
+    { id: 'gate', t: 'ph', n: 'Card-tap gate reader', s: [2, 7], pos: [-5.2, 1.45, 8.1], off: 'l',
       c: 'Today you sign a register, try a fingerprint reader that is often out of order and take a laptop token. Now you tap your ID card once at a reader on the gate. The fingerprint reader is gone.',
       f: 'One visit recorded four ways', o: 'Librarian, with security and IT', fb: 'Paper register at the desk; staff look up a laptop by roll number.', link: 'prototypes/tap-in.html', ln: 'Tap In' },
     { id: 'bags', t: 'ph', n: 'Numbered bag shelves', s: [2, 7], pos: [-12.2, 2.5, 6], off: 'r',
-      c: 'The laptop token counter goes. Open shelves with big numbers take its place: your bag goes on shelf 14 and the number is on your slip.',
+      c: 'The laptop token counter goes. Open shelves with big numbers take its place: your bag goes on shelf 14 and the shelf number is saved on your gate visit.',
       f: 'Lost token, no proof the laptop is yours', o: 'Security, with the library', fb: 'Guard writes the shelf number on the sheet.' },
     { id: 'map', t: 'ph', n: 'Entrance floor map and call-number card', s: [2, 3], pos: [-6, 2.35, 5.6],
       c: 'No map today, so you ask staff for "the code". Now a printed map stands just inside the gate, with a card that explains call numbers like 005.133 KER.',
@@ -256,13 +361,13 @@
     { id: 'writeon', t: 'ph', n: 'Write-on corner and power socket on each desk', s: [4], pos: [0.6, 5.35, -17.1],
       c: 'Bags hold seats and some sockets don\'t work. Now each desk has a small write-on corner for your back-by time and a socket that works.',
       f: 'Seat held by a bag, desk without power', o: 'Librarian (rule), CFS (power)', fb: 'A paper back-by card does the same job.' },
-    { id: 'charger', t: 'ph', n: 'Charger and cable lending at the desk', s: [4, 5], pos: [-5.1, 1.5, 3.1], off: 'r',
+    { id: 'charger', t: 'ph', n: 'Charger and cable lending at the desk', s: [5], pos: [-5.1, 1.5, 3.1], off: 'l',
       c: 'Forgot your charger? Today, bad luck. Now borrow a charger or cable at the desk with your ID, like a book.',
       f: 'Desk without power', o: 'Circulation', fb: 'Written in the desk book if the system is down.' },
-    { id: 'heldshelf', t: 'ph', n: 'Held-items shelf at the desk', s: [4, 7], pos: [-0.6, 2.35, 1.9],
+    { id: 'heldshelf', t: 'ph', n: 'Held-items shelf at the desk', s: [5, 7], pos: [-0.6, 2.35, 1.9],
       c: 'Things left on desks go nowhere, or to security at closing. Now they go to a shelf at the desk, logged by seat and time, so you know where to look.',
       f: 'Items left with no one in charge', o: 'Desk staff', fb: 'The log book at the desk.' },
-    { id: 'seatboard', t: 'ph', n: 'Seat total board at the door', s: [4], pos: [-4.2, 6.35, -12.2],
+    { id: 'seatboard', t: 'ph', n: 'Seat total board at the door', s: [4], pos: [-4.5, 6.55, -12.2], off: 'l',
       c: 'You climb the stairs to find it full. Now a board at the door shows the seat total, updated hourly in exam weeks. A count, never who.',
       f: "No way to know if there's a seat", o: 'Desk staff', fb: "It's a whiteboard; nothing to break." },
     { id: 'corner', t: 'ph', n: 'Listening and accessible corner', s: [2, 6], pos: [-10, 2.1, 0.4],
@@ -274,70 +379,70 @@
     { id: 'qr', t: 'ph', n: 'QR "report a problem" stickers', s: [4, 7], pos: [4.6, 5.5, -14.6],
       c: 'A broken socket goes into a queue the library can\'t see. Now a sticker in each zone takes you to the right form, and the note says "fixed" with a date when it is.',
       f: 'Faults nobody hears about', o: 'Desk staff, with CFS and IT', fb: 'Paper fault book at the counter.' },
-    { id: 'night', t: 'ph', n: 'Night help card', s: [4], pos: [-2.8, 6.35, -12.2],
+    { id: 'night', t: 'ph', n: 'Night help card', s: [4], pos: [-2.8, 5.75, -12.2],
       c: 'After 8 PM nobody\'s at the counter and it\'s unclear who to call. Now a card at the reading-room door says who to call for what after hours.',
       f: 'After 8 PM, no one to ask', o: 'Librarian, with security', fb: 'Guard at the gate.' },
     { id: 'yousaid', t: 'ph', n: '"You said, we did" board', s: [7, 8], pos: [1.6, 2.15, 7.4],
       c: 'Feedback disappears. Now, after each library committee meeting, this board shows what changed and what didn\'t, and why.',
       f: 'Feedback with no reply', o: 'Librarian', fb: 'Same text on the library page.' },
-    { id: 'accseats', t: 'ph', n: 'Marked accessible seats', s: [4, 6], pos: [-4.6, 5.3, -14.4], off: 'l',
+    { id: 'accseats', t: 'ph', n: 'Marked accessible seats', s: [4], pos: [-4.6, 5.3, -14.4], off: 'l',
       c: 'No seat is set aside today. Now two step-free seats near the door are marked in large print and colour.',
       f: 'No seat for those who need one most', o: 'Librarian', fb: 'Desk staff keep one free on request.' },
     { id: 'refuge', t: 'ph', n: 'Refuge point sign', s: [4], pos: [-8, 6.2, -12.6], off: 'l',
       c: 'Nothing says where to wait in an emergency if you can\'t use the stairs. Now a signed refuge point by the stairs on the first floor.',
       f: 'No plan for getting everyone out', o: 'Librarian, with CFS', fb: 'Staff sweep the floor during an evacuation.' },
-    { id: 'kiosk', t: 'ph', fut: true, n: 'Self-service kiosk for after 8 PM', s: [5], pos: [1.2, 1.9, 5.6],
-      c: 'New building only, and only if the numbers show people need it: issue and return books after the counter closes.',
+    { id: 'kiosk', t: 'ph', n: 'Self-service RFID issue and renewal kiosk (after 8 PM)', s: [5], pos: [2.2, 1.9, 5.8],
+      c: 'After 8 PM the counter shuts while the building is open till midnight (1 AM in exams). The self-service RFID kiosk beside the counter lets you tap your ID card, place books on the RFID pad to issue or renew without staff, or renew online when nobody has reserved the book.',
       f: 'Returns stop when the counter closes', o: 'Librarian and library committee, with the building team', fb: 'Book drop, and the counter next morning.' },
     { id: 'sorter', t: 'ph', fut: true, n: 'Automated return sorter', s: [5, 8], pos: [3, 1.5, -5],
       c: 'New building only, if returns volume justifies it: books from the drop are sorted into bins by floor. Today\'s version is a two-shelf trolley.',
       f: 'Returns stop when the counter closes', o: 'Circulation, with the building team', fb: 'Sort by hand onto the trolley.' },
 
     // Process
-    { id: 'rounds', t: 'pr', n: 'Staff rounds at fixed times in exam weeks', s: [4, 8], pos: [2, 6.0, -15.8],
-      c: 'Nobody walks the room today. Now desk staff walk it at set times, check back-by times and move items with an expired time to the held-items shelf.',
-      f: 'Seat held by a bag', o: 'Desk staff', fb: 'A sign-off sheet at the door shows each round.' },
-    { id: 'heldlog', t: 'pr', n: 'Held-items log', s: [4, 7, 8], pos: [-2.2, 2.0, 1.5], off: 'l',
+    { id: 'rounds', t: 'pr', n: 'Staff rounds at fixed times in exam weeks', s: [4, 8], pos: [2, 5.8, -15.7],
+      c: 'Nobody walks the room today. Now desk staff walk it at set times during counter hours (and evening student assistants or security after 8 PM), check back-by times and move items with an expired time to the held-items shelf.',
+      f: 'Seat held by a bag', o: 'Desk staff (with evening student assistants)', fb: 'A sign-off sheet at the door shows each round.' },
+    { id: 'heldlog', t: 'pr', n: 'Held-items log', s: [5, 7, 8], pos: [-2.2, 2.0, 1.5], off: 'l',
       c: 'Nobody records what was taken from a desk. Now each item is logged by seat, time and what it is, never by name. Unclaimed items go to security with the log.',
       f: 'Items left with no one in charge', o: 'Desk staff', fb: "It's a paper book." },
     { id: 'rfid', t: 'pr', n: 'Weekly RFID shelf read', s: [3, 8], pos: [10, 1.6, 1.2],
       c: 'No shelf audit, so the catalogue can say "available" for a missing book. Now staff read a few ranges each week with the RFID reader they already have and mark missing books.',
       f: "The catalogue says it's there and it isn't", o: 'Circulation', fb: '"Report a problem book" slip at the shelf end.' },
-    { id: 'shelfready', t: 'pr', n: 'Shelf-ready books: 3 to 5 days to shelf', s: [5, 8], pos: [6.5, 1.7, -6],
-      c: 'New books take about 14 days from arrival to shelf. The target is 3 to 5 days, requested books first, with a hold placed for whoever asked.',
+    { id: 'shelfready', t: 'pr', n: 'Tell the requester when a new book is ready', s: [5, 8], pos: [6.5, 1.7, -6],
+      c: 'Every new book already gets 2 to 3 days of technical processing: due date, book card, labelling and the asset-management entry. That stays. What is new: the person who asked gets a hold and an email the day it is ready.',
       f: 'You ask for a book and hear nothing', o: 'Cataloguing', fb: 'The requester gets an email when it\'s ready.' },
     { id: 'reqlog', t: 'pr', n: 'One request log with statuses', s: [6, 8], pos: [-0.6, 2.0, -6.1],
-      c: 'Requests sit in personal inboxes. Now one log is shared by reference, acquisition and circulation; each request has an owner and a status: received, checking, asking another library, ready.',
+      c: 'Requests sit in personal inboxes (inter-library loan alone is about 10 to 20 requests a semester). Now one log is shared by reference, acquisition and circulation; each request has an owner and a status: received, checking, asking another library, ready.',
       f: 'Nobody knows where my request is', o: 'Reference section', fb: 'Staff type in paper slips for you.' },
     { id: 'dash', t: 'pr', n: 'Monthly one-page dashboard', s: [8], pos: [9, 2.6, -8.5],
-      c: 'The library can\'t see demand, so everything looks fine. Now one page of totals each month: entries per hour, seat totals, requests and days to fill, faults fixed.',
+      c: 'The library can\'t see demand, so everything looks fine. Now one page of totals each month, which also serves as evidence when UGC, NAAC and similar inspections check the library\'s standards: entries per hour, seat totals, requests and days to fill, faults fixed.',
       f: 'Everything looks fine because no one counts', o: 'Librarian', fb: 'Printed for the committee.' },
     { id: 'visits', t: 'pr', n: 'Visit notes after study visits', s: [8], pos: [11.6, 1.8, -6], off: 'l',
       c: 'Ideas from visits to other libraries stay in people\'s heads. Now a one-page note after each visit: what we saw and what we\'d try.',
       f: "Lessons that don't get written down", o: 'Librarian', fb: 'Shared in the committee minutes.' },
 
     // Rule
-    { id: 'away', t: 'ru', n: 'Away limit: 45 or 60 minutes, agreed with students', s: [4], pos: [-1.4, 6.35, -12.2],
+    { id: 'away', t: 'ru', n: 'Away limit: 45 or 60 minutes, agreed with students', s: [4], pos: [-1.1, 6.55, -12.2],
       c: '"Do not reserve seats", yet bags hold them anyway. Now a clear away limit agreed with students, written on the desk corner. Past it, your things go to the held shelf.',
       f: 'Seat held by a bag', o: 'Librarian and library committee', fb: 'Ask the desk.' },
     { id: 'nobio', t: 'ru', n: 'Retire the biometric', s: [2], pos: [-7, 1.8, 8.1], off: 'l',
       c: 'A fingerprint reader that\'s often out of order adds a queue and a record nobody needs. It goes; the card tap covers entry.',
       f: 'One visit recorded four ways', o: 'Librarian, with IT', fb: 'Paper register.' },
-    { id: 'hours', t: 'ru', n: 'One dated hours page', s: [1], pos: [-3, 2.6, 9.7],
-      c: 'Two notices show different closing times. Now one hours page with a "last checked" date, which every other page links to and which is printed at the door.',
-      f: 'Two different closing times', o: 'An hours owner the librarian names', fb: 'The printed sheet.' },
+    { id: 'hours', t: 'ru', n: 'Official hours board at the door and on the website', s: [1], pos: [-3, 2.6, 9.7],
+      c: 'The same official timings go on a board at the door and on the library website, with a last-checked date: library open Mon to Sat 9 AM to midnight, Sun and holidays 10 AM to 5 PM; circulation counter Mon to Sat 10 AM to 8 PM; reading room open 24x7; open till 1 AM in end-semester exams.',
+      f: 'Hard to plan a visit', o: 'An hours owner the librarian names', fb: 'The printed sheet.' },
     { id: 'hold5', t: 'ru', n: '5-day hold pickup with email notice', s: [5], pos: [0.6, 1.6, 7.6],
       c: 'You may never hear your hold is ready. Now an email tells you, and you\'ve 5 counter days to pick it up before it goes to the next person.',
       f: 'Your hold is ready and you never hear', o: 'Circulation', fb: 'Holds list at the counter.' },
     { id: 'purpose', t: 'ru', n: 'Record purpose and retention', s: [2], pos: [-9, 1.7, 9.7], off: 'l',
       c: 'Nobody knows who reads each entry record or how long it\'s kept. Now a sign at the door says what the one record is for (headcount and laptop check) and when it\'s deleted.',
-      f: 'One visit recorded four ways', o: 'Librarian, with security and IT', fb: 'Same text on the hours page.' },
-    { id: 'exempt', t: 'ru', n: 'Accessible seats are exempt from rounds', s: [4, 6], pos: [-6.2, 5.3, -16.6], off: 'l',
+      f: 'One visit recorded four ways', o: 'Librarian, with security and IT', fb: 'Same text on the website.' },
+    { id: 'exempt', t: 'ru', n: 'Accessible seats are exempt from rounds', s: [4], pos: [-6.2, 5.3, -16.6], off: 'l',
       c: 'Marked accessible seats are never cleared on a round, whatever the time on the desk.',
       f: 'No seat for those who need one most', o: 'Librarian', fb: 'Desk staff note it on the round sheet.' },
 
     // Digital
-    { id: 'tapin', t: 'di', n: 'Tap In screen at the gate', s: [2], pos: [-4.1, 2.0, 7.7],
+    { id: 'tapin', t: 'di', n: 'Tap In screen at the gate', s: [2], pos: [-3.9, 2.25, 7.7],
       c: 'After your tap the screen says "Laptop: Dell, ends 7Q2. Taking it in?" One tap yes. The laptop is saved once, not written down every day.',
       f: 'One visit recorded four ways', o: 'IT and the librarian', fb: 'Paper register; laptop card in your ID holder.', link: 'prototypes/tap-in.html', ln: 'Tap In' },
     { id: 'findit', t: 'di', n: 'Find It on the catalogue', s: [1, 3], pos: [1.2, 1.9, 5.0],
@@ -346,13 +451,13 @@
     { id: 'askonce', t: 'di', n: 'Ask Once', s: [6], pos: [-3.8, 1.75, 2.9], off: 'l',
       c: 'One form for anything the library can get you: a paper, a book to buy, an audiobook, a book in braille. You get a ticket and a status email at each step.',
       f: 'Nobody knows where my request is', o: 'Reference section', fb: 'Paper request slip at the desk.', link: 'prototypes/ask-once.html', ln: 'Ask Once' },
-    { id: 'holdit', t: 'di', n: 'Hold It', s: [4, 5], pos: [-1.9, 1.75, 2.9],
-      c: 'The desk screen shows held items by seat and the seat total; you see your back-by time and where your things went.',
-      f: 'Seat held by a bag', o: 'Desk staff', fb: 'Paper card and the log book.', link: 'prototypes/hold-it.html', ln: 'Hold It' }
+    { id: 'holdit', t: 'di', n: 'Hold It: desk log and live seat total', s: [4], pos: [-4.5, 5.2, -12.2], off: 'l',
+      c: 'Students use no app to hold a seat: you write your back-by time on the desk corner. Staff log any cleared items by seat and update the hourly seat total (31 of 54 free) on the board and website.',
+      f: 'Seat held by a bag', o: 'Desk staff', fb: 'Paper back-by card and the desk log book.', link: 'prototypes/hold-it.html', ln: 'Hold It' }
   ];
 
   var PAINS = [
-    { id: 'p-hours', n: 'Two different closing times', s: [1], pos: [-3, 2.6, 9.7], c: 'One notice says the counter closes at 8 PM, another gives a later time for the building. Which one is right tonight?', f: 'Two different closing times', fix: ['hours'] },
+    { id: 'p-nohours', n: 'No hours board or seat count before walking up', s: [1], pos: [-3, 2.4, 9.7], c: 'Official timings live only on the website, with no hours board at the entrance and no way to check if reading-room seats are free before climbing the stairs.', f: 'Hard to plan a visit (FP1, SF-16)', fix: ['hours', 'findit'] },
     { id: 'p-reg', n: 'Visitor register', s: [2], pos: [-9.3, 1.5, 7.6], off: 'l', c: 'Every visit, you write your name, roll number and time by hand, often in a queue.', f: 'One visit recorded four ways', fix: ['gate', 'tapin', 'purpose'] },
     { id: 'p-bio', n: 'Fingerprint reader, often out of order', s: [2], pos: [-7, 1.8, 8.1], off: 'l', c: 'A second record for the same visit, and it often doesn\'t work.', f: 'One visit recorded four ways', fix: ['nobio', 'gate'] },
     { id: 'p-token', n: 'Laptop token counter', s: [2, 7], pos: [-11, 1.9, 6], off: 'r', c: 'Queue for a token; lose it and you can\'t prove the laptop is yours at the exit.', f: 'Lost token, no proof the laptop is yours', fix: ['bags', 'tapin'] },
@@ -363,7 +468,7 @@
     { id: 'p-counter', n: 'Returns only at the counter, 10 AM to 8 PM', s: [5], pos: [-3, 2.0, 3.7], c: 'Miss 8 PM and you carry the book back to the hostel.', f: 'Returns stop when the counter closes', fix: ['drop', 'holds', 'hold5'] },
     { id: 'p-format', n: 'Nothing for accessible formats', s: [6], pos: [-10, 2.1, 0.4], c: 'No audiobooks, no braille route, no screen-reader PC, and no one named to ask.', f: 'No route to accessible formats', fix: ['corner', 'askonce', 'reqlog'] },
     { id: 'p-inbox', n: 'Requests in personal inboxes', s: [6, 8], pos: [-0.6, 2.0, -6.1], c: 'A paper request goes to whoever you emailed. If they\'re away, it waits. You hear nothing.', f: 'Nobody knows where my request is', fix: ['reqlog', 'askonce'] },
-    { id: 'p-new', n: 'New books wait about 14 days', s: [5, 8], pos: [6.5, 1.7, -6], c: 'A pile of new arrivals waits for cataloguing. The person who asked isn\'t told.', f: 'You ask for a book and hear nothing', fix: ['shelfready'] },
+    { id: 'p-new', n: 'Requester not told when a new book is ready', s: [5, 8], pos: [6.5, 1.7, -6], c: 'New books spend 2 to 3 days in technical processing (due date, book card, labelling, asset-management entry). The person who asked isn\'t told when it reaches the shelf.', f: 'You ask for a book and hear nothing', fix: ['shelfready'] },
     { id: 'p-left', n: 'Items left at closing, claimed next day', s: [7], pos: [-0.6, 1.4, 1.9], c: 'A charger left upstairs goes into a pile with no record. Maybe it\'s there tomorrow.', f: 'Items left with no one in charge', fix: ['heldshelf', 'heldlog'] }
   ];
 
@@ -372,8 +477,8 @@
       sum: { b: 'Red markers show where today\'s visit goes wrong. Twelve of the fifteen fail points we found start behind the line of visibility.', a: 'Every coloured marker is a change: orange things in the room, purple staff work, teal rules, blue screens. Most of them aren\'t screens.' },
       bS: 'Two floors: gate, property counter, desk and stacks on the ground floor; the 54-seat reading room upstairs.', bD: 'Look around, then press Next.', bB: 'Most of what breaks starts behind the wall, out of sight.' },
     { title: 'Plan the visit', aria: 'Hours board at the entrance',
-      sum: { b: 'Two notices, two closing times. Students check with friends.', a: 'One hours page with a "last checked" date, printed at the door and linked from every page.' },
-      bS: 'Two hours notices that disagree; seven different library pages.', bD: 'Asks a friend, or just turns up.', bB: 'No one owns the hours, so no one updates them.' },
+      sum: { b: 'Hours are only on the website and the library page.', a: 'Library open Mon to Sat 9 AM to midnight (Sun and holidays 10 AM to 5 PM). Circulation counter Mon to Sat 10 AM to 8 PM. Reading room 24x7. Same board at the door and on the website; up to 1 AM in end-semester exams.' },
+      bS: 'No hours board at the door; timings only on the website.', bD: 'Asks a friend, or just turns up.', bB: 'No one owns the hours, so no one updates them.' },
     { title: 'Enter', aria: 'Entrance gate and property shelves',
       sum: { b: 'Register, fingerprint reader, laptop token, queue: four records for one visit.', a: 'One card tap at the gate reader, the laptop confirmed on screen, bag on a numbered shelf. The fingerprint reader is gone.' },
       bS: 'A visitor register, a fingerprint reader with an "out of order" note, a laptop token counter.', bD: 'Signs in, tries a finger, queues for a token.', bB: 'Four records, and nobody knows who reads them or how long they\'re kept.' },
@@ -385,7 +490,7 @@
       bS: 'A "Do not reserve seats" notice, bags on empty desks, a few working sockets.', bD: 'Leaves a bag on the desk and hopes.', bB: 'No round, no owner, nowhere for left items to go.' },
     { title: 'Borrow and return', aria: 'Circulation desk, book drop and holds shelf',
       sum: { b: 'Returns only at the counter, 10 AM to 8 PM, Monday to Saturday.', a: 'Book drop and holds shelf by the entrance, a 5-day pickup email, and chargers to borrow at the desk.' },
-      bS: 'The counter, with a queue just before 8 PM.', bD: 'Rushes back before 8 PM, or carries the book home.', bB: 'Loans written down two or three ways; new books take about 14 days to reach the shelf.' },
+      bS: 'The counter, with a queue just before 8 PM.', bD: 'Rushes back before 8 PM, or carries the book home.', bB: 'Loans written down two or three ways; new books take 2 to 3 days to reach the shelf.' },
     { title: 'Ask for something', aria: 'Listening and accessible corner and the desk',
       sum: { b: 'No "ask here", nothing for accessible formats, requests in personal inboxes.', a: 'Ask Once for a paper, a book, an audiobook or braille; a ground-floor listening and accessible corner; one request log behind it.' },
       bS: 'A desk, a website with many contacts, no corner for listening or accessible reading.', bD: 'Emails someone, if they know to.', bB: 'Requests in personal inboxes; nobody can see the queue.' },
@@ -393,7 +498,7 @@
       sum: { b: 'Token back, register again, and a charger left upstairs is just gone.', a: 'The gate reads the same record for the laptop; the held-items shelf has your things; a "you said, we did" board and an exchange corner by the door.' },
       bS: 'The token counter and a pile of left items.', bD: 'Hands back the token; comes back tomorrow to look for the charger.', bB: 'Left items go to security in a pile, with no record.' },
     { title: 'Backstage sweep', aria: 'Back office behind the line of visibility',
-      sum: { b: 'Behind the wall: personal inboxes, a pile of new books, no audit, no numbers.', a: 'Behind the wall: one request log, shelf-ready in 3 to 5 days, weekly RFID reads, rounds, a held-items log and a monthly page. Dashed lines show each handoff across the line of visibility.' },
+      sum: { b: 'Behind the wall: personal inboxes, new books with no word to the requester, no audit, no numbers.', a: 'Behind the wall: one request log (about 10 to 20 inter-library loan requests a semester, plus the yearly book exhibition picks), requester told when a new book is ready, weekly RFID reads, rounds, a held-items log and a monthly page. Dashed lines show each handoff across the line of visibility.' },
       bS: 'The back office, usually hidden: one desk, an inbox, a pile of new arrivals.', bD: 'Nothing; students never see this.', bB: 'Twelve of fifteen fail points start here.' }
   ];
 
@@ -403,7 +508,7 @@
       spots: ['home', 'hours', 'gate', 'stacks', 'carrel', 'drop', 'desk', 'exit', 'exit'],
       lane: 'ua', cards: [
         { s: 'The whole library: two floors, the gate, the stacks and the reading room upstairs.', d: 'Picks a stop or presses Next.', f: 'Curious.', fb: 'Unsure what\'s where.', b: 'Every coloured marker has an owner and a fallback.', m: [] },
-        { s: 'One dated hours page and, in exam weeks, a seat total online.', d: 'Checks it\'s open late and that there are seats.', f: 'Sure the trip is worth it.', fb: 'Two notices disagree; not sure it\'s open.', b: 'An hours owner checks the page and dates it.', m: ['hours', 'findit'] },
+        { s: 'Official hours on the website and a board at the door; in exam weeks, a seat total online.', d: 'Checks it\'s open late and that there are seats.', f: 'Sure the trip is worth it.', fb: 'Has to look it up or ask a friend.', b: 'An hours owner checks the page and dates it.', m: ['hours', 'findit'] },
         { s: 'A card reader on the gate and numbered bag shelves.', d: 'Taps ID, taps yes for the laptop, puts the bag on shelf 14.', f: 'In within a minute.', fb: 'Annoyed before even sitting down.', b: 'One gate record with a written purpose and a delete date.', m: ['gate', 'tapin', 'bags', 'nobio', 'purpose'] },
         { s: 'Floor map, call-number card and range labels.', d: 'Searches 005.133 KER, follows "Map it" to range 2 and finds it.', f: 'Did it alone.', fb: 'Waiting for a helper, feeling silly for asking.', b: 'A weekly RFID read keeps shelf and catalogue in step.', m: ['map', 'labels', 'findit', 'rfid'] },
         { s: 'Seat total at the door; a desk with a socket and a write-on corner.', d: 'Writes "back by 9:40" and goes to dinner.', f: 'Relaxed about stepping away.', fb: 'Leaves a bag and worries, or finds every seat "held".', b: 'A staff round at 9:30 sees a valid time and moves on.', m: ['seatboard', 'writeon', 'away', 'rounds', 'holdit'] },
@@ -416,24 +521,24 @@
       spots: ['home', 'hours', 'gate', 'stacks', 'carrel', 'drop', 'desk', 'exit', 'exit'],
       lane: 'ua', cards: [
         { s: 'The library they use almost every day.', d: 'Looks for what would save time daily.', f: 'Practical.', fb: 'Resigned to small daily hassles.', b: 'Requests and papers are the big backstage change for them.', m: ['reqlog', 'askonce'] },
-        { s: 'One hours page, linked from the library site.', d: 'Checks the reading room hours for a late session.', f: 'Plans without guessing.', fb: 'Hours unclear; texts a friend.', b: 'The hours owner keeps it dated.', m: ['hours'] },
+        { s: 'Official hours on the library site: reading room open 24x7.', d: 'Checks the reading room hours for a late session.', f: 'Plans without guessing.', fb: 'Hours unclear; texts a friend.', b: 'The hours owner keeps it dated.', m: ['hours'] },
         { s: 'Card reader; the laptop is already saved.', d: 'Taps and confirms the laptop. Done.', f: 'No friction on a daily visit.', fb: 'Four records, every single day.', b: 'The purpose sign says what the record is for and when it\'s deleted.', m: ['gate', 'tapin', 'purpose'] },
         { s: 'Catalogue with floor and range.', d: 'Looks up a reference book; it\'s marked missing, so reserves another copy.', f: 'Trusts the catalogue.', fb: '"Available", but not on the shelf.', b: 'The weekly RFID read marked it missing.', m: ['findit', 'rfid', 'labels'] },
         { s: 'A carrel with power and a write-on corner.', d: 'Works for hours; steps out for a call within the away limit.', f: 'Settled.', fb: 'No socket at the carrel; moves seats twice.', b: 'The socket audit is the first line in the fault log.', m: ['writeon', 'away', 'qr'] },
-        { s: 'Holds shelf by the door.', d: 'Picks up a requested title within 5 days.', f: 'Clear deadline.', fb: 'Didn\'t hear it was back.', b: 'Hold placed at accession; shelf-ready in 3 to 5 days.', m: ['holds', 'hold5', 'shelfready'] },
+        { s: 'Holds shelf by the door.', d: 'Picks up a requested title within 5 days.', f: 'Clear deadline.', fb: 'Didn\'t hear it was back.', b: 'Hold placed when processing ends (2 to 3 days after arrival).', m: ['holds', 'hold5', 'shelfready'] },
         { s: 'Ask Once form.', d: 'Asks for a paper behind a paywall; sees "asking another library", then "ready, PDF attached".', f: 'Knows where it stands.', fb: 'Emails the librarian, waits, chases.', b: 'One request log with statuses and an owner.', m: ['askonce', 'reqlog'] },
         { s: 'The gate and the board.', d: 'Laptop matched from the same record at exit.', f: 'Out quickly.', fb: 'Token back, register again.', b: 'Visit notes and the monthly page feed the board.', m: ['gate', 'yousaid'] },
-        { s: 'Statuses on their request.', d: 'Nothing; the emails arrive.', f: 'Taken seriously.', fb: 'Silence.', b: 'Request log, shelf-ready queue, monthly page.', m: ['reqlog', 'shelfready', 'dash'] }
+        { s: 'Statuses on their request.', d: 'Nothing; the emails arrive.', f: 'Taken seriously.', fb: 'Silence.', b: 'Request log, new-books queue, monthly page.', m: ['reqlog', 'shelfready', 'dash'] }
       ] },
     { id: 'vi', name: 'Visually impaired student', who: 'Student C, uses a screen reader', fig: 'Student C',
       spots: ['home', 'hours', 'gate', 'stacks', 'accseat', 'desk', 'corner', 'exit', 'exit'],
       lane: 'ua', cards: [
         { s: 'Hears the stops read out from the text version.', d: 'Uses the keyboard or the text version.', f: 'Included.', fb: 'Left out of most of the service.', b: 'The accessible corner, labels and the request route are built for them.', m: ['corner', 'labels', 'accseats'] },
-        { s: 'One hours page that works with a screen reader.', d: 'Hears the hours and that the corner is on the ground floor.', f: 'Can plan alone.', fb: 'Hours in an image; has to ask.', b: 'The hours owner keeps it as text, dated.', m: ['hours', 'findit'] },
+        { s: 'Official hours as plain text a screen reader can read.', d: 'Hears the hours and that the corner is on the ground floor.', f: 'Can plan alone.', fb: 'Hours in an image; has to ask.', b: 'The hours owner keeps it as text, dated.', m: ['hours', 'findit'] },
         { s: 'A card reader that beeps; a tactile route on the floor.', d: 'Taps in; follows the route to the corner.', f: 'Independent from the door.', fb: 'Needs help to sign a register; the fingerprint fails.', b: 'One record; no fingerprint to fail.', m: ['gate', 'corner', 'nobio'] },
         { s: 'Large-print and braille range labels.', d: 'Gets the call number at the corner PC, then checks the braille label.', f: 'Not dependent on a helper\'s mood.', fb: 'Nothing to read; waits for help.', b: 'Staff fetch on request, logged like any request.', m: ['labels', 'map', 'findit'] },
         { s: 'A marked accessible seat near the door.', d: 'Takes a break and leaves things on the seat.', f: 'Safe.', fb: 'No seat set aside; things got moved.', b: 'Accessible seats are exempt from rounds.', m: ['accseats', 'exempt', 'refuge'] },
-        { s: 'The desk, and hold emails a screen reader can read.', d: 'Borrows an audiobook and headphones.', f: 'Same service as everyone.', fb: 'Nothing to borrow in a format they can use.', b: 'Hold email with a 5-day window.', m: ['holdit', 'hold5', 'holds'] },
+        { s: 'The desk, and hold emails a screen reader can read.', d: 'Borrows an audiobook and headphones.', f: 'Same service as everyone.', fb: 'Nothing to borrow in a format they can use.', b: 'Hold email with a 5-day window.', m: ['hold5', 'holds'] },
         { s: 'The listening and accessible corner: screen-reader PC, headphones, audiobooks.', d: 'Asks once for a textbook in braille and hears the expected date.', f: 'Heard.', fb: 'No accessible formats and no one to ask.', b: 'The request log routes it to accessible-format partners and a braille press.', m: ['corner', 'askonce', 'reqlog'] },
         { s: 'Night help card and refuge point sign.', d: 'Knows who to call after 8 PM.', f: 'Calm about leaving late.', fb: 'Unsure who helps at night.', b: 'Security has the same card.', m: ['night', 'refuge'] },
         { s: 'Status emails for the braille request.', d: 'Waits for "ready to collect".', f: 'Trusts the date.', fb: 'Gave up asking.', b: 'Turnaround is measured in the request log.', m: ['reqlog', 'dash'] }
@@ -442,20 +547,20 @@
       spots: ['deskStaff', 'deskStaff', 'deskStaff', 'aisle', 'round', 'deskStaff', 'deskStaff', 'deskStaff', 'office'],
       lane: 'fs', cards: [
         { s: 'The desk, the floor and the back office.', d: 'Runs the counter 10 AM to 8 PM, Monday to Saturday.', f: 'Busy but clear.', fb: 'Stretched across four records and a queue.', b: 'Owns rounds, the held-items log and returns.', m: ['rounds', 'heldlog'], bd: 'Fixes the fingerprint reader, hands out tokens, answers "where is it?"' },
-        { s: 'The hours sheet they now own.', d: 'Checks and dates the hours page each week.', f: 'One answer to give.', fb: 'Students quote two times; staff aren\'t sure which.', b: 'Exam Mode checklist.', m: ['hours'], bd: 'Gives whichever time they remember.' },
+        { s: 'The official hours board they now keep up to date.', d: 'Checks and dates the hours page each week.', f: 'One answer to give.', fb: 'Gets asked the hours all day.', b: 'Exam Mode checklist.', m: ['hours'], bd: 'Answers from memory.' },
         { s: 'The gate screen at a glance.', d: 'Helps only when a card fails; uses the paper register then.', f: 'Fewer queues to sort out.', fb: 'Fixes the fingerprint and tokens all day.', b: 'One record instead of four.', m: ['tapin', 'nobio'], bd: 'Checks the register and finds lost tokens.' },
         { s: 'Fewer "where is it?" questions.', d: 'Runs the weekly RFID read on a few ranges.', f: 'Shelves match the system.', fb: 'Fetches books for everyone.', b: 'Missing items marked so the catalogue stops saying "available".', m: ['rfid', 'labels'], bd: 'Walks students to the shelf, one by one.' },
-        { s: 'The reading room at 9:30.', d: 'Walks the round; moves expired items to the held shelf and logs them.', f: 'Has a fair rule to point to.', fb: 'No rule, awkward arguments about bags.', b: 'The round schedule and held-items log.', m: ['rounds', 'heldlog', 'away', 'exempt'], bd: 'Avoids the reading room; nobody asked them to go.' },
-        { s: 'Book drop, holds shelf, charger box.', d: 'Clears the drop each morning; checks for holds at check-in.', f: 'Steady mornings.', fb: 'A long queue at 7:55 PM.', b: 'Shelf-ready books in 3 to 5 days.', m: ['drop', 'holds', 'shelfready', 'charger'], bd: 'Issues and returns everything by hand before 8 PM.' },
+        { s: 'The reading room on the 7 PM round (evening assistant after 8 PM).', d: 'Walks the round; moves expired items to the held shelf and logs them.', f: 'Has a fair rule to point to.', fb: 'No rule, awkward arguments about bags.', b: 'The round schedule and held-items log.', m: ['rounds', 'heldlog', 'away', 'exempt'], bd: 'Avoids the reading room; nobody asked them to go.' },
+        { s: 'Book drop, holds shelf, charger box.', d: 'Clears the drop each morning; checks for holds at check-in.', f: 'Steady mornings.', fb: 'A long queue at 7:55 PM.', b: 'New books processed in 2 to 3 days; requester told.', m: ['drop', 'holds', 'shelfready', 'charger'], bd: 'Issues and returns everything by hand before 8 PM.' },
         { s: 'The shared request log.', d: 'Types in a paper slip; sets "asking another library".', f: 'No request lost in someone\'s inbox.', fb: 'Requests arrive by every route.', b: 'Each request has one owner.', m: ['reqlog', 'askonce'], bd: 'Forwards emails and hopes someone picks them up.' },
         { s: 'The held-items shelf.', d: 'Hands back a charger; gives unclaimed items to security with the log.', f: 'No pile at closing.', fb: 'A pile of things, no record.', b: 'Held-items log handed over at closing.', m: ['heldshelf', 'heldlog'], bd: 'Bags up left items for security.' },
-        { s: 'Back office: request log, monthly page, shelf-ready cart.', d: 'Updates statuses; prepares the monthly page.', f: 'Work that\'s finally seen.', fb: 'Invisible work.', b: 'All the loops meet here.', m: ['reqlog', 'dash', 'shelfready', 'visits'], bd: 'Works through inboxes.' }
+        { s: 'Back office: request log, monthly page, new-books cart.', d: 'Updates statuses; prepares the monthly page.', f: 'Work that\'s finally seen.', fb: 'Invisible work.', b: 'All the loops meet here.', m: ['reqlog', 'dash', 'shelfready', 'visits'], bd: 'Works through inboxes.' }
       ] },
     { id: 'guard', name: 'Security guard', who: 'Guard E, at the gate', fig: 'Guard E', ambient: 'guard',
       spots: ['guard', 'guard', 'guard', 'guard', 'guard', 'guard', 'guard', 'guardExit', 'guard'],
       lane: 'fs', cards: [
         { s: 'The gate, all day.', d: 'Checks entry and laptops.', f: 'Clear role.', fb: 'Asked to do everything at the door.', b: 'Reads the one gate record; receives left items with a log.', m: ['gate', 'heldlog'], bd: 'Checks four records per person.' },
-        { s: 'The same hours sheet as the desk.', d: 'Gives one answer at the gate.', f: 'No contradictions.', fb: 'Asked about hours they can\'t confirm.', b: 'Hours owner.', m: ['hours'], bd: 'Guesses.' },
+        { s: 'The same hours board as the desk.', d: 'Points to the board at the gate.', f: 'Easy answer.', fb: 'Asked about hours they can\'t confirm.', b: 'Hours owner.', m: ['hours'], bd: 'Guesses.' },
         { s: 'Card reader, screen and numbered shelves.', d: 'Glances at the screen; points to a shelf.', f: 'A quicker gate.', fb: 'Register, fingerprint and token for each person.', b: 'Security owns the laptop rule.', m: ['gate', 'bags', 'nobio', 'purpose'], bd: 'Checks the register, fingerprint and token for each person.' },
         { s: 'Stays at the gate; the map answers "where are the stacks?"', d: 'Points to the map.', f: 'Fewer questions.', fb: 'Gives directions all day.', b: 'Reference section owns the map.', m: ['map'], bd: 'Gives directions all day.' },
         { s: 'The night help card lists them for safety after 8 PM.', d: 'Answers night calls for safety, not seats.', f: 'Clear limits.', fb: 'Asked to settle seat arguments.', b: 'The desk owns the seat rule.', m: ['night'], bd: 'Gets pulled into seat arguments.' },
@@ -471,11 +576,11 @@
     { k: 'pe', n: 'Physical evidence' }, { k: 'ua', n: 'User actions' }, { k: 'fs', n: 'Frontstage' }, { k: 'bs', n: 'Backstage' }, { k: 'sp', n: 'Support' }
   ];
   var BP = [
-    { pe: { b: 'Two notices with different closing times', a: 'One dated hours sheet at the door', t: 'ru', x: 1 },
-      ua: { b: 'Asks a friend or turns up', a: 'Checks one page; sees seat total online' },
-      fs: { b: 'Nobody confirms', a: 'Hours page linked from every page; Exam Mode notice', t: 'di' },
-      bs: { b: 'No owner for hours', a: 'Hours owner checks and dates it', t: 'pr', x: 1 },
-      sp: { b: 'Website, IT', a: 'IT hosts one page; exam calendar' } },
+    { pe: { b: 'No hours board at the door (FP1)', a: 'Official hours board at the door and online', t: 'ph', x: 1 },
+      ua: { b: 'Asks a friend or turns up', a: 'Checks hours and seat total (31 of 54 free) online' },
+      fs: { b: 'Self-service only; no board at entrance', a: 'Self-service online and at entrance board; Exam Mode notice', t: 'ru' },
+      bs: { b: 'No named owner for hours (SF-16)', a: 'Hours owner keeps board and website current', t: 'pr', x: 1 },
+      sp: { b: 'Website, IT', a: 'IT hosts hours page; academic exam calendar' } },
     { pe: { b: 'Register, fingerprint reader, laptop tokens', a: 'Card-tap reader, numbered bag shelves', t: 'ph', x: 1 },
       ua: { b: 'Signs, tries a finger, takes a token', a: 'Taps card, confirms laptop, shelves bag' },
       fs: { b: 'Guard checks register and token', a: 'Tap In screen; register only as fallback', t: 'di' },
@@ -493,8 +598,8 @@
       sp: { b: 'CFS power', a: 'Committee agrees the 45 or 60 minute limit; CFS fixes sockets', t: 'ru' } },
     { pe: { b: 'Counter only, 10 AM to 8 PM', a: 'Book drop and holds shelf by the entrance; chargers to lend', t: 'ph', x: 1 },
       ua: { b: 'Queues before 8 PM', a: 'Drops a book any time; picks up a hold in 5 days' },
-      fs: { b: 'Issue by card and software', a: 'Hold It at the desk; email receipts', t: 'di' },
-      bs: { b: 'Loans kept two or three ways; about 14 days to shelf', a: 'Drop cleared every morning; shelf-ready in 3 to 5 days', t: 'pr', x: 1 },
+      fs: { b: 'Issue by card, paper card and software', a: 'One loan record in LIBSYS; email receipts (FP7)', t: 'di' },
+      bs: { b: 'Loans kept two or three ways; new books take 2 to 3 days of processing', a: 'Drop cleared every morning; requester told when a new book is ready', t: 'pr', x: 1 },
       sp: { b: 'LIBSYS', a: 'Hold email with a 5-day pickup', t: 'ru' } },
     { pe: { b: 'No corner, no "ask here"', a: 'Listening and accessible corner: screen-reader PC, headphones, audiobooks', t: 'ph', x: 1 },
       ua: { b: 'Emails someone, if they know to', a: 'Asks once; gets a ticket' },
@@ -512,7 +617,7 @@
   // Short copy shown by default (the long copy sits behind "More")
   var ONE = [
     { b: 'Red markers: where today\'s visit goes wrong.', a: 'Coloured markers: every change, most of them not screens.' },
-    { b: 'Two notices, two closing times.', a: 'One dated hours page, at the door and online.' },
+    { b: 'Hours only online.', a: 'Official hours board at the door and online.' },
     { b: 'Register, fingerprint, token: four records for one visit.', a: 'One card tap. Bag on a numbered shelf.' },
     { b: 'Blank shelf ends. You ask and wait.', a: 'Map, call-number card, braille and large-print labels.' },
     { b: 'Bags hold empty desks.', a: 'Seat total, back-by corner, sockets, staff rounds.' },
@@ -522,11 +627,11 @@
     { b: 'Behind the wall: inboxes, piles, no numbers.', a: 'Behind the wall: logs, rounds, shelf reads, a monthly page.' }
   ];
   var SDF = {
-    ug: [['Two floors, many markers', 'Presses Next', 'Curious'], ['One dated hours page', 'Checks hours and seats', 'Sure it\'s worth going'], ['Card reader, bag shelves', 'Taps once, shelves bag', 'In within a minute'], ['Map and range labels', 'Follows Map it', 'Did it alone'], ['Seat total, write-on corner', 'Writes back by 9:40', 'Relaxed stepping away'], ['Book drop, holds shelf', 'Drops book after 8 PM', 'No race to 8 PM'], ['Ask Once form', 'Requests a textbook', 'Knows it\'s in hand'], ['Held-items shelf', 'Collects forgotten charger', 'Nothing lost'], ['Nothing new; fewer problems', 'Nothing', 'Things just work']],
-    rs: [['Daily-use library', 'Looks for time savers', 'Practical'], ['One hours page', 'Plans a late session', 'No guessing'], ['Laptop already saved', 'Taps and goes', 'No daily friction'], ['Floor and range online', 'Reserves missing book', 'Trusts the catalogue'], ['Carrel with power', 'Steps out briefly', 'Settled'], ['Holds shelf', 'Picks up within 5 days', 'Clear deadline'], ['Ticket and status emails', 'Requests a paywalled paper', 'Knows where it stands'], ['Same gate record', 'Leaves quickly', 'Easy exit'], ['Status emails', 'Waits for "ready"', 'Taken seriously']],
-    vi: [['Text version, read aloud', 'Uses the keyboard', 'Included'], ['Accessible hours page', 'Plans alone', 'Independent'], ['Beeping reader, tactile route', 'Taps, follows route', 'Independent from the door'], ['Braille range labels', 'Checks the label', 'Not waiting on help'], ['Marked accessible seat', 'Takes a break', 'Safe'], ['Readable hold email', 'Borrows an audiobook', 'Same as everyone'], ['Screen-reader PC, audiobooks', 'Asks once for braille', 'Heard'], ['Night help card', 'Knows who to call', 'Calm leaving late'], ['Braille request status', 'Waits for "ready"', 'Trusts the date']],
-    staff: [['Desk, floor, back office', 'Runs the counter', 'Busy but clear'], ['Hours sheet they own', 'Dates it weekly', 'One answer to give'], ['Gate screen', 'Helps only on failures', 'Fewer queues'], ['Fewer "where is it?"', 'Weekly RFID read', 'Shelves match system'], ['Reading room at 9:30', 'Walks the round', 'Fair rule to point to'], ['Drop, holds, chargers', 'Clears drop each morning', 'Steady mornings'], ['Shared request log', 'Updates a status', 'Nothing lost'], ['Held-items shelf', 'Hands over with log', 'No pile at closing'], ['Logs and monthly page', 'Updates statuses', 'Work finally seen']],
-    guard: [['The gate', 'Checks entry, laptops', 'Clear role'], ['Same hours sheet', 'Gives one answer', 'No contradictions'], ['Reader and screen', 'Glances, points to shelf', 'Quicker gate'], ['Floor map', 'Points to the map', 'Fewer questions'], ['Night help card', 'Safety calls only', 'Clear limits'], ['Book drop', 'Points to the drop', 'No turning away'], ['Ask Once signs', 'Sends people to desk', 'Easy to answer'], ['Gate screen at exit', 'Checks laptop, takes log', 'Handover on record'], ['Gate record, handover', 'Signs for items', 'Accountable, not blamed']]
+    ug: [['Two floors, many markers', 'Presses Next', 'Curious'], ['Official hours board', 'Checks hours and seats', 'Sure it\'s worth going'], ['Card reader, bag shelves', 'Taps once, shelves bag', 'In within a minute'], ['Map and range labels', 'Follows Map it', 'Did it alone'], ['Seat total, write-on corner', 'Writes back by 9:40', 'Relaxed stepping away'], ['Book drop, holds shelf', 'Drops book after 8 PM', 'No race to 8 PM'], ['Ask Once form', 'Requests a textbook', 'Knows it\'s in hand'], ['Held-items shelf', 'Collects forgotten charger', 'Nothing lost'], ['Nothing new; fewer problems', 'Nothing', 'Things just work']],
+    rs: [['Daily-use library', 'Looks for time savers', 'Practical'], ['Official hours online', 'Plans a late session', 'No guessing'], ['Laptop already saved', 'Taps and goes', 'No daily friction'], ['Floor and range online', 'Reserves missing book', 'Trusts the catalogue'], ['Carrel with power', 'Steps out briefly', 'Settled'], ['Holds shelf', 'Picks up within 5 days', 'Clear deadline'], ['Ticket and status emails', 'Requests a paywalled paper', 'Knows where it stands'], ['Same gate record', 'Leaves quickly', 'Easy exit'], ['Status emails', 'Waits for "ready"', 'Taken seriously']],
+    vi: [['Text version, read aloud', 'Uses the keyboard', 'Included'], ['Hours as plain text', 'Plans alone', 'Independent'], ['Beeping reader, tactile route', 'Taps, follows route', 'Independent from the door'], ['Braille range labels', 'Checks the label', 'Not waiting on help'], ['Marked accessible seat', 'Takes a break', 'Safe'], ['Readable hold email', 'Borrows an audiobook', 'Same as everyone'], ['Screen-reader PC, audiobooks', 'Asks once for braille', 'Heard'], ['Night help card', 'Knows who to call', 'Calm leaving late'], ['Braille request status', 'Waits for "ready"', 'Trusts the date']],
+    staff: [['Desk, floor, back office', 'Runs the counter', 'Busy but clear'], ['Hours board they keep', 'Updates it when hours change', 'Easy to answer'], ['Gate screen', 'Helps only on failures', 'Fewer queues'], ['Fewer "where is it?"', 'Weekly RFID read', 'Shelves match system'], ['Reading room on the round', 'Walks the round', 'Fair rule to point to'], ['Drop, holds, chargers', 'Clears drop each morning', 'Steady mornings'], ['Shared request log', 'Updates a status', 'Nothing lost'], ['Held-items shelf', 'Hands over with log', 'No pile at closing'], ['Logs and monthly page', 'Updates statuses', 'Work finally seen']],
+    guard: [['The gate', 'Checks entry, laptops', 'Clear role'], ['Same hours board', 'Points to it', 'Easy answer'], ['Reader and screen', 'Glances, points to shelf', 'Quicker gate'], ['Floor map', 'Points to the map', 'Fewer questions'], ['Night help card', 'Safety calls only', 'Clear limits'], ['Book drop', 'Points to the drop', 'No turning away'], ['Ask Once signs', 'Sends people to desk', 'Easy to answer'], ['Gate screen at exit', 'Checks laptop, takes log', 'Handover on record'], ['Gate record, handover', 'Signs for items', 'Accountable, not blamed']]
   };
   var BA = {
     gate: 'Register + fingerprint + token → one card tap', bags: 'Token counter → numbered open shelves', map: 'Ask for "the code" → printed map at the gate',
@@ -536,9 +641,9 @@
     qr: 'Fault goes unheard → scan, see "fixed"', night: 'No one to ask after 8 → card says who', yousaid: 'Feedback vanishes → board shows replies',
     accseats: 'No seat set aside → two marked seats', refuge: 'No plan → signed refuge point', kiosk: 'Counter only → self-check after 8 PM (new building)',
     sorter: 'Sort by hand → automatic bins (new building)', rounds: 'Nobody walks the room → set-time rounds', heldlog: 'No record → logged by seat and time',
-    rfid: '"Available" but missing → weekly shelf read', shelfready: 'About 14 days → 3 to 5 days to shelf', reqlog: 'Personal inboxes → one log with statuses',
+    rfid: '"Available" but missing → weekly shelf read', shelfready: 'Requester hears nothing → hold and email when ready', reqlog: 'Personal inboxes → one log with statuses',
     dash: 'No numbers → one page of totals monthly', visits: 'Ideas forgotten → one-page visit note', away: '"Do not reserve" ignored → 45 or 60 min limit',
-    nobio: 'Broken fingerprint reader → removed', hours: 'Two closing times → one dated page', hold5: 'Never told → email, 5 days to collect',
+    nobio: 'Broken fingerprint reader → removed', hours: 'Timings only online → official board at the door too', hold5: 'Never told → email, 5 days to collect',
     purpose: 'Unknown use → sign: why and how long', exempt: 'Could be cleared → never cleared', tapin: 'Laptop written daily → saved once, tap yes',
     findit: 'Call number only → floor, range, Map it', askonce: 'Many contacts → one form, one ticket', holdit: 'No record → held items and seat total on screen'
   };
@@ -555,7 +660,7 @@
 
   var App = window.App = {
     DATA: { ITEMS: ITEMS, PAINS: PAINS, STOPS: STOPS, PERSONAS: PERSONAS, TYPES: TYPES },
-    state: state, scene: null, failed: false,
+    state: state, scene: null, failed: false, num: function (id) { return NUM[id]; },
     attachScene: function (api) {
       App.scene = api;
       if (App.failed) { App.failed = false; $('#tvNotice').innerHTML = ''; if (App.autoText) setText(false); }
@@ -568,7 +673,8 @@
     var changed = {};
     Object.keys(p).forEach(function (k) { if (state[k] !== p[k]) { changed[k] = true; state[k] = p[k]; } });
     if (!Object.keys(changed).length) return;
-    renderControls(); renderCard(); renderBP();
+    if (changed.stop || changed.mode) { simState.flowIdx = 0; simState.stepIdx = 0; }
+    renderControls(); renderCard(); renderLiveScreen(); renderBP();
     if (App.scene) App.scene.sync(state, changed);
     var st = STOPS[state.stop];
     if (changed.stop && !info.hidden) closeInfoSilently();
@@ -630,22 +736,581 @@
     }).join('') + '</ul>';
   }
 
+  var GROUPS = [
+    { t: 'ph', h: 'Physical setup', sub: 'put or change this in the building' },
+    { t: 'di', h: 'Web and gate screens', sub: 'no app install needed' },
+    { t: 'pr', h: 'Staff work', sub: 'what staff do differently' },
+    { t: 'ru', h: 'New rules', sub: 'policy the library agrees' }
+  ];
+  var APPSCR = [
+    null,
+    { n: 'Library website (phone/laptop)', l: ['Open Mon-Sat 9 AM-12 midnight', 'Sun/holidays 10 AM-5 PM', 'Counter 10 AM-8 PM', 'Reading room 24x7', 'Seats free: 31 of 54'], st: ['Open the library page in your browser', 'See the official opening and counter hours', 'See the hourly seat total before you walk over'], link: 'prototypes/tap-in.html', ln: 'Tap In' },
+    { n: 'Gate turnstile screen', l: ['Tapped in: 2025XXXX01', 'Laptop: Dell, ends 7Q2', 'Taking it in?  Yes', 'Bag: Shelf 14'], st: ['Tap your ID card on the gate reader', 'Gate screen shows your pre-saved laptop', 'Tap Yes and place your bag on Shelf 14'], link: 'prototypes/tap-in.html', ln: 'Tap In' },
+    { n: 'Find It: Web OPAC', l: ['005.133 KER', 'Ground floor, range 2', 'Route: Gate -> Range 2', 'On loan? Reserve it'], st: ['Search any book or thesis in one box', 'Result shows floor, range and a floor map', 'Shelf-end print and braille label matches'], link: 'prototypes/find-it.html', ln: 'Find It' },
+    { n: 'Physical desk corner + door board', l: ['Desk corner (marker):', '  Back by 7:40 PM', 'Door board & web:', '  31 of 54 seats free'], st: ['No app: write your back-by time on the desk corner', 'Staff check times on fixed hourly rounds', 'If expired, items wait safely at the desk shelf'], link: 'prototypes/hold-it.html', ln: 'Hold It' },
+    { n: 'Hold-ready email', l: ['Subject: Hold ready (#042)', 'Shelf by the entrance', 'Pick up within 5 counter days'], st: ['Email arrives when your reserved or new book is ready', 'Pick it up from the entrance holds shelf by ticket number', 'Or drop returns 24x7 in the entrance book drop'], link: 'prototypes/ask-once.html', ln: 'Ask Once' },
+    { n: 'Ask Once web form', l: ['Ticket #031 (ILL paper)', 'Status: asking another library', 'Next: ready, PDF / print'], st: ['One web form for papers, ILL (10-20/sem), books, braille', 'Get a ticket number right away', 'Status email at every step'], link: 'prototypes/ask-once.html', ln: 'Ask Once' },
+    { n: 'Exit gate screen', l: ['Tap out: 2025XXXX01', 'Laptop: Dell 7Q2 matched', 'Bag: clear Shelf 14'], st: ['Guard glances at the same entry record on the exit screen', 'Collect any held items from the desk log', 'Scan a zone QR sticker to report a broken socket'], link: 'prototypes/tap-in.html', ln: 'Tap In' }
+  ];
+  function phoneHtml(a) {
+    return '<div class="appbox"><div class="phone" aria-hidden="true"><b>' + esc(a.n) + '</b>' + a.l.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + (a.link ? '<p style="margin-top:6px"><a href="' + a.link + '" style="font-weight:700">Open ' + esc(a.ln) + ' &rarr;</a></p>' : '') + '</div><ol class="steps2"><li>' + a.st.map(esc).join('</li><li>') + '</li></ol></div>';
+  }
+
+  // Detailed physical specification & exact step-by-step usage for every physical setup point
+  var HOW_USE = {
+    hours: 'Mounted on weatherproof acrylic right outside the glass entrance doors at eye height (1.5m), with high-contrast 24pt print and braille header. Read opening, counter (10 AM-8 PM) and 24x7 reading-room hours before entering, or scan the corner QR to open the live seat total.',
+    gate: 'Mounted on the right-hand entry turnstile post (0.95m high). Tap your campus ID card flat on the green RFID pad (or hold your phone ID QR 10cm below the optical lens). Green LED + single beep confirms entry.',
+    bags: 'Open 12-cubby wooden/steel rack on the left wall just inside the door, numbered 1 to 12 in 80mm high-contrast print and raised braille plates on each shelf lip. Slide your backpack into any open cubby (e.g. Shelf 14) and tap Confirm on the gate screen.',
+    map: 'Angled A2 floor-standing lectern 2 metres inside the gate. Left side shows colour-coded Ground & First Floor zones with "You are here"; right side shows an annotated spine label (005.133 KER -> 005 subject, .133 topic, KER author).',
+    labels: 'A4 yellow-on-black acrylic plates bolted at 1.4m height on both ends of every stack range, with embossed Grade-1 braille strip along the bottom edge and a high-contrast colour/QR scan code that speaks the range aloud.',
+    drop: 'Weatherproof steel return chute built beside the entrance gate with a spring-loaded padded book slot (32cm wide) and braille faceplate. Slide any borrowed book in spine-first at any hour (even after 8 PM or on Sundays); internal cushioned bin holds up to 80 books for the 10 AM morning RFID check-in.',
+    holds: 'Open 3-tier pickup rack right inside the entrance next to the book drop. Reserved books sit upright with a printed paper slip sticking out showing only your 4-digit ticket number (e.g. #042, never your name). Pull your book and tap it at the counter or self-check kiosk.',
+    kiosk: 'Stand-alone self-service station beside the circulation desk with an angled 15-inch touch screen, ID card reader on the left, and a recessed 30x25cm RFID antenna pad on the table surface. Used to issue or renew books after 8 PM when the counter is shut: (1) Tap ID card, (2) Lay 1-4 books flat on the RFID pad, (3) Tap "Issue" or "Renew (+14 days)", (4) Email receipt arrives immediately.',
+    charger: 'Compartmented tray at the left end of the circulation counter stocked with numbered USB-C, Lightning and laptop power cables (C-01 to C-12) tagged with RFID stickers. Hand your ID card to staff (or tap at the kiosk) to borrow a cable for the day just like a book.',
+    heldshelf: 'Four-tier numbered cubby shelf (H1 to H12) directly behind the circulation counter, visible to students but reachable only by staff. When a reading-room desk is cleared after an expired back-by time, items are placed in a numbered tray here and logged by seat and time.',
+    writeon: 'A 12x9cm matte dry-erase vinyl patch adhered to the top-right corner of every reading-room carrel, paired with a tethered dry-erase marker in the pen groove and a tested 3-pin power socket on the back panel. Before stepping out, write "Back by 7:40" on the corner; wipe it clean with your finger or cloth when you return.',
+    seatboard: 'Magnetic dry-erase board mounted at 1.5m outside the first-floor reading-room door (and mirrored at the ground-floor stairs). Shows "SEATS FREE: 31 of 54 (Updated 7:00 PM)" plus tonight\'s agreed away limit (45 min).',
+    night: 'Laminated A4 notice mounted next to the reading-room door listing the security gate extension for safety after 8 PM, the evening student assistant contact during exam weeks, and the QR link to report power/AC faults.',
+    accseats: 'Two step-free carrels closest to the entrance door marked with a blue floor mat, high-contrast "ACCESSIBLE SEAT" header, wider chair clearance, and a green rule badge stating these desks are exempt from hourly clearing rounds.',
+    refuge: 'Photoluminescent green sign and marked floor bay at the first-floor stair landing with an intercom/call number to the security gate for anyone who cannot use stairs during an evacuation.',
+    corner: 'Step-free ground-floor bay reached via a ribbed yellow tactile floor path from the gate. Equipped with a height-adjustable desk, a PC pre-loaded with NVDA screen reader, plug-in over-ear headphones, a flatbed OCR document scanner, and a shelf of braille/tactile guides.',
+    qr: '5x5cm waterproof vinyl QR stickers placed on every reading-room carrel cluster and stack end. Pre-encodes the exact zone (e.g. "1st Floor Reading Room, Carrels 11-16") so scanning opens a 1-tap fault form ("Dead socket / Flickering light / AC").',
+    yousaid: 'Three-column cork/acrylic board by the exit gate updated after every Library Advisory Committee meeting: "You asked -> What we changed -> What we couldn\'t do yet & why".',
+    exchange: 'Open "Give and Take" bookshelf and an orange drop box by the exit door. Leave calculators, lab kits, or clean course notes on the open shelf and log a 1-line note; drop donated textbooks into the orange box for LIBSYS duplicate check.',
+    sorter: 'New-building back-office conveyor hooked to the entrance book drop: reads the RFID tag as the book slides in and tips it into Ground Floor, First Floor, or Holds-Shelf bins.'
+  };
+
+  // Interactive step-by-step process simulator for every journey stop (with sub-tabs where a stop has multiple workflows like Issue vs Renew vs Return)
+  var PROCESS_FLOWS = {
+    1: {
+      title: 'Step-by-step process: Checking hours & seats before walking over',
+      frag: 'Fixes FP1 & SF-16 (Hours only online; no seat availability before climbing the stairs)',
+      before: [
+        { lbl: '1. Search from hostel', act: 'Opens Google or messages a friend: "Is the counter still open? Are there seats?"', phys: 'No hours board at the library entrance; no live seat count anywhere.', scr: 'Multiple old pages; no seat count', spot: 'home', cam: [1.2, 4.2, 17.5], t: [-3.4, 1.4, 9.4], m: 'p-nohours', bub: 'Checking WhatsApp: "Any seats free?"' },
+        { lbl: '2. Walk to the door', act: 'Walks across campus to the library entrance hoping the counter is open and seats are free.', phys: 'Entrance glass doors have no official hours + seat board outside.', scr: 'Nothing at the door', spot: 'hours', cam: [1.2, 4.2, 17.5], t: [-3, 1.6, 9.8], m: 'p-nohours', bub: 'No board outside the door' }
+      ],
+      flows: [
+        { name: 'Check hours & seat total', steps: [
+          { lbl: '1. Check phone or web', act: 'Opens the library page from the hostel before walking over.', phys: 'Desk staff post the hourly reading-room count (31 of 54 free) from each round.', scr: 'Open 9 AM-12 AM (1 AM exams) | Counter 10 AM-8 PM | RR 24x7 | 31/54 seats free', spot: 'home', cam: [1.2, 4.2, 17.5], t: [-3.4, 1.4, 9.4], m: 'hours', bub: 'Sees 31 of 54 seats free online' },
+          { lbl: '2. Read entrance board', act: 'Arrives at the entrance and verifies counter cut-off (8 PM) and exam hours on the acrylic door board.', phys: 'Weatherproof official hours board mounted right outside the entrance door.', scr: 'LIBRARY HOURS: Mon-Sat 9 AM-12 midnight | Counter 10 AM-8 PM | Reading Room 24x7', spot: 'hours', cam: [0.5, 3.2, 14.5], t: [-3, 1.7, 9.8], m: 'hours', bub: 'Official board matches website' }
+        ]}
+      ]
+    },
+    2: {
+      title: 'Step-by-step process: Entering with laptop & bag',
+      frag: 'Fixes FP2, SF-01 & SF-15 (One visit recorded four ways; broken biometric; lost paper tokens)',
+      before: [
+        { lbl: '1. Write in visitor register', act: 'Queues at the side table to hand-write name, roll number, time and signature in the paper ledger.', phys: 'Paper visitor register on wooden table gets crowded at peak hours.', scr: 'Handwritten ledger row #142', spot: 'gate', cam: [-4.5, 5.5, 14.5], t: [-9.3, 1.0, 7.6], m: 'p-reg', bub: 'Writing name & roll no. in ledger...' },
+        { lbl: '2. Try broken fingerprint pad', act: 'Presses thumb on the biometric scanner on the gate post; red light flashes "OUT OF ORDER".', phys: 'Biometric reader on left gate pillar with a taped "OUT OF ORDER" paper note.', scr: 'ERROR: Sensor not responding', spot: 'gate', cam: [-3.5, 5.0, 14.0], t: [-7.0, 1.1, 8.1], m: 'p-bio', bub: 'Fingerprint reader out of order!' },
+        { lbl: '3. Queue for metal/paper laptop token', act: 'Walks to property counter, writes laptop make/serial, leaves bag, and takes a token that can be lost.', phys: 'Token counter on left wall; guard hands out small tokens.', scr: 'Paper/plastic token #14 handed over', spot: 'guard', cam: [-5.5, 6.0, 13.5], t: [-11.0, 1.2, 6.0], m: 'p-token', bub: 'Waiting for laptop token...' }
+      ],
+      flows: [
+        { name: 'Tap card & confirm laptop', steps: [
+          { lbl: '1. Tap ID card on gate reader', act: 'Taps campus ID card (or scans phone QR) once on the green turnstile pad.', phys: 'RFID card reader on right gate pillar beeps and flashes green; biometric is removed.', scr: 'HI STUDENT A (2025XXXX01) | Checked in 7:41 PM', spot: 'gate', cam: [-2.0, 5.0, 14.0], t: [-5.0, 1.2, 8.1], m: 'gate', bub: 'Beep! ID card tapped in 1 sec' },
+          { lbl: '2. Confirm pre-saved laptop (1 tap)', act: 'Gate screen shows pre-registered Dell laptop; student taps [ YES ] on the touch screen.', phys: 'Angled gate screen beside the reader shows saved laptop make & last 3 digits of serial.', scr: 'Laptop: Dell Latitude, ends 7Q2 | Taking it in? [ YES ] [ No ]', spot: 'gate', cam: [-1.5, 4.5, 13.0], t: [-4.1, 1.5, 7.9], m: 'tapin', bub: 'Taps YES for saved Dell 7Q2' },
+          { lbl: '3. Slide bag into numbered Shelf 14', act: 'Walks to open numbered cubbies on the left, slides backpack into Shelf 14 (saved on visit record).', phys: 'Open numbered shelves 1-12 with large print and braille numbers; no token to lose.', scr: 'Visit record: Laptop 7Q2 | Bag on Shelf 14', spot: 'guard', cam: [-5.5, 5.5, 12.5], t: [-12.2, 1.4, 6.0], m: 'bags', bub: 'Bag placed on open Shelf 14' },
+          { lbl: '4. Glance at floor map & head in', act: 'Checks the standing floor map / tactile route just inside the gate.', phys: 'Printed floor map lectern + call-number explainer card + yellow tactile path.', scr: 'Ground floor: Desk, Stacks R1-R5, Listening Corner | 1st Floor: 54 Carrels', spot: 'gate', cam: [-2.5, 5.0, 11.5], t: [-6.0, 1.5, 5.6], m: 'map', bub: 'Follows floor map into library' }
+        ]}
+      ]
+    },
+    3: {
+      title: 'Step-by-step process: Finding a book from OPAC to shelf',
+      frag: 'Fixes FP5, SF-07 & SF-28 (Unexplained call numbers, blank shelf ends, "available" books missing)',
+      before: [
+        { lbl: '1. Copy cryptic call number', act: 'Looks up book on OPAC, gets "005.133 KER" with no floor, no range number, and no map.', phys: 'OPAC terminal gives a Dewey number without explaining which rack has 005.', scr: '005.133 KER | Status: Available (no range shown)', spot: 'desk', cam: [5.0, 5.0, 10.5], t: [1.2, 1.1, 4.8], m: 'p-nolabels', bub: 'What does 005.133 KER mean?' },
+        { lbl: '2. Wander blank stack aisles', act: 'Walks up and down 5 identical wooden ranges with blank end-panels; has to ask staff for help.', phys: 'Shelf ends have no range numbers, call-number spans, or braille.', scr: 'No signage on shelf ends', spot: 'stacks', cam: [11.0, 6.5, 10.5], t: [5.0, 1.4, 2.5], m: 'p-nolabels', bub: 'All shelf ends are blank...' },
+        { lbl: '3. Book missing despite "Available"', act: 'Helper checks the shelf, but the book is missing because stock is only audited every 5 years.', phys: 'Empty gap on shelf; catalogue still says "On shelf".', scr: 'OPAC: Available | Reality: Missing', spot: 'aisle', cam: [13.5, 6.0, 8.0], t: [10.0, 1.2, 1.2], m: 'p-audit', bub: 'OPAC said available, but it is gone!' }
+      ],
+      flows: [
+        { name: 'Search -> Map It -> Braille/Print Shelf Label', steps: [
+          { lbl: '1. Search on Find It OPAC', act: 'Types "C programming" on the OPAC terminal (or phone); result shows exact floor, range and [Map it].', phys: 'OPAC terminal by the desk reads live range table.', scr: '005.133 KER | Ground Floor, Range 2, Shelf 3 | [ Map it ]', spot: 'desk', cam: [4.5, 4.5, 9.5], t: [1.2, 1.15, 4.8], m: 'findit', bub: 'OPAC shows: Ground Floor, Range 2' },
+          { lbl: '2. Check entrance map & call-number card', act: 'Reads the call-number guide card (005 = computing, KER = Kernighan) and spots Range 2.', phys: 'Standing floor map lectern just inside the gate.', scr: 'Route: Gate -> straight 12 steps -> Range 2 on right', spot: 'gate', cam: [-2.0, 4.8, 10.5], t: [-6.0, 1.6, 5.6], m: 'map', bub: 'Route to Range 2 confirmed' },
+          { lbl: '3. Match large-print & braille range label', act: 'Walks straight to Range 2; verifies "RANGE 2: 005 to 299" in large print/braille (or scans QR for audio).', phys: 'High-contrast yellow/black acrylic end-plate with embossed braille at waist height.', scr: 'RANGE 2 | 005 to 299 | Computing & Programming | [Braille + Audio QR]', spot: 'stacks', cam: [8.5, 4.8, 9.0], t: [5.0, 1.45, 3.5], m: 'labels', bub: 'Matched Range 2 label! Book in hand' },
+          { lbl: '4. Weekly RFID read keeps status honest', act: 'Every Friday, staff wheel the purple RFID trolley down the aisle and wave the handheld wand to flag missing books.', phys: 'Two-shelf purple trolley with handheld RFID scanner updates LIBSYS in 20 minutes.', scr: 'RFID Read: 1,284 tags scanned | 2 missing -> marked "Missing, ask us"', spot: 'aisle', cam: [13.5, 5.2, 7.5], t: [10.0, 1.0, 1.2], m: 'rfid', bub: 'Weekly RFID scan updates catalogue' }
+        ]}
+      ]
+    },
+    4: {
+      title: 'Step-by-step process: Using a study carrel & stepping away (Hold It)',
+      frag: 'Fixes FP3, FP6, SF-13 & SF-14 (Bags holding empty seats all day, dead sockets, no daytime lost-items route)',
+      before: [
+        { lbl: '1. Climb stairs to find empty desks held by bags', act: 'Climbs to the 1st-floor reading room; half the empty carrels have backpacks and bottles holding them.', phys: '"DO NOT RESERVE SEATS" wall sign is ignored because nobody checks or enforces it.', scr: 'Sign: Do Not Reserve Seats (unenforced)', spot: 'carrel', cam: [5.0, 14.0, -3.0], t: [-2.0, 4.8, -14.5], m: 'p-reserve', bub: 'Every empty desk has a bag on it!' },
+        { lbl: '2. Leave bag with no time & hope', act: 'Needs a 30-min dinner break; leaves bag on the desk with no way to show when they will return.', phys: 'Unattended bags sit on carrels for 1 to 3 hours during exams.', scr: 'No back-by time, no round, no held-items shelf', spot: 'carrel', cam: [6.5, 13.0, -5.0], t: [4.0, 4.8, -18.0], m: 'p-bags', bub: 'Left bag for dinner... hope it is safe' }
+      ],
+      flows: [
+        { name: 'Sit -> Write Back-By Time -> Staff Round', steps: [
+          { lbl: '1. Check door board before sitting', act: 'At the reading-room entrance, reads the magnetic whiteboard: "31 of 54 seats free | Away limit: 45 min".', phys: 'Whiteboard + Night Help Card + Away-Limit Rule sign mounted right outside the reading-room door.', scr: 'SEATS FREE: 31 of 54 | Away limit: 45 min | Accessible seats exempt', spot: 'accseat', cam: [-1.0, 11.0, -5.0], t: [-3.5, 5.8, -12.2], m: 'seatboard', bub: 'Door board: 31 of 54 seats free' },
+          { lbl: '2. Plug into working socket (or scan QR)', act: 'Sits at Carrel 14, plugs laptop into the green tested socket. If a socket is dead, scans the desk QR sticker.', phys: 'Audited power socket on every carrel back-panel + 5x5cm zone QR fault sticker.', scr: 'QR Form: Reading Room Carrel 14 -> Socket fault logged', spot: 'carrel', cam: [3.5, 10.5, -9.5], t: [0.6, 5.0, -17.0], m: 'qr', bub: 'Plugged into working carrel socket' },
+          { lbl: '3. Write "Back by 7:40" on desk corner', act: 'Stepping out for dinner at 7:00 PM: picks up the tethered dry-erase marker and writes "Back by 7:40" on the corner.', phys: '12x9cm matte write-on vinyl patch on the top-right corner of the desk (no app needed!).', scr: 'Physical desk corner reads: "back by 7:40" (within 45-min limit)', spot: 'carrel', cam: [2.2, 9.2, -11.5], t: [0.55, 5.0, -16.85], m: 'writeon', bub: 'Writes "back by 7:40" with marker' },
+          { lbl: '4. Staff round checks times along the aisle', act: 'On the hourly round, staff (or evening assistant) checks corners: valid times stay; expired (>45 min late) go to shelf H3 with a slip.', phys: 'Staff walk the dashed purple aisle path; marked accessible seats near the door are never cleared.', scr: 'Round check: Carrel 14 valid (7:40) -> kept | Expired desk -> moved to Shelf H3 + slip left', spot: 'round', cam: [5.5, 13.5, -5.5], t: [2.0, 5.0, -15.7], m: 'rounds', bub: 'Round check: 7:40 is valid, seat kept!' }
+        ]}
+      ]
+    },
+    5: {
+      title: 'Step-by-step process: Issue, Renew (Kiosk Machine), Book Drop & Holds',
+      frag: 'Fixes FP7, FP8, SF-02, SF-03 & SF-31 (Counter shut after 8 PM, bring book to renew, hidden holds, 24h hold clock)',
+      before: [
+        { lbl: '1. Rush to counter before 8 PM shut-off', act: 'Counter only runs 10 AM-8 PM Mon-Sat (while building is open till midnight / 1 AM). After 8 PM, you cannot issue, renew or return.', phys: 'Circulation counter shuttered after 8 PM; no self-check kiosk and no 24x7 book drop.', scr: 'Counter closed (8:01 PM) -> Carry book back to hostel', spot: 'desk', cam: [3.5, 6.5, 11.5], t: [-3.0, 1.4, 3.0], m: 'p-counter', bub: '8:05 PM: Counter shut! Cannot return or renew' },
+        { lbl: '2. New arrival or hold sits unnotified', act: 'A bought book finishes 2-3 days of processing (or a reserved book comes back), but the requester gets no automatic email.', phys: 'Books sit behind the counter out of sight; 24h hold window lapses while counter is shut.', scr: 'No hold-ready email sent', spot: 'office', cam: [7.5, 9.5, 4.0], t: [6.5, 1.3, -6.0], m: 'p-new', bub: 'Book arrived, but requester never told' }
+      ],
+      flows: [
+        { name: '1. Issue or Renew on Self-Service Machine', steps: [
+          { lbl: '1. Walk up to Self-Service RFID Kiosk (after 8 PM)', act: 'At 9:30 PM (counter shut), student walks to the self-service RFID kiosk right beside the circulation desk.', phys: 'Stand-alone kiosk with 15-inch touchscreen, ID card reader, and recessed RFID antenna pad.', scr: 'SELF-SERVICE KIOSK | Tap your IIITH ID card to Issue or Renew', spot: 'desk', cam: [4.2, 4.8, 10.2], t: [2.2, 1.4, 5.8], m: 'kiosk', bub: 'At RFID Kiosk: Tap ID card' },
+          { lbl: '2. Lay book flat on the kiosk RFID pad', act: 'Taps ID card and lays "005.133 KER" flat on the kiosk\'s RFID pad (or selects an existing loan on screen to renew without carrying the book).', phys: 'Kiosk antenna reads the book\'s 2018 RFID tag in 1 second and queries LIBSYS 10.', scr: 'Detected: 005.133 KER (The C Programming Language) | [ Issue (14 days) ] [ Renew (+14 days) ]', spot: 'desk', cam: [3.8, 4.2, 9.2], t: [2.2, 1.3, 5.8], m: 'kiosk', bub: 'RFID pad reads book tag in 1s' },
+          { lbl: '3. Tap Issue / Renew -> LIBSYS updates + email receipt', act: 'Taps [ Issue ] (or [ Renew ]); machine deactivates the gate security bit, updates LIBSYS 10 (no paper card!), and emails the due-date slip.', phys: 'Single digital loan record written to LIBSYS; pre-due reminder scheduled 2 days before expiry.', scr: 'DONE! Due: 14 Dec | Security gate unlocked | Receipt emailed to student@iiit.ac.in', spot: 'desk', cam: [4.2, 4.8, 10.2], t: [2.2, 1.4, 5.8], m: 'kiosk', bub: 'Issued/Renewed! Email receipt sent' }
+        ]},
+        { name: '2. 24x7 Book Drop Return', steps: [
+          { lbl: '1. Slide book into entrance Book Drop any hour', act: 'At 11:15 PM or Sunday evening, slides the returning book into the blue steel book-drop slot by the entrance.', phys: 'Padded weatherproof book drop at the entrance door accepts returns whenever the building is open.', scr: 'Book deposited in padded bin (no queue, no fine after 8 PM)', spot: 'drop', cam: [1.0, 5.0, 13.5], t: [-2.8, 1.2, 8.2], m: 'drop', bub: 'Slides book into 24x7 Book Drop' },
+          { lbl: '2. 10 AM morning check-in & trolley sort', act: 'Next morning at 10 AM, staff empty the drop bin, scan books in LIBSYS with yesterday\'s return date, and sort onto the floor trolley.', phys: 'Two-shelf sorting trolley (or automated sorter in new building) + instant email return receipt.', scr: 'Checked in with yesterday\'s date -> Return receipt emailed -> Sorted by floor', spot: 'office', cam: [6.0, 9.0, 4.5], t: [3.0, 1.2, -5.0], m: 'sorter', bub: '10 AM: Checked in backdated & sorted' }
+        ]},
+        { name: '3. 5-Day Hold Pickup Shelf', steps: [
+          { lbl: '1. Receive hold-ready email (after 2-3 day processing)', act: 'As soon as a newly bought book finishes 2-3 days of processing (or a reserved book is returned), LIBSYS emails a 5-counter-day pickup notice.', phys: 'Back-office technical processing cart (due date, book card, label, RFID tag in 2-3 days).', scr: 'Email: Your book is ready! Ticket #042 | Pick up within 5 counter days', spot: 'office', cam: [8.0, 9.0, 3.5], t: [6.5, 1.3, -6.0], m: 'shelfready', bub: '2-3 day processing done -> Hold email sent!' },
+          { lbl: '2. Pull book by ticket number from Holds Shelf', act: 'Walks to the open Holds Shelf by the entrance, finds spine slip "#042" (no student name exposed), and checks it out at counter or kiosk.', phys: 'Open 3-tier Holds Shelf right inside the entrance + 5-day policy sign.', scr: 'Holds Shelf: Ticket #042 matched -> Check out at counter or kiosk', spot: 'drop', cam: [2.0, 4.8, 13.0], t: [-0.8, 1.5, 8.3], m: 'holds', bub: 'Picks up #042 from entrance Holds Shelf' }
+        ]}
+      ]
+    },
+    6: {
+      title: 'Step-by-step process: Asking for a paper/ILL, audiobook or braille (Ask Once)',
+      frag: 'Fixes FP9, FP10, SF-24, SF-29 & SF-30 (Invisible ILL, requests lost in personal email inboxes, no accessible formats)',
+      before: [
+        { lbl: '1. Email lands in one personal inbox', act: '6 of 11 students don\'t know they can ask for a paywalled paper or ILL; those who do email a personal address with no ticket.', phys: 'Back-office computer with 214 unread emails; no shared request log across sections.', scr: 'Inbox: 214 unread (paper & purchase requests mixed in)', spot: 'office', cam: [2.5, 7.5, 3.5], t: [-0.6, 1.4, -6.1], m: 'p-inbox', bub: 'Request sitting in personal email inbox' },
+        { lbl: '2. Zero accessible formats or corner', act: 'A visually impaired student finds a bare table with no screen-reader PC, no audiobooks, and no braille request route.', phys: 'Bare wooden table on ground floor; no tactile guide path.', scr: 'No accessible formats or named contact', spot: 'corner', cam: [-3.5, 6.0, 7.5], t: [-10.0, 1.2, 0.4], m: 'p-format', bub: 'No screen reader, audiobooks or braille route' }
+      ],
+      flows: [
+        { name: '1. Paper / ILL Request (10-20/sem)', steps: [
+          { lbl: '1. Submit on Ask Once (web or desk screen)', act: 'Pastes the paper DOI or book title into the single Ask Once form (on phone or at the circulation desk terminal).', phys: 'Ask Once terminal on the circulation counter (plus paper request slips for offline fallback).', scr: 'ASK ONCE | Ticket #031 created | Type: Inter-Library Loan paper', spot: 'desk', cam: [-1.0, 4.8, 8.5], t: [-3.8, 1.4, 3.0], m: 'askonce', bub: 'Submits DOI -> Gets Ticket #031' },
+          { lbl: '2. Tracked in shared Back-Office Request Log', act: 'Ticket #031 lands in the shared backstage log (10-20 ILL requests/sem + yearly exhibition picks); staff update status to "Asking another library".', phys: 'Back-office roof fades to reveal the shared request log terminal with named owner & backup.', scr: 'SHARED LOG: #031 | Owner: Reference | Status: Asking partner library -> Ready', spot: 'office', cam: [3.0, 8.5, 3.5], t: [-0.6, 1.4, -6.1], m: 'reqlog', bub: 'Backstage log emails status at each step' }
+        ]},
+        { name: '2. Accessible Corner, Audiobook & Braille', steps: [
+          { lbl: '1. Follow tactile floor path to Listening Corner', act: 'From the entrance gate, follows the ribbed yellow tactile floor strip left into the step-free Listening & Accessible Corner.', phys: 'Tactile guide path leads directly to height-adjustable desk, NVDA screen-reader PC, headphones, and OCR scanner.', scr: 'NVDA Screen Reader ON | Flatbed OCR Scanner ready | Headphones plugged in', spot: 'corner', cam: [-3.5, 5.5, 7.0], t: [-10.0, 1.3, 0.4], m: 'corner', bub: 'Uses screen-reader PC, scanner & headphones' },
+          { lbl: '2. Request braille chapter or borrow audiobook', act: 'Requests chapters 3-5 in contracted braille via Ask Once; request log routes the file to partner library & braille press with a target date.', phys: 'Audiobook & braille shelf beside the listening desk + status emails readable by screen reader.', scr: 'Ticket #038 (Braille) -> Sent to braille press -> Email when ready at desk', spot: 'corner', cam: [-4.5, 5.0, 6.0], t: [-11.5, 1.5, 0.5], m: 'corner', bub: 'Braille press copy tracked by ticket' }
+        ]}
+      ]
+    },
+    7: {
+      title: 'Step-by-step process: Claiming held items, giving feedback & exiting',
+      frag: 'Fixes FP12, FP13, SF-19 & SF-23 (Forgotten items dumped in an unlogged pile, exit token friction, feedback vanishing)',
+      before: [
+        { lbl: '1. Forgotten charger dumped in unlogged pile', act: 'A charger or notebook left upstairs sits in an unlogged pile behind the desk until security bags it up at midnight.', phys: 'Loose pile of bags and chargers on the floor behind the circulation desk.', scr: 'No seat/time log -> Come back tomorrow and search security pile', spot: 'desk', cam: [1.5, 5.5, 8.5], t: [-0.6, 1.0, 1.9], m: 'p-left', bub: 'Unlogged pile on floor behind desk' },
+        { lbl: '2. Hand back token & match handwritten sheet', act: 'Queues at property counter to return token and waits while guard squints at handwritten serial numbers at the gate.', phys: 'Token counter queue + handwritten ledger check at exit.', scr: 'Manual handwriting check at exit gate', spot: 'exit', cam: [-3.0, 6.5, 15.5], t: [-11.0, 1.3, 6.0], m: 'p-token', bub: 'Waiting at token counter to exit...' }
+      ],
+      flows: [
+        { name: 'Claim Held Item -> Exchange -> Tap Out', steps: [
+          { lbl: '1. Claim items from Held-Items Shelf & Log', act: 'Stops at the circulation desk with the paper slip from Carrel 14 ("Shelf H3, 8:05 PM"), describes items, and staff hand them back from cubby H3.', phys: 'Numbered Held-Items Shelf behind the desk + purple Held-Items Log book (seat, time, description; never student names).', scr: 'Held-Items Log: Shelf H3 | Carrel 14 | 8:05 PM | 2 notebooks, bottle -> Collected', spot: 'desk', cam: [1.5, 5.0, 7.5], t: [-0.6, 1.6, 1.9], m: 'heldshelf', bub: 'Describes items -> Collects from Shelf H3' },
+          { lbl: '2. Swap notes or donate books by the exit', act: 'Drops a finished textbook into the orange Donation Box (or leaves notes/calculator on the "Take one, leave one" Exchange Shelf).', phys: 'Open Exchange Shelf + orange Book Donation Box right inside the exit wall.', scr: 'Exchange: Take one, leave one | Donations -> checked against LIBSYS', spot: 'exit', cam: [4.5, 5.2, 13.5], t: [5.0, 1.3, 8.2], m: 'exchange', bub: 'Leaves notes on Exchange Shelf' },
+          { lbl: '3. Check "You said, we did" board', act: 'Reads the updated board by the door showing which student requests and socket faults were fixed after the LAC meeting.', phys: 'Standing "YOU SAID, WE DID" board near the exit.', scr: 'YOU SAID, WE DID: Late returns -> Book drop added | 9 dead sockets fixed', spot: 'exit', cam: [2.0, 4.8, 13.0], t: [1.8, 1.6, 7.4], m: 'yousaid', bub: 'Sees 9 dead sockets fixed on board!' },
+          { lbl: '4. Pick up bag from Shelf 14 & tap out at gate', act: 'Grabs backpack from open Shelf 14 and taps ID card at the exit gate; guard glances at green "Dell 7Q2 matched" on screen.', phys: 'Same gate reader and screen used at entry; record deleted after 30 days.', scr: 'EXIT GATE: 2025XXXX01 | Laptop Dell 7Q2 MATCHED | Shelf 14 cleared', spot: 'exit', cam: [-2.5, 5.5, 14.5], t: [-5.2, 1.3, 8.1], m: 'gate', bub: 'Tap out: Dell 7Q2 matched in 2s!' }
+        ]}
+      ]
+    },
+    8: {
+      title: 'Step-by-step process: Backstage loops & UGC/NAAC inspection evidence',
+      frag: 'Fixes 12 backstage fail points across the Line of Visibility (SF-16, SF-17, SF-28, SF-30, SF-39)',
+      before: [
+        { lbl: '1. Disconnected inboxes & no demand numbers', act: 'Behind the blue Line of Visibility wall: requests sit in personal email inboxes, new arrivals wait without notifying requesters, and no seat or entry totals are compiled.', phys: 'Back office hidden behind opaque roof; no shared queue or monthly dashboard.', scr: '214 unread emails | 0 Help Portal tickets | No seat demand data', spot: 'office', cam: [9.0, 17.0, 13.0], t: [3.0, 1.0, -7.0], m: 'p-inbox', bub: '12 of 15 fail points start backstage' }
+      ],
+      flows: [
+        { name: ' trace the 5 Backstage Loops', steps: [
+          { lbl: '1. Shared Request Log (10-20 ILL/sem + purchases)', act: 'Reference, Acquisition and Circulation work one shared queue: every paper, ILL (10-20/sem), book buy, or braille request has one owner and sends automatic status emails.', phys: 'Back-office shared log terminal connected by dashed purple handoff arcs to Ask Once and Listening Corner.', scr: 'REQUEST LOG: #031 ILL (Reference) | #032 Buy (Acquisition) | #038 Braille', spot: 'office', cam: [2.0, 10.0, 4.0], t: [-0.6, 1.3, -6.1], m: 'reqlog', bub: 'Shared log links Reference & Acquisition' },
+          { lbl: '2. 2-3 Day Technical Processing -> Hold + Email', act: 'When a bought book arrives, staff complete technical processing in 2-3 days (due date slip, book card, spine label, asset entry, RFID tag) and immediately place a hold + email for the requester.', phys: 'Purple new-books processing cart in the back office feeds the entrance Holds Shelf.', scr: 'Processed in 2-3 days -> Hold #042 placed -> Ready email sent', spot: 'office', cam: [8.5, 9.5, 3.5], t: [6.5, 1.3, -6.0], m: 'shelfready', bub: '2-3 day processing -> Hold + email!' },
+          { lbl: '3. Morning Drop Check-In & Weekly RFID Audit', act: 'At 10 AM staff check in the entrance Book Drop (backdated to yesterday), sort onto the floor trolley, and on Fridays scan stack ranges with the RFID wand.', phys: 'Sorting trolley in back office + purple RFID trolley in stack aisles.', scr: 'Morning drop cleared | Friday RFID scan updates missing titles', spot: 'aisle', cam: [13.0, 10.0, 7.0], t: [8.0, 1.2, -2.0], m: 'rfid', bub: 'Trolley sort + Friday RFID shelf read' },
+          { lbl: '4. Monthly 1-Page Dashboard for LAC & UGC/NAAC', act: 'At month-end, totals (entries/hr, reading-room seat counts, requests filled, median days, faults fixed) are compiled onto one page for the Library Committee and UGC/NAAC inspections, plus peer visit notes.', phys: 'Monthly dashboard board & peer-library visit notes desk in back office.', scr: 'MONTHLY DASHBOARD: 31 requests (4d median) | 7/9 faults fixed | UGC/NAAC ready', spot: 'office', cam: [11.5, 10.0, 3.0], t: [9.5, 1.6, -7.5], m: 'dash', bub: 'Monthly totals for LAC & UGC/NAAC inspections' }
+        ]}
+      ]
+    }
+  };
+  var simState = { flowIdx: 0, stepIdx: 0 };
+
+  var NUM = {};
+  function stopItems(stop) {
+    if (stop === 0) return [];
+    return ITEMS.filter(function (i) {
+      var inStop = stop === 8 ? (i.t === 'pr' || i.s.indexOf(8) > -1) : i.s.indexOf(stop) > -1;
+      var inFilter = state.filter === 'all' || i.t === state.filter;
+      return inStop && inFilter && (!i.fut || state.future);
+    });
+  }
+  function itemLi(it, n, pMatters) {
+    var ba = (BA[it.id] || '').split(' \u2192 ');
+    var badge = pMatters ? ' <span class="pill change" style="font-size:11px;margin-left:4px">Key for ' + esc(persona().name) + '</span>' : '';
+    var li = '<li><div class="top"><span class="num t-' + it.t + '" aria-hidden="true">' + n + '</span><button type="button" data-open="' + it.id + '">' + esc(it.n) + (it.fut ? ' (new building only)' : '') + '</button>' + badge + '</div>';
+    if (ba.length === 2) li += '<p class="ba"><span class="was">Today: ' + esc(ba[0]) + '</span><br><span class="now">After: ' + esc(ba[1]) + '</span></p>';
+    if (HOW_USE[it.id]) li += '<div class="hw-spec"><b>Physical setup &amp; how to use it</b>' + esc(HOW_USE[it.id]) + '</div>';
+    return li + '</li>';
+  }
+  function renderSimHtml(stop, after) {
+    var pf = PROCESS_FLOWS[stop];
+    if (!pf) return '';
+    var steps, tabsHtml = '';
+    if (!after) {
+      steps = pf.before;
+    } else {
+      if (simState.flowIdx >= pf.flows.length) simState.flowIdx = 0;
+      steps = pf.flows[simState.flowIdx].steps;
+      if (pf.flows.length > 1) {
+        tabsHtml = '<div class="sim-tabs" role="group" aria-label="Choose process to simulate">' + pf.flows.map(function (fl, fi) {
+          return '<button type="button" data-simflow="' + fi + '" aria-pressed="' + (fi === simState.flowIdx) + '">' + esc(fl.name) + '</button>';
+        }).join('') + '</div>';
+      }
+    }
+    if (simState.stepIdx >= steps.length) simState.stepIdx = 0;
+    var curIdx = simState.stepIdx;
+    var h = '<div class="sim-panel"><div class="sim-head"><h3><span>' + esc(after ? pf.title : 'Fragmented process today (step-by-step)') + '</span><span class="pill ' + (after ? 'change' : 'fail') + '">Step ' + (curIdx + 1) + ' of ' + steps.length + '</span></h3><p>' + esc(pf.frag) + '</p></div>' + tabsHtml + '<div class="sim-body"><ol class="sim-steps">';
+    steps.forEach(function (st, si) {
+      var cls = si === curIdx ? 'on' : (si < curIdx ? 'done' : '');
+      h += '<li class="sim-step ' + cls + '" data-simstep="' + si + '"><div class="st-top"><span class="st-num">' + (si + 1) + '</span><span>' + esc(st.lbl) + '</span></div>';
+      if (si === curIdx) {
+        h += '<p class="st-desc">' + esc(st.act) + '</p>' +
+          '<div class="st-phys"><b>Physical touchpoint:</b> ' + esc(st.phys) + '</div>' +
+          (st.scr ? '<div class="st-scr">' + esc(st.scr) + '</div>' : '');
+      }
+      h += '</li>';
+    });
+    h += '</ol><div class="sim-nav">' +
+      '<button type="button" class="btn" data-simprev' + (curIdx === 0 ? ' disabled' : '') + '>&larr; Prev step</button>' +
+      '<button type="button" class="btn primary" data-simnext>' + (curIdx < steps.length - 1 ? 'Simulate next step in 3D &rarr;' : 'Replay from step 1 &#8634;') + '</button>' +
+      '</div></div></div>';
+    return h;
+  }
+  function triggerSimStep() {
+    var pf = PROCESS_FLOWS[state.stop];
+    if (!pf) return;
+    var after = state.mode === 'after';
+    var steps = after ? pf.flows[simState.flowIdx].steps : pf.before;
+    var st = steps[simState.stepIdx];
+    if (st && App.scene && App.scene.runSimStep) App.scene.runSimStep(st, after);
+  }
+
+  function renderLiveScreen() {
+    var el = $('#liveScreen'); if (!el) return;
+    var stop = state.stop, after = state.mode === 'after';
+    if (stop === 0) {
+      el.innerHTML = '<span class="tp-badge">All 4 touchpoints side by side</span>' +
+        '<p style="margin:0 0 8px;font-size:13px">As you step through the 3D journey, this middle panel <b>automatically shows the live screen or physical station</b> at that exact step. Or jump straight to a station:</p>' +
+        '<div style="display:grid;gap:8px">' +
+        '<div class="tp-box"><b>1. Entrance Gate Kiosk (Tap In)</b><p style="margin:2px 0 6px;font-size:12px">1-tap ID card entry + pre-saved Dell 7Q2 laptop check + Shelf 14 assignment.</p><button type="button" class="btn primary" style="min-height:30px;padding:4px 10px;font-size:12px" data-gostop="2">Jump to Stop 2: Gate Screen &rarr;</button></div>' +
+        '<div class="tp-box"><b>2. Web OPAC &amp; Braille Shelf Map (Find It)</b><p style="margin:2px 0 6px;font-size:12px">Search 005.133 KER -> Ground Floor Range 2 route map + shelf-end braille plate.</p><button type="button" class="btn primary" style="min-height:30px;padding:4px 10px;font-size:12px" data-gostop="3">Jump to Stop 3: Find It Screen &rarr;</button></div>' +
+        '<div class="tp-box"><b>3. Write-On Carrel Corner &amp; Door Board (Hold It)</b><p style="margin:2px 0 6px;font-size:12px">Physical dry-erase back-by corner ("Back by 7:40") + 31/54 seat board + staff round.</p><button type="button" class="btn primary" style="min-height:30px;padding:4px 10px;font-size:12px" data-gostop="4">Jump to Stop 4: Carrel &amp; Board &rarr;</button></div>' +
+        '<div class="tp-box"><b>4. Self-Service RFID Kiosk, Book Drop &amp; Holds</b><p style="margin:2px 0 6px;font-size:12px">Issue &amp; renew books on the RFID pad after 8 PM + 24x7 drop + 5-day hold shelf.</p><button type="button" class="btn primary" style="min-height:30px;padding:4px 10px;font-size:12px" data-gostop="5">Jump to Stop 5: RFID Kiosk Machine &rarr;</button></div>' +
+        '<div class="tp-box"><b>5. Ask Once &amp; Back-Office Shared Log</b><p style="margin:2px 0 6px;font-size:12px">One ticket for ILL (10-20/sem), book buys (2-3d processing), audiobooks &amp; braille.</p><button type="button" class="btn primary" style="min-height:30px;padding:4px 10px;font-size:12px" data-gostop="6">Jump to Stop 6: Ask Once Screen &rarr;</button></div>' +
+        '</div>';
+      el.querySelectorAll('[data-gostop]').forEach(function (b) { b.addEventListener('click', function () { set({ stop: +b.dataset.gostop }); }); });
+      return;
+    }
+
+    var pf = PROCESS_FLOWS[stop];
+    var steps = after ? pf.flows[simState.flowIdx].steps : pf.before;
+    if (simState.stepIdx >= steps.length) simState.stepIdx = 0;
+    var st = steps[simState.stepIdx];
+    var si = simState.stepIdx, fi = simState.flowIdx;
+
+    var badge = '', frameCls = 'tp-frame', barLeft = '', barRight = 'step ' + (si + 1) + '/' + steps.length, body = '';
+
+    if (stop === 1) {
+      if (!after) {
+        badge = 'Today: Student phone & bare entrance door'; frameCls += ' phone-f'; barLeft = '9:41 PM | WhatsApp / Web';
+        body = si === 0
+          ? '<h4>Asking friends on WhatsApp</h4><div class="tp-box bad"><b>You:</b> "Is the library counter open right now? Any seats free in the reading room?"<br><b>Friend:</b> "Counter shuts at 8 I think, no idea if seats are full."</div><p class="muted" style="margin:0">No live seat count exists online.</p>'
+          : '<h4>At the library entrance door</h4><div class="tp-box bad"><b>Glass entrance doors</b><br>No official hours board or reading-room seat count posted outside. You have to climb to the 1st floor to find out if it\'s full.</div>';
+      } else {
+        badge = si === 0 ? 'Touchpoint: Library website on your phone' : 'Physical touchpoint: Acrylic board at entrance door';
+        frameCls += si === 0 ? ' phone-f' : ' phys-f';
+        barLeft = si === 0 ? 'library.iiit.ac.in/hours' : 'OUTSIDE ENTRANCE DOOR (1.5m height)';
+        body = '<h4>IIITH Library Official Hours</h4>' +
+          '<dl class="tp-kv"><dt>Main library</dt><dd>Mon-Sat 9 AM to 12 midnight</dd><dt>Sun &amp; holidays</dt><dd>10 AM to 5 PM (returns/renewals)</dd><dt>Counter (issue)</dt><dd>Mon-Sat 10 AM to 8 PM</dd><dt>Reading room</dt><dd>Open 24x7 (54 carrels)</dd><dt>Exam days</dt><dd>Open till 1:00 AM</dd></dl>' +
+          '<div class="tp-box ok"><b>Reading room right now:</b> 31 of 54 seats free<br><span style="font-size:11px">Updated 7:00 PM on hourly round (totals only, never who)</span></div>';
+      }
+    } else if (stop === 2) {
+      if (!after) {
+        badge = 'Today: 4 separate manual records at the door'; frameCls += ' phys-f'; barLeft = 'ENTRANCE GATE TODAY';
+        body = si === 0
+          ? '<h4>1. Handwritten Visitor Register</h4><div class="tp-box bad"><b>Paper ledger on side table:</b><br><code>29 Nov | Student A | 2025XXXX01 | 7:40 PM | [Sign]</code><br>Queue forms behind you while writing by hand.</div>'
+          : si === 1
+          ? '<h4>2. Biometric Fingerprint Reader</h4><div class="tp-box bad"><b>Red LED flashing:</b><br><code>SENSOR ERROR / OUT OF ORDER</code><br>Paper note taped to pillar: "Not working, please sign register".</div>'
+          : '<h4>3. Property Counter Laptop Token</h4><div class="tp-box bad"><b>Handwritten slip + plastic token #14:</b><br>Lose the token and you cannot prove the laptop is yours at exit.</div>';
+      } else {
+        badge = si < 2 ? 'Touchpoint: Turnstile Gate Kiosk Screen' : (si === 2 ? 'Physical touchpoint: Numbered Bag Shelf 14' : 'Physical touchpoint: Entrance Floor Map Lectern');
+        frameCls += si < 2 ? '' : ' phys-f';
+        barLeft = si < 2 ? 'GATE KIOSK #1 (RFID + QR)' : (si === 2 ? 'OPEN BAG CUBBIES 1-12 (80mm print + braille)' : 'A2 FLOOR MAP & CALL-NUMBER CARD');
+        if (si === 0) {
+          body = '<h4>Welcome to IIITH Library</h4><div class="rfid-pad">GREEN RFID PAD: Tap IIITH ID Card or Scan QR</div>' +
+            '<div class="tp-box ok"><b>Card read (0.8s):</b> Student A (2025XXXX01)<br>Checked in at 7:41 PM (biometric retired)</div>';
+        } else if (si === 1) {
+          body = '<h4>Taking your saved laptop in?</h4>' +
+            '<div class="tp-box ok"><b>Saved once on your account:</b><br>Dell Latitude 5440 (Grey, serial ends <b>7Q2</b>)</div>' +
+            '<div class="tp-btns"><button type="button" class="btn go" data-simnext>YES, taking it in (1 tap) &rarr;</button><button type="button" class="btn" data-simnext>No laptop today</button></div>';
+        } else if (si === 2) {
+          body = '<h4>Leave your bag on Shelf 14</h4>' +
+            '<div class="tp-box ok"><b>Assigned cubby: SHELF 14</b> (large print + braille lip plate)<br>Saved on your gate visit record. No plastic token to carry or lose!</div>';
+        } else {
+          body = '<h4>Ground Floor Map &amp; Call-Number Guide</h4>' +
+            '<div class="tp-box"><b>How to read 005.133 KER:</b><br><code>005</code> = Computing &middot; <code>.133</code> = Programming &middot; <code>KER</code> = Author (Kernighan)<br><b>Route:</b> Stacks R1-R5 on right &middot; Listening corner on left &middot; Stairs to 54-seat Reading Room ahead.</div>';
+        }
+      }
+    } else if (stop === 3) {
+      if (!after) {
+        badge = 'Today: Unexplained call number & blank shelves'; frameCls += si === 0 ? '' : ' phys-f'; barLeft = si === 0 ? 'Legacy Web OPAC' : 'STACK AISLE TODAY';
+        body = si === 0
+          ? '<h4>Legacy Web OPAC Result</h4><div class="tp-box bad"><b>The C Programming Language</b> (Kernighan)<br>Call no: <code>005.133 KER</code> | Status: <b>Available</b><br><i>No floor, no range number, no map link.</i></div>'
+          : si === 1
+          ? '<h4>Blank Wooden Shelf Ends</h4><div class="tp-box bad">5 identical rows of shelves with no range numbers, no Dewey spans, and no braille. You have to ask staff for "the code".</div>'
+          : '<h4>Shelf Gap: Book is Missing!</h4><div class="tp-box bad">The catalogue says <b>Available</b>, but the slot for <code>005.133 KER</code> is empty (stock check only runs every 5 years).</div>';
+      } else {
+        badge = si === 0 ? 'Touchpoint: Find It Web OPAC' : (si === 1 ? 'Physical touchpoint: Entrance Floor Map' : (si === 2 ? 'Physical touchpoint: Range 2 End-Plate (Print + Braille)' : 'Staff tool: Weekly RFID Handheld & Trolley'));
+        frameCls += si === 0 ? '' : ' phys-f';
+        barLeft = si === 0 ? 'library.iiit.ac.in/find-it' : (si === 1 ? 'ENTRANCE FLOOR MAP LECTERN' : (si === 2 ? 'SHELF-END PLATE: RANGE 2 (1.4m height)' : 'FRIDAY RFID SHELF AUDIT'));
+        if (si === 0) {
+          body = '<h4>005.133 KER — The C Programming Language</h4>' +
+            '<div class="tp-box ok"><b>On shelf</b> (2 of 3 copies) &middot; <b>Ground Floor, Range 2, Shelf 3</b></div>' +
+            '<dl class="tp-kv"><dt>005.133</dt><dd>Computing &amp; programming languages</dd><dt>KER</dt><dd>Kernighan (shelved A-Z)</dd></dl>' +
+            '<div class="tp-btns"><button type="button" class="btn primary" data-simnext>Map it to Range 2 &rarr;</button></div>';
+        } else if (si === 1) {
+          body = '<h4>Route from Gate to Range 2</h4>' +
+            '<div class="tp-box ok">1. Walk straight 12 steps past the circulation desk.<br>2. Turn right into Aisle 2.<br>3. <b>Range 2 (005 to 299)</b> is on your left, 3rd shelf from top.</div>';
+        } else if (si === 2) {
+          body = '<div style="background:#fffbe6;color:#18202b;border:3px solid #18202b;border-radius:10px;padding:10px;text-align:center">' +
+            '<div style="font-size:11px;font-weight:800;text-transform:uppercase">Ground Floor</div>' +
+            '<div style="font-size:28px;font-weight:900;line-height:1.1">RANGE 2</div>' +
+            '<div style="font-size:16px;font-weight:800;color:#b35a00">005 to 299</div>' +
+            '<div style="font-size:12px">Computing, Programming, Information</div>' +
+            '<div style="font-size:16px;letter-spacing:3px;margin-top:4px" aria-label="Braille">⠨⠗⠁⠝⠛⠑⠀⠼⠃⠀⠼⠚⠚⠑⠤⠼⠃⠊⠊</div>' +
+            '</div><p class="muted" style="margin:6px 0 0;font-size:11px">Matches OPAC result. Scan corner QR to hear spoken directions.</p>';
+        } else {
+          body = '<h4>Weekly RFID Handheld Shelf Read</h4>' +
+            '<div class="rfid-pad">RFID Wand scanning Range 2... 1,284 tags read</div>' +
+            '<div class="tp-box warn"><b>2 books not on shelf:</b> Marked <code>Missing, ask us</code> in OPAC so students aren\'t sent to an empty shelf.</div>';
+        }
+      }
+    } else if (stop === 4) {
+      if (!after) {
+        badge = 'Today: Unenforced notice & bags holding seats'; frameCls += ' phys-f'; barLeft = '1ST FLOOR READING ROOM (54 SEATS)';
+        body = si === 0
+          ? '<h4>Wall Sign: "DO NOT RESERVE SEATS"</h4><div class="tp-box bad">23 empty carrels have backpacks, notebooks or bottles left on them with no return time. Nobody checks or clears them.</div>'
+          : '<h4>Stepping out for dinner today</h4><div class="tp-box bad">You leave your bag on Carrel 14 with no way to show you\'ll be back in 35 minutes. Other students can\'t tell if the desk is abandoned for 3 hours.</div>';
+      } else {
+        badge = si === 0 ? 'Physical touchpoint: Reading-Room Door Whiteboard' : (si === 1 ? 'Physical touchpoint: Carrel 14 Socket & Fault QR' : (si === 2 ? 'Physical touchpoint: Write-On Desk Corner (No App!)' : 'Staff process: Hourly Round Check'));
+        frameCls += ' phys-f';
+        barLeft = si === 0 ? 'OUTSIDE READING-ROOM DOOR' : (si === 3 ? 'HOURLY ROUND CLIPBOARD / TABLET' : 'CARREL 14 DESK SURFACE');
+        if (si === 0) {
+          body = '<div style="border:3px solid var(--ink);border-radius:10px;padding:10px;text-align:center;background:var(--surface)">' +
+            '<div style="font-size:11px;font-weight:700;color:var(--ink-3)">READING ROOM (POSTED 7:00 PM)</div>' +
+            '<div style="font-size:26px;font-weight:900;color:var(--change)">31 of 54 seats free</div>' +
+            '<div style="font-size:12px;font-weight:700">Away limit tonight: 45 minutes</div>' +
+            '<div style="font-size:11px;color:var(--ink-2)">Write your back-by time on the desk corner</div></div>';
+        } else if (si === 1) {
+          body = '<h4>Carrel 14: Audited Power Socket &amp; Zone QR</h4>' +
+            '<div class="tp-box ok"><b>3-Pin Socket #14:</b> Tested working (green indicator). Need a cable? Borrow Cable C-07 at the downstairs desk.</div>' +
+            '<div class="tp-box"><b>5x5cm Zone QR Sticker on panel:</b> Scan to report a dead socket or flickering light in 10 seconds -> see "Fixed [date]" on the zone note.</div>';
+        } else if (si === 2) {
+          body = '<h4>12x9cm Matte Write-On Corner on Carrel 14</h4>' +
+            '<div style="border:2px solid #b35a00;background:#fffbe6;color:#18202b;border-radius:10px;padding:10px;text-align:center">' +
+            '<div style="font-size:11px;font-weight:700;color:#7a3d00">WRITE-ON DESK CORNER (DRY-ERASE MARKER)</div>' +
+            '<div style="font-size:24px;font-weight:900;color:#0b4f9c;font-family:var(--mono)">Back by 7:40 PM</div>' +
+            '<div style="font-size:11px">Stepped out at 7:00 PM (within 45-min limit)</div></div>' +
+            '<p class="muted" style="margin:6px 0 0;font-size:11px">No phone app or seat-booking system needed. Take your laptop with you; notebooks hold the spot.</p>';
+        } else {
+          body = '<h4>Staff / Evening Assistant Round Check</h4>' +
+            '<div class="tp-box ok"><b>Carrel 14 (Back by 7:40 PM):</b> Time is valid -> untouched!</div>' +
+            '<div class="tp-box warn"><b>Carrel 29 (Said 6:25 PM, now 7:15 PM):</b> >45 min expired -> items placed in tray <b>Shelf H3</b> downstairs, logged by seat &amp; time (no name), paper slip left on Carrel 29.</div>' +
+            '<div class="tp-box"><b>Carrels 1 &amp; 2 (Accessible seats):</b> Exempt from rounds; never swept.</div>';
+        }
+      }
+    } else if (stop === 5) {
+      if (!after) {
+        badge = 'Today: Counter shut at 8 PM & hidden holds'; frameCls += ' phys-f'; barLeft = 'CIRCULATION COUNTER TODAY';
+        body = si === 0
+          ? '<h4>8:05 PM: Counter Closed</h4><div class="tp-box bad">Circulation counter runs 10 AM to 8 PM Mon-Sat. Even though the library is open till midnight (1 AM in exams), you cannot issue, renew or return a book after 8 PM.</div>'
+          : '<h4>New Arrivals &amp; Holds Behind the Counter</h4><div class="tp-box bad">New books finish 2-3 days of processing, or a reserved book is returned, but no automatic hold-ready email is sent and the 24-hour pickup clock runs while the counter is shut.</div>';
+      } else if (fi === 0) {
+        badge = 'Touchpoint: Self-Service RFID Issue & Renewal Kiosk'; frameCls += ''; barLeft = 'RFID SELF-CHECK KIOSK (ACTIVE 24x7)';
+        if (si === 0) {
+          body = '<h4>Self-Service Issue &amp; Renewal Machine</h4>' +
+            '<p style="margin:0 0 6px;font-size:12px">Located right beside the circulation desk for use after 8 PM (or anytime):</p>' +
+            '<div class="rfid-pad">STEP 1: Tap your IIITH ID Card on the green left reader</div>' +
+            '<div class="tp-box ok"><b>Logged in:</b> Student A (2025XXXX01) &middot; B.Tech (4 books max, 14 days)<br>Current loans: 1 book &middot; Overdue fines: Rs 0</div>' +
+            '<div class="tp-btns"><button type="button" class="btn primary" data-simnext>Place book on RFID pad &rarr;</button></div>';
+        } else if (si === 1) {
+          body = '<h4>Step 2: Book Detected on Recessed RFID Pad</h4>' +
+            '<div class="rfid-pad">RFID ANTENNA PAD: 1 Book Tag Read (UID: E004-7A91)</div>' +
+            '<div class="tp-box"><b>005.133 KER — The C Programming Language</b><br>Author: Kernighan &amp; Ritchie &middot; Barcode: Acc #28419<br>Reservations waiting: <b>0 (Eligible to issue or renew)</b></div>' +
+            '<div class="tp-btns"><button type="button" class="btn go" data-simnext>Tap [ Issue for 14 days ] &rarr;</button><button type="button" class="btn primary" data-simnext>Tap [ Renew +14 days ] &rarr;</button></div>';
+        } else {
+          body = '<h4>Step 3: Issued / Renewed in LIBSYS 10!</h4>' +
+            '<div class="tp-box ok"><b>Transaction #TX-9042 Complete</b><br>&bull; Book: <code>005.133 KER</code><br>&bull; New Due Date: <b>14 Dec 2026</b> (14 days)<br>&bull; RFID security gate bit: <b>Unlocked</b><br>&bull; Paper book-card step: <b>Eliminated</b></div>' +
+            '<div class="tp-box"><b>Email receipt sent</b> to <code>student.a@iiit.ac.in</code> (pre-due reminder auto-scheduled 2 days before 14 Dec).</div>';
+        }
+      } else if (fi === 1) {
+        badge = si === 0 ? 'Physical touchpoint: 24x7 Entrance Book Drop' : 'Backstage routine: 10 AM Drop Check-In & Trolley';
+        frameCls += ' phys-f'; barLeft = si === 0 ? 'ENTRANCE BOOK DROP CHUTE' : '10:00 AM CIRCULATION CHECK-IN';
+        body = si === 0
+          ? '<h4>24x7 Weatherproof Book Drop by the Door</h4><div class="rfid-pad">Slide book spine-first into padded 32cm slot</div><div class="tp-box ok">Book lands in cushioned internal bin. Works at 11:30 PM, early morning, or Sunday without waiting for the counter.</div>'
+          : '<h4>10:00 AM Morning Check-In &amp; Trolley Sort</h4><div class="tp-box ok">1. Staff empty the bin at 10 AM and check books into LIBSYS <b>backdated to yesterday\'s date</b> (zero unfair overnight fine).<br>2. Automatic return receipt emailed to student.<br>3. Books sorted onto the 2-shelf floor trolley (or automated bin sorter in new building).</div>';
+      } else {
+        badge = si === 0 ? 'Touchpoint: Automatic Hold-Ready Email' : 'Physical touchpoint: Entrance Holds Pickup Shelf';
+        frameCls += si === 0 ? ' phone-f' : ' phys-f';
+        barLeft = si === 0 ? 'Email: library@iiit.ac.in' : 'OPEN HOLDS SHELF BY ENTRANCE';
+        body = si === 0
+          ? '<h4>Hold Ready: Pick up within 5 counter days</h4><div class="tp-box ok"><b>Ticket #042</b> (Requested book processed in 2-3 days: due date slip, book card, spine label, RFID tag)<br><b>Location:</b> Entrance Holds Shelf, Spine Slip <b>#042</b><br><b>Deadline:</b> 5 full counter days (10 AM-8 PM).</div>'
+          : '<h4>Self-Serve Holds Shelf (Filed by Ticket #)</h4><div class="tp-box ok"><b>Spine Slip #042</b> (no student name printed for privacy)<br>Pull your book from the shelf and tap it at the counter or the Self-Service RFID Kiosk right beside you!</div>';
+      }
+    } else if (stop === 6) {
+      if (!after) {
+        badge = 'Today: Personal email inbox & bare table'; frameCls += ' phys-f'; barLeft = 'UNTRACKED EMAIL TODAY';
+        body = si === 0
+          ? '<h4>Personal Email Inbox (214 unread)</h4><div class="tp-box bad">Paper requests, ILL queries and book recommendations go to personal email addresses with no ticket number, no status page, and no backup when staff are on leave.</div>'
+          : '<h4>No Accessible Corner or Format Route</h4><div class="tp-box bad">No screen-reader PC, no flatbed OCR scanner, no audiobooks, and no braille press request workflow.</div>';
+      } else if (fi === 0) {
+        badge = si === 0 ? 'Touchpoint: Ask Once Web / Desk Form' : 'Backstage screen: Shared Request Log';
+        frameCls += si === 0 ? ' phone-f' : '';
+        barLeft = si === 0 ? 'library.iiit.ac.in/ask-once' : 'BACK-OFFICE SHARED REQUEST LOG';
+        body = si === 0
+          ? '<h4>Ask Once: One Form for Everything</h4>' +
+            '<div class="tp-box"><b>Request type:</b> Inter-Library Loan / Paywalled Paper (10-20 ILL requests/semester)<br><b>DOI / Title:</b> <code>10.1109/CVPR.2026.00412</code></div>' +
+            '<div class="tp-box ok"><b>Ticket #LIB-2611-0031 created!</b><br>Owner: Reference Section &middot; Status emails active.</div>'
+          : '<h4>Shared Backstage Queue (Reference + Acquisition)</h4>' +
+            '<div class="tp-box ok"><b>#031 (ILL Paper):</b> Received &rarr; Checked subscriptions &rarr; <b>Asking partner library (DELNET/ILL)</b> &rarr; Ready<br><b>#032 (Book Buy / Yearly Exhibition pick):</b> Approved &rarr; Ordered &rarr; <b>2-3 day processing</b> &rarr; Hold #042 placed</div>';
+      } else {
+        badge = 'Physical touchpoint: Step-Free Listening & Accessible Corner'; frameCls += ' phys-f'; barLeft = 'GROUND FLOOR ACCESSIBLE CORNER';
+        body = si === 0
+          ? '<h4>Tactile Route &amp; Assistive Workstation</h4><div class="tp-box ok">&bull; Ribbed yellow tactile floor path from entrance gate<br>&bull; Height-adjustable desk + PC with <b>NVDA Screen Reader</b><br>&bull; Over-ear headphones (6 pairs to borrow) + <b>Flatbed OCR Scanner</b> to turn printed chapters into speech.</div>'
+          : '<h4>Audiobooks &amp; Braille-on-Request Route</h4><div class="tp-box ok"><b>Ticket #038 (Braille chapters 3-5):</b> Braille-ready file sourced from partner accessible library &rarr; printed by braille press &rarr; screen-reader email sent when ready at desk.</div>';
+      }
+    } else if (stop === 7) {
+      if (!after) {
+        badge = 'Today: Unlogged floor pile & token queue'; frameCls += ' phys-f'; barLeft = 'EXIT & LOST ITEMS TODAY';
+        body = si === 0
+          ? '<h4>Unlogged Pile of Forgotten Items</h4><div class="tp-box bad">Items left in the reading room sit in an unlogged pile until closing, then go to security with no seat or time record.</div>'
+          : '<h4>Exit Token &amp; Handwriting Check</h4><div class="tp-box bad">Queue to return your token and wait while the guard compares your laptop serial against handwritten ledger lines.</div>';
+      } else {
+        badge = si === 0 ? 'Physical + Log: Held-Items Shelf H3 at Desk' : (si === 1 ? 'Physical touchpoint: Exchange Shelf & Donation Box' : (si === 2 ? 'Physical touchpoint: "You Said, We Did" Board' : 'Touchpoint: Exit Gate Turnstile Screen'));
+        frameCls += si === 3 ? '' : ' phys-f';
+        barLeft = si === 0 ? 'CIRCULATION DESK: SHELF H1-H12' : (si === 1 ? 'GIVE & TAKE CORNER BY EXIT' : (si === 2 ? 'COMMITTEE FEEDBACK BOARD' : 'EXIT GATE KIOSK SCREEN'));
+        if (si === 0) {
+          body = '<h4>Claiming Items from Held-Items Shelf H3</h4>' +
+            '<div class="tp-box ok"><b>Paper slip from Carrel 14:</b> <code>Shelf H3 | Logged 8:05 PM</code><br><b>Desk Log entry:</b> Seat 14 &middot; 8:05 PM &middot; "2 notebooks, textbook, blue water bottle" (no student name).<br>Describe your items &rarr; staff hand them back immediately.</div>';
+        } else if (si === 1) {
+          body = '<h4>Resource Exchange &amp; Book Donation Box</h4>' +
+            '<div class="tp-box ok"><b>Open Exchange Shelf ("Take one, leave one"):</b> Leave calculators, lab kits, drawing sets or clean notes.<br><b>Orange Donation Box:</b> Drop textbooks &rarr; Acquisition checks LIBSYS duplicates &rarr; 2-3 day processing or exchange shelf.</div>';
+        } else if (si === 2) {
+          body = '<h4>"You Said, We Did" Board (Updated Each Term)</h4>' +
+            '<div class="tp-box ok">&bull; <b>Late returns after 8 PM:</b> 24x7 Book Drop &amp; RFID Kiosk added<br>&bull; <b>Dead carrel sockets:</b> 9 sockets fixed via zone QR log<br>&bull; <b>Held seats in exams:</b> 45-min back-by corner &amp; hourly rounds</div>';
+        } else {
+          body = '<h4>Tap Out at Exit Gate (2 Seconds)</h4>' +
+            '<div class="rfid-pad">Tap ID Card on Exit Reader</div>' +
+            '<div class="tp-box ok"><b>2025XXXX01 (Student A)</b><br>&bull; Laptop: <b>Dell Latitude 5440 (ends 7Q2) — MATCHED</b><br>&bull; Bag Shelf: <b>Shelf 14 cleared</b><br><i>Record auto-deleted after 30 days.</i></div>';
+        }
+      }
+    } else if (stop === 8) {
+      badge = after ? 'Backstage: Staff & Governance Loops' : 'Today: Disconnected Backstage';
+      frameCls += ''; barLeft = after ? 'BACK OFFICE (BEHIND LINE OF VISIBILITY)' : 'BACK OFFICE TODAY';
+      if (!after) {
+        body = '<h4>Why 12 of 15 Fail Points Start Backstage</h4><div class="tp-box bad">&bull; 214 unread requests in personal email inboxes<br>&bull; New arrivals processed in 2-3 days, but requester never notified<br>&bull; Loans recorded 3 ways (LIBSYS + paper card + biometric)<br>&bull; Zero hourly seat counts or monthly demand sheet for LAC.</div>';
+      } else {
+        body = '<h4>' + esc(st.lbl) + '</h4>' +
+          '<div class="tp-box ok">' + esc(st.act) + '</div>' +
+          '<dl class="tp-kv"><dt>Station</dt><dd>' + esc(st.phys) + '</dd><dt>System</dt><dd><code>' + esc(st.scr) + '</code></dd></dl>';
+      }
+    }
+
+    // Add side-by-side Before vs After comparison & direct link to full interactive prototype
+    var protoLink = stop === 1 || stop === 2 || stop === 7 ? ['prototypes/tap-in.html', 'Tap In'] : (stop === 3 ? ['prototypes/find-it.html', 'Find It'] : (stop === 4 ? ['prototypes/hold-it.html', 'Hold It'] : ['prototypes/ask-once.html', 'Ask Once']));
+    var html = '<span class="tp-badge' + (after ? '' : ' before') + '">' + esc(badge) + '</span>' +
+      '<div class="' + frameCls + '"><div class="tp-bar"><span>' + esc(barLeft) + '</span><span>' + esc(barRight) + '</span></div>' +
+      '<div class="tp-body">' + body + '</div></div>' +
+      '<div class="tp-compare">' +
+      '<div class="c-was"><b>Before (today):</b> ' + esc(ONE[stop].b) + '</div>' +
+      '<div class="c-now"><b>After (redesign):</b> ' + esc(ONE[stop].a) + '</div>' +
+      '</div>' +
+      '<div class="tp-btns" style="margin-top:8px">' +
+      '<button type="button" class="btn" id="liveToggleMode">Switch to ' + (after ? 'Before (today)' : 'After (redesign)') + ' screen</button>' +
+      '<a class="btn primary" href="' + protoLink[0] + '" style="text-decoration:none">Open full ' + esc(protoLink[1]) + ' screen &rarr;</a>' +
+      '</div>';
+    el.innerHTML = html;
+    var tm = el.querySelector('#liveToggleMode');
+    if (tm) tm.addEventListener('click', function () { set({ mode: after ? 'before' : 'after' }); });
+    el.querySelectorAll('[data-simnext]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var stepsNow = state.mode === 'after' ? pf.flows[simState.flowIdx].steps : pf.before;
+        simState.stepIdx = (simState.stepIdx + 1) % stepsNow.length;
+        renderCard(); renderLiveScreen(); triggerSimStep();
+      });
+    });
+  }
+
   function renderCard() {
     var st = STOPS[state.stop], p = persona(), c = p.cards[state.stop], after = state.mode === 'after';
     var q = SDF[p.id][state.stop];
-    var h = '<p class="eyebrow">Stop ' + state.stop + ' of 8 | ' + (after ? 'After' : 'Today') + ' | ' + esc(p.name) + '</p>';
-    h += '<h2 id="cardTitle">' + esc(st.title) + '</h2><p style="margin:0 0 8px">' + esc(after ? ONE[state.stop].a : ONE[state.stop].b) + '</p>';
-    h += '<dl class="sdfb">' +
-      '<div><dt>Sees</dt><dd>' + esc(after ? q[0] : st.bS) + '</dd></div>' +
-      '<div><dt>Does</dt><dd>' + esc(after ? q[1] : (c.bd || st.bD)) + '</dd></div>' +
-      '<div class="feels"><dt>Feels</dt><dd>' + esc(after ? q[2] : c.fb) + '</dd></div></dl>';
-    var ids;
-    if (after) { ids = c.m.length ? c.m : ITEMS.filter(function (i) { return i.s.indexOf(state.stop) > -1; }).map(function (i) { return i.id; }); h += chipList(ids.slice(0, 5)); }
-    else { ids = PAINS.filter(function (x) { return state.stop === 0 || x.s.indexOf(state.stop) > -1; }).map(function (x) { return x.id; }); h += chipList(ids.slice(0, 5), true); }
-    h += '<details style="margin-top:10px"><summary>More</summary><p>' + esc(after ? st.sum.a : st.sum.b) + '</p><p><b>Behind the scenes:</b> ' + esc(after ? c.b : st.bB) + '</p>' +
-      (after ? '<p class="muted">' + esc(c.s) + ' ' + esc(c.d) + '</p>' : '') + '</details>';
+    NUM = {};
+    var h = '<p class="eyebrow">Stop ' + state.stop + ' of 8 | ' + (after ? 'After: the redesign' : 'Before: today') + '</p>';
+    h += '<h2 id="cardTitle">' + esc(st.title) + '</h2><p style="margin:0 0 6px;font-size:16px">' + esc(after ? st.sum.a : st.sum.b) + '</p>';
+    if (state.stop === 0) {
+      var cnt = {}; ITEMS.forEach(function (i) { if (!i.fut) cnt[i.t] = (cnt[i.t] || 0) + 1; });
+      h += '<p>This is the whole library: the ground floor with the gate, desk and stacks, the 54-seat reading room upstairs, and the staff-only back office behind the blue wall.</p>' +
+        '<p><b>Pick a numbered stop below (or press Next)</b> to zoom in and see numbered markers for every change:</p><ul class="chg">';
+      for (var si = 1; si <= 8; si++) {
+        h += '<li><div class="top"><span class="num t-di" aria-hidden="true">' + si + '</span><button type="button" data-gostop="' + si + '">' + esc(STOPS[si].title) + '</button></div><p class="ba">' + esc(after ? ONE[si].a : ONE[si].b) + '</p></li>';
+      }
+      h += '</ul><p class="muted" style="margin-top:10px">Total across all stops: ' + cnt.ph + ' physical setup changes (P), ' + cnt.di + ' web/gate screens (D), ' + cnt.pr + ' staff routines (S), and ' + cnt.ru + ' rules (R).</p>';
+    } else if (!after) {
+      var pains = PAINS.filter(function (x) { return x.s.indexOf(state.stop) > -1; });
+      h += '<p class="whoami">As ' + esc(p.fig) + ': ' + esc(c.bd || st.bD) + ' Feels: ' + esc(c.fb) + '</p>';
+      h += renderSimHtml(state.stop, false);
+      h += '<div class="grpttl"><span class="num pain" aria-hidden="true">!</span>What goes wrong today</div><ul class="chg">';
+      pains.forEach(function (x, i) { NUM[x.id] = i + 1; h += '<li><div class="top"><span class="num pain" aria-hidden="true">' + (i + 1) + '</span><button type="button" data-open="' + x.id + '">' + esc(x.n) + '</button></div><p class="ba">' + esc(x.c) + '</p></li>'; });
+      h += '</ul><p class="muted" style="margin-top:12px">Switch to <b>After</b> to see what fixes each problem.</p>';
+    } else {
+      var items = stopItems(state.stop), n = 0;
+      h += '<p class="whoami">As ' + esc(p.fig) + ' (' + esc(p.name) + '): ' + esc(q[1]) + '. Feels: ' + esc(q[2]) + '.</p>';
+      h += renderSimHtml(state.stop, true);
+      GROUPS.forEach(function (g) {
+        var gi = items.filter(function (i) { return i.t === g.t; }); if (!gi.length) return;
+        h += '<div class="grpttl"><span class="num t-' + g.t + '" aria-hidden="true">' + (g.t === 'ph' ? 'P' : g.t === 'di' ? 'D' : g.t === 'pr' ? 'S' : 'R') + '</span>' + g.h + ' <small>' + g.sub + '</small></div><ul class="chg">';
+        gi.forEach(function (it) {
+          NUM[it.id] = ++n; var li = itemLi(it, n, c.m && c.m.indexOf(it.id) > -1);
+          if (it.link) li = li.replace('</li>', '<p class="try"><a href="' + it.link + '">Try the ' + esc(it.ln) + ' prototype &rarr;</a></p></li>');
+          h += li;
+        });
+        h += '</ul>';
+      });
+      h += '<details style="margin-top:12px"><summary>Behind the scenes</summary><p>' + esc(c.b) + '</p></details>';
+    }
     var card = $('#card'); card.innerHTML = h;
     card.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openItem(b.dataset.open, b); }); });
+    card.querySelectorAll('[data-gostop]').forEach(function (b) { b.addEventListener('click', function () { set({ stop: +b.dataset.gostop }); }); });
+    card.querySelectorAll('[data-simflow]').forEach(function (b) {
+      b.addEventListener('click', function () { simState.flowIdx = +b.dataset.simflow; simState.stepIdx = 0; renderCard(); renderLiveScreen(); triggerSimStep(); });
+    });
+    card.querySelectorAll('[data-simstep]').forEach(function (li) {
+      li.addEventListener('click', function () { simState.stepIdx = +li.dataset.simstep; renderCard(); renderLiveScreen(); triggerSimStep(); });
+    });
+    var sprev = card.querySelector('[data-simprev]'), snext = card.querySelector('[data-simnext]');
+    if (sprev) sprev.addEventListener('click', function () { if (simState.stepIdx > 0) { simState.stepIdx--; renderCard(); renderLiveScreen(); triggerSimStep(); } });
+    if (snext) snext.addEventListener('click', function () {
+      var pf = PROCESS_FLOWS[state.stop], steps = state.mode === 'after' ? pf.flows[simState.flowIdx].steps : pf.before;
+      simState.stepIdx = (simState.stepIdx + 1) % steps.length;
+      renderCard(); renderLiveScreen(); triggerSimStep();
+    });
+  }
+
+  function renderGlance() {
+    var h = '';
+    GROUPS.forEach(function (g) {
+      h += '<section><h3><span class="num t-' + g.t + '" aria-hidden="true">' + (g.t === 'ph' ? 'P' : g.t === 'di' ? 'D' : g.t === 'pr' ? 'S' : 'R') + '</span>' + g.h + '</h3><ul>';
+      ITEMS.filter(function (i) { return i.t === g.t; }).forEach(function (it) {
+        var ba = (BA[it.id] || '').split(' \u2192 ');
+        h += '<li><button type="button" class="btn ghost" style="padding:0;min-height:0;font-weight:700;text-align:left;border:0" data-jump="' + it.id + '" data-jstop="' + it.s[0] + '">' + esc(it.n) + '</button>' + (it.fut ? ' <span class="pill warn">New building only</span>' : '') + (ba.length === 2 ? '<br><span class="was">Today: ' + esc(ba[0]) + '</span><br><span class="now">After: ' + esc(ba[1]) + '</span>' : '') + '<br><span class="muted">Where: ' + esc(it.s.map(function (x) { return STOPS[x].title; }).join(', ')) + (it.link ? ' | <a href="' + it.link + '">Try ' + esc(it.ln) + '</a>' : '') + '</span></li>';
+      });
+      h += '</ul></section>';
+    });
+    $('#glCols').innerHTML = h;
+    $('#glCols').querySelectorAll('[data-jump]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.jump, st = +b.dataset.jstop, it = byId[id];
+        set({ stop: st, mode: 'after', future: it && it.fut ? true : state.future });
+        $('#scene').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        openItem(id, b);
+      });
+    });
   }
 
   function renderBP() {
@@ -670,6 +1335,8 @@
     });
     g.innerHTML = h;
     g.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { set({ stop: +b.dataset.go }); }); });
+    var actCol = g.querySelector('[aria-current="step"]');
+    if (actCol) actCol.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   // Marker card
@@ -681,17 +1348,17 @@
     var h = '<button type="button" class="btn ghost close" id="infoClose">Close</button>';
     if (pain) {
       h += '<span class="typepill pain">' + dot('pain') + 'Today</span>';
-      h += '<h3 id="infoTitle" tabindex="-1">' + esc(pain.n) + '</h3><p>' + esc(pain.f) + '</p>' +
-        '<p><b>Fixed by:</b></p>' + pain.fix.map(function (f) { return '<button type="button" class="btn ghost" style="min-height:34px;padding:4px 8px;margin:2px 4px 2px 0;font-size:13px" data-open="' + f + '">' + dot(byId[f].t) + ' ' + esc(byId[f].n) + '</button>'; }).join('') +
-        '<details><summary>More</summary><p>' + esc(pain.c) + '</p></details>';
+      h += '<h3 id="infoTitle" tabindex="-1">' + esc(pain.n) + '</h3><p style="margin:0 0 6px">' + esc(pain.c) + '</p><p class="muted" style="margin:0 0 6px">Fragment: ' + esc(pain.f) + '</p>' +
+        '<p style="margin:0 0 4px"><b>Fixed by:</b></p>' + pain.fix.map(function (f) { return '<button type="button" class="btn ghost" style="min-height:32px;padding:4px 8px;margin:2px 4px 2px 0;font-size:13px" data-open="' + f + '">' + dot(byId[f].t) + ' ' + esc(byId[f].n) + '</button>'; }).join('');
     } else {
       h += '<span class="typepill t-' + it.t + '">' + dot(it.t) + esc(TYPES[it.t].name) + '</span>' + (it.fut ? ' <span class="pill warn">New building</span>' : '');
-      h += '<h3 id="infoTitle" tabindex="-1">' + esc(it.n) + '</h3><p style="margin:0 0 6px">' + esc(BA[it.id] || '') + '</p>' +
-        '<p class="muted" style="margin:0">Owner: ' + esc(it.o.split(/[,(]/)[0].trim()) + '</p>';
-      if (it.link) h += '<p style="margin:10px 0 0"><a class="btn primary" href="' + it.link + '">Open ' + esc(it.ln) + '</a></p>';
-      h += '<details style="margin-top:8px"><summary>More</summary><dl style="margin-top:6px">' +
-        '<div><dt>What changed</dt><dd>' + esc(it.c) + '</dd></div><div><dt>Fixes</dt><dd>' + esc(it.f) + '</dd></div>' +
-        '<div><dt>Owner</dt><dd>' + esc(it.o) + '</dd></div><div><dt>If it fails</dt><dd>' + esc(it.fb) + '</dd></div></dl></details>';
+      h += '<h3 id="infoTitle" tabindex="-1">' + esc(it.n) + '</h3><p style="margin:0 0 8px;font-weight:600">' + esc(BA[it.id] || '') + '</p>' +
+        '<dl style="margin-top:6px">' +
+        '<div><dt>What changed</dt><dd>' + esc(it.c) + '</dd></div>' +
+        (HOW_USE[it.id] ? '<div><dt>Physical setup &amp; how to use it</dt><dd>' + esc(HOW_USE[it.id]) + '</dd></div>' : '') +
+        '<div><dt>Fixes</dt><dd>' + esc(it.f) + '</dd></div>' +
+        '<div><dt>Owner</dt><dd>' + esc(it.o) + '</dd></div><div><dt>If it fails</dt><dd>' + esc(it.fb) + '</dd></div></dl>';
+      if (it.link) h += '<p style="margin:10px 0 0"><a class="btn primary" href="' + it.link + '">Open ' + esc(it.ln) + ' prototype</a></p>';
     }
     info.innerHTML = h; info.hidden = false;
     $('#infoClose').addEventListener('click', closeInfo);
@@ -753,8 +1420,8 @@
     setText(true);
   }
 
-  renderText(); renderControls(); renderCard(); renderBP();
-  setTimeout(function () { if (!App.scene && !App.failed) fallback("The 3D view didn't load (you may be offline), so here's the text version. Everything in the 3D view is here too."); }, 12000);
+  renderText(); renderGlance(); renderControls(); renderCard(); renderLiveScreen(); renderBP();
+  setTimeout(function () { if (!App.scene && !App.failed) fallback("The 3D view didn't load (you may be offline), so here's the text version. Everything in the 3D view is here too."); }, 4000);
 })();
 </script>
 
@@ -801,7 +1468,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 400);
   camera.position.set(10, 30, 32);
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = true;
   controls.target.set(0, 1, -6);
 
   function setBg() {
@@ -963,11 +1630,9 @@ function start() {
   box(0.22, 0.03, 0.22, 0x29d07a, -5, 1.25, 8.1, { state: 'after', emissive: 0x0c6a36 });
   box(1.4, 0.06, 0.06, 0x6b6f76, -6, 0.85, 8.1, { state: 'before' });
   screenMesh(['Tapped in.', 'Laptop: Dell, ends 7Q2', 'Taking it in?  YES'], 0.8, 0.5, -4.1, 1.55, 7.9, { state: 'after', tex: { size: 46 } });
-  board(['WHY WE RECORD ENTRY', 'Headcount and laptop check.', 'Deleted after 90 days (demo)'], -9.3, 9.9, { state: 'after', w: 1.5, h: 0.8, top: 1.4, tex: { head: true, headColor: '#0b7d70', size: 40 } });
-  // Hours: before two notices, after one dated page (outside the wall, facing the path)
-  board(['COUNTER', '10 AM to 8 PM'], -3.6, 9.8, { state: 'before', w: 0.9, h: 0.7, top: 1.5, tex: { size: 60, head: true } });
-  board(['OPEN TILL', '11:30 PM (demo)'], -2.4, 9.8, { state: 'before', w: 0.9, h: 0.7, top: 1.5, tex: { size: 58, head: true, bg: '#fff4d6' } });
-  board(['LIBRARY HOURS', 'Counter 10 AM to 8 PM, Mon to Sat', 'Reading room 8 AM to midnight (demo)', 'Last checked 25 Nov (demo)'], -3, 9.8, { state: 'after', w: 1.8, h: 1.1, top: 1.7, tex: { head: true, headColor: '#0b7d70', size: 38 } });
+  board(['WHY WE RECORD ENTRY', 'Headcount and laptop check.', 'Deleted after 30 days (demo)'], -9.3, 9.9, { state: 'after', w: 1.5, h: 0.8, top: 1.4, tex: { head: true, headColor: '#0b7d70', size: 40 } });
+  // Hours board (outside the wall, facing the path)
+  board(['LIBRARY HOURS', 'Open Mon-Sat 9 AM to 12 midnight', 'Sun and holidays 10 AM to 5 PM', 'Counter 10 AM to 8 PM', 'Reading room 24x7'], -3, 9.8, { state: 'after', w: 1.9, h: 1.2, top: 1.8, tex: { head: true, headColor: '#0b7d70', size: 34 } });
   // Property: before token counter, after numbered shelves
   box(1.0, 1.1, 2.6, 0x9c7b5b, -11, 0, 6, { state: 'before' });
   plane(1.2, 0.35, textTex(['LAPTOP TOKENS'], { w: 512, h: 150, size: 54 }), -11, 1.6, 7.35, { state: 'before' });
@@ -1009,7 +1674,7 @@ function start() {
   box(0.05, 1.3, 0.05, 0x6b6f76, -4.9, 1.1, 3); box(0.05, 1.3, 0.05, 0x6b6f76, -1.1, 1.1, 3);
   zone('Circulation desk', -3, 3.2, 3);
   screenMesh(['ASK ONCE', 'Ticket #031: asking', 'another library'], 0.6, 0.38, -3.8, 1.42, 3.0, { state: 'after', base: 1.08 });
-  screenMesh(['HOLD IT', 'Held: seat 12, 9:41', 'Seats free 17 (demo)'], 0.6, 0.38, -1.9, 1.42, 3.0, { state: 'after', base: 1.08 });
+  screenMesh(['HOLD IT LOG', 'Held: seat 12, 7:40', 'Seats free 31 of 54'], 0.6, 0.38, -1.9, 1.42, 3.0, { state: 'after', base: 1.08 });
   // charger lending tray
   const chg = grp({ state: 'after' });
   box(0.5, 0.12, 0.35, 0x30363f, -5.1, 1.08, 3.1, { parent: chg });
@@ -1035,10 +1700,15 @@ function start() {
   board(['HOLDS', 'Pick up within', '5 counter days'], 0.6, 7.6, { state: 'after', w: 0.8, h: 0.6, top: 1.1, tex: { head: true, headColor: '#0b7d70', size: 46 } });
   // "you said, we did" board
   board(['YOU SAID, WE DID', 'Late returns: book drop', 'Dead sockets: 9 fixed (demo)', 'Longer hours: not yet, why'], 1.8, 7.4, { state: 'after', w: 1.6, h: 1.0, top: 1.6, tex: { head: true, headColor: '#b35a00', size: 38 } });
-  // kiosk, new building only
-  const kiosk = grp({ state: 'future' });
-  box(0.6, 1.0, 0.5, 0x9aa3ad, 1.2, 0, 5.6, { parent: kiosk });
-  screenMesh(['SELF-CHECK', 'after 8 PM'], 0.6, 0.45, 1.2, 1.35, 5.86, { parent: kiosk, stand: false, tex: { size: 54 } });
+  // Self-service RFID issue & renewal kiosk (beside the circulation desk, active in redesign)
+  const kiosk = grp({ state: 'after' });
+  box(0.75, 1.0, 0.6, 0xd8dee6, 2.2, 0, 5.8, { parent: kiosk });
+  box(0.82, 0.06, 0.68, 0x30363f, 2.2, 1.0, 5.8, { parent: kiosk });
+  // RFID pad + card tap pad + book placed on the kiosk pad
+  box(0.36, 0.03, 0.28, 0x19c2ad, 2.1, 1.06, 5.9, { parent: kiosk, emissive: 0x0b5e53 });
+  box(0.16, 0.03, 0.16, 0x29d07a, 2.45, 1.06, 5.9, { parent: kiosk, emissive: 0x0c6a36 });
+  box(0.22, 0.05, 0.18, 0xc0392b, 2.1, 1.09, 5.9, { parent: kiosk });
+  screenMesh(['RFID SELF-CHECK KIOSK', '1. Tap ID  2. Book on pad', '[ Issue ]   [ Renew +14d ]'], 0.72, 0.48, 2.2, 1.42, 5.65, { parent: kiosk, stand: false, tex: { size: 36, head: true } });
   // OPAC PC (Find It)
   box(0.9, 0.75, 0.6, 0xb08a63, 1.2, 0, 4.8);
   screenMesh(['005.133 KER', 'Ground floor, range 2', 'MAP IT'], 0.62, 0.4, 1.2, 1.15, 4.75, { state: 'after', base: 0.75 });
@@ -1066,10 +1736,15 @@ function start() {
     plane(0.66, 0.7, textTex([ranges[i][0], ranges[i][1]], { w: 256, h: 272, size: 40, head: true, bg: '#fffbe6', braille: true }), x, 1.45, 3.52, { state: 'after' });
   });
   zone('Stacks', 7, 3.0, -1.5);
-  // RFID trolley with a handheld reader
+  // RFID trolley with shelves, wheels, handle and handheld reader
   const trolley = grp({ state: 'after' });
-  box(0.9, 0.6, 0.5, 0x6a48c9, 10, 0.15, 1.2, { parent: trolley });
-  box(0.2, 0.3, 0.1, 0x222222, 10.2, 0.75, 1.2, { parent: trolley });
+  box(0.85, 0.06, 0.48, 0x6a48c9, 10, 0.18, 1.2, { parent: trolley });
+  box(0.85, 0.06, 0.48, 0x6a48c9, 10, 0.68, 1.2, { parent: trolley });
+  [[-0.38, -0.2], [0.38, -0.2], [-0.38, 0.2], [0.38, 0.2]].forEach(([dx, dz]) => {
+    box(0.05, 0.65, 0.05, 0x4a3594, 10 + dx, 0.15, 1.2 + dz, { parent: trolley });
+    cyl(0.06, 0.12, 0x222222, 10 + dx, 0.02, 1.2 + dz, { parent: trolley });
+  });
+  box(0.2, 0.28, 0.1, 0x222222, 10.2, 0.74, 1.2, { parent: trolley });
 
   // ---------- Zone E: listening and accessible corner ----------
   box(1.8, 0.75, 0.8, 0xb08a63, -10, 0, 0.4, { state: 'before' }); // bare table today
@@ -1077,7 +1752,8 @@ function start() {
   box(5, 0.02, 4.4, 0xcfe3f7, -10, 0.0, 0.8, { parent: corner });
   box(2.2, 0.75, 0.9, 0xeef0f2, -10, 0, 0.4, { parent: corner });
   screenMesh(['SCREEN READER ON', 'Audiobooks', 'Ask for braille'], 0.7, 0.42, -10.4, 1.2, 0.2, { parent: corner, base: 0.75 });
-  const hp = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 6, 14, Math.PI), mat(0x222222)); hp.position.set(-9.4, 0.92, 0.5); corner.add(hp);
+  const hp = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 6, 14, Math.PI), mat(0x222222)); hp.rotation.x = Math.PI / 2; hp.position.set(-9.5, 0.78, 0.55); corner.add(hp);
+  cyl(0.06, 0.05, 0x1764b8, -9.66, 0.76, 0.55, { parent: corner }); cyl(0.06, 0.05, 0x1764b8, -9.34, 0.76, 0.55, { parent: corner });
   box(0.5, 0.12, 0.35, 0x8c939c, -9.3, 0.75, 0.15, { parent: corner }); // scanner
   box(0.6, 1.8, 2.2, 0xe9e4da, -12.5, 0, 0.6, { parent: corner });
   for (let k = 0; k < 5; k++) box(0.25, 0.3, 0.14, 0x1764b8, -12.15, 0.4 + (k % 2) * 0.6, -0.2 + k * 0.35, { parent: corner });
@@ -1111,7 +1787,7 @@ function start() {
   [[4, -19.5], [8, -14.5], [0, -14.5], [8, -19.5], [4, -17]].forEach(([x, z], i) => box(0.45, 0.35, 0.3, bagCols[i], x + 0.2, Y1 + 0.75, z, { state: 'before' }));
   board(['DO NOT', 'RESERVE SEATS'], -4.2, -12.2, { state: 'before', y0: Y1, w: 1.1, h: 0.7, top: 1.75, tex: { head: true, headColor: '#c0392b', size: 54 } });
   // After: notice row at the door
-  board(['SEATS FREE', '17 of 54', 'updated 9 PM (demo)'], -4.2, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.8, top: 1.75, tex: { head: true, headColor: '#b35a00', size: 46 } });
+  board(['SEATS FREE', '31 of 54', 'updated hourly (demo)'], -4.2, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.8, top: 1.75, tex: { head: true, headColor: '#b35a00', size: 46 } });
   board(['AFTER 8 PM?', 'Guard: ext. 0000 (demo)', 'Seat issue: desk note'], -2.8, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.7, top: 1.75, tex: { head: true, headColor: '#b35a00', size: 40 } });
   board(['AWAY LIMIT', '45 min, write', 'your back-by time'], -1.4, -12.2, { state: 'after', y0: Y1, w: 1.1, h: 0.7, top: 1.75, tex: { head: true, headColor: '#0b7d70', size: 44 } });
   board(['REFUGE POINT', 'wait here, help', 'is on the way'], -8.0, -12.9, { state: 'after', y0: Y1, w: 1.0, h: 0.65, top: 1.6, tex: { head: true, bg: '#e3f7e9', headColor: '#1b7a3a', size: 44 } });
@@ -1130,7 +1806,7 @@ function start() {
   const cart = grp({ state: 'after' });
   box(1.4, 0.9, 0.6, 0x6a48c9, 6.5, 0.1, -6, { parent: cart, layer: 'back' });
   for (let k = 0; k < 6; k++) box(0.14, 0.32, 0.4, [0xc0392b, 0x2f6fb5, 0x2e8b57][k % 3], 6.0 + k * 0.2, 1.0, -6, { parent: cart, layer: 'back' });
-  board(['SHELF-READY', '3 to 5 days'], 6.5, -7.0, { state: 'after', layer: 'back', w: 1.0, h: 0.5, top: 1.6, tex: { head: true, headColor: '#6a48c9', size: 52 } });
+  board(['NEW BOOKS', '2-3 days, then hold + email'], 6.5, -7.0, { state: 'after', layer: 'back', w: 1.0, h: 0.5, top: 1.6, tex: { head: true, headColor: '#6a48c9', size: 52 } });
   board(['MONTHLY PAGE (demo totals)', 'Requests 31, median 4 days', 'Faults fixed 7 of 9', 'Peak entries 7 to 9 PM'], 9, -8.5, { state: 'after', layer: 'back', w: 1.9, h: 1.1, top: 1.6, tex: { head: true, headColor: '#6a48c9', size: 38 } });
   box(1.0, 0.75, 0.7, 0xb08a63, 11.6, 0, -6, BL);
   plane(0.6, 0.4, textTex(['VISIT', 'NOTES'], { w: 256, h: 170, size: 54 }), 11.6, 0.77, -6, { layer: 'back', state: 'after', rx: -Math.PI / 2 });
@@ -1156,16 +1832,11 @@ function start() {
   person(0x8a5aa3, 6, 0, -1.6); // student in the stacks
   const roundFig = person(0x2f8a7a, 2, Y1, -15.8, { state: 'after' });
 
-  // ---------- process loops (rings that spin) ----------
+  // ---------- process loops (dashed floor rings & aisle walk path) ----------
   const loops = [];
-  D.ITEMS.filter((i) => i.t === 'pr').forEach((it) => {
-    const t = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 6, 28), new THREE.MeshBasicMaterial({ color: TCOL.pr, transparent: true, opacity: 0.85 }));
-    t.rotation.x = Math.PI / 2; t.position.set(it.pos[0], it.pos[1] - 0.6, it.pos[2]);
-    t.userData.state = 'after'; stateful.push(t); scene.add(t); loops.push(t);
-  });
-  const roundPath = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 4, 40), new THREE.MeshBasicMaterial({ color: TCOL.pr, transparent: true, opacity: 0.7 }));
-  roundPath.rotation.x = Math.PI / 2; roundPath.scale.set(6.2, 1.6, 1); roundPath.position.set(2, Y1 + 0.03, -16.6);
-  roundPath.userData.state = 'after'; stateful.push(roundPath); scene.add(roundPath);
+  const rPts = [new THREE.Vector3(-5.5, Y1 + 0.04, -13.2), new THREE.Vector3(9.5, Y1 + 0.04, -13.2), new THREE.Vector3(9.5, Y1 + 0.04, -15.7), new THREE.Vector3(-5.5, Y1 + 0.04, -15.7), new THREE.Vector3(-5.5, Y1 + 0.04, -13.2)];
+  const roundPath = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rPts), new THREE.LineDashedMaterial({ color: TCOL.pr, dashSize: 0.35, gapSize: 0.2 }));
+  roundPath.computeLineDistances(); roundPath.userData.state = 'after'; stateful.push(roundPath); scene.add(roundPath);
 
   // ---------- markers ----------
   const markers = [];
@@ -1196,6 +1867,8 @@ function start() {
   youRing.rotation.x = -Math.PI / 2; youRing.position.y = 0.03; you.add(youRing);
   const whoEl = document.createElement('div'); whoEl.className = 'who'; whoEl.setAttribute('aria-hidden', 'true');
   const whoObj = new CSS2DObject(whoEl); whoObj.position.set(0, 1.3, 0); you.add(whoObj);
+  const actEl = document.createElement('div'); actEl.className = 'act-bubble'; actEl.setAttribute('aria-hidden', 'true'); actEl.hidden = true;
+  const actObj = new CSS2DObject(actEl); actObj.position.set(0, 1.55, 0); you.add(actObj);
   const SPOTS = {
     home: [-6, 0, 12], hours: [-3.9, 0, 10.9], gate: [-6, 0, 8.2], stacks: [6, 0, 2.6], aisle: [10, 0, 2.2],
     carrel: [0, Y1, -16.2], accseat: [-4, Y1, -13.9], round: [2, Y1, -15.8], desk: [-3, 0, 4.1], drop: [-2.8, 0, 7.3],
@@ -1254,10 +1927,10 @@ function start() {
   }
   function limit(c, p, t) {
     const s = new THREE.Spherical().setFromVector3(p.clone().sub(t));
-    const w = c.w || 0.38;
+    const w = c.w || 1.15;
     controls.minAzimuthAngle = s.theta - w; controls.maxAzimuthAngle = s.theta + w;
-    controls.minPolarAngle = Math.max(0.15, s.phi - 0.3); controls.maxPolarAngle = Math.min(1.45, s.phi + 0.25);
-    controls.minDistance = s.radius * 0.55; controls.maxDistance = s.radius * 1.4;
+    controls.minPolarAngle = Math.max(0.12, s.phi - 0.45); controls.maxPolarAngle = Math.min(1.48, s.phi + 0.35);
+    controls.minDistance = s.radius * 0.38; controls.maxDistance = s.radius * 1.85;
   }
 
   let fade = 1, fadeTarget = 1;
@@ -1309,6 +1982,7 @@ function start() {
     const p = D.PERSONAS.find((x) => x.id === S.persona);
     guardFig.visible = p.ambient !== 'guard'; deskFig.visible = p.ambient !== 'desk';
     if (p.ambient === 'desk') roundFig.visible = false;
+    const pMatters = (p && p.cards[S.stop] && p.cards[S.stop].m) || [];
     markers.forEach((m) => {
       let v;
       if (m.kind === 'pain') v = S.mode === 'before';
@@ -1316,8 +1990,11 @@ function start() {
       m.o.visible = v; m.glow.visible = v;
       const near = S.stop === 0 ? false : (S.stop === 8 ? (m.kind === 'pain' ? m.it.s.includes(8) : m.it.t === 'pr' || m.it.s.includes(8)) : m.it.s.includes(S.stop));
       m.b.classList.toggle('near', near);
-      m.b.classList.toggle('dim', S.stop === 8 && !near);
+      m.b.classList.toggle('dim', S.stop === 0 || !near);
+      m.b.classList.toggle('pfocus', near && pMatters.includes(m.it.id));
       m.b.tabIndex = (S.stop === 0 || near) ? 0 : -1;
+      const nn = near && S.stop !== 0 ? App.num(m.it.id) : null;
+      m.b.querySelector('.dot').textContent = nn || (m.t === 'pain' ? '!' : D.TYPES[m.t].L);
     });
     ring.visible = S.stop === 8;
   }
@@ -1329,7 +2006,7 @@ function start() {
     S = Object.assign({}, state);
     if (changed.all || changed.stop) {
       flyTo(S.stop);
-      const want = S.stop === 8 ? 0.15 : 1; if (want !== fadeTarget) setFade(want);
+      const want = S.stop === 8 ? 0.15 : (S.stop === 6 ? 0.45 : 1); if (want !== fadeTarget) setFade(want);
       drawLines(S.stop === 8 && S.mode === 'after');
     }
     if (changed.mode && S.stop === 8) drawLines(S.mode === 'after');
@@ -1339,11 +2016,59 @@ function start() {
       if (changed.persona && !changed.all) { you.position.set(...SPOTS[p.spots[Math.max(0, S.stop - 1)]]); }
       moveFigure(p.spots[S.stop]);
     }
+    if (changed.stop || changed.mode) { actEl.hidden = true; highlight(null); }
     applyVisibility(); ariaLabel();
+  }
+  function runSimStep(st, after) {
+    if (!st) return;
+    if (st.spot && SPOTS[st.spot]) moveFigure(st.spot);
+    if (st.bub) {
+      actEl.textContent = st.bub;
+      actEl.className = 'act-bubble' + (after ? '' : ' before');
+      actEl.hidden = false;
+    } else {
+      actEl.hidden = true;
+    }
+    if (st.cam && st.t) {
+      const id = ++camTweenId;
+      const t1 = new THREE.Vector3(...st.t);
+      const p1 = new THREE.Vector3(...st.cam).sub(t1).multiplyScalar(aspectScale()).add(t1);
+      const p0 = camera.position.clone(), t0 = controls.target.clone();
+      controls.enabled = false;
+      tween(750, (k) => {
+        if (id !== camTweenId) return;
+        const e = ease(k);
+        camera.position.lerpVectors(p0, p1, e);
+        controls.target.lerpVectors(t0, t1, e);
+      }, () => {
+        if (id !== camTweenId) return;
+        controls.enabled = true; controls.update();
+        limit({ w: 1.25 }, p1, t1);
+      });
+    }
+    if (st.m) {
+      hi = st.m;
+      markers.forEach((m) => {
+        const match = m.it.id === st.m;
+        m.glow.material.opacity = match ? 0.9 : 0.35;
+        m.b.classList.toggle('hi', match);
+      });
+    }
   }
   let hi = null;
   function highlight(id) {
-    hi = id; markers.forEach((m) => { m.glow.material.opacity = id && m.it.id === id ? 0.75 : 0.35; });
+    hi = id;
+    let targetPos = null;
+    markers.forEach((m) => {
+      const match = !!(id && m.it.id === id);
+      m.glow.material.opacity = match ? 0.85 : 0.35;
+      m.b.classList.toggle('hi', match);
+      if (match) targetPos = m.o.position.clone();
+    });
+    if (targetPos) {
+      const t0 = controls.target.clone();
+      tween(500, (k) => { controls.target.lerpVectors(t0, targetPos, ease(k)); });
+    }
   }
 
   // ---------- render loop ----------
@@ -1367,7 +2092,7 @@ function start() {
       markers.forEach((m) => { if (m.glow.visible) m.glow.scale.setScalar(0.62 + 0.14 * Math.sin(t * 2.4 + m.phase) + (hi === m.it.id ? 0.35 : 0)); });
       loops.forEach((l, i) => { l.rotation.z = t * 0.8 + i; });
       youRing.scale.setScalar(1 + 0.15 * Math.sin(t * 3));
-      if (roundFig.visible) { const a = t * 0.25; roundFig.position.set(2 + Math.cos(a) * 6.2, Y1, -16.6 + Math.sin(a) * 1.6); }
+      if (roundFig.visible) { const u = (t * 0.12) % 2; const x = -5 + (u < 1 ? u : 2 - u) * 14; roundFig.position.set(x, Y1, u < 1 ? -13.2 : -15.7); }
     }
     controls.update();
     renderer.render(scene, camera); labels.render(scene, camera);
@@ -1380,7 +2105,7 @@ function start() {
   applyFade();
   // start at the overview with no fly-in
   camera.position.set(...CAMS[0].p); controls.target.set(...CAMS[0].t);
-  App.attachScene({ sync, highlight, pause(on) { paused = on; if (!on) { resize(); kick(); } } });
+  App.attachScene({ sync, highlight, runSimStep, pause(on) { paused = on; if (!on) { resize(); kick(); } } });
   kick();
   window.__j3d = { ready: true };
 }

@@ -136,8 +136,8 @@ Each row says what the wish solves, who it helps, whether IIITH can do it, what 
 
 | | |
 |---|---|
-| **Fragments it solves** | 16 of the 41 fragments sit inside the backstage, and 12 of the 15 blueprint fail points start below the line of visibility. The big ones: SF-16 (no owner for hours and rules), SF-17 (acquisition chain with no single log), SF-24 (requests in personal inboxes), SF-14 (faults the library can't see), SF-22 (exam-mode chain unowned), SF-39 (usage data kept, not shared), SF-23 (no student voice) |
-| **Evidence** | 6 of 11 gave a closing time that no page confirms. A purchased book takes about 14 days in software before it can be issued (R-36), and the requester hears nothing in between. ILL exists but has no log (R-46). The librarian says everything is fine (R-45) because nothing flows back |
+| **Fragments it solves** | 17 of the 50 fragments sit inside the backstage, and 12 of the 15 blueprint fail points start below the line of visibility. The big ones: SF-16 (no owner for hours and rules), SF-17 (acquisition chain with no single log), SF-24 (requests in personal inboxes), SF-14 (faults the library can't see), SF-22 (exam-mode chain unowned), SF-39 (usage data kept, not shared), SF-23 (no student voice) |
+| **Evidence** | Official timings are only on the website, with no hours board at the entrance. A purchased book takes 2 to 3 days in software before it can be issued (R-36), and the requester hears nothing in between. ILL exists but has no log (R-46). The librarian says everything is fine (R-45) because nothing flows back |
 | **User value** | Indirect but large: answers that agree, requests that don't vanish, a broken socket that gets fixed |
 | **Who benefits** | Staff first (fewer repeated questions, fewer lost emails), then every user |
 | **Feasibility** | Mostly process and naming owners. The tools exist: LIBSYS, the IT Help Portal, email. Owner: librarian, with the library committee for anything that changes rules or budget |
@@ -278,13 +278,13 @@ Each one lists what changes in the frontstage, the backstage and support, the ow
 
 ### 4.5 Backstage Loop
 
-**What it is.** The set of owners, logs and routines that keep the other four true. One hours record with a named owner and a "last checked" date that every page links to. Exam Mode switched on with one checklist. Returns that reach the shelf the next working morning, starting with a book drop. A fault log the library keeps itself, whatever queue CFS or IT uses. And a data loop: a few numbers each semester to the library committee and a "you said, we did" board.
+**What it is.** The set of owners, logs and routines that keep the other four true. An official hours board at the door and on the website (Mon-Sat 9 AM to midnight, Sun and holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7, 1 AM in exams), kept current by a named owner. Exam Mode switched on with one checklist. Returns that reach the shelf the next working morning, starting with a book drop. A fault log the library keeps itself, whatever queue CFS or IT uses. And a data loop: a few numbers each semester to the library committee and a "you said, we did" board.
 
 Details are in [section 6](#6-the-backstage-redesign).
 
 - **Fragments:** SF-16, SF-22, SF-02, SF-03, SF-14, SF-37, SF-17, SF-18, SF-39, SF-23.
 - **Owner:** librarian names a role for each loop; the library committee reviews the numbers.
-- **Know it worked:** hours answers agree (re-ask, baseline 6 of 11 wrong or unconfirmable); faults logged and days to fix; days from book arrival to "ready"; one "you said, we did" update per committee meeting.
+- **Know it worked:** students at the entrance know the hours and counter cut-off (spot-check 10 students); faults logged and days to fix; days from book arrival to "ready"; one "you said, we did" update per committee meeting.
 
 ---
 
@@ -344,7 +344,7 @@ Twelve of fifteen fail points start below the line of visibility (doc 12, sectio
 
 ### 6.1 Acquisition to shelf
 
-**Today.** A request arrives by form, email or a book exhibition; there's no single log. Acquisition checks duplicates in LIBSYS and adds it to the list for the next library committee meeting. After approval: purchase order, 4 weeks for Indian books, 6 to 8 for foreign, then accession, cataloguing and tagging, about 14 days. The requester hears nothing (SF-17, SF-29).
+**Today.** A request arrives by form, email or a book exhibition; there's no single log. Acquisition checks duplicates in LIBSYS and adds it to the list for the next library committee meeting. After approval: purchase order, 4 weeks for Indian books, 6 to 8 for foreign, then accession, cataloguing and tagging, 2 to 3 days. The requester hears nothing (SF-17, SF-29).
 
 **After.**
 
@@ -356,7 +356,7 @@ Twelve of fifteen fail points start below the line of visibility (doc 12, sectio
 | Arrived | Requested books jump the cataloguing queue; a hold for the requester is placed at accession | Cataloguing |
 | Ready | Email to the requester; "you asked, we bought" shelf by the entrance for two weeks | Circulation |
 
-Measure: days from arrival to "ready" (baseline about 14), requesters told over requests filled.
+Measure: days from arrival to "ready" (baseline 2 to 3 days of processing, then no notice), requesters told over requests filled.
 
 ### 6.2 Returns to shelf
 
@@ -438,7 +438,7 @@ Every handoff between a physical and a digital touchpoint is where a service bre
 | 8 | Return | Book in the drop | RFID check-in, email receipt | Receipt at the counter next working day |
 | 9 | Hold ready | Holds shelf by the entrance | Email with the deadline | Holds list at the counter |
 | 10 | Fault | Note in the zone, paper fault book | QR to the CFS or IT category | Staff raise the ticket from the fault book |
-| 11 | Hours | Dated hours sheet at the door and reading room | One hours page every other page links to | The printed sheet |
+| 11 | Hours | Official hours board at the door and reading room | Working Hours page on the website | The printed board |
 
 ---
 

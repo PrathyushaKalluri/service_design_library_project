@@ -25,8 +25,7 @@ a screen \digi.
 \begin{tcolorbox}[enhanced,breakable,colback=changelight,colframe=change,boxrule=0.6pt,arc=3pt,left=10pt,right=10pt,top=6pt,bottom=6pt,
   title={\faIcon{book-reader}\ \ An evening in end-semester week},fonttitle=\bfseries,colbacktitle=change,coltitle=white]
 \small
-\textbf{6:30 PM, hostel.} \digi\ She opens the library page. There is one answer: the reading room is open until 3 AM
-tonight, Exam Mode is on, and about 38 of 54 seats are in use. She searches for the textbook her course cites. The
+\textbf{6:30 PM, hostel.} \digi\ She opens the library page. The official timings are clear: main library open 9 AM to midnight (1 AM in exams), counter 10 AM to 8 PM, reading room open 24x7. Exam Mode is on, and about 38 of 54 seats are in use. She searches for the textbook her course cites. The
 result shows the shelf number and floor, and that one copy is on the shelf.\par\smallskip
 \textbf{7:00 PM, the gate.} \phys\hto\digi\ She taps her ID card. Her laptop, registered once at the start of the
 semester, is logged on the same tap. No register, no token. Her bag goes into slot 17.\par\smallskip
@@ -47,7 +46,7 @@ her bag and answers one question on the way: ``Did you find a seat tonight?''
 
 \subsection{The journey at a glance}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   st/.style={rounded corners=3pt,fill=#1,text=white,minimum width=1.85cm,minimum height=0.8cm,align=center,font=\tiny\bfseries},
@@ -79,7 +78,7 @@ Figure~\ref{fig:emotion2} sets the intended experience of the to-be journey agai
 Chapter~\ref{ch:define}. The intent is not to make every step delightful. It is to remove the dips that come from a
 missing owner, so that no step costs the student their time, their seat or their peace of mind.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.95cm,y=0.8cm,font=\scriptsize]
   \fill[faillight] (0.5,-2.6) rectangle (8.5,0);
@@ -109,11 +108,11 @@ where control passes between a physical space \phys, a person \human\ and a digi
 \afterpage{%
 \begin{landscape}
 \begin{table}
-\centering\footnotesize
+\centering\small
 \caption{To-be service blueprint, part A: before and the start of the visit}
 \label{tab:tobeA}
-\renewcommand{\arraystretch}{1.62}
-\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYYY@{}}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}YYYY@{}}
 \toprule
 \textbf{Layer} & \textbf{1 Plan and check} & \textbf{2 Enter} & \textbf{3 Find a resource} & \textbf{4 Find a seat and study} \\
 \midrule
@@ -134,11 +133,11 @@ where control passes between a physical space \phys, a person \human\ and a digi
 \end{table}
 
 \begin{table}
-\centering\footnotesize
+\centering\small
 \caption{To-be service blueprint, part B: the rest of the visit and after}
 \label{tab:tobeB}
-\renewcommand{\arraystretch}{1.62}
-\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYYY@{}}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}YYYY@{}}
 \toprule
 \textbf{Layer} & \textbf{5 Study and step away} & \textbf{6 Borrow, renew, return} & \textbf{7 Ask for what is not held} & \textbf{8 Leave} \\
 \midrule
@@ -147,7 +146,7 @@ where control passes between a physical space \phys, a person \human\ and a digi
 \lineinteraction{5}
 \rowcolor{laneFS}\lane{Frontstage actions} & \cc Staff round at fixed times in exam weeks: valid time left alone, expired or unmarked desk freed \newmark; \cc staff hand back held items \newmark & Counter staff help in counter hours; \cc staff move from recording loans to helping \newmark & \cc Staff confirm the request and send each status \newmark; staff send the paper or hand over the book & Staff announce closing and do a final round \\
 \linevisibility{5}
-\rowcolor{laneBS}\lane{Backstage actions} & \cc Held items logged by seat, time and description, never by name \newmark & \cc Kiosk writes straight into LIBSYS10 \newmark; \cc paper card and biometric step at issue removed \newmark; reservation notice by email with a deadline in service hours \newmark & Download from own subscriptions or borrow through the ILL network; purchase through committee, order, accession and Dewey (5 to 7 days); \cc every request logged with its steps \newmark & \cc Unclaimed held items handed to security with the log \newmark; \cc weekly tally of exit answers \newmark \\
+\rowcolor{laneBS}\lane{Backstage actions} & \cc Held items logged by seat, time and description, never by name \newmark & \cc Kiosk writes straight into LIBSYS10 \newmark; \cc paper card and biometric step at issue removed \newmark; reservation notice by email with a deadline in service hours \newmark & Download from own subscriptions or borrow through the ILL network (10--20 requests/sem); purchase through committee, order, accession and Dewey (2 to 3 days); \cc every request logged with its steps \newmark & \cc Unclaimed held items handed to security with the log \newmark; \cc weekly tally of exit answers \newmark \\
 \lineinternal{5}
 \rowcolor{laneSP}\lane{Support processes} & \cc Committee approves the away limit and accepts responsibility for the shelf \newmark; accessible desks exempt \newmark & LIBSYS10 circulation; RFID tags since 2018; \cc kiosk vendor \newmark & Committee; vendors; finance; other libraries; \cc Help Portal ``Books'' project as the request log \newmark & Security agency (lost and found); \cc committee reviews tallies and posts ``You said, we did'' \newmark \\
 \midrule
@@ -212,7 +211,7 @@ lesson of Class 9: a service must not fail a student whose phone or network does
 Many changes in the blueprint are not objects or screens but rules and responsibilities. Table~\ref{tab:policy} lists
 them with who would need to agree.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Policy and backstage changes}
 \label{tab:policy}
@@ -279,7 +278,7 @@ Every change in the to-be service can be traced back to evidence. Figure~\ref{fi
 failure point and gap: from what we found, through the insight, the failure point, the How Might We question and the
 chosen ideas, to the blueprint stage where the change lives and the measure that would show it works.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   hd/.style={rounded corners=2pt,fill=brand,text=white,font=\tiny\bfseries,minimum width=1.9cm,minimum height=0.55cm,align=center},
@@ -288,7 +287,7 @@ chosen ideas, to the blueprint stage where the change lives and the measure that
   \foreach \x/\t in {0/Evidence,2.1/Insight,4.2/Failure point,6.3/How Might We,8.4/Ideas,10.5/Proposition,12.6/Blueprint stage,14.7/Measure}{
     \node[hd] at (\x,0) {\t};}
   \foreach \y/\e/\i/\f/\h/\d/\p/\b/\m/\cl in {
-    -1.0/{2 published closing times; students gave 3}/{Insight 4}/{\fp{1}}/{HMW1, HMW2}/{I19, I21, I02}/{FIND}/{Stages 1 and 3}/{Students giving the published time}/brandlight,
+    -1.0/{Hours only online; 7 go to Google first}/{Insight 4}/{\fp{1}}/{HMW1, HMW2}/{I19, I21, I02}/{FIND}/{Stages 1 and 3}/{Students finding services and hours}/brandlight,
     -2.2/{7 of 11 met a delay or doubt at entry}/{Insight 2}/{\fp{2}}/{HMW4}/{I06, I07, I08}/{TAP}/{Stage 2}/{Records per visit; entry problems}/brandlight,
     -3.4/{10 of 11 leave items; 4 of 9 no seat}/{Insight 1}/{\fp{3}}/{HMW5, HMW6}/{I09, I10, I13, I16, I18}/{STAY}/{Stages 4, 5 and 8}/{Students without a seat; desks held past the limit}/brandlight,
     -4.6/{Counter closes 8 PM; building to midnight}/{Theme T5}/{Counter hours}/{HMW7}/{I05, I04}/{BORROW}/{Stage 6}/{Transactions after 8 PM}/accentlight,
@@ -334,7 +333,162 @@ No service design removes every failure. These are the limits we see in our own 
 \item Most changes sit \textbf{behind the counter}, where most failure points started: owners, logs, rules and single
   records.
 \item The service works \textbf{without a smartphone} at every step.
-\item The next stage of the course, \textbf{prototype and simulate}, makes these touchpoints tangible. It is presented
-  separately with our prototype.
+\item Stages 8 and 9 below detail the \textbf{physical and digital touchpoint specifications, interactive prototypes, desktop walkthrough validation, and three-phase implementation roadmap}.
+\end{itemize}
+\end{decisionbox}
+
+% =====================================================================
+% Stage 8 & 9: Detailed Redesign Specifications, Prototypes & Validation
+% =====================================================================
+\chapter{Prototype, Simulate and Validate the Redesign}
+\label{ch:prototype}
+\stageprogress{8}
+
+\begin{objectivebox}
+\textbf{Course objective (Class 10, Stages 8 and 9).} Prototype and simulate key touchpoints, physical spaces, digital interfaces, and backstage workflows; test them with stakeholders through scenario walkthroughs; and define an actionable implementation roadmap (lectures, slides 32, 24--25; \emph{This Is Service Design Doing}, method cards ``Desktop walkthrough'' and ``Investigative rehearsal'').\par\smallskip
+\textbf{What we did.} We specified the exact physical setup, digital screens, backstage processes (P1--P15), and step-by-step user/staff operation for every intervention point; built an interactive web prototype suite (\texttt{docs/index.html}, \texttt{docs/journey-3d.html}, and four touchpoint prototypes \texttt{tap-in.html}, \texttt{find-it.html}, \texttt{hold-it.html}, \texttt{ask-once.html}); ran scenario walkthroughs across normal, peak, and failure conditions; and structured a three-phase rollout plan.
+\end{objectivebox}
+
+\section{Detailed Operational Design of the Five Core Interventions and Three New Corners}
+
+Every intervention pairs a visible frontstage touchpoint with a named backstage owner, a shared log, and a non-digital fallback. Table~\ref{tab:physdetails} specifies the exact physical hardware, digital interface, step-by-step usage flow, and backstage process for each intervention point (matching our interactive 3D walkthrough in \texttt{docs/journey-3d.html}).
+
+{\small
+\begin{longtable}{@{}L{2.5cm}L{3.5cm}L{4.3cm}L{3.9cm}@{}}
+\caption{Physical setup, screen design, and step-by-step operational flow of every redesigned intervention point}
+\label{tab:physdetails}\\
+\toprule
+\textbf{Intervention \& Touchpoint} & \textbf{Physical Setup \& Hardware} & \textbf{Step-by-Step User \& Screen Flow} & \textbf{Backstage Process, Owner \& Fallback} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Intervention \& Touchpoint} & \textbf{Physical Setup \& Hardware} & \textbf{Step-by-Step User \& Screen Flow} & \textbf{Backstage Process, Owner \& Fallback} \\
+\midrule\endhead
+\textbf{1. Tap In: Entrance Gate Reader \& Saved Laptop} (\texttt{tap-in.html}) & Existing glass turnstile gate with mounted RFID/barcode card reader + 10-inch confirmation display; 60 numbered open bag cubbies (\texttt{Shelf 01--60}) with laminated lost-token route card; official Working Hours \& Live Seat Tally board at entrance door. & \textbf{Step 1:} Student checks door board (\texttt{31 of 54 free}, official hours). \textbf{Step 2:} Places bag in open cubby (\texttt{Shelf 14}). \textbf{Step 3:} Taps Campus ID card (\texttt{2025XXXX01}) on gate reader (1 sec). Screen displays saved laptop (\texttt{Dell Latitude 5440, serial ends 7Q2 --- Matched}) and bag slot. \textbf{Step 4:} At exit, taps ID card (2 sec); screen confirms laptop match and clears \texttt{Shelf 14}. & \textbf{Backstage:} Broken fingerprint scanner retired (IP-32). Single gate entry record logs roll number, timestamp, saved laptop serial suffix, and bag cubby; auto-purged after 30 days. Hourly gate delta feeds seat tally. \textbf{Owner:} Library + Security + IT. \textbf{Fallback:} Paper register and roll-number laptop lookup sheet at gate desk. \\
+\midrule
+\textbf{2. Find It: Web OPAC Map, Braille Plates \& Weekly RFID Audit} (\texttt{find-it.html}) & Existing OPAC terminal + printed floor map and call-number explainer card at stairs; embossed Grade-1 Braille + high-contrast 48pt acrylic range plates screwed at 135\,cm height on every stack aisle end; orange 2-tier range-sorted reshelving trolley; Queue-Free Hold Pickup Shelf near counter. & \textbf{Step 1:} Student searches OPAC for \emph{C Programming} (\texttt{005.133 KER}). \textbf{Step 2:} Result shows \texttt{Floor 1, East Wing, Range 2, Shelf 2B (Verified by Friday RFID scan)} + \texttt{[Map it]} pin + \texttt{[Accessible Mode]} (spoken step-by-step audio directions). \textbf{Step 3:} Student walks to Range 2, matches large-print/Braille aisle plate, takes book. After browsing, places unwanted books on orange trolley. & \textbf{Backstage:} Reference section maintains range table (start/end Dewey numbers per shelf). Every Friday morning, staff sweep one stack section with the handheld RFID wand (IP-41); missing items are marked ``Being searched'' so OPAC never falsely says ``available''. \textbf{Owner:} Reference \& Circulation. \textbf{Fallback:} Printed map + rack helpers. \\
+\midrule
+\textbf{3. Hold It: Powered Carrels, 45-Min Write-On Corner \& Held-Items Shelf} (\texttt{hold-it.html}) & Reading-room door whiteboard (\texttt{31 of 54 free}) + ``If full, try'' exam overflow classroom board; matte dry-erase vinyl corner (\texttt{18\,cm x 12\,cm}) adhered to front-right of all 54 carrels with tethered marker + dual 230V/USB-C socket + Zone QR fault sticker; 4 wheelchair-accessible ground-floor desks (exempt from sweeps); Held-Items Shelf (\texttt{Cubbies H1--H12}) behind circulation desk. & \textbf{Step 1:} Student takes Carrel 14, plugs laptop into tested socket. \textbf{Step 2:} Stepping out for dinner at 7:10 PM, writes \texttt{Back by 7:55 PM} on desk corner (within 45-min limit). \textbf{Step 3a (On time):} Staff 7:30 PM round sees valid time and leaves desk untouched. \textbf{Step 3b (Expired over 45 min):} Staff 8:05 PM round places items in tote bag to \texttt{Shelf H3}, logs \texttt{Seat 14 | 8:05 PM | 2 notebooks, textbook, bottle} (never student name), and leaves a claim slip on Carrel 14. & \textbf{Backstage:} Desk staff walk reading room at fixed posted times during Exam Mode (IP-04) and update the door whiteboard hourly (IP-05). LAC approves 45-min rule and accepts custody of Held-Items Shelf. At closing, unclaimed items transfer to security with the log page. \textbf{Owner:} Desk staff + LAC. \textbf{Fallback:} Paper ``Back by'' parking-disc card. \\
+\midrule
+\textbf{4. Ask Once: Single Request Ticket \& New Corners} (\texttt{ask-once.html}) & Help Portal ``Library Office'' web form + paper request slips at reference desk; Ground-Floor Step-Free Listening \& Accessible Corner (height-adjustable desk, NVDA screen-reader PC, flatbed OCR scanner, 6 loanable over-ear headphones, ribbed tactile floor strip); Resource Exchange Shelf + Orange Book Donation Box near exit. & \textbf{Step 1:} Student submits 1 form for a paywalled paper / ILL (10--20/sem), book buy (up to Rs 2000), VPN fault, or Braille/audio chapter. \textbf{Step 2:} Receives Ticket \texttt{\#LIB-2611-0031} and email alerts at each stage (\texttt{Received \hto  Checked subscriptions \hto  Asking partner library \hto  Ready}). \textbf{Step 3:} Uses Listening Corner or borrows/swaps calculators and donates textbooks at exit corners. & \textbf{Backstage:} One Assistant Librarian owns the shared Help Portal queue with a named backup (IP-40). Library joins Sugamya Pustakalaya, Bookshare, and IIITH's Drishti Library; sends Braille-ready files to a partner braille press on request (IP-49). \textbf{Owner:} Reference, Acquisition \& Librarian. \textbf{Fallback:} Paper slip at reference desk. \\
+\midrule
+\textbf{5. Self-Service RFID Kiosk, 24x7 Book Drop \& Backstage Loop} (\texttt{journey-3d.html} Stop 5 \& 8) & Standalone Self-Service RFID Kiosk outside counter shutter (15-inch touchscreen, ID card reader, recessed 30 x 25\,cm ISO 15693 RFID book pad) + weatherproof 24x7 through-wall book return slot into foam-lined rolling bin + termly ``You Said, We Did'' board. & \textbf{Issue/Renew after 8 PM:} \textbf{Step 1:} Tap ID card at kiosk (\texttt{Student A \textbullet\  2025XXXX01}). \textbf{Step 2:} Set book on RFID pad; antenna reads tag (\texttt{005.133 KER}) in 1 sec. \textbf{Step 3:} Tap \texttt{[Issue for 14 days]} or \texttt{[Renew +14 days]}; kiosk writes loan to LIBSYS10, clears gate EAS security bit, and emails receipt \texttt{\#TX-9042}. \textbf{24x7 Return:} Slide book into wall slot any hour; 9 AM batch check-in emails receipt and routes held books to \texttt{Hold \#042}. & \textbf{Backstage:} Retires paper book card and issue fingerprint (1 loan record in LIBSYS, IP-57). New arrivals complete 2--3 day technical processing (accession, book card, spine label, RFID tag) and auto-trigger Hold \#1 email to requester (IP-56). Monthly 1-page totals pack feeds LAC and UGC/NAAC inspection readiness (IP-45). \\
+\bottomrule
+\end{longtable}}
+
+\section{The Fifteen Backstage Processes (P1--P15) That Sustain the Redesign}
+
+Because 12 of the 15 blueprint fail points originate below the line of visibility, the frontstage touchpoints above only survive if the back office changes. Drawing on \texttt{research/19-backstage-redesign.md}, Table~\ref{tab:backstage15} summarises the 15 redesigned backstage processes (P1--P15) across the five library sections.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The 15 redesigned backstage processes (P1--P15) behind ``Tap, Find, Hold, Ask''}
+\label{tab:backstage15}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}lL{3.3cm}L{4.8cm}L{2.4cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Backstage process} & \textbf{How it runs in the redesign} & \textbf{Named owner} & \textbf{Target / SLA} \\
+\midrule
+P1 & Single source of hours \& rules & 1 master table feeds Working Hours page, FAQ, and entrance board; shows ``Last checked'' date & Web Maintainer (Asst.\ Lib 1) & 0 contradictions across pages/boards \\
+P2 & Exam Mode activation chain & 7-day pre-exam checklist: post 1 AM dates, notify Security \& CFS, put out back-by cards, start rounds & Librarian & Checklist completed 7 days before exams \\
+P3 & Single request queue & All paper, ILL, purchase, format, and fault tickets land in Help Portal ``Library Office'' queue & Queue Owner (Asst.\ Lib 2) + backup & Auto-receipt at once; triaged in 2 working days \\
+P4 & Fast-track book acquisition & Term budget envelope approved by LAC; librarian approves single student/course titles up to Rs 2000 in 5 days & Acquisition section + Librarian & Request to vendor PO in up to 10 working days \\
+P5 & 2--3 day technical processing + requester hold & Keep 2--3 day accession, due-date slip, book card, spine label \& RFID tag; auto-place Hold \#1 \& email requester & Cataloguing section & 2--3 days processing; 100\% requesters emailed \\
+P6 & Tracked ILL \& paper delivery (10--20/sem) & Check own subscriptions first \hto  query partner library / DELNET \hto  copyright check \hto  status emails & Librarian + Reference backup & Status visible at every step; semester log kept \\
+P7 & Single LIBSYS loan record \& automated notices & Retire paper book card and counter fingerprint; LIBSYS sends 2-day pre-due reminder, 5-day hold notice, day 1/7/15 overdue & Circulation section + LIBSYS & 1 record per loan; 0 manual fine receipts \\
+P8 & Morning returns \& reshelving routine & 9:00 AM check-in of 24x7 drop (backdated to previous day); hold-check gate; orange trolley sorted by Dewey range & Circulation staff + helpers & Drop to shelf or Hold Shelf by 12:00 noon \\
+P9 & Rolling Friday RFID stock check & Sweep 1 stack section every Friday with handheld RFID wand; mark missing books ``Being searched'' in OPAC & Collection Asst.\ Lib 3 & 100\% of stacks audited every 12 months \\
+P10 & Facility \& IT fault loop & Zone QR stickers + counter fault book logged with CFS/IT Help Portal ticket ID; chased every Friday & Desk staff + CFS/IT boundary & ``Reported / Fixed'' note posted on unit \\
+P11 & Open thesis repository handoff & Single handoff from Thesis Cell at degree award (print copy + Shodhganga link in OPAC); remove public roll numbers & Reference + Thesis Cell & 1 reconciled thesis count across all pages \\
+P12 & Course-ready shelves & Instructors send reading lists 4 weeks before term; library checks holdings, orders gaps, sets aside short-loan copies & Acquisition + Faculty & Matched before Week 1 of semester \\
+P13 & Accessible format \& Braille pipeline & Institutional membership in Sugamya Pustakalaya, Bookshare \& IIITH Drishti; Braille-ready files sent to braille press & Librarian + Research partners & Format request acknowledged in 2 days \\
+P14 & Privacy-preserving metrics \& LAC pack & Hourly reading-room seat totals (never names), turn-aways, drop counts, and ticket SLAs compiled into 1-page monthly sheet & Queue Owner \hto  LAC & Monthly dashboard posted; ready for UGC/NAAC \\
+P15 & Night safety \& study-visit loop & Posted first-aid key holder, night guard contact, refuge point, and 1-page Study Visit Note routed to LAC & Librarian + Security/CFS & 100\% shifts have named safety lead \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Interactive Prototype Architecture and Desktop Walkthrough Validation}
+
+To test these processes without disrupting the live library during semester classes, we built a complete interactive prototype suite in \texttt{docs/} and validated it through structured scenario walkthroughs (\emph{This Is Service Design Doing}, method card ``Desktop walkthrough'').
+
+\subsection{The Interactive Prototype Suite (\texttt{docs/})}
+\begin{enumerate}
+\item \textbf{Interactive 3D Multi-Touchpoint Walkthrough (\texttt{docs/journey-3d.html}):} A three-column side-by-side spatial simulator containing: (left) an interactive Three.js 3D architectural model of the ground floor, first-floor 54-seat reading room, and staff back office with an animated persona avatar and numbered physical (\textbf{P}), digital (\textbf{D}), staff (\textbf{S}), and rule (\textbf{R}) markers; (middle) an automatic \textbf{Live Touchpoint Screen / Physical Station} panel that renders the exact interactive kiosk screen, OPAC map, carrel write-on corner, RFID self-check pad, or backstage log for the active step alongside a Before vs.\ After strip; and (right) an interactive step-by-step process simulator for all 8 stops and 5 personas.
+\item \textbf{Four High-Fidelity Functional Touchpoint Prototypes (\texttt{docs/prototypes/}):}
+  \begin{itemize}
+  \item \texttt{tap-in.html}: Simulates the entrance status board, 1-second ID card tap with saved laptop (\texttt{Dell Latitude 5440, ends 7Q2}) and numbered bag shelf (\texttt{Shelf 14}), first-time laptop registration, Top 10 quick rules, and synced staff exit-gate screen.
+  \item \texttt{find-it.html}: Simulates the unified OPAC search, interactive floor/shelf map pin (\texttt{Floor 1, Range 2, Shelf 2B}), Friday RFID shelf-audit verification toggle, Accessible Mode (spoken audio directions, Braille aisle plate, 1-click staff fetch), and physical shelf-end sign.
+  \item \texttt{hold-it.html}: Simulates the physical carrel dry-erase ``Back by'' corner (\texttt{45 min max}), branching outcomes (\emph{Outcome A: Back on time} vs.\ \emph{Outcome B: Running late \hto  items moved to Held-Items Shelf H3 with paper claim slip}), zone QR socket fault report, and the live staff reading-room map and logbook.
+  \item \texttt{ask-once.html}: Simulates the unified request form (papers, ILL, book purchase, accessible format), live ticket tracker (\texttt{\#LIB-2611-0031}), off-campus VPN ``reading from home'' guide, Listening Corner audiobook player, Book Donation and Resource Exchange corners, and the interactive staff backstage queue.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Scenario Walkthrough Validation and Iterations}
+
+Table~\ref{tab:walkthroughs} records the seven scenarios we ran across our desktop and interactive walkthroughs, what failed or caused friction in the first draft, and how we iterated the blueprint and prototype in response.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Desktop and prototype walkthrough scenarios, findings, and design iterations}
+\label{tab:walkthroughs}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}lL{3.2cm}L{2.2cm}L{4.2cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Scenario tested} & \textbf{Persona / Role} & \textbf{What happened in walkthrough v1} & \textbf{Design iteration made in v2 (final)} \\
+\midrule
+T1 & Peak exam evening entry with laptop and backpack (7:00 PM) & Exam-week regular (M.Tech) + Gate Guard & First-time visitors did not know whether their laptop was already saved; ``No bag today'' still assigned a bag shelf number. & Pre-saved laptop shown on tap (\texttt{ends 7Q2}); added 30-sec Gate Desk 1-time registration fallback and proper ``No bag today'' state in \texttt{tap-in.html}. \\
+T2 & Stepping away for dinner for 35 min vs.\ 65 min during exams & Exam-week regular + Desk Staff on round & In v1, the student view looked like a desktop computer screen at the carrel, and an unattended laptop was shown being swept to the shelf. & Removed fake screen bezel from carrel (made it a physical dry-erase desk corner); updated round protocol so laptops are never left unattended or are handled with locked cabinet custody; split Steps 3a (on time) and 3b (late \hto  Shelf H3). \\
+T3 & Borrowing and renewing a textbook at 9:30 PM after counter closes & UG/PG student at Stop 5 & Prototype v1 mentioned a kiosk on a marker card but did not show the step-by-step physical RFID pad issue/renewal flow. & Built full 3-step Self-Service RFID Issue \& Renewal Kiosk simulation in 3D and middle live screen (\texttt{Tap ID \hto  Book on RFID pad \hto  LIBSYS TX \#TX-9042 + EAS bit cleared}). \\
+T4 & Blind student finding a book in stacks or requesting Braille chapters & The Listener (visually impaired student) & Accessible Mode in \texttt{find-it.html} hid the floor map completely, leaving low-vision users without high-contrast visual orientation. & Kept high-contrast floor map visible alongside spoken step-by-step audio directions, embossed Braille aisle plates, and 1-click staff fetch; added Drishti + braille press pipeline in \texttt{ask-once.html}. \\
+T5 & Research scholar hitting an off-campus IEEE paywall at 11:30 PM & The Paper Hunter (PhD scholar) & Scholar did not know whether to raise an IT VPN ticket or email the librarian for the paper. & Added joint Library--IT ``Reading from home'' troubleshoot strip directly inside \texttt{ask-once.html} with 1-click fallback to Ticket \texttt{\#031} (ILL / document delivery). \\
+T6 & Donating a textbook at semester end and tracking backstage processing & Graduating student + Acquisition Staff & Donation timeline in \texttt{ask-once.html} showed step 3 completed before step 2, and technical processing was mislabelled 14 days. & Corrected technical processing across all documents and UIs to \textbf{2 to 3 days} (due date, book card, spine label, asset entry) and fixed linear milestone progression. \\
+T7 & Staff moving tickets and sweeping expired seats in back-office view & Counter Assistant (Staff persona) & Staff tables in prototypes were static read-only HTML, so walkthrough testers could not experience the staff action. & Made Staff Views interactive: clicking \texttt{Sweep to H3} in \texttt{hold-it.html} or \texttt{Next: ... \hto } in \texttt{ask-once.html} live-updates both staff and student views. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Three-Phase Implementation Roadmap}
+
+To ensure the redesign can be adopted immediately by IIITH's six-person library team without waiting for capital budgets or the new building, Table~\ref{tab:roadmap} stages all 50 selected improvement points and 10 deferred triggers across three phases, each gated by measurable evidence.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Three-phase implementation roadmap with owners and evidence gates}
+\label{tab:roadmap}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{5.4cm}L{2.8cm}Y@{}}
+\toprule
+\textbf{Phase} & \textbf{What gets delivered} & \textbf{Owners \& Partners} & \textbf{Acceptance gate before next phase} \\
+\midrule
+\textbf{Phase 1: Quick Wins \& Exam-Week Pilot} (This semester; near-zero budget) & \textbullet\ Official Working Hours board at entrance + named web owner (IP-01, 02)\newline
+\textbullet\ Retire broken fingerprint reader; 1-week ID barcode/QR scan + paper laptop card at gate; numbered bag shelves (IP-03, 32, 33)\newline
+\textbullet\ Printed stack map, call-number card, range labels, Friday RFID wand shelf read, 24x7 book drop box + morning reshelving trolley (IP-16, 17, 41, 42)\newline
+\textbullet\ 1-exam-week Hold It pilot: 45-min ``Back by'' corner/card, 2 evening staff rounds, Held-Items Shelf H1--H12, hourly door whiteboard seat tally, ``If full, try'' board, socket audit + charger lending (IP-04, 05, 06, 14, 34, 35, 50)\newline
+\textbullet\ Activate Help Portal ``Library Office'' queue for papers, ILL (10--20/sem), book buys (Hold \#1 after 2--3 day processing), VPN guide, Sugamya/Bookshare/Drishti registration, ground-floor screen-reader PC, Exchange \& Donation corners, posted safety leads, monthly LAC totals sheet (IP-07--15, 31, 36--40, 43--45, 48, 49, 52, 56) & Librarian, Circulation, Reference \& Acquisition staff; Security \& Academic Office (boundary) & \textbullet\ Gate entry time drops on 5 timed entries\newline
+\textbullet\ Exit cards show held seats freed without loss complaints\newline
+\textbullet\ 1 month of shared Help Portal request log\newline
+\textbullet\ At least 1 accessible-format request fulfilled end to end \\
+\midrule
+\textbf{Phase 2: System Integration \& Policy Lock-In} (Next academic year) & \textbullet\ Permanent 1-tap RFID gate record with saved laptop confirmation (IP-18, 33)\newline
+\textbullet\ Web OPAC ``Map it'' link + Accessible Mode audio/Braille plates, open thesis repository handoff, course-ready shelves (IP-23, 46, 53, 54)\newline
+\textbullet\ CFS installs power at every carrel gap; LAC ratifies 5-day hold pickup window, Rs 2000 5-day term budget envelope, 1 student LAC representative, and ``You Said, We Did'' board (IP-21, 50, 51, 55)\newline
+\textbullet\ LIBSYS10 single loan record (paper card retired), online renewal, 2-day pre-due email, auto fine reconciliation, audio format tags (IP-19, 47, 57)\newline
+\textbullet\ \emph{Triggered items:} DELNET membership (IP-20), night student stewards (IP-22), INFED SSO (IP-27), CVIT thesis OCR (IP-29), and 1 after-hours Self-Service RFID Kiosk pilot outside counter (IP-59) & Librarian + LAC; IT, CFS, Security \& Thesis Cell (boundary); LIBSYS vendor; CVIT/Product Labs & \textbullet\ 1 full semester of monthly LAC dashboard numbers\newline
+\textbullet\ Security signs off retiring paper gate register\newline
+\textbullet\ LAC ratifies seat rule, 5-day holds, and term budget envelope \\
+\midrule
+\textbf{Phase 3: New Library Building Architecture} (Long term) & \textbullet\ Built-in card-tap gate lane, 24/7 holds lockers, flush power at 100\% of desks, step-free Listening \& Accessible Corner by entrance, dedicated eat-and-call break lounge (IP-25, 30)\newline
+\textbullet\ Enclosed ``talk allowed'' collaborative corner outside silent zone (IP-58)\newline
+\textbullet\ Living Lab oneM2M zone occupancy/CO2 display under strict no-camera privacy charter (IP-28)\newline
+\textbullet\ Through-wall 3-bin return sorter (IP-60, only if return volume outgrows trolley) and opt-in phone-held face lane (only after DPDP review) & Librarian, LAC, Institute Building Committee, Smart City Living Lab, CSTAR & \textbullet\ Every Phase 3 architectural feature validated by Phase 1--2 usage counts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{decisionbox}
+\begin{itemize}
+\item We specified the \textbf{physical hardware, digital interface, step-by-step user flow, and 15 backstage processes (P1--P15)} for all five interventions and three new corners.
+\item We built and iterated an \textbf{interactive 3D + live-screen prototype suite} (\texttt{docs/}) through \textbf{seven scenario walkthroughs}, fixing every usability and operational edge case uncovered.
+\item We staged the rollout across \textbf{three evidence-gated phases}, starting with 32 zero-hardware quick wins this semester.
 \end{itemize}
 \end{decisionbox}

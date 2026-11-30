@@ -12,8 +12,7 @@ library hasn't confirmed.
 
 \section{Condensed customer journey map}
 \guide{The curve below is still a placeholder. Draw the dips from these survey
-items, not from feeling: Check hours (reading-room close time, 5 of 11 gave an
-answer other than 3 AM); Enter (6 of 11 delayed or confused at entry or exit);
+items, not from feeling: Check hours (timings only on the website, no board at the door); Enter (6 of 11 delayed or confused at entry or exit);
 Find a seat (4 of 11 couldn't always find one in the last exam period; 1 sat at
 a seat with someone's belongings); Study and step away (10 of 11 leave items;
 2 are gone over an hour); Come back (no survey item, so draw it dashed and mark
@@ -46,11 +45,11 @@ a seat with someone's belongings); Study and step away (10 of 11 leave items;
 \midrule
 Doing & Looks up when the reading room closes & Shows ID, signs register, leaves bag, takes laptop token & Walks the reading room looking for a free carrel & Studies own material; steps out to eat or rest & Returns to the seat & Packs up and exits; returns token \\
 Touchpoint & Hours page, FAQ, brochure, friends & Register, property counter, token, biometric reader & 54 seats, notices & Carrel, ``Do not reserve seats'' notice & Seat & Exit, security, lost and found \\
-Thinking and feeling & ``Which time is right?'' \ev{INFERRED} & ``Register or biometric?'' \ev{SURVEY} & ``Is that seat taken?'' \ev{INFERRED} & ``Will my seat still be here?'' \ev{INFERRED} & \textcolor{unknown}{\ev{UNKNOWN}} & \textcolor{unknown}{\ev{UNKNOWN}} \\
-Pain point & Three different close times \ev{PS} & Queues, full bag rack, unclear records \ev{SURVEY} & Seats held by belongings \ev{OBSERVED E-003} & Nobody acts on the notice \ev{REPORTED R-33} & \textcolor{unknown}{Seat taken or items moved? \ev{UNKNOWN}} & Items left behind \ev{PS} \\
+Thinking and feeling & ``Is the counter open and are there seats?'' \ev{INFERRED} & ``Register or biometric?'' \ev{SURVEY} & ``Is that seat taken?'' \ev{INFERRED} & ``Will my seat still be here?'' \ev{INFERRED} & \textcolor{unknown}{\ev{UNKNOWN}} & \textcolor{unknown}{\ev{UNKNOWN}} \\
+Pain point & Hours only online, no board at the door \ev{PS} & Queues, full bag rack, unclear records \ev{SURVEY} & Seats held by belongings \ev{OBSERVED E-003} & Nobody acts on the notice \ev{REPORTED R-33} & \textcolor{unknown}{Seat taken or items moved? \ev{UNKNOWN}} & Items left behind \ev{PS} \\
 Workaround & Ask friends; go by memory \ev{SURVEY} & Wait in the queue \ev{INFERRED} & Go elsewhere on campus (3), hostel (1), sit at a held seat (1) \ev{SURVEY} & Leave some items (7) or everything (3) to hold the seat \ev{SURVEY} & \textcolor{unknown}{\ev{UNKNOWN}} & Claim items from security \ev{PS} \\
 Failure point & \fp{1} & \fp{2} & \fp{3} & \fp{3} & & \\
-Evidence & C-1; 6 said 3 AM, 3 said 24 h, 1 midnight, 1 didn't know & 6 of 11 delayed or confused & 4 of 11 sometimes or often no seat & 2 away over an hour; E-002 & None yet & FAQ lost and found \\
+Evidence & Working Hours page (open 9 AM to midnight, counter 10 AM to 8 PM, reading room 24x7) & 6 of 11 delayed or confused & 4 of 11 sometimes or often no seat & 2 away over an hour; E-002 & None yet & FAQ lost and found \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -60,11 +59,11 @@ Evidence & C-1; 6 said 3 AM, 3 said 24 h, 1 midnight, 1 didn't know & 6 of 11 de
 Each failure point is a moment where a gap behind the counter shows up as
 frustration in front of it.
 
-\subsection[F1: Three answers to one question]{\fp{1}\ \ Three answers to ``when does the reading room close?''}
+\subsection[F1: Hours only online]{\fp{1}\ \ Timings only on the website, not at the door}
 \begin{tabularx}{\textwidth}{@{}p{3.2cm}X@{}}
 \toprule
-Frontstage frustration & Students don't know until when they can study. 5 of 11 gave an answer other than the 3 AM most of them chose \ev{SURVEY n=11}. \\
-Backstage cause & No single, owned hours record. The Working Hours page says 24x7; the FAQ and brochure say 9 AM to 3 AM \ev{PS}. \\
+Frontstage frustration & Students have to look up timings online or ask a friend before walking over, and there is no hours board at the door. \\
+Backstage cause & No official hours board at the entrance kept in step with the Working Hours page (open Mon-Sat 9 AM to midnight, Sun/holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7) \ev{PS}. \\
 Handoff that breaks & H1: library pages $\rightarrow$ student. \\
 Owner today & Whoever updates the website \ev{UNKNOWN}. \\
 Evidence & C-1 (2 sources vs 1); survey item on reading-room hours; rules learnt from signs (6) and friends (4) \ev{SURVEY n=11}. \\
@@ -105,7 +104,7 @@ say so.
 \toprule
 Layer & Check hours & Enter & Find a seat & Study and step away & Come back & Leave or closing \\
 \midrule
-Physical evidence & Working Hours page (24x7), FAQ and brochure (9 AM to 3 AM) \ev{PS} \fp{1} & ID card, visitor register, property counter, laptop token, biometric reader \ev{PS} \ev{R-23} & 54 seats, carrels, reading-room rules sign \ev{PS} \ev{E-001} & ``Do not reserve seats'' notice; belongings on carrels \ev{E-002, E-003} & Seat, belongings \ev{E-003} & Exit, token, lost and found \ev{PS} \\
+Physical evidence & Working Hours page (building 9 AM to midnight, counter 10 AM to 8 PM, reading room 24x7) \ev{PS} \fp{1} & ID card, visitor register, property counter, laptop token, biometric reader \ev{PS} \ev{R-23} & 54 seats, carrels, reading-room rules sign \ev{PS} \ev{E-001} & ``Do not reserve seats'' notice; belongings on carrels \ev{E-002, E-003} & Seat, belongings \ev{E-003} & Exit, token, lost and found \ev{PS} \\
 Customer actions & Reads pages; asks friends \ev{SURVEY} & Shows ID, signs, deposits bag, takes token \ev{PS} \fp{2} & Searches for a free seat; may go elsewhere \ev{SURVEY} & Studies; leaves items when stepping away \ev{SURVEY} \fp{3} & Returns to seat \ev{INFERRED} & Packs up, returns token, leaves \ev{R-23} \\
 \multicolumn{7}{@{}l}{\color{brand}\bfseries\dotfill\ LINE OF INTERACTION\ \dotfill} \\
 Frontstage actions (visible) & No frontstage (self-service pages) & Gate or counter staff check ID, log laptop, give token \ev{R-23} & No frontstage & No frontstage; notice only \ev{E-002} & No frontstage & Security returns forgotten items after checking ownership \ev{PS} \\

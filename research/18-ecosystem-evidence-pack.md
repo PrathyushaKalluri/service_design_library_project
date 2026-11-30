@@ -63,7 +63,7 @@ The team's own files:
 | J-12 | 26 Nov | Full read of library documents | Desk research: 24 web pages, the 2026 manual, Help Portal | Service catalogue LS-01 to LS-19. 11 contradictions between library pages (C-1 to C-11). 7 fragmentation candidates (FR-01 to FR-07). The LAC's role and frequency, acquisition flow, Dewey, loan limits, 54-seat reading room | [Map] §1-6 | PS |
 | J-13 | 26 Nov | Reading-room photos | Observation (photos, no people) | E-001: reading-room instructions (no phones or food, pin-drop silence, library not responsible for belongings, sign the Visiting/Gate Register) and a "do not leave valuables unattended" sign. E-002: printed "Library Notice" saying do not reserve seats or leave belongings unattended. E-003: carrels with items and nobody seated (one moment) | REGISTER E-001 to E-003; photos 3, 4, 5 | OBSERVED |
 | J-14 | 26 Nov | Asked the librarian about problems | Interview (abstract question) | "Everything is fine" (E-004). The librarian also says there are no noise conflicts (R-35) | REGISTER E-004 | INTERVIEW |
-| J-15 | 26 Nov | Team answers, second round | Team report | R-33: belongings left anywhere in end-sem weeks; nobody acts on them. R-35: no noise conflicts. R-36: an emailed purchase request was answered and the book bought, then about 14 days to register it before issue. R-37: rules learnt from the website, friends, or staff correcting them. R-38: library PCs are for e-resources only. R-39: users email librarians for papers they can't access; librarians download and send them. R-40: three study places (workspace, reading room, benches by the racks). R-41: non-research students don't know how to reach journals or theses. R-42: request channels are email and the web form. R-44: claimed seats rarely block anyone. R-45: the team found no problem from its own use | `project/01-brief...` | REPORTED |
+| J-15 | 26 Nov | Team answers, second round | Team report | R-33: belongings left anywhere in end-sem weeks; nobody acts on them. R-35: no noise conflicts. R-36: an emailed purchase request was answered and the book bought, then 2 to 3 days to register it before issue. R-37: rules learnt from the website, friends, or staff correcting them. R-38: library PCs are for e-resources only. R-39: users email librarians for papers they can't access; librarians download and send them. R-40: three study places (workspace, reading room, benches by the racks). R-41: non-research students don't know how to reach journals or theses. R-42: request channels are email and the web form. R-44: claimed seats rarely block anyone. R-45: the team found no problem from its own use | `project/01-brief...` | REPORTED |
 | J-16 | 26 Nov | Remaining-questions list for the library office | Instrument | research/10 (88 questions L-01 to L-88) and research/11 (sections A-G). **No answers are recorded in the repository** | research/10, 11 | UNKNOWN (unanswered) |
 | J-17 | 26 Nov | Benchmark, first pass | Desk research (search summaries) | ILL and document delivery, tracked purchase requests, an off-campus login portal, room booking and occupancy tools at other Indian institutes. Links not yet opened one by one | research/12 | PS (unverified links) |
 | J-18 | 27 Nov | Brochure added | Desk reading (photo of the brochure) | Reading room open "all days 09.00 am to 03:00 am". Bags kept at a **property counter near the entrance**; write name in the visitor's register every time; no eatables; no personal or issued books in the stack area. 11,300 sq ft. RFID "to enhance transaction speed and security". Brochure counts differ again: 45,974 books, 6,394 e-journals, 1,497 theses | photos `library brochure 1/2.jpeg`, `8.jpeg` | PS |
@@ -71,6 +71,7 @@ The team's own files:
 | J-20 | 27-28 Nov | Student survey | Online form, anonymous, n=11 | See E-005 and section 3 below. Entry: 6 of 11 had a delay or confusion. Reading-room closing time: 6 said 3 AM, 3 said 24 h, 1 midnight, 1 didn't know. 10 of 11 leave items when stepping away. 4 of 11 sometimes or often found no seat in the last exams. Awareness gaps: theses 6, paper request 6, reservation 5, OPAC 4, VPN 4, purchase request 4 didn't know. Google was the first source for 7. Noise: rarely 6, never 3, sometimes 2. Issue: all under 5 minutes | REGISTER E-005; [Sec04] | SURVEY |
 | J-21 | 28 Nov | Every service mapped | Desk synthesis | 22 services with people/process/technology and the five Lecture 1 questions (report ch. 4) | [Sec04] | mixed |
 | J-22 | 28 Nov | Inter-library loan reported | User report | R-46: ILL happens informally. The library sources papers from other institutions and gives a digital or printed copy depending on copyright. It appears in no document | `project/01-brief...` | REPORTED |
+| J-23 | 29 Nov | Library team corrections | Team report | R-47: new books take 2 to 3 days of technical processing (due date, book card, labelling, asset management), not 14. R-48: UGC, NAAC and similar inspections check library standards. R-49: book exhibitions are held every year. R-50: inter-library loan is about 10 to 20 requests per semester | this document | REPORTED |
 | J-23 | 28 Nov | Automation history | User report | R-47: automation since 2018, RFID introduced. Kiosks were considered but held back because there is no issue queue. A new building may get kiosks | `project/01-brief...` | REPORTED |
 | J-24 | 28 Nov | Redesign fragment proposed | Team proposal | DEC-012 (awaiting the team): exam-week reading-room seat, F1 hours, F2 entry, F3 seat claiming | [DEC], [Sec09] | INFERRED (proposal) |
 | J-25 | 28 Nov | IIITH research-centre scan and modern benchmarks | Desk research | Research 14 (centres that could partner the library, e.g. OCR, Indian-language tools, IoT, IRINS nodal role) and research 15 (library benchmarks). Deliverables 08-10 (moonshots, reimagined library). To-be content only; not as-is evidence | research/14, 15 | PS (to verify) |
@@ -125,7 +126,7 @@ FS = front stage (the user meets them). BS = backstage (the user never meets the
 | P-07 | Rack helpers / floor staff | FS | Locate books for students after a staff search | R-13 | REPORTED |
 | P-08 | Reference desk staff | FS | Information and help, reference collection, theses. Desk hours not published. 7 of 11 knew of it but never used it | [Manual], [Rules]; E-005 | PS, SURVEY |
 | P-09 | Acquisition section | BS | Compiles requests, checks for duplicates, lists them for the LAC, orders after approval, certifies invoices to finance, reviews vendors yearly | [Manual] | PS |
-| P-10 | Cataloguing / technical processing staff | BS | Accession number and register, AACR2 entry in LIBSYS, Dewey call number. About 14 days from arrival to issue | [Manual]; R-36 | PS, REPORTED |
+| P-10 | Cataloguing / technical processing staff | BS | Accession number and register, AACR2 entry in LIBSYS, Dewey call number. About 2 to 3 days from arrival to issue | [Manual]; R-36 | PS, REPORTED |
 | P-11 | Periodicals section | BS | Journal and magazine subscriptions, payment to publishers or agents, claims for missing issues, back volumes | [Manual] | PS |
 | P-12 | E-resource administrator | BS | Subscriptions, usage statistics, publisher terms, user guides | [Manual] e-resources policy | PS (function); UNKNOWN (who) |
 | P-13 | Website / FAQ / notice maintainer | BS | Keeps hours, rules and FAQ current. No owner is named | [FPA] FP-15 | UNKNOWN |
@@ -200,7 +201,7 @@ FS = front stage (the user meets them). BS = backstage (the user never meets the
 | X-16 | INFLIBNET (IRINS, Shodhganga) | BS | IRINS research-profile system with the library as nodal office. Shodhganga theses upload via the Thesis Cell | research/14; [HP-Proj] | PS |
 | X-17 | Payment gateway / bank | BS | Online fine payment link; digital payment at the counter | [FAQ], [Manual] | PS |
 | X-18 | Auditors (financial / internal) | BS | Not documented for the library. Invoice certification and the stock-verification team are the only checks described | [Manual] | UNKNOWN (audit); PS (stock check) |
-| X-19 | Accreditation / ranking bodies (NIRF etc.) | BS | The RnD office has an "NIRF" category; library data use is unknown | [HP-Proj] | INFERRED |
+| X-19 | Inspection, accreditation and ranking bodies (UGC, NAAC and similar; NIRF) | BS | Inspect the library against standards. The RnD office has an "NIRF" category | [HP-Proj]; library team 29 Nov | REPORTED |
 
 ---
 
@@ -326,7 +327,7 @@ People are listed with IDs in section 2. This view groups them by stage.
 6. Return and renew at the counter, bringing the book; Sundays and holidays are returns and renewals only. [PS]
 7. Pay a fine online and submit the receipt (by hand or email, with name, roll number and signature), or pay digitally at the counter. [PS Manual, FAQ]
 8. Report a lost ID to staff, who block the account. [PS FAQ]
-9. Request a book by web form or email; book exhibitions each semester start. [PS; REPORTED R-36, R-42]
+9. Request a book by web form or email; a book exhibition every year. [PS; REPORTED R-36, R-42]
 10. Paper request / ILL: email the librarian and receive a PDF or printed copy. [REPORTED R-39, R-46]
 11. Digital access on campus via the e-journals page; off campus via VPN; read the user guide first. [PS]
 12. Use a desktop; report faults to staff. [PS Desktop]
@@ -340,7 +341,7 @@ People are listed with IDs in section 2. This view groups them by stage.
 
 **Backstage**
 1. Request compilation → duplicate check → list to the LAC → approval → order with a recognised vendor → receipt → invoice certified → finance pays. [PS Manual]
-2. Accessioning (number on the title page and secret page, and on the invoice) → AACR2 catalogue entry → Dewey call number → RFID tagging (INFERRED) → shelf. About 14 days. [PS Manual; REPORTED R-36]
+2. Accessioning (number on the title page and secret page, and on the invoice) → AACR2 catalogue entry → Dewey call number → RFID tagging (INFERRED) → shelf. About 2 to 3 days. [PS Manual; REPORTED R-36]
 3. Faculty urgent online purchase: library certifies non-availability → faculty buys → approval and financial sanction. [PS Manual]
 4. Periodicals: subscription and payment to publishers/agents, receipt checks, reminders for missing issues, back volumes, reports to the librarian. [PS Manual]
 5. E-resource procurement: negotiate pricing, back files, simultaneous access, archive rights and usage statistics; eSS Consortium pricing. [PS Manual, Guide]
@@ -522,7 +523,7 @@ The 22 services follow the report's section 04, in its order and groups A-F. B =
 | Stage | User does | Front stage | Backstage / support | Evidence |
 |---|---|---|---|---|
 | B | Finds out you can ask; picks email, web form (≤ Rs 2000) or an exhibition | Form, email, exhibition | none | PS; REPORTED R-42 |
-| D | Submits; waits; may get a reply email | Staff reply (REPORTED) | Compile → duplicate check → LAC approval → vendor order → receipt → invoice certified → finance pays → accession, AACR2, Dewey, tag (~14 days) | PS Manual; REPORTED R-36 |
+| D | Submits; waits; may get a reply email | Staff reply (REPORTED) | Compile → duplicate check → LAC approval → vendor order → receipt → invoice certified → finance pays → accession, AACR2, Dewey, tag (2 to 3 days) | PS Manual; REPORTED R-36 |
 | A | Learns it arrived (how is UNKNOWN); issues it | Counter | No requester notification documented | UNKNOWN |
 
 **S11 Paper requests and inter-library loan.** Survey: 6 didn't know; 1 easy.
@@ -656,7 +657,7 @@ Steps run before → during → after. Labels apply to each step. Provider journ
 | 2 | Tries off-campus access | "Get VPN details", VPN | 4 of 11 didn't know VPN; no library help route on failure | SURVEY; PS |
 | 3 | Asks a friend or gives up; may not know staff can fetch papers | none | 6 of 11 didn't know about paper requests | SURVEY |
 | 4 | Needs a book not held | Web form (≤ Rs 2000) or email | Which password? Nothing confirms after submit | PS Form |
-| 5 | Waits | none | No status; LAC wait plus 4-8 weeks plus ~14 days processing | PS; REPORTED R-36 |
+| 5 | Waits | none | No status; LAC wait plus 4-8 weeks plus 2 to 3 days processing | PS; REPORTED R-36 |
 | 6 | Book arrives | none | No "your book is in" notice documented | UNKNOWN |
 | 7 | PGSSP: loan limit appears only on one page | Rules page | Limit missing from the manual | PS |
 
@@ -768,7 +769,7 @@ Steps run before → during → after. Labels apply to each step. Provider journ
 | 3 | Waits for the LAC meeting | LAC | Gate of up to a semester-cycle (INFERRED from ≥3 per semester) | PS |
 | 4 | Orders with a vendor; follows up on foreign delays | Vendor | Promise to users (4 or 6-8 weeks) excludes the LAC wait | PS; INFERRED |
 | 5 | Receives books; certifies the invoice to finance | Finance | n/a | PS |
-| 6 | Accessions, catalogues, classifies, tags (~14 days) | LIBSYS | Invisible to the requester | REPORTED R-36 |
+| 6 | Accessions, catalogues, classifies, tags (2 to 3 days) | LIBSYS | Invisible to the requester | REPORTED R-36 |
 | 7 | Tells the requester? | none | Notification UNKNOWN | UNKNOWN |
 
 ---
@@ -826,7 +827,7 @@ Each row is grounded in the evidence cited. Rows built mainly on INFERRED or UNK
 
 | ID | Where | Between whom | What breaks | Effect on user | Evidence (label) | Severity |
 |---|---|---|---|---|---|---|
-| SF-29 | Purchase request status | Requester ↔ acquisition / LAC / vendor / cataloguing | No status, approval, rejection or arrival notice; promise (4 or 6-8 weeks) excludes LAC wait and ~14 days processing | Silent wait; user buys elsewhere or gives up | [Form], [Manual] (PS); R-36 (REPORTED); notice UNKNOWN | Med |
+| SF-29 | Purchase request status | Requester ↔ acquisition / LAC / vendor / cataloguing | No status, approval, rejection or arrival notice; promise (4 or 6-8 weeks) excludes LAC wait and 2 to 3 days processing | Silent wait; user buys elsewhere or gives up | [Form], [Manual] (PS); R-36 (REPORTED); notice UNKNOWN | Med |
 | SF-30 | Paper request / ILL | User ↔ librarian ↔ other institutions | A real service with no page, form, owner, status or stated wait | Most users don't know it exists; heavy users depend on one inbox | R-39, R-46 (REPORTED); 6 of 11 didn't know (SURVEY) | High |
 | SF-31 | Reservation notice | LIBSYS / circulation ↔ user | Intimation channel and sender undocumented | User may never see "ready" before the 24 h lapse | [Manual] (PS); channel UNKNOWN | Med |
 | SF-32 | Seat demand visibility | Students' seat search ↔ library staff | No counts or occupancy; provider says "everything is fine" while its own notice names the problem | Exam crowding stays invisible to decision-makers | E-004 (INTERVIEW) vs E-002 (OBSERVED); 4 of 11 no seat at times (SURVEY) | High |
@@ -910,7 +911,7 @@ Ask "what happens today" and "which is current", not "is it fine". Each question
 32. Does OPAC work off campus? (SF-08)
 
 ### Not held: purchases, papers, ILL
-33. How is a requester told of approval, arrival or rejection? End-to-end time including the LAC wait and ~14 days of processing? Requests per semester? (SF-29)
+33. How is a requester told of approval, arrival or rejection? End-to-end time including the LAC wait and 2 to 3 days of processing? Requests per semester? (SF-29)
 34. Is there one log for requests from all channels (form, email, exhibitions, faculty)? (SF-17)
 35. Paper requests and ILL: which partner libraries or networks (e.g. DELNET)? Cost, typical wait, the copyright rule for digital vs print, volume by user group, and who covers when the librarian is away? (SF-30)
 36. Why does the Help Portal Library Office show 0 tickets? Do people email or walk in instead? (SF-24)

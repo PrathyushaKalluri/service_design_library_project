@@ -4,19 +4,23 @@
 % =====================================================================
 
 % ---------- page and fonts ----------
-\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=15pt]{geometry}
-\usepackage[default]{sourcesanspro}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.1cm,right=2.1cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\ttdefault}{\sfdefault}
+\renewcommand{\textperiodcentered}{\textbullet}
 \usepackage{microtype}
-\usepackage[english]{babel}
 
 % ---------- graphics and diagrams ----------
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,shadows,fit,backgrounds,decorations.pathreplacing,matrix}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usepgfplotslibrary{groupplots}
 \pgfplotsset{every axis/.append style={tick label style={font=\scriptsize},label style={font=\scriptsize},
   /pgf/number format/assume math mode=true,legend style={font=\scriptsize,draw=none}}}
 \usepackage{fontawesome5}
@@ -28,24 +32,39 @@
 \usepackage{array}
 \usepackage{multirow}
 \usepackage{makecell}
-\usepackage[table]{colortbl}
 \usepackage{pdflscape}
-\usepackage{afterpage}
-\usepackage{float}
+\newenvironment{Table}[1][]{\begin{table}[htbp]}{\end{table}}
+\newenvironment{Figure}[1][]{\begin{figure}[htbp]}{\end{figure}}
+\providecommand{\cellcolor}[1]{}
+\providecommand{\rowcolor}[1]{}
+\providecommand{\afterpage}[1]{#1}
+
+% Hospital-style Frontstage vs Backstage comparison box
+\newcommand{\hospsection}[3]{%
+\subsection*{#1}
+\vspace{-4pt}
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=ink!60,boxrule=0.7pt,arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={\begin{tabularx}{\linewidth}{@{}X|X@{}}\textbf{Front stage (what the user meets)} & \textbf{Backstage (what stays hidden)}\end{tabularx}},
+  fonttitle=\small\bfseries\color{ink},colbacktitle=ink!12,coltitle=ink]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X@{}}
+#2 & #3
+\end{tabularx}
+\end{tcolorbox}\vspace{2pt}}
 
 % ---------- text layout ----------
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
 \usepackage{caption}
-\usepackage{subcaption}
 \usepackage{titlesec}
-\usepackage{titletoc}
 \usepackage{fancyhdr}
-\usepackage{setspace}
-\usepackage{ragged2e}
+\providecommand{\setstretch}[1]{\renewcommand{\baselinestretch}{#1}\selectfont}
 \usepackage{csquotes}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+
+\newenvironment{subfigure}[2][t]{\begin{minipage}[#1]{#2}\centering}{\end{minipage}}
 
 % ---------- colours ----------
 % One meaning per colour. Colour is always paired with a label or icon.
@@ -122,7 +141,7 @@
 \newtcolorbox{insightbox}[1]{enhanced,breakable,colback=accentlight,colframe=accentlight,
   boxrule=0pt,arc=2pt,left=10pt,right=10pt,top=6pt,bottom=7pt,
   borderline west={3pt}{0pt}{accent},
-  title={\faIcon[regular]{lightbulb}\ \ #1},fonttitle=\bfseries\color{ink},coltitle=ink,
+  title={\faIcon{lightbulb}\ \ #1},fonttitle=\bfseries\color{ink},coltitle=ink,
   colbacktitle=accentlight,attach title to upper,after title={\par\smallskip}}
 
 % Decisions and what changed (end of each stage)
@@ -171,9 +190,9 @@
 \newcommand{\no}{{\color{fail}\faIcon{times}}}
 \newcommand{\half}{{\color{accent}\faIcon{adjust}}}
 % Dots for team ratings: \rate{3} gives three filled dots out of three
-\newcommand{\rate}[1]{\ifcase#1{\color{muted!50}\faIcon[regular]{circle}\faIcon[regular]{circle}\faIcon[regular]{circle}}\or
-  {\color{brand}\faIcon{circle}}{\color{muted!50}\faIcon[regular]{circle}\faIcon[regular]{circle}}\or
-  {\color{brand}\faIcon{circle}\faIcon{circle}}{\color{muted!50}\faIcon[regular]{circle}}\or
+\newcommand{\rate}[1]{\ifcase#1{\color{muted!40}\faIcon{circle}\faIcon{circle}\faIcon{circle}}\or
+  {\color{brand}\faIcon{circle}}{\color{muted!40}\faIcon{circle}\faIcon{circle}}\or
+  {\color{brand}\faIcon{circle}\faIcon{circle}}{\color{muted!40}\faIcon{circle}}\or
   {\color{brand}\faIcon{circle}\faIcon{circle}\faIcon{circle}}\fi}
 
 % Stage tag used in the text, e.g. \stagetag{3}{Map}

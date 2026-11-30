@@ -96,7 +96,7 @@ An idea portfolio places ideas on two axes so a team can see which give the most
 fixes, and for how easily the library could deliver it with its own staff, systems and budget
 (Figure~\ref{fig:portfolio}). The positions are team judgements.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=9.6cm,y=7cm,font=\tiny]
   \fill[changelight] (0.5,0.5) rectangle (1,1);
@@ -131,7 +131,7 @@ Table~\ref{tab:matrix} shows the result. A dot rating is a team judgement on a t
 are better. Any idea that broke principle P6 (count, never watch) or P7 (fair to both students) was out, whatever its
 other scores.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Decision matrix for the shortlisted ideas}
 \label{tab:matrix}
@@ -158,26 +158,147 @@ I15 Sensors that record who sits where & \rate{1} & \rate{1} & \rate{2} & \rate{
 \end{tabularx}
 \end{table}
 
-\subsection{What we deliberately did not choose}
+\subsection{What we deliberately did not choose (15 rejected proposals)}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
-\caption{Ideas we rejected or reframed, and why}
+\caption{15 ideas we deliberately rejected or reframed, and why}
 \label{tab:rejected}
-\begin{tabularx}{\textwidth}{@{}L{4cm}Y@{}}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}Y@{}}
 \toprule
-\textbf{Idea} & \textbf{Why not} \\
+\textbf{Rejected or reframed idea} & \textbf{Why we rejected or reframed it} \\
 \midrule
-Seat-booking app & It moves hoarding online: students book and do not come. Benchmarks show booking with penalties turns seats into property. It also fails P7, because it serves the student with a phone and a plan over the student who walks in. \\
-Cameras or seat sensors linked to people & Fails P6. Tracking who sits where would break trust in a place students use for long hours. Totals are enough. \\
-Fines for leaving items & Punishes students for a gap in the system. Items are left for many reasons, including writing an exam. \\
-A kiosk to fix a queue & There is no queue: every respondent who issued a book did so in under 5 minutes, and the library held back kiosks for this reason. We kept the kiosk and \textbf{reframed} it around service hours after 8 PM (P4). \\
-Longer opening hours & The problem is that nobody can be sure of the hours, not that they are too short. Count use first. \\
-A noise redesign & Noise is not a problem at IIITH. The silence norm with staff acting at once already works, and it became our model for the seat rule. \\
-A group room booking system & Group rooms are not a library service; they sit in other buildings run by other units. A signpost at the door is enough. \\
+1. Seat-booking app & Moves hoarding online (students book and do not show); turns seats into property (Nankai credit penalties, Chinese seat resale); fails Principle P7 by favouring planners over walk-in students. We keep 100\% free seating. \\
+2. Cameras, Wi-Fi tracking or seat sensors tied to individuals & Fails Principle P6 (``count, never watch''). Individual surveillance breaks trust in a study space; aggregate totals are sufficient. \\
+3. Fines, penalties or credit points for leaving items & Punishes students for a missing backstage process. Items are left for legitimate reasons (dinner, classes, writing an exam). \\
+4. Conveyor belts for book issue & Issue at the counter already takes under 5 minutes for every respondent (7 of 7). Highest cost, zero user benefit (Lecture 1 pre-order-app trap). \\
+5. Automated return sorter in the current building & A 24x7 drop box and a floor-sorted trolley handle current return volume at near-zero cost; a sorter is deferred to the new building only if LIBSYS volume outgrows a trolley (IP-60). \\
+6. Self-check kiosk to ``fix a counter queue'' & There is no queue at the counter. We \textbf{reframed} the kiosk around \emph{service hours added after 8 PM and on Sundays} (Principle P4, IP-59). \\
+7. Face recognition as default entry or central face database & Under the DPDP Act 2023, biometric consent cannot be a condition of service. A 1-second ID card tap meets every entry need without biometric risk. \\
+8. Repairing the broken fingerprint reader & Nobody can state what the fingerprint record was used for (SF-15, SF-42). Its failure is the opportunity to retire a redundant step (IP-32). \\
+9. Digital note desks or smart touch surfaces & Costly, fragile, require IT upkeep, and store what students write (privacy risk). Laminated write-on film with a ``Back by'' corner does the job cheaply. \\
+10. Per-shelf LED call-number lights & Requires wiring per shelf and still requires staff reshelving; an OPAC map link plus weekly RFID wand shelf reads achieves the same result. \\
+11. Autonomous shelf-reading robots & Research hardware, not an operational need for a two-floor library where staff already own a handheld RFID wand. \\
+12. Buying an in-house Braille embosser & Expensive, loud in a silent library, and needs specialist maintenance. Ordering braille on request from a partner braille press via Drishti/Sugamya files works without hardware upkeep (IP-49). \\
+13. Unconditional 24x7 staffed building push & Staffing caps hours (6 listed staff; IIT Bombay lost 1 AM opening after retirements). The reading room is already 24x7; count hourly headcount first. \\
+14. Noise zoning redesign & Checked and disproved: 9 of 11 rarely or never disturbed, 0 complaints. We keep the working silence norm and borrow its mechanism for seats. \\
+15. Group room booking system or redesigning CFS/IT/Security internals & Group rooms sit in other buildings (signpost only), and internal CFS/IT/Security processes lie outside library scope (DEC-010). \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\section{Complete Traceable Catalogue of All 60 Improvement Points (IP-01 to IP-60) and Selection Rationale}
+\label{sec:all60ips}
+
+To ensure every single service fragment (SF-01 to SF-50) and blueprint fail point (\fp{1} to \fp{15}) is systematically addressed, we formulated \textbf{60 traceable improvement points (IP-01 to IP-60)}. Every IP traces from a fail point and fragment to a How Might We question, a concrete operational fix, a named owner role, an offline fallback (Class 9, slide 25 ``digital divide''), and a verification metric:
+\begin{itemize}
+\item \textbf{32 Quick Wins (this semester, controlled by the library):} IP-01 to IP-17 and IP-31 to IP-45.
+\item \textbf{21 Medium-Term Improvements (this academic year, requiring LAC, LIBSYS settings, or IT/CFS agreement):} IP-18 to IP-26 and IP-46 to IP-57.
+\item \textbf{7 Long-Term / New-Building Improvements (requiring research partnerships or the planned new building):} IP-27 to IP-30 and IP-58 to IP-60.
+\end{itemize}
+
+\subsection{The Six Selection Questions}
+Sixty improvement points are too many to build at once. We evaluated every IP against six plain questions that a librarian can apply directly:
+\begin{enumerate}
+\item \textbf{Does it fix a fragment students actually feel?} Must trace to an SF in Chapter~\ref{ch:define} that changes what a user meets.
+\item \textbf{How strong is the evidence?} Survey count, field photo, interview report, or documented policy absence (where absence-based pilots are kept small and measured).
+\item \textbf{How many people does it reach, and how often?} Every-visit touchpoints (door, seat, search) beat once-a-term touchpoints, except where harm to a small group is severe (night evacuation, print disability).
+\item \textbf{What does it cost?} Staff routine, printing, and shared logs come first; hardware comes only after a paper trial proves demand.
+\item \textbf{Can the library own it?} The library must be able to run it directly or propose a clean handoff to a named boundary unit (CFS, IT, Security).
+\item \textbf{Does it respect privacy and universal access?} Aggregate totals only (never individuals); every digital touchpoint has a paper or human fallback.
+\end{enumerate}
+Applying these six questions selected \textbf{50 improvement points} into our five core interventions (\textbf{Tap In: 6}, \textbf{Find It: 8}, \textbf{Hold It: 7}, \textbf{Ask Once: 15}, \textbf{Backstage Loop: 14}) and placed \textbf{10 improvement points} into a \textbf{Later Phase} with explicit quantitative triggers (Table~\ref{tab:all60ipstable}).
+
+{\small
+\begin{longtable}{@{}lL{1.8cm}L{4.3cm}L{2.1cm}L{1.8cm}L{1.0cm}L{2.4cm}@{}}
+\caption{All 60 improvement points (IP-01 to IP-60): traceability, decision, intervention, phase, owner, and offline fallback}
+\label{tab:all60ipstable}\\
+\toprule
+\textbf{IP} & \textbf{Fixes (FP / SF)} & \textbf{Improvement and mechanism} & \textbf{Decision \& Group} & \textbf{Owner} & \textbf{Phase} & \textbf{Offline fallback \& metric} \\
+\midrule\endfirsthead
+\toprule
+\textbf{IP} & \textbf{Fixes (FP / SF)} & \textbf{Improvement and mechanism} & \textbf{Decision \& Group} & \textbf{Owner} & \textbf{Phase} & \textbf{Offline fallback \& metric} \\
+\midrule\endhead
+\multicolumn{7}{@{}L{15.5cm}@{}}{\textbf{A. Selected for Tap In (6 IPs: door, single entry record, saved laptop, first-visit induction)}} \\
+\midrule
+IP-03 & \fp{2} \textbullet\  SF-01, 15 & Write purpose of each entry record; post door sign ``Tap. Bag to shelf. Lost token? Ask here'' & \chip{change}{Selected} Tap In & Librarian + Security & Ph 1 & Staff explain at door; time 5 entries \\
+IP-10 & \fp{12} \textbullet\  SF-33 & Orientation email, 1-page rules sheet from single source, 30-min Library Quest trail & \chip{change}{Selected} Tap In & Reference section & Ph 1 & Printed rules sheet at entrance \\
+IP-18 & \fp{2} \textbullet\  SF-01, 15 & Drop duplicate register/biometric; 1 ID card tap into gate record with saved laptop & \chip{change}{Selected} Tap In & Lib + Sec + IT & Ph 2 & Paper register during power/net outage \\
+IP-32 & \fp{2} \textbullet\  SF-42, 01 & Retire broken fingerprint reader; 1-week pilot of ID barcode/QR scan at gate & \chip{change}{Selected} Tap In & Lib + Sec + IT & Ph 1 & Paper register at gate desk \\
+IP-33 & \fp{2} \textbullet\  SF-43, 01 & Save laptop once (make, colour, last 4 of serial, e.g.\ \texttt{7Q2}); 1-tap confirm at gate & \chip{change}{Selected} Tap In & Security + Lib & Ph 1--2 & Paper laptop card in ID holder \\
+IP-38 & \fp{12} \textbullet\  SF-33, 05 & Top 10 quick rules card handed out at induction and available on gate kiosk & \chip{change}{Selected} Tap In & Reference section & Ph 1 & Printed card at entrance desk \\
+\midrule
+\multicolumn{7}{@{}L{15.5cm}@{}}{\textbf{B. Selected for Find It (8 IPs: catalogue map, call-number guide, accessible wayfinding, RFID shelf reads, theses, course lists)}} \\
+\midrule
+IP-11 & \fp{12} \textbullet\  SF-08 & One ``Start here'' search page linking OPAC, theses, e-journals, open access, IRINS & \chip{change}{Selected} Find It & Library web staff & Ph 1 & Printed directory card at reference desk \\
+IP-17 & \fp{5} \textbullet\  SF-07 & Call-number explainer card and printed floor map at entrance and stack stairs & \chip{change}{Selected} Find It & Reference section & Ph 1 & Printed floor map and range guide \\
+IP-23 & SF-21 & Thesis how-to (online vs.\ print), 1 reconciled count, remove roll numbers from public list & \chip{change}{Selected} Find It & Reference + Thesis Cell & Ph 2 & Printed theses binder at reference desk \\
+IP-26 & SF-40 & Pre-semester reading-list check piloted with one course instructor & \chip{change}{Selected} Find It & Lib + Instructor & Ph 1 & Printed short-loan course list \\
+IP-41 & \fp{5} \textbullet\  SF-28 & Rolling Friday RFID wand shelf read (1 section/wk); missing items flagged in OPAC & \chip{change}{Selected} Find It & Collection Asst.\ Lib & Ph 1 & ``Not on shelf'' paper slip at aisle end \\
+IP-46 & \fp{5} \textbullet\  SF-07, 44 & ``Map it'' floor/range pin on every OPAC record + Accessible Mode (audio steps, Braille plates) & \chip{change}{Selected} Find It & Reference + LIBSYS & Ph 2 & Printed map + staff book fetch at desk \\
+IP-53 & SF-21 & Open thesis repository handoff at award (print + Shodhganga link in OPAC) & \chip{change}{Selected} Find It & Thesis Cell + Lib & Ph 2 & Reference desk print thesis retrieval \\
+IP-54 & SF-40 & Course-ready shelves: reading lists matched 4 wks before term; reserve copies set aside & \chip{change}{Selected} Find It & Acquisition + Fac & Ph 2 & Printed reserve list at counter \\
+\midrule
+\multicolumn{7}{@{}L{15.5cm}@{}}{\textbf{C. Selected for Hold It (7 IPs: 45-min back-by corner, staff rounds, held-items shelf, seat tally, overflow board, desk power)}} \\
+\midrule
+IP-04 & \fp{3} \textbullet\  SF-13, 06 & 45-min ``Back by'' rule, fixed exam-week staff rounds, Held-Items Shelf H1--H12 with log & \chip{change}{Selected} Hold It & Lib + Desk staff + LAC & Ph 1 & Paper ``Back by'' disc/card on carrel \\
+IP-05 & \fp{3}, \fp{4} \textbullet\  SF-32 & Hourly reading-room seat tally (aggregate count only, e.g.\ \texttt{31 of 54 free}) at door \& web & \chip{change}{Selected} Hold It & Desk staff & Ph 1 & Whiteboard at reading-room entrance \\
+IP-06 & \fp{4} \textbullet\  SF-09 & ``If full, try'' board at door listing tonight's open exam classrooms from Academic Office & \chip{change}{Selected} Hold It & Lib + Academic Off & Ph 1 & Physical chalkboard at entrance \\
+IP-14 & \fp{13} \textbullet\  SF-19 & Written lost-property claim route with security; Held-Items Shelf doubles as daytime lost-and-found & \chip{change}{Selected} Hold It & Lib + Security & Ph 1 & Paper logbook at circulation desk \\
+IP-34 & SF-45, 19 & Charger, laptop cable, power-bank and headphone lending at circulation desk & \chip{change}{Selected} Hold It & Circulation section & Ph 1 & Paper loan register at desk \\
+IP-35 & \fp{14} \textbullet\  SF-10, 11 & Night help card on reading-room wall: who is on duty after midnight, phone, exit route & \chip{change}{Selected} Hold It & Lib + Security & Ph 1 & Laminated wall card in reading room \\
+IP-50 & \fp{6} \textbullet\  SF-45, 14 & Carrel socket audit into fault log + CFS-approved power strips so every desk has working power & \chip{change}{Selected} Hold It & Lib + CFS electrical & Ph 1--2 & Charger/power-bank lending (IP-34) \\
+\midrule
+\multicolumn{7}{@{}L{15.5cm}@{}}{\textbf{D. Selected for Ask Once \& New Corners (15 IPs: tracked ticket queue, ILL, purchase alerts, VPN guide, Drishti/Braille, exchange/donation)}} \\
+\midrule
+IP-07 & \fp{10} \textbullet\  SF-30, 24 & Named ``Can't access a paper? We'll get it'' page + tracked ticket for ILL (10--20/sem) & \chip{change}{Selected} Ask Once & Librarian + IT portal & Ph 1 & Paper request slip at reference desk \\
+IP-08 & \fp{9} \textbullet\  SF-29, 17 & Email requester at LAC approval and after 2--3 day processing, with automatic 1st hold & \chip{change}{Selected} Ask Once & Acquisition section & Ph 1 & ``You asked, we bought'' display shelf \\
+IP-09 & \fp{11} \textbullet\  SF-20, 38 & Joint Library--IT ``Get papers from anywhere'' VPN guide + publisher-block status banner & \chip{change}{Selected} Ask Once & E-resource staff + IT & Ph 1 & Printed off-campus card at reference desk \\
+IP-15 & \fp{7} \textbullet\  SF-03, 31 & ``On loan? Reserve it'' OPAC link + email ready notice counting pickup window in service hours & \chip{change}{Selected} Ask Once & Circulation section & Ph 1 & Holds register at circulation counter \\
+IP-24 & \fp{14} \textbullet\  SF-27 & Marked step-free accessible seats, staff book-fetch service, and assistive workstation & \chip{change}{Selected} Ask Once & Librarian & Ph 1--2 & Direct request at circulation counter \\
+IP-36 & SF-50 & Resource Exchange Corner: ``Take one, leave one'' shelf for calculators, lab kits, clean notes & \chip{change}{Selected} Ask Once & Desk staff & Ph 1 & Physical shelf \& ``wanted'' pinboard \\
+IP-37 & SF-50, 17 & Book Donation Corner: drop box + slip; LIBSYS duplicate check \hto  2--3 day processing or exchange & \chip{change}{Selected} Ask Once & Acquisition section & Ph 1 & Paper donation slip at counter \\
+IP-39 & \fp{11} \textbullet\  SF-20, 08 & Configure Google Scholar institutional links to show ``Full text via IIITH'' & \chip{change}{Selected} Ask Once & E-resource staff & Ph 1 & Printed setup guide at desk \\
+IP-40 & \fp{10} \textbullet\  SF-24, 30 & Activate Help Portal ``Library Office'' as single request queue with 1 owner + named backup & \chip{change}{Selected} Ask Once & Asst.\ Lib queue owner & Ph 1 & Paper slip logged by desk staff \\
+IP-43 & \fp{7} \textbullet\  SF-03, 31 & Queue-free Hold Pickup Shelf near counter, slips labelled by Hold ID (\texttt{Hold \#042}) & \chip{change}{Selected} Ask Once & Circulation section & Ph 1 & Staff hands over book at counter \\
+IP-44 & \fp{12} \textbullet\  SF-11, 33 & ``Book a Librarian'': 15-minute 1-on-1 database/literature search clinic before deadlines & \chip{change}{Selected} Ask Once & Reference section & Ph 1 & Walk-in query at reference desk \\
+IP-47 & SF-47, 08 & Flag audiobook and accessible editions in Web OPAC with format badge and ``Listen'' link & \chip{change}{Selected} Ask Once & Cataloguing section & Ph 2 & Printed audio catalogue list at desk \\
+IP-48 & SF-47, 27 & Step-free Listening Corner on ground floor: audiobooks for all students + 6 loanable headphones & \chip{change}{Selected} Ask Once & Librarian + LAC & Ph 1--2 & Ground-floor PC + headphone loan sheet \\
+IP-49 & SF-48, 27 & Accessible formats \& Braille-on-request via Sugamya Pustakalaya, Bookshare, Drishti \& braille press & \chip{change}{Selected} Ask Once & Librarian & Ph 1 & Staff logs format request at desk \\
+IP-52 & \fp{14} \textbullet\  SF-26, 27 & Assisted-evacuation refuge point, signage, and voluntary night check-in list for disabled users & \chip{change}{Selected} Ask Once & Lib + CFS + Security & Ph 1 & Printed plan at desk and refuge point \\
+\midrule
+\multicolumn{7}{@{}L{15.5cm}@{}}{\textbf{E. Selected for Backstage Loop (14 IPs: hours owner, Exam Mode, 24x7 drop, next-day reshelving, fault log, 1 loan record, LAC data)}} \\
+\midrule
+IP-01 & \fp{1} \textbullet\  SF-16, 12 & Official hours board at entrance door matching Working Hours web page + named page owner & \chip{change}{Selected} Backstage & Named staff owner & Ph 1 & Physical entrance hours board \\
+IP-02 & \fp{1}, \fp{14} \textbullet\  SF-22 & Exam Mode checklist: dated 1 AM notice, security/CFS alert, seat rule \& 30/10-min closing warnings & \chip{change}{Selected} Backstage & Librarian & Ph 1 & Printed Exam Mode poster at door/hostels \\
+IP-12 & \fp{6} \textbullet\  SF-14, 37 & Zone QR fault stickers + paper fault book at counter + Friday library chase of CFS/IT tickets & \chip{change}{Selected} Backstage & Desk staff + CFS/IT & Ph 1 & Paper fault register at counter \\
+IP-13 & \fp{14} \textbullet\  SF-26, 27 & Post first-aid key holder, trained responder, Aarogya number, and day/night evacuation lead & \chip{change}{Selected} Backstage & Lib + CFS + Security & Ph 1 & Laminated card beside first-aid box \\
+IP-16 & \fp{7} \textbullet\  SF-02 & 24x7 through-wall book return drop slot at entrance, cleared every morning with email receipt & \chip{change}{Selected} Backstage & Circulation section & Ph 1 & Physical drop box + next-day check-in \\
+IP-19 & \fp{8} \textbullet\  SF-04, 34 & Enable LIBSYS10 online renewal (unless reserved) and 2-day pre-due reminder email & \chip{change}{Selected} Backstage & Circulation + LIBSYS & Ph 2 & Counter renewal / RFID kiosk \\
+IP-21 & SF-23, 32, 39 & Add 1 student representative to LAC + termly ``You Said, We Did'' board + open totals page & \chip{change}{Selected} Backstage & LAC + Librarian & Ph 2 & Physical ``You Said, We Did'' board \\
+IP-31 & SF-49 & 1-page Study Visit Note after incoming MLISc or outgoing peer visits, routed to LAC agenda & \chip{change}{Selected} Backstage & Librarian & Ph 1 & Paper visit note attached to LAC minutes \\
+IP-42 & \fp{7} \textbullet\  SF-46, 02 & Morning 9 AM drop check-in (backdated to previous day), hold check gate, orange range-sorted trolley & \chip{change}{Selected} Backstage & Circulation section & Ph 1 & Manual counter sorting routine \\
+IP-45 & \fp{4} \textbullet\  SF-32, 39 & Privacy-preserving aggregate counts (hourly seat tally, turns-away, requests) in 1-page LAC pack & \chip{change}{Selected} Backstage & Librarian + Queue own & Ph 1 & Printed monthly summary sheet \\
+IP-51 & \fp{7} \textbullet\  SF-03, 31 & Kinder hold policy: extend hold pickup window from 24h to 5 working days, no lapse fine & \chip{change}{Selected} Backstage & Circulation + LAC & Ph 2 & Counter hold shelf slip with 5-day date \\
+IP-55 & \fp{9} \textbullet\  SF-17, 29 & Term budget envelope: librarian pre-approves single textbooks up to Rs 2000 in 5 days; LAC ratifies & \chip{change}{Selected} Backstage & Librarian + LAC Chair & Ph 2 & Standard LAC meeting approval \\
+IP-56 & \fp{9} \textbullet\  SF-17, 29 & Keep 2--3 day technical processing; auto-place Hold \#1 and email requester at accession entry & \chip{change}{Selected} Backstage & Cataloguing section & Ph 1 & Printed new-arrival hold slip \\
+IP-57 & \fp{8} \textbullet\  SF-18, 35 & Single loan record in LIBSYS10 (retire paper card \& issue fingerprint) + auto fine gateway match & \chip{change}{Selected} Backstage & Circulation + LIBSYS & Ph 1--2 & Outage-only paper issue sheet \\
+\midrule
+\multicolumn{7}{@{}L{15.5cm}@{}}{\textbf{F. Deferred to a Later Phase with Quantitative Triggers (10 IPs)}} \\
+\midrule
+IP-20 & \fp{10} \textbullet\  SF-30 & Publish formal ILL turnaround SLA and join DELNET (Rs 11,500/yr + GST) & \chip{accent}{Later} Ask Once & Librarian + LAC & Ph 2 & \emph{Trigger:} 1 sem of IP-40 log shows ILL demand \\
+IP-22 & \fp{7}, \fp{14} \textbullet\  SF-02 & Paid student assistants / interns as night stewards after 8 PM in exam weeks & \chip{accent}{Later} Backstage & Librarian + LAC & Ph 2 & \emph{Trigger:} After-8 PM headcount justifies budget \\
+IP-25 & \fp{3} \textbullet\  SF-06 & Dedicated eat-and-call break spot just outside reading-room door & \chip{accent}{Later} Hold It & Library + CFS & Ph 3 & \emph{Trigger:} Exit cards show meal breaks drive holds \\
+IP-27 & \fp{11} \textbullet\  SF-20 & Federated single sign-on (INFED / Shibboleth) & \chip{accent}{Later} Ask Once & LAC + IT & Ph 2 & \emph{Trigger:} VPN tickets form large share of log \\
+IP-28 & SF-32 & Living Lab oneM2M zone display (door beam counters \& CO2 only, zero cameras) & \chip{accent}{Later} Hold It & Lib + Living Lab & Ph 3 & \emph{Trigger:} Privacy charter signed off by CSTAR \\
+IP-29 & SF-21 & CVIT Indic OCR of 50 print-only thesis abstracts into searchable OPAC records & \chip{accent}{Later} Find It & Reference + CVIT & Ph 2 & \emph{Trigger:} Thesis requests show archival demand \\
+IP-30 & SF-01, 02, 06, 27 & New building architecture: built-in gate tap, holds lockers, desk power, step-free lift & \chip{accent}{Later} All groups & LAC + Building team & Ph 3 & \emph{Trigger:} Each item proven in Ph 1--2 trials \\
+IP-58 & SF-09 & Enclosed ``talk allowed'' collaborative corner in new building outside silent zone & \chip{accent}{Later} Hold It & LAC + Building team & Ph 3 & \emph{Trigger:} New building space allocation \\
+IP-59 & \fp{7} \textbullet\  SF-02, 04 & Self-service RFID Issue \& Renewal Kiosk for after-8 PM and Sunday borrowing & \chip{accent}{Later / Pilot} Borrow & Circulation + LAC & Ph 2--3 & \emph{Trigger:} Evaluated by after-8 PM hours added \\
+IP-60 & SF-46 & Automated 3-bin return sorter behind through-wall book drop in new building & \chip{accent}{Later} Backstage & LAC + Building team & Ph 3 & \emph{Trigger:} Return volume exceeds drop + trolley \\
+\bottomrule
+\end{longtable}}
 
 \section{Service propositions}
 
@@ -259,7 +380,7 @@ how they fit together. Two threads hold the architecture together. The \textbf{I
 at the kiosk and in the request route. The \textbf{single source of information} feeds the search, the hours page, the
 door board and the signs.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   layer/.style={rounded corners=3pt,minimum width=2.4cm,minimum height=1.05cm,align=center,font=\scriptsize\bfseries,text=white,fill=#1},

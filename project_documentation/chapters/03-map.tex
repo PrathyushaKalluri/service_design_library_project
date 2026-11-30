@@ -82,7 +82,7 @@ Each red arrow joins two stakeholders whose goals pull against each other, like 
 compliance'' example in the poster brief. None of these tensions comes from a person behaving badly. Each one comes
 from a sensible goal meeting another sensible goal with no process between them.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Conflicting incentives between stakeholders}
 \label{tab:friction}
@@ -106,7 +106,7 @@ Following Class 7's question ``who else is experiencing this service?'', we kept
 appeared. We found \textbf{91 stakeholders} in five groups (Table~\ref{tab:stakecount}). Only about a third of them
 ever meet a student. The rest shape the student's visit from behind the counter or from another building.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Stakeholders found, by group}
 \label{tab:stakecount}
@@ -130,7 +130,7 @@ External providers & 19 & LIBSYS and RFID vendors, book vendors, publishers, e-r
 Class 10 asks seven questions of an ecosystem map (lectures, slide 38). Table~\ref{tab:rolematrix} answers them for
 the library.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{The seven ecosystem questions of Class 10, answered for the library}
 \label{tab:rolematrix}
@@ -154,7 +154,7 @@ Where do communication gaps occur? & Hours pages with no owner; requests by emai
 Class 10 maps a service ecosystem through five dimensions: people, process, technology, physical, and policy and
 governance (lectures, slide 40). Figure~\ref{fig:fivedims} shows the library through each of them.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   dim/.style={rounded corners=4pt,fill=#1,text width=4.6cm,align=left,font=\scriptsize,inner sep=6pt},
@@ -191,10 +191,345 @@ slide 27). For each element we separated what students meet from what stays hidd
 \textbf{Physical} & Entrance, register, property counter, gates, stacks with range labels, reading room with 54 carrels and chairs, benches, desktops, notices, first-aid box, fire poster & Staff offices, processing area, store for items left at closing, server and network rooms, new books waiting for processing \\
 \textbf{Processes} & Enter, search, find on rack, issue, return, renew with the book, reserve on OPAC, request a book, email for a paper, pay fines, leave & Compile requests, check duplicates, committee approval, order, receive, accession number, Dewey call number, RFID tag, shelve; download papers; borrow from other libraries; overdue notices; collect items at closing \\
 \textbf{Rules} & ID card for all services; register every time; bags to the counter; silence; loan limits; renew once; reserve only books on loan, collect in 24 hours; fines; ``do not reserve seats'' & Committee approval for every purchase; Rs 2000 request limit; licence terms and no bulk download; copyright decides digital or print copies; stock verification every 5 years \\
-\textbf{Information} & Hours, rules and how-to pages (which disagree); OPAC availability and call numbers; overdue emails; reservation notice; replies to emails & Request lists to the committee; approvals; purchase orders and invoices; accession records; usage statistics; repair tickets. \textbf{No flow of seat demand to staff} \\
-\textbf{Time} & Building 9 AM to midnight (1 AM in exams); counter 10 AM to 8 PM; reading room to 3 AM or ``24x7''; 14-day loans; 24-hour reservation window & Committee meetings during each semester; 4 to 8 weeks supply; 5 to 7 days processing; yearly review of e-resource usage \\
+\textbf{Information} & Hours, rules and how-to pages; OPAC availability and call numbers; overdue emails; reservation notice; replies to emails & Request lists to the committee; approvals; purchase orders and invoices; accession records; usage statistics; repair tickets. \textbf{No flow of seat demand to staff} \\
+\textbf{Time} & Building Mon-Sat 9 AM to midnight (1 AM in exams), Sun and holidays 10 AM to 5 PM; counter Mon-Sat 10 AM to 8 PM; reading room 24x7; 14-day loans; 24-hour reservation window & Committee meetings during each semester; 4 to 8 weeks supply; 2 to 3 days processing; yearly review of e-resource usage \\
 \bottomrule
 \end{longtable}
+
+\section{Complete Hospital-Style Frontstage and Backstage Inventory}
+\label{sec:hospinventory}
+
+Following the exact structural format of our \emph{Hospital Visit Service in India: Front stage and backstage map} (Peri Sricharan \& Prathyusha Kalluri, PD1.402), Figure~\ref{fig:hosparch} and the subsections below decompose the entire IIITH Library service into what the student sees above the \emph{line of visibility} and how the library actually runs below it across all 13 stakeholder role groups (including housekeeping, cleaning, repairs, first aid, fire safety, IT, boundary units, and regulators), physical infrastructure, technology, information flows, rules and constraints, and the 8-stage process map.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink!80,line width=0.6pt,minimum width=3.55cm,minimum height=1.35cm,text width=3.35cm,align=center,font=\scriptsize,inner sep=3pt},
+  fs/.style={box,fill=white},
+  bs/.style={box,fill=ink!12},
+  reg/.style={draw=ink!80,line width=0.6pt,fill=white,minimum width=15.35cm,minimum height=0.95cm,text width=15.0cm,align=center,font=\scriptsize,inner sep=3pt},
+  arr/.style={-{Latex[length=1.8mm]},line width=0.6pt,ink!85},
+  barr/.style={{Latex[length=1.8mm]}-{Latex[length=1.8mm]},line width=0.6pt,ink!85}]
+  % labels
+  \node[anchor=west,font=\footnotesize\bfseries] at (-1.8,0.95) {FRONT STAGE};
+  % frontstage boxes
+  \node[fs] (f1) at (0,0) {Students, scholars,\\faculty, visitors\\(21 user groups)};
+  \node[fs] (f2) at (3.95,0) {Gate desk, property\\counter attendant,\\security guard};
+  \node[fs] (f3) at (7.9,0) {Circulation counter,\\reference desk,\\rack helpers, librarian};
+  \node[fs] (f4) at (11.85,0) {Reading room (54 seats),\\open stacks, OPAC,\\e-resource desktops};
+  \draw[arr] (f1) -- (f2); \draw[arr] (f2) -- (f3); \draw[arr] (f3) -- (f4);
+  % line of visibility
+  \draw[dashed,line width=0.7pt,ink!70] (-1.8,-1.05) -- (13.65,-1.05) node[pos=0.47,fill=white,font=\scriptsize\itshape]{line of visibility};
+  \node[anchor=west,font=\footnotesize\bfseries] at (0.8,-1.35) {BACKSTAGE};
+  % backstage row 1
+  \node[bs] (b1) at (0,-2.35) {Housekeeping, cleaning,\\pest control, furniture\\\& socket repairs (CFS)};
+  \node[bs] (b2) at (3.95,-2.35) {Security control, CCTV,\\token log, closing\\lost-item store, night duty};
+  \node[bs] (b3) at (7.9,-2.35) {Acquisition, 2--3 day\\cataloguing \& RFID tag,\\ILL \& paper inbox};
+  \node[bs] (b4) at (11.85,-2.35) {Periodicals, 5-year\\stock verification,\\reshelving, fine audit};
+  % backstage row 2
+  \node[bs] (s1) at (0,-4.05) {Engineering: power,\\UPS/DG, A/C, water,\\fire \& first-aid systems};
+  \node[bs] (s2) at (3.95,-4.05) {Academic office (exam\\rooms, workspace),\\Thesis Cell, finance};
+  \node[bs] (s3) at (7.9,-4.05) {Library software \& IT:\\LIBSYS10, RFID/biometric,\\Wi-Fi, VPN, Help Portal};
+  \node[bs] (s4) at (11.85,-4.05) {Book vendors, publishers,\\eSS consortium,\\INFLIBNET, ILL partners};
+  % regulators bar
+  \node[reg] (r1) at (5.925,-5.45) {Governance, regulators and public bodies: Director, Library Advisory Committee (LAC),\\UGC \& NAAC library standards inspections, NIRF, Copyright Act 1957, publisher licences, fire safety norms};
+  % vertical arrows
+  \foreach \i in {1,2,3,4}{
+    \draw[barr] (f\i.south) -- (b\i.north);
+    \draw[barr] (b\i.south) -- (s\i.north);
+  }
+  \draw[barr] (s3.south) -- (s3.south |- r1.north);
+\end{tikzpicture}
+\caption{A library visit as the student sees it (top, front stage) and as it actually runs (bottom, backstage), modelled directly on our Hospital Visit reference architecture}
+\label{fig:hosparch}
+\end{figure}
+
+\subsection{1. People (91 stakeholders across 13 role groups)}
+Each group of roles is split into the people the user meets in the front stage and the people the user never meets in the backstage. Where one person does both, the role appears on both sides with the specific task in brackets.
+
+\hospsection{Service users and visitors (21 groups)}{%
+\textbullet\ B.Tech students (4 books for 14 days)\\
+\textbullet\ Dual-degree students\\
+\textbullet\ M.Tech and MS students (5 books for 14 days)\\
+\textbullet\ PGSSP part-time PG students (2 books)\\
+\textbullet\ Full-time research scholars (10 or 5 books)\\
+\textbullet\ Part-time research scholars (5 books for 2 months)\\
+\textbullet\ First-year students (onboarding undocumented)\\
+\textbullet\ Faculty (borrowing 15 books/sem, emailing for papers)\\
+\textbullet\ Technical and administrative staff\\
+\textbullet\ Employees' family members (family card)\\
+\textbullet\ External visitors (with letter, institute ID and Aadhaar; reference only)\\
+\textbullet\ Visiting study groups from other institutions (e.g., MLISc students touring the stacks and counter)\\
+\textbullet\ Differently-abled users (no provision documented today)\\
+\textbullet\ Off-campus members using VPN\\
+\textbullet\ Exam-week students (peak reading-room users)\\
+\textbullet\ Users claiming items left at closing\\
+\textbullet\ Non-users who go to Google or seniors first (7 of 11)\\
+\textbullet\ Paper and inter-library loan (ILL) requesters\\
+\textbullet\ Graduating leavers needing No-Dues clearance
+}{%
+\textbullet\ Faculty (recommending books, sitting on the Library Advisory Committee)\\
+\textbullet\ Employee guarantor responsible for a family card\\
+\textbullet\ Placement candidates using the workspace next door (boundary)\\
+\textbullet\ Teachers and home institutions arranging study visits\\
+\textbullet\ Alumni (no documented library provision today)
+}
+
+\hospsection{Circulation, gate and counter}{%
+\textbullet\ Circulation staff at the ``Front Desk'' (issue, return, renewal, fine collection, no-dues, 10 AM to 8 PM)\\
+\textbullet\ Rack helpers (locate books on shelves after a staff search)\\
+\textbullet\ Property counter and gate attendant (bags, laptop token, visitor register)\\
+\textbullet\ Library security guard at the gate (token check, biometric reader)\\
+\textbullet\ Reprography operator (printing and photocopying)
+}{%
+\textbullet\ Circulation staff (user registration, per-user statistics, overdue emails, paper issue-card filing)\\
+\textbullet\ Circulation staff (reservation queue management and ready intimation)\\
+\textbullet\ Stock verification team (LAC-appointed, 100\% physical audit every 5 years)\\
+\textbullet\ Shelving and reshelving staff (sorting returned books back to Dewey ranges)
+}
+
+\hospsection{Reference, e-resources and help}{%
+\textbullet\ Reference desk staff (information queries, reference-only books, print theses)\\
+\textbullet\ Librarian (answering paper and ILL requests by email; approachable in office)\\
+\textbullet\ Floor staff correcting rule breaches on the spot (silence reminders; 3 of 11 learnt rules this way)
+}{%
+\textbullet\ Librarian (downloading paywalled papers, contacting partner libraries for 10--20 ILL requests/semester, copyright check for digital vs.\ print delivery)\\
+\textbullet\ E-resource administrator (subscriptions, annual usage statistics, publisher user guides)\\
+\textbullet\ Website, FAQ and notice maintainer (no page names an owner today)\\
+\textbullet\ Periodicals section staff (journal subscriptions, missing-issue claims, back volumes)\\
+\textbullet\ Help Portal ``Library Office'' project members (0 tickets recorded in snapshot)
+}
+
+\hospsection{Acquisition, cataloguing and collections}{%
+\textbullet\ Publishers and book vendors exhibiting at the yearly campus book exhibition
+}{%
+\textbullet\ Acquisition section (compiling requests from web form, email and yearly exhibitions; LIBSYS duplicate check; preparing LAC approval lists; purchase orders; invoice certification)\\
+\textbullet\ Cataloguing and technical processing team (2 to 3 days per new book: accession number, AACR2 cataloguing, Dewey classification, due-date slip, book card, spine label, RFID tag encoding)\\
+\textbullet\ Empanelled book vendors and distributors (reviewed yearly)\\
+\textbullet\ Online bookstores (for faculty urgent purchases)\\
+\textbullet\ Book donors (faculty, students, alumni, external gifts)\\
+\textbullet\ Journal publishers and subscription agents\\
+\textbullet\ Binders (binding back volumes of print journals)\\
+\textbullet\ Newspaper suppliers (delivering 4 daily newspapers)
+}
+
+\hospsection{Library administration, governance and reciprocal study visits}{%
+\textbullet\ Librarian (when approached directly by students or visitors)\\
+\textbullet\ Library Advisory Committee (LAC) Chair (receives family-card applications under Annexure II)\\
+\textbullet\ Library team hosting visiting study groups (tour of stacks, counter LIBSYS/RFID demo, office briefing)
+}{%
+\textbullet\ Librarian (LAC Secretary and Convener; manages budget and subscriptions)\\
+\textbullet\ Deputy Librarian (post named in the 2026 Manual)\\
+\textbullet\ Three Assistant Librarians, one Library Assistant, and one Intern (6 listed staff total on the Team page)\\
+\textbullet\ Library Advisory Committee (faculty chair and faculty members; meets at least 3 times a semester / quarterly; approves every purchase and policy)\\
+\textbullet\ Director (appoints the LAC every two years)\\
+\textbullet\ Registrar and Chief Administrative Officer (CAO) (financial sanction authority)\\
+\textbullet\ IIITH librarians visiting peer libraries to benchmark and bring back process improvements (how RFID was adopted in 2018)
+}
+
+\hospsection{IT and library systems}{%
+\textbullet\ IT support technician (when repairing a library desktop on the floor)
+}{%
+\textbullet\ IT Services Office (maintains Biometric/RFID hardware, Wi-Fi, LAN, VPN, printers, desktops, UPS, and web administration categories on the Help Portal)\\
+\textbullet\ Network and VPN administrators (\texttt{vpn.iiit.ac.in} and campus IP ranges)\\
+\textbullet\ LIBSYS software vendor (LIBSYS10 support contract and hosting)\\
+\textbullet\ RFID vendor and integrator (tags, handheld wand, gate antennas since 2018)\\
+\textbullet\ Biometric scanner vendor\\
+\textbullet\ Self-check kiosk vendors (evaluated by library, held back previously)\\
+\textbullet\ Communications Office and web hosting / CMS team for \texttt{library.iiit.ac.in}
+}
+
+\hospsection{Security}{%
+\textbullet\ Security guard at the entrance gate (issues and collects laptop tokens, watches visitor register)\\
+\textbullet\ Security guard at closing (collects forgotten items from the reading room)\\
+\textbullet\ Security desk staff (returns forgotten items the next day after checking ownership)
+}{%
+\textbullet\ Outsourced security-agency supervisor (under CFS ``Security Staff'' category)\\
+\textbullet\ Security custodian storing forgotten items overnight\\
+\textbullet\ CCTV control-room operator (dome camera observed above property counter)\\
+\textbullet\ Night-shift security guard covering the 24x7 reading room after midnight
+}
+
+\hospsection{Housekeeping and cleaning (CFS)}{%
+\textbullet\ Housekeeping staff (cleaning library floors, carrels, tables and glass dividers)\\
+\textbullet\ Washroom attendant
+}{%
+\textbullet\ CFS Housekeeping supervisor and contractor (schedules daily cleaning around the 24x7 reading room)\\
+\textbullet\ Pest-control and termite-treatment contractor (protecting paper stacks)\\
+\textbullet\ Housekeeping staff encountering unattended bags and laptops on carrels (no written rule today)
+}
+
+\hospsection{Repairs and maintenance (CFS and Engineering Office)}{%
+\textbullet\ Electrician (fixing a reading-room tube light, fan or carrel power socket on site)\\
+\textbullet\ Carpenter (repairing a wooden carrel, chair or shelf on site)
+}{%
+\textbullet\ Electrician (distribution panels, wiring, load checks)\\
+\textbullet\ HVAC / AC technician\\
+\textbullet\ Plumber and drinking-water supply technician\\
+\textbullet\ Carpenter and furniture maintenance team\\
+\textbullet\ Civil and masonry maintenance crew (seepage, flooring, walls)\\
+\textbullet\ Lift technician (for building accessibility)\\
+\textbullet\ DG-set and UPS operator (power backup for servers, desktops and night reading room)\\
+\textbullet\ Telephone and intercom technician (extension 1305)\\
+\textbullet\ CFS Help Portal desk and Engineering Office engineers\\
+\textbullet\ Exterior gardener
+}
+
+\hospsection{First aid, fire safety and emergency}{%
+\textbullet\ First-aid responder at the desk (wall-mounted first-aid box observed at entrance)\\
+\textbullet\ Ambulance crew (CFS ``Ambulance'' category, if called to the library)\\
+\textbullet\ Fire warden or evacuation lead (day and night)\\
+\textbullet\ Security guard guiding evacuation
+}{%
+\textbullet\ Aarogya Health Centre medical staff (CFS ``Aarogya'' category)\\
+\textbullet\ First-aid box restocking coordinator\\
+\textbullet\ Institute Fire-Safety Officer\\
+\textbullet\ Fire alarm panel and electrical power-isolation operator\\
+\textbullet\ Fire-extinguisher servicing vendor
+}
+
+\hospsection{Digital content, consortiums and external partners}{%
+\textbullet\ E-resource publisher platforms recognising campus IP (IEEE, ACM, Springer, ScienceDirect, JSTOR, Scopus)\\
+\textbullet\ Edzter digital magazine and newspaper portal (including HBR)
+}{%
+\textbullet\ E-resource publishers (licensing desks, usage-statistics portals, automated bulk-download abuse blocks)\\
+\textbullet\ e-ShodhSindhu (eSS) national consortium and subscription agents\\
+\textbullet\ INFLIBNET (IRINS faculty profile back-office where the library is nodal office; Shodhganga thesis repository)\\
+\textbullet\ Partner libraries and DELNET network supplying inter-library loan articles and books\\
+\textbullet\ Online payment gateway and bank (for overdue fine reconciliation)\\
+\textbullet\ Thesis Cell / R\&D Office (Turnitin plagiarism check, Shodhganga and publications portal uploads)
+}
+
+\hospsection{Boundary institute units and regulators}{%
+\textbullet\ Academic office (emails students to clear belongings from the workspace next door before placement tests)
+}{%
+\textbullet\ Finance and Accounts (pays certified vendor invoices; reconciles fine receipts)\\
+\textbullet\ Purchase and IT Procurement Office\\
+\textbullet\ Academic office (opens overflow classrooms during exams; schedules exam calendar)\\
+\textbullet\ Placement cell (books adjacent workspace for online assessments)\\
+\textbullet\ Hostel Office (manages hostel study areas)\\
+\textbullet\ Student Life Office and Student Parliament\\
+\textbullet\ Alumni Office\\
+\textbullet\ \textbf{Regulators and inspection bodies:} UGC, NAAC and similar accreditation inspections checking library standards; NIRF ranking data team; Indian Copyright Act 1957 (governs digital vs.\ print ILL copies and Section 52(1)(zb) accessible formats); publisher licence compliance; fire and building safety regulations
+}
+
+\subsection{2. Physical infrastructure, Technology, Information, Rules and Process Map}
+
+\hospsection{2. Physical infrastructure}{%
+\textbullet\ Two floors, approx.\ 11,300 sq.\ ft.\ total floor area\\
+\textbullet\ Entrance with signboard, notice board and glass gate barriers\\
+\textbullet\ Gate desk, visitor's register book, property counter for bags, laptop tokens, biometric reader\\
+\textbullet\ Circulation counter (``Front Desk'') with publisher catalogues opposite\\
+\textbullet\ Reference desk\\
+\textbullet\ Open book stacks on both floors in Dewey order with paper range labels\\
+\textbullet\ First-floor reading room (54 seats, wooden carrels, maroon chairs, fans, tube lights, wall and floor sockets)\\
+\textbullet\ Study benches beside the stacks\\
+\textbullet\ E-resource desktop computer stations with glass dividers\\
+\textbullet\ Photocopier and printer\\
+\textbullet\ Wall notices (reading-room rules, ``Do not reserve seats'', ``Mute your cell phone'', ``In case of fire'') and wall-mounted first-aid box
+}{%
+\textbullet\ Ground-floor library staff offices\\
+\textbullet\ Technical processing area (accessioning, stamping, book cards, spine labelling, RFID tagging)\\
+\textbullet\ Store room for back volumes and bound periodicals\\
+\textbullet\ Physical accession registers and paper issue-card trays\\
+\textbullet\ Security storage area for items collected at closing\\
+\textbullet\ LIBSYS server and network racks\\
+\textbullet\ Electrical distribution panels, UPS room and DG sets\\
+\textbullet\ Fire alarm control panel\\
+\textbullet\ Holding shelves for new arrivals and donated books awaiting LAC approval or 2--3 day technical processing\\
+\textbullet\ Boundary spaces: adjacent workspace outside labs, overflow exam classrooms, group study rooms in Vindhya/Nilgiri
+}
+
+\hospsection{3. Technology}{%
+\textbullet\ Library website (\texttt{library.iiit.ac.in}: 24 pages of hours, rules, FAQ, collections, e-resources, new arrivals, events, team)\\
+\textbullet\ Web OPAC (LIBSYS10 search, availability, My Account, holds)\\
+\textbullet\ Online Book Requisition Form (institutional email + password, Rs 2000 cap)\\
+\textbullet\ E-journals, e-books and database portals with publisher user guides and ``Get VPN Details'' link\\
+\textbullet\ Publisher platforms with campus IP auto-login banner\\
+\textbullet\ Edzter, IRINS, IIITH Publications portal, and online theses list (separate portals)\\
+\textbullet\ Institute VPN client and portal (\texttt{vpn.iiit.ac.in})\\
+\textbullet\ Library desktop computers (for e-resources)\\
+\textbullet\ Campus ID card, fingerprint biometric scanner, RFID-tagged books\\
+\textbullet\ Email (\texttt{library@}, \texttt{librarian@}, personal staff addresses) and online fine payment link\\
+\textbullet\ Wall display screen above property counter
+}{%
+\textbullet\ LIBSYS10 staff modules (Acquisition, Cataloguing, Circulation, Serials, OPAC administration)\\
+\textbullet\ RFID tag encoder and handheld shelf-reading wand\\
+\textbullet\ Biometric database and IT ``Biometric/RFID'' support queue\\
+\textbullet\ Campus network, Wi-Fi controllers, VPN servers, and registered campus IP authentication ranges\\
+\textbullet\ Publisher counter/usage-statistics portals\\
+\textbullet\ Finance payment gateway and receipt reconciliation\\
+\textbullet\ Institute Help Portal (\texttt{help.iiit.ac.in}: ``Library Office / Books'' project with 0 tickets, plus CFS and IT repair queues)\\
+\textbullet\ Thesis Cell systems (Turnitin, Shodhganga repository upload)\\
+\textbullet\ IRINS back-office (INFLIBNET)\\
+\textbullet\ CCTV video management and server UPS backup
+}
+
+\hospsection{4. Information moving between actors}{%
+\textbullet\ Library publishes hours, rules and collections via website, FAQ, brochure and wall signs\\
+\textbullet\ Student writes name in gate register, scans fingerprint, writes laptop make/serial for a token\\
+\textbullet\ OPAC displays call number and availability; staff give a call-number ``code'' verbally\\
+\textbullet\ Student presents book, ID card, roll number and fingerprint at counter; receives book and due date\\
+\textbullet\ Library sends reservation ready notice and post-due-date overdue emails\\
+\textbullet\ Student emails paper/ILL request; librarian replies with PDF or printed copy\\
+\textbullet\ Student pays fine online and brings/emails the receipt with signature to the counter\\
+\textbullet\ Visitor presents introduction letter, home-institute ID and Aadhaar at the gate
+}{%
+\textbullet\ Purchase requests go to acquisition \hto  duplicate-checked list to LAC \hto  LAC approval \hto  PO to vendor \hto  invoice certified to finance\\
+\textbullet\ 2--3 day technical processing creates accession number, book card and LIBSYS OPAC record\\
+\textbullet\ Each loan is written three ways: LIBSYS circulation database, physical paper book card, and biometric log\\
+\textbullet\ Publishers send annual usage statistics and bulk-download block alerts to e-resource admin\\
+\textbullet\ Librarian queries partner libraries for 10--20 ILL requests/semester and receives copies\\
+\textbullet\ Library raises facility/IT fault tickets on Help Portal to CFS and IT\\
+\textbullet\ LAC minutes circulate to committee members only; UGC/NAAC inspection reports assess library standards\\
+\textbullet\ \textbf{Missing flows:} zero flow of reading-room seat demand to staff; zero status updates to book/paper requesters
+}
+
+\hospsection{5. Rules, policies and constraints}{%
+\textbullet\ Campus ID card is mandatory for every library service\\
+\textbullet\ Sign visitor register on every entry; leave bags at property counter; no eatables\\
+\textbullet\ No personal or issued books inside the main library/stacks (allowed only in 1st-floor reading room)\\
+\textbullet\ Pin-drop silence; mobile phones off or muted\\
+\textbullet\ ``Do not reserve seats'', ``Do not leave belongings unattended'', ``Library is not responsible for any loss''\\
+\textbullet\ Official hours: Main library Mon--Sat 9 AM--midnight (1 AM in exams), Sun/holidays 10 AM--5 PM; Counter Mon--Sat 10 AM--8 PM (Sun/holidays returns \& renewals only); Reading room 24x7\\
+\textbullet\ Loan limits: B.Tech 4, M.Tech/MS 5, PGSSP 2 (14 days); Research scholars 10 full-time / 5 part-time (2 months); Faculty 15 (semester)\\
+\textbullet\ Reservation: OPAC only, only when on loan, max 2, collect within 24 hours of intimation\\
+\textbullet\ Renewal: once, physical book must be brought to counter; Fines: Rs 1/day first 15 days, then Rs 2/day\\
+\textbullet\ Book purchase request cap: Rs 2000 for students; Theses/reference books are read-inside only\\
+\textbullet\ E-resources: single copies only, no bulk download or robots; VPN for current members only\\
+\textbullet\ \textbf{Frontstage constraints:} counter shut 4--5 hrs before building; no break lounge near reading room; English-only signs; rules learnt by correction
+}{%
+\textbullet\ LAC appointed by Director for 2 years; meets at least 3 times a semester; approves every print and electronic purchase\\
+\textbullet\ Paperback editions preferred; vendor discounts up to 20--25\%; invoices certified before finance pays\\
+\textbullet\ Faculty urgent online purchase requires library non-availability certificate and sanction\\
+\textbullet\ Cataloguing follows AACR2 and Dewey Decimal Classification (2--3 days processing)\\
+\textbullet\ Stock verification every 5 years (loss of 5 per 1000 circulated books tolerated)\\
+\textbullet\ Indian Copyright Act 1957 decides digital vs.\ print ILL fulfilment; publisher contracts govern backfiles and IP access\\
+\textbullet\ UGC and NAAC inspection standards; fire procedure (no lifts, assembly point)\\
+\textbullet\ \textbf{Unwritten backstage rules:} no seat time limit, no daytime unattended-item protocol, no after-midnight staffing rule, no accessibility policy, no entry-record retention/privacy rule\\
+\textbullet\ \textbf{Backstage constraints:} 6 listed staff covering 15-hour building and 24x7 reading room; LAC meeting cycle gates every purchase; door/network/power owned by IT and CFS; paper and digital loan records run side by side
+}
+
+\begin{table}[htbp]
+\centering\small
+\caption{6. Hospital-style Process Map of the IIITH Library visit}
+\label{tab:hospprocess}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}YYY@{}}
+\toprule
+\textbf{Stage} & \textbf{What the user does} & \textbf{Front stage} & \textbf{Backstage} \\
+\midrule
+\textbf{1. Deciding and checking} & Needs a book, paper or study seat; checks Google or friends first (7 of 11); checks Working Hours page or FAQ & Website, Working Hours page, FAQ, brochure, Web OPAC, friends & Website pages maintained without a named owner; LIBSYS catalogue; exam-hours extension chain \\
+\textbf{2. Reaching and entering} & Walks to library, signs visitor register, leaves bag at property counter, writes laptop details for token, scans fingerprint, signs reading-room register & Gate attendant, security guard, register book, biometric reader, property counter, token, rules signs & Entry records stored across paper, security token log and IT biometric system (purpose unstated); security roster \\
+\textbf{3. Finding a seat} & Walks the 54-seat reading room looking for a free carrel; finds carrels held by bags/books; goes elsewhere if full & 54 carrels, benches by stacks, ``Do not reserve seats'' notice; no staff present & No seat management process or occupancy count; CFS furniture, lighting, sockets and cleaning \\
+\textbf{4. Studying and using resources} & Studies own notes; searches OPAC or asks staff for call-number ``code''; walks stacks; steps away for dinner/call leaving items on desk & Open stacks, paper range labels, rack helpers, desktops, Wi-Fi, silence reminders on the spot & Reshelving; 5-year stock verification; IT desktop/Wi-Fi support; facility fault tickets raised to CFS \\
+\textbf{5. Borrowing and returning} & Issues book at counter before 8 PM; places OPAC hold; returns or brings book to renew; pays fine online and brings receipt & Circulation staff (10 AM--8 PM), paper book card, ID card, biometric scanner, OPAC, fine link & LIBSYS circulation module + paper card tray + biometric log; reservation queue and intimation; finance fine reconciliation \\
+\textbf{6. Asking for what is not held} & Emails librarian for a paywalled paper/ILL (10--20/sem); fills Book Request Form or recommends at yearly book exhibition & Librarian by email; online Book Requisition Form; yearly exhibition tables & Subscription download or ILL request to partner library (copyright check); acquisition duplicate check, LAC approval, vendor PO, 2--3 day processing \\
+\textbf{7. Reading online} & Opens e-journals/e-books on campus IP or connects via IT VPN off campus & E-journals page, publisher platform (``Logged in to IIIT Hyderabad''), VPN client & Publisher licence renewals, campus IP registration, IT VPN servers and Help Portal queue, annual usage statistics \\
+\textbf{8. Leaving and after} & Returns laptop token, collects bag, exits; claims forgotten items from security next day; gets No-Dues when graduating & Gate desk, security guard, circulation counter (No-Dues slip) & Security collects unattended items at closing into overnight store; academic clearance check; remote access termination \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{The 22 services the library runs}
 
@@ -253,7 +588,7 @@ A service runs on what moves between its actors: things, money, approvals and in
 for the library (Figure~\ref{fig:flows}). Solid arrows are flows that exist today. Red dashed arrows are flows that a
 student needs but that do not exist.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[scale=0.9,transform shape,
   n/.style={rounded corners=3pt,fill=#1,minimum height=0.85cm,text width=2.25cm,align=center,font=\scriptsize\bfseries,inner sep=3pt},
@@ -283,7 +618,7 @@ student needs but that do not exist.
   \draw[f] (pub) -- node[lb,pos=0.5]{papers, ILL copies, IP access} (st);
   \draw[f] (it) to[bend right=20] node[lb,pos=0.45]{VPN access} (pub.west);
   % missing or broken flows
-  \draw[miss] (web) -- node[lb,text=fail,pos=0.3]{hours and rules: pages disagree} (st);
+  \draw[miss] (web) -- node[lb,text=fail,pos=0.3]{rules and how-tos: scattered across pages} (st);
   \draw[miss] (acq.south west) to[bend left=25] node[lb,text=fail,pos=0.5]{request status: none} (st.south east);
   \draw[miss] (st.north east) to[bend right=25] node[lb,text=fail,pos=0.6]{seat demand: none} (desk.east);
 \end{tikzpicture}
@@ -301,7 +636,7 @@ Class 10 describes a fragmented service as one where each activity is handled on
 (lectures, slide 41). Table~\ref{tab:deps} lists where each part of a library visit depends on someone outside the
 library's own team, and what gap that leaves.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Where the library depends on others, and the gap it leaves}
 \label{tab:deps}

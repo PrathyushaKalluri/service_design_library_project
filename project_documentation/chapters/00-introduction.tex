@@ -17,7 +17,7 @@ for self-study, desktop computers for e-resources and a circulation counter. It 
 library that students can reach from their hostel rooms. Figure~\ref{fig:glance} shows its scale, taken from
 the library's own website and manual.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   tile/.style={rounded corners=4pt,minimum width=3.7cm,minimum height=2.05cm,align=center,inner sep=4pt}]
@@ -68,7 +68,7 @@ Lecture 1 teaches us to read any experience on four levels: product, experience,
 slides 16 and 31). A product question asks \emph{what are we making}. A system question asks \emph{what enables
 the whole journey to work}. We used this ladder to frame the library before we did any research.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   lvl/.style={rounded corners=4pt,minimum height=1.25cm,text width=3.2cm,align=center,font=\small},
@@ -80,7 +80,7 @@ the whole journey to work}. We used this ladder to frame the library before we d
   \node[lvl,fill=brand,text=white] (y) at (12.6,0) {\textbf{SYSTEM}\\``What enables the journey?''};
   \draw[arr] (p) -- (e); \draw[arr] (e) -- (s); \draw[arr] (s) -- (y);
   \node[ex] at (0,-0.85)   {A book, a desk, a chair, the OPAC screen, a desktop computer.};
-  \node[ex] at (4.2,-0.85) {``I could not find a seat in exam week.'' ``Which closing time is right?''};
+  \node[ex] at (4.2,-0.85) {``I could not find a seat in exam week.'' ``Is the counter still open?''};
   \node[ex] at (8.4,-0.85) {Plan, enter, find, borrow, study, step away, return, leave. Many touchpoints owned by different people.};
   \node[ex] at (12.6,-0.85){Library committee, LIBSYS, purchase rules, publishers, IT network, CFS furniture, security staff.};
 \end{tikzpicture}
@@ -95,7 +95,7 @@ a student who cannot find a seat may not need a seat-booking app. The cause may 
 information that does not flow, or in a counter that closes before the building does. So we decided to study the
 library as a \emph{system} first and design products only where the system needs them.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   box/.style={rounded corners=3pt,minimum height=0.8cm,text width=2.75cm,align=center,font=\scriptsize\bfseries},
@@ -129,7 +129,7 @@ the first question we wanted to answer for each. This stopped us from assuming t
 brief exists at IIITH, or that every challenge named in it is real here. Lecture 1 also reminds us to keep two
 things apart: a service that is not offered at all and a service that is offered but delivered poorly.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   part/.style={rounded corners=3pt,fill=brandlight,minimum height=0.95cm,text width=3.45cm,align=left,font=\scriptsize,inner sep=4pt},
@@ -162,7 +162,7 @@ method moves from understanding the context, to researching people, to mapping t
 opportunities, and only then to envisioning, ideating and blueprinting a future service. Figure~\ref{fig:process}
 shows what we did at each stage.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   st/.style={rounded corners=3pt,minimum width=1.55cm,minimum height=1.55cm,align=center,font=\scriptsize\bfseries,text=white,inner sep=2pt},
@@ -176,13 +176,9 @@ shows what we did at each stage.
     5/{ENVISION\\future}/{Five pillars audit, vision, design principles, measures},
     6/{IDEATE\\architecture}/{36 ideas, portfolio, decision matrix, propositions},
     7/{DEVELOP\\blueprints}/{To-be journey, to-be blueprint, handoffs, interventions},
-    8/{PROTOTYPE\\simulate}/{Next: presented separately},
-    9/{VALIDATE\\refine}/{Next: presented separately}}{
-    \ifnum\k<8
-      \node[st,fill=brand] (s\k) at (\k*1.78,0) {\i\\[2pt]\t};
-    \else
-      \node[st,fill=muted!45] (s\k) at (\k*1.78,0) {\i\\[2pt]\t};
-    \fi
+    8/{PROTOTYPE\\simulate}/{Web \& 3D walkthrough, physical specs},
+    9/{VALIDATE\\refine}/{Desktop walkthrough, 3-phase rollout}}{
+    \node[st,fill=brand] (s\k) at (\k*1.78,0) {\i\\[2pt]\t};
     \node[dd] at (\k*1.78,-0.92) {\d};}
   \foreach \a [evaluate=\a as \b using int(\a+1)] in {1,...,8}{\draw[arr] (s\a) -- (s\b);}
   \draw[-{Latex[length=2mm]},thick,accent,dashed] (s7.north) to[bend right=25] node[above,font=\tiny,text=accent]{iterate} (s3.north);
@@ -217,7 +213,7 @@ A few working rules guided every decision in this project.
 
 Table~\ref{tab:concepts} lists the course concepts this document applies and where each one appears.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Course concepts and where we apply them}
 \label{tab:concepts}

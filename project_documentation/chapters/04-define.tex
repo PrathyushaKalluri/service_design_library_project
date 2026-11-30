@@ -20,13 +20,13 @@ We moved every card from the research wall (Figure~\ref{fig:wall}) into groups o
 then named each group. Eight themes came out (Figure~\ref{fig:affinity}). Seven describe friction. One describes
 what already works, which matters just as much, because a redesign should not break it.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   th/.style={rounded corners=3pt,fill=#1,minimum width=3.85cm,text width=3.6cm,align=left,font=\scriptsize,inner sep=4pt,anchor=north},
   tt/.style={font=\scriptsize\bfseries}]
   \node[th=faillight] at (0,0) {{\scriptsize\bfseries\color{fail}T1 ``Which answer is right?''}\\[2pt]
-    \textbullet\ Reading room ``24x7'' or ``to 3 AM''\\ \textbullet\ Students gave 3 closing times\\ \textbullet\ 8 contradictions between pages\\ \textbullet\ Rules learnt from signs and friends};
+    \textbullet\ Hours only online, no board at the door\\ \textbullet\ No seat count before walking up\\ \textbullet\ 7 contradictions between pages\\ \textbullet\ Rules learnt from signs and friends};
   \node[th=faillight] at (4.15,0) {{\scriptsize\bfseries\color{fail}T2 ``I didn't know that existed''}\\[2pt]
     \textbullet\ 6 did not know about theses\\ \textbullet\ 6 did not know they could ask for a paper\\ \textbullet\ 5 did not know about reservations\\ \textbullet\ 7 went to Google first};
   \node[th=faillight] at (8.3,0) {{\scriptsize\bfseries\color{fail}T3 ``Four records at one door''}\\[2pt]
@@ -49,7 +49,7 @@ what already works, which matters just as much, because a redesign should not br
 Class 10 shows affinity mapping as a move from a research observation to an emerging insight (lectures,
 slide 42). Table~\ref{tab:obsinsight} does the same for our themes.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{From research observation to emerging insight}
 \label{tab:obsinsight}
@@ -57,7 +57,7 @@ slide 42). Table~\ref{tab:obsinsight} does the same for our themes.
 \toprule
 \textbf{Research observation} & \textbf{Emerging insight} \\
 \midrule
-Library pages give two closing times; students give three & No one owns the library's information \\
+Hours and rules are scattered online with no board at the door & No one owns the library's information \\
 Most students did not know about theses, paper requests or reservations & Valuable services have no front door \\
 One visit is recorded by register, biometric, token and bag counter & The door is designed for records, not for the student \\
 Students leave belongings and others cannot find seats & A rule with no owner turns seats into private property \\
@@ -100,11 +100,9 @@ and friends (4), and a student who cannot open a paper emails the librarian inst
 {\scriptsize\color{muted}Evidence: survey source and rules questions; librarian interview; desk research.}
 \end{insightbox}
 
-\begin{insightbox}{Insight 4 \textperiodcentered\ Information: one question, many answers}
-Before an evening of study, students want to know when the reading room closes, \textbf{but} the library's own pages
-say ``24 x 7'' on one page and ``9 AM to 3 AM'' on two others. Students answered 3 AM (6), 24 hours (3), midnight (1)
-and ``don't know'' (1). Nobody owns one answer.\par\smallskip
-{\scriptsize\color{muted}Evidence: Working Hours page, FAQ, brochure; survey hours question.}
+\begin{insightbox}{Insight 4 \textperiodcentered\ Information: scattered pages, no board at the door}
+Before an evening of study, students want to check timings and whether seats are free, \textbf{but} hours live only on the website (building Mon-Sat 9 AM to midnight, Sun and holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7, 1 AM in exams) with no official board at the entrance and no seat count.\par\smallskip
+{\scriptsize\color{muted}Evidence: Working Hours page; field observation at the entrance.}
 \end{insightbox}
 
 \section{Touchpoint, service and system problems}
@@ -114,7 +112,7 @@ screen or sign. A service problem stops a student from finishing a task. A syste
 apart, with disconnected information and unclear accountability. Fixing only the touchpoint would leave the system
 problem in place, so we placed each of our findings on its level.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   lvlbox/.style={trapezium,trapezium angle=72,draw=none,minimum height=1.25cm,align=center,font=\scriptsize\bfseries,text=white},
@@ -123,7 +121,7 @@ problem in place, so we placed each of our findings on its level.
   \node[lvlbox,fill=brand!70,minimum width=5.6cm] (se) at (0,1.3) {SERVICE PROBLEM};
   \node[lvlbox,fill=brand!45,minimum width=3.6cm] (to) at (0,2.6) {TOUCHPOINT\\PROBLEM};
   \node[ex] at (4.2,2.6) {The OPAC login rule is unclear; a call number is not explained; the ``Do not reserve seats'' notice is only a sign.};
-  \node[ex] at (4.2,1.3) {A student cannot plan an evening because the closing time is unclear; cannot borrow after 8 PM; cannot see where a request is; cannot keep a seat fairly through a break.};
+  \node[ex] at (4.2,1.3) {A student cannot see seat availability or an hours board at the door before walking up; cannot borrow after 8 PM; cannot see where a request is; cannot keep a seat fairly through a break.};
   \node[ex] at (4.2,0) {Information, entry, seats, repairs and requests are each owned by a different unit or by nobody. No one holds the whole visit. Seat demand and request status never reach anyone who could act.};
 \end{tikzpicture}
 \caption{Our findings on the three problem levels of Class 10}
@@ -199,7 +197,7 @@ Figure~\ref{fig:emotion} shows how the experience rises and falls. We drew each 
 observation: a low point where students met doubt, a queue or a loss, and a high point where the service simply
 worked. The three lowest dips are our three failure points.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.95cm,y=0.85cm,font=\scriptsize]
   \fill[faillight] (0.5,-2.6) rectangle (8.5,0);
@@ -215,7 +213,7 @@ worked. The three lowest dips are our three failure points.
   \draw[very thick,brand,smooth,tension=0.5] plot coordinates {(1,-1.2) (2,-1.1) (3,-0.6) (4,-2.1) (5,-1.5) (6,1.7) (7,-1.0) (8,0.6)};
   \foreach \x/\y in {1/-1.2,2/-1.1,3/-0.6,4/-2.1,5/-1.5,6/1.7,7/-1.0,8/0.6}{\fill[brand] (\x,\y) circle (2.5pt);}
   % notes sit below each point (above for the high points); failure markers sit above
-  \foreach \x/\y/\t in {1/-1.2/{``Which closing time is right?''},2/-1.1/{Register? Biometric? Token?},3/-0.6/{Google first; racks hard to read},4/-2.1/{Seats held by bags},5/-1.5/{``Will my seat still be here?''},7/-1.0/{Email sent, no status}}{
+  \foreach \x/\y/\t in {1/-1.2/{``Are there seats free tonight?''},2/-1.1/{Register? Biometric? Token?},3/-0.6/{Google first; racks hard to read},4/-2.1/{Seats held by bags},5/-1.5/{``Will my seat still be here?''},7/-1.0/{Email sent, no status}}{
     \node[align=center,text width=1.6cm,font=\tiny,anchor=north,fill=faillight,inner sep=1pt] at (\x,\y-0.18) {\t};}
   \node[align=center,text width=1.6cm,font=\tiny,anchor=south,fill=changelight,inner sep=1pt] at (6,1.88) {Issue in under 5 minutes};
   \node[align=center,text width=1.6cm,font=\tiny,anchor=south,fill=changelight,inner sep=1pt] at (8,0.78) {Bag back, token returned};
@@ -234,7 +232,7 @@ feel.
 \afterpage{%
 \begin{landscape}
 \begin{table}
-\centering\footnotesize
+\centering\small
 \caption{As-is journey map: one student, one evening in the library}
 \label{tab:asisjourney}
 \renewcommand{\arraystretch}{1.3}
@@ -245,14 +243,58 @@ feel.
 \rowcolor{laneCA}\lane{Doing} & Checks when the library is open; looks for material, often on Google first & Signs the register, gives a fingerprint, leaves the bag, takes a laptop token & Searches the OPAC or asks staff; reads the call number; walks to the rack & Walks the reading room for a free carrel & Studies own notes; steps out to eat or take a call & Brings book and ID card to the counter before 8 PM; renews with the book & Emails the librarian for a paper or fills the book request form & Returns the token, collects the bag, leaves \\
 \rowcolor{lanePE}\lane{Interacts with} & Hours page, FAQ, brochure, Google, friends & Register, biometric reader, token, property counter & OPAC, racks, range labels, e-journal pages & Carrels, notices & Desk, sockets, notices & Counter, book card, biometric & Email, request form & Gate, bag counter \\
 \rowcolor{laneFS}\lane{Meets} & Nobody & Gate and security staff & Reference staff, rack helpers & Nobody & Nobody & Circulation staff & Librarian, by email & Gate staff \\
-\rowcolor{faillight}\lane{What goes wrong} & Two published closing times \fp{1} & Queue, doubt, lost token \fp{2} & Many starting points; services unknown; racks hard for 3 \fp{1} & Seats held by belongings \fp{3} & Nobody acts on held seats; worry about own seat \fp{3} & Counter closed after 8 PM; renewal needs the book & No acknowledgement or status & Items left behind go to security at closing \\
-\rowcolor{laneBS}\lane{Invisible} & No owner of the hours & Three owners of entry records & Cataloguing, Dewey numbers, licences & No seat process & No release or held-items process & LIBSYS plus paper card plus biometric & Download, ILL, committee, vendor, 5 to 7 days processing & Security's store and log \\
+\rowcolor{faillight}\lane{What goes wrong} & Hours only online, no seat count \fp{1} & Queue, doubt, lost token \fp{2} & Many starting points; services unknown; racks hard for 3 \fp{1} & Seats held by belongings \fp{3} & Nobody acts on held seats; worry about own seat \fp{3} & Counter closed after 8 PM; renewal needs the book & No acknowledgement or status & Items left behind go to security at closing \\
+\rowcolor{laneBS}\lane{Invisible} & No owner of the hours & Three owners of entry records & Cataloguing, Dewey numbers, licences & No seat process & No release or held-items process & LIBSYS plus paper card plus biometric & Download, ILL, committee, vendor, 2 to 3 days processing & Security's store and log \\
 \rowcolor{laneCA}\lane{Workaround} & Ask friends; go by memory & Wait; ask staff & Google; ask seniors & Go elsewhere (3), hostel (1), sit at a held seat (1) & Leave items (10 of 11) & Come back the next day & Find it elsewhere (4) & Collect items next day \\
 \rowcolor{white}\lane{Feeling} & Unsure & Slowed down & Lost & Frustrated & Anxious & Satisfied & Waiting & Relieved \\
 \bottomrule
 \end{tabularx}
 \end{table}
 \end{landscape}}
+
+\subsection{Journeys of All 16 Stakeholder Groups (Before, During, After)}
+\label{sec:alljourneys}
+
+Class 8 teaches that a service journey runs \emph{before, during, and after} (Class 8, slide 2), and that frontline staff, guards, cleaners, and technicians experience the library as a daily workplace (Class 7, slides 6--7; Class 8, slide 4). Table~\ref{tab:stakejourneys} maps all 16 stakeholder groups across the six visit stages using the five \emph{Map Your Morning} questions of Lecture 1 (slide 20): what they interact with, whom they meet, what enables it, what goes wrong (fail points \fp{1}--\fp{15} and wait points W1--W7), and what stays invisible.
+
+{\small
+\begin{longtable}{@{}L{2.1cm}L{2.0cm}L{2.0cm}L{2.2cm}L{2.2cm}L{1.7cm}L{2.0cm}@{}}
+\caption{Journeys of all 16 stakeholder groups across the library visit (Before, Enter, Use, Borrow/Request, Leave, After)}
+\label{tab:stakejourneys}\\
+\toprule
+\textbf{Stakeholder} & \textbf{Before} & \textbf{Enter} & \textbf{Use / Study} & \textbf{Borrow \& Request} & \textbf{Leave} & \textbf{After} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Stakeholder} & \textbf{Before} & \textbf{Enter} & \textbf{Use / Study} & \textbf{Borrow \& Request} & \textbf{Leave} & \textbf{After} \\
+\midrule\endhead
+\textbf{1. UG student} (B.Tech / dual) & Checks hours online \digi\ \fp{1}; asks Google first (7/11) & Register, bag, token, biometric \phys\ (W1, \fp{2}) & Hunts for carrel (MOT2, \fp{3}); steps away leaving items & Issues book in under 5 min (MOT3); call number ``code'' \fp{5} & Returns token, collects bag & Claims forgotten item from security next day (W6, \fp{13}) \\
+\textbf{2. PG student} (M.Tech / MS / PGSSP) & Hits paper paywall off campus \digi\ & Same 4-step door; laptop written every visit & Long evening study in 54-seat reading room \fp{3} & Fills Book Request Form; waits silently (W4, \fp{9}) & Leaves after 8 PM counter close \fp{7} & Book arrives after 2--3 day processing, no notice \\
+\textbf{3. Research scholar} (PhD) & 15 publisher sites; off-campus VPN fails \fp{11} & Same as UG & Reads reference-only theses \& print journals & Emails librarian for paper / ILL (10--20/sem, W5, \fp{10}) & Cannot renew without carrying book \fp{8} & Remote access ends at graduation without notice \\
+\textbf{4. Faculty} & Compiles course reading list (unmatched to stock) & Enters stacks or emails office & Recommends titles at yearly book exhibition & Borrows 15 books/sem; urgent online buy + sanction & n/a & Sits on LAC; sees no student borrowing data \\
+\textbf{5. External visitor / alumnus} & Reads FAQ; prepares letter, ID \& Aadhaar & Gate let-in step unwritten (SF-41) & Reference and print reading only & No borrowing or off-campus VPN allowed & Signs out at gate & Alumni have no documented library provision \\
+\textbf{6. Study visitors (both ways)} & MLISc group books visit; IIITH staff plan peer visits & Group let in at gate (can slow student entry) & Tour of stacks, reading room, counter LIBSYS demo & Office briefing on RFID and processes & Leaves without structured feedback & Ideas stay in notes; no route to LAC (SF-49) \\
+\textbf{7. Differently-abled user} & Zero accessibility info on website (SF-27) & Handwritten register \& biometric barrier & Stairs to 1st-floor reading room; small spine labels (SF-44) & No audiobooks, braille route, or fetch service (SF-47, 48) & Fire poster says ``do not use lifts''; no refuge plan & Depends on friends to read aloud \\
+\textbf{8. Circulation staff} & Opens counter at 10 AM; checks LIBSYS & Registers new users & Answers call-number queries; sends helpers & Logs each loan 3 ways (LIBSYS + card + biometric, SF-18) & Closes counter at 8 PM & Processes overdue emails, fine receipts \& No-Dues \\
+\textbf{9. Librarian} & Prepares LAC agenda as Secretary \& Convener & n/a & Monitors silence norm; posted seat notice & Answers paper \& ILL emails (10--20/sem) from personal inbox & n/a & Reviews annual e-resource stats; hosts UGC/NAAC audits \\
+\textbf{10. Security guard} & Starts shift on CFS security roster & Checks ID, writes laptop token, watches register & Covers 24x7 reading room after midnight (SF-10) & n/a & Sweeps reading room at closing for forgotten items & Stores items overnight; verifies owner next day \\
+\textbf{11. Housekeeping (CFS)} & Receives daily CFS cleaning schedule & Brings cleaning cart & Cleans floors \& carrels around 24x7 readers; avoids bags on desks & n/a & Clears trash & Reports broken chairs or termite signs to CFS \\
+\textbf{12. CFS repair technician} & Assigned Help Portal ticket in CFS queue & Enters with tools & Fixes socket, light, fan, A/C or carrel on floor & n/a & Leaves floor & Closes CFS ticket; library \& student not notified (\fp{6}) \\
+\textbf{13. First-aid responder} & Box mounted on entrance wall (key owner unposted) & n/a & Student feels unwell; nearby student looks for staff & Calls Aarogya Health Centre or ambulance (if daytime) & Ambulance transport if needed & After 8 PM / midnight, duty responder is unnamed (SF-26) \\
+\textbf{14. Fire safety \& emergency} & Extinguishers serviced; fire poster on wall & n/a & Alarm sounds; occupants read poster (``no lifts'') & Guard calls emergency numbers; CFS isolates power & Evacuation to assembly point & No named night fire warden or assisted evacuation (\fp{14}) \\
+\textbf{15. IT \& system vendors} & Maintains Biometric/RFID, Wi-Fi, VPN, LIBSYS10 & Biometric backend stores scans & Handles VPN \& desktop tickets in IT Help Portal & LIBSYS vendor supports catalogue \& circulation modules & n/a & Publishers send usage stats or bulk-download IP blocks \\
+\textbf{16. Acquisition \& cataloguing} & Collects form, email \& yearly exhibition requests & n/a & Checks duplicates in LIBSYS; waits for LAC meeting (W4) & Places PO; receives books; 2--3 day technical processing & Certifies invoice to finance & Shelved on new arrivals; requester not notified (\fp{9}) \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Cross-Stakeholder Operational Sequences: Cleaning, First Aid, Fire, and Study Visits}
+
+Four operational sequences involve backstage and support actors who never appear on a library web page, yet directly determine safety, hygiene, and continuous improvement:
+\begin{enumerate}
+\item \textbf{Cleaning around a 24x7 reading room (Housekeeping \,{\scriptsize\faIcon{arrows-alt-h}}\,  Students \,{\scriptsize\faIcon{arrows-alt-h}}\,  CFS):} CFS schedules daily floor and carrel cleaning, but because the 54-seat reading room runs 24x7 and 10 of 11 students leave belongings on desks when stepping away, housekeeping staff must clean around unattended laptops and bags without any written rule on whether items may be moved. When cleaners spot broken chairs or termite marks in the stacks, they report them to CFS carpentry or pest control, with no feedback loop to the library office.
+\item \textbf{First aid in the reading room (Student \,{\scriptsize\faIcon{arrows-alt-h}}\,  Wall First-Aid Box \,{\scriptsize\faIcon{arrows-alt-h}}\,  Guard \,{\scriptsize\faIcon{arrows-alt-h}}\,  Aarogya / Ambulance):} A wall-mounted first-aid box hangs above the property counter (Figure~\ref{fig:fieldphotos}), but neither the key holder, trained first-aider, nor the Aarogya Health Centre number is posted on it. After 8 PM when circulation closes, a student feeling unwell must rely on the gate guard or call the general emergency numbers on the fire poster.
+\item \textbf{Fire alarm at night (Night Occupants \,{\scriptsize\faIcon{arrows-alt-h}}\,  Fire Poster \,{\scriptsize\faIcon{arrows-alt-h}}\,  Guard \,{\scriptsize\faIcon{arrows-alt-h}}\,  Fire-Safety Officer \,{\scriptsize\faIcon{arrows-alt-h}}\,  CFS Electrical):} The ``In Case of Fire'' poster instructs occupants not to use lifts and to proceed to the assembly point, but does not name a night fire warden, specify which exit staircase to use after the main ground floor closes at midnight, or provide an assisted-evacuation refuge plan for a wheelchair or mobility-impaired user on the first floor (SF-26, SF-27).
+\item \textbf{Reciprocal study visits (Visiting MLISc Groups \,{\scriptsize\faIcon{arrows-alt-h}}\,  IIITH Library Team \,{\scriptsize\faIcon{arrows-alt-h}}\,  Peer Libraries \,{\scriptsize\faIcon{arrows-alt-h}}\,  LAC):} Visiting groups from other institutions tour the entrance, stacks, reading room, and counter LIBSYS/RFID system, while IIITH librarians visit peer libraries to benchmark processes (which is how RFID was adopted in 2018). Today, however, insights from incoming visitors and outgoing staff visits stay in personal notes without a structured visit-note route into the LAC agenda (SF-49).
+\end{enumerate}
 
 \section{As-is service blueprint}
 
@@ -261,87 +303,258 @@ defines a blueprint as an operational diagram that links the customer's journey 
 processes and infrastructure behind it, and exposes the hidden dependencies and handoffs (lectures, slide 18). We
 used the course format exactly: five layers, separated by the line of interaction, the line of visibility and the
 line of internal interaction (lectures, slides 19 to 21). Where a stage has no frontstage action we say so, as the
-telemedicine example in Class 9 does (lectures, slide 23).
+telemedicine example in Class 9 does (lectures, slide 23). Below the support processes layer, we annotate every stage with its touchpoint types (Class 10, slide 29), phygital handoffs (\phys\ physical, \human\ human, \digi\ digital), failure points (\fp{1}--\fp{15}, ``red flags''), wait points / bottlenecks (W1--W7), moments of truth (MOT1--MOT7), problem level (touchpoint, service, or system; Class 10, slide 43), and service fragments (SF-01--SF-50).
 
 \begin{landscape}
 \begin{table}
-\centering\footnotesize
-\caption{As-is service blueprint, part A: before and the start of the visit}
+\centering\small
+\caption{As-is service blueprint, part A: stages 1 to 4 (before and first half of the visit)}
 \label{tab:asisA}
-\renewcommand{\arraystretch}{1.75}
-\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYYY@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{2.3cm}YYYY@{}}
 \toprule
-\textbf{Layer} & \textbf{1 Plan and check hours} & \textbf{2 Enter} & \textbf{3 Find a resource} & \textbf{4 Find a seat and study} \\
+\textbf{Layer} & \textbf{1 Plan and check hours (BEFORE)} & \textbf{2 Reach and enter (DURING)} & \textbf{3 Find a resource (DURING)} & \textbf{4 Find a seat and study (DURING)} \\
 \midrule
-\rowcolor{lanePE}\lane{Physical evidence} & Hours page ``Open 24 x 7''; FAQ and brochure ``9 AM to 3 AM''; Google & Signboard, glass gates, visitor's register, biometric reader, laptop token, property counter & OPAC screen, call number, rack range labels, e-journals page, theses list & 54 carrels, benches, sockets, ``Do not reserve seats'' notice \\
-\rowcolor{laneCA}\lane{Customer actions} & Reads a page or asks friends; 7 of 11 go to Google first & Writes name, gives fingerprint, deposits bag, collects laptop token & Searches OPAC or asks staff; reads call number; walks to the rack; or opens an e-journal & Walks the room for a free carrel; goes elsewhere if full \\
+\rowcolor{lanePE}\lane{Physical evidence} & Working Hours page (Mon--Sat 9 AM--midnight, Sun 10 AM--5 PM, counter 10 AM--8 PM, reading room 24x7); FAQ; brochure; Google & Signboard, glass gate barriers, visitor's register book, broken biometric reader, laptop token, property counter, reading-room register & Web OPAC screen, call-number ``code'', paper range labels on steel stacks, e-journals page, theses list & 54 carrels, maroon chairs, study benches, wall/floor sockets, ``Do not reserve seats'' notice, first-aid box, fire poster \\
+\rowcolor{laneCA}\lane{Customer actions} & Asks Google or seniors first (7 of 11); checks Working Hours page or FAQ; plans evening study session & Writes name in register, scans fingerprint, writes laptop details for token, deposits bag, signs reading-room register upstairs & Searches OPAC or asks staff for call number; walks stacks to locate book; or opens e-journal platform on campus IP & Walks reading room hunting for a free carrel; finds carrels held by bags/laptops; sits or goes elsewhere \\
 \lineinteraction{5}
-\rowcolor{laneFS}\lane{Frontstage actions} & \emph{No frontstage} (self-service pages) & Gate staff take the bag and issue the token; security watches the register & Reference staff search; helpers fetch the book & \emph{No frontstage}: the notice is the only ``actor'' \\
+\rowcolor{laneFS}\lane{Frontstage actions (visible)} & \emph{No direct frontstage interaction} (self-service web pages) & Gate attendant takes bag and issues laptop token; security guard watches register & Reference staff search catalogue and hand over call-number code; rack helpers fetch book; floor staff enforce silence on the spot & \emph{No direct frontstage interaction}: the printed ``Do not reserve seats'' notice is the only visible ``actor'' \\
 \linevisibility{5}
-\rowcolor{laneBS}\lane{Backstage actions} & Pages updated by different people; no owner or date on any page & Register, token log and biometric record kept separately & Accession numbers, Dewey call numbers, shelving; e-resource administration & No seat process: no count, no time limit, no round \\
+\rowcolor{laneBS}\lane{Backstage actions (invisible)} & Pages updated sporadically; no named page owner or ``last checked'' date on any page & Gate register, security token log and biometric database kept separately with no stated purpose or retention rule & Accessioning, AACR2 \& Dewey cataloguing (2--3 days), reshelving, 5-yearly stock verification; e-resource administration & \emph{No seat management process}: no time limit, no staff rounds, no seat release, no occupancy count reaching library office \\
 \lineinternal{5}
-\rowcolor{laneSP}\lane{Support processes} & Web hosting (IT); exam calendar (academic office) & IT biometric system; security agency & LIBSYS10 OPAC; publishers; IT network and VPN & CFS furniture, power and cleaning; classrooms opened in exams by the academic office \\
+\rowcolor{laneSP}\lane{Support processes} & Web hosting (IT); academic exam calendar (Academic Office) & IT ``Biometric/RFID'' system; outsourced security agency (CFS) & LIBSYS10 OPAC server; publisher platforms; campus Wi-Fi/LAN (IT) & CFS furniture, electrical sockets, lighting and housekeeping; overflow exam classrooms (Academic Office) \\
 \midrule
-\lane{Phygital handoff} & \digi\hto\phys\ page to building & \phys\hto\human\hto\digi\ register, staff, biometric & \digi\hto\human\hto\phys\ OPAC, helper, rack & \phys\ only: no handoff exists \\
-\lane{Failure point} & \fp{1} two answers, no owner & \fp{2} four records, three owners & \fp{1} many starting points, services unknown & \fp{3} held seats, no one acts \\
-\lane{Wait point} & None & Queue at register and token & Waiting for a helper & Walking the room for a seat \\
+\lane{Touchpoint type} & \digi\ digital; institutional (rules) & \phys\ physical, \human\ human, \digi\ digital & \digi\ digital, \human\ human, \phys\ physical & \phys\ physical \\
+\lane{Phygital handoff} & \digi\hto\phys\ web page to entrance & \phys\hto\human\hto\digi\ register, guard, biometric & \digi\hto\human\hto\phys\ OPAC, helper, stack rack & \phys\ only (broken handoff: notice \hto\ nobody) \\
+\lane{Fail points (FP)} & \fp{1} hours only online, no board or seat count at door; \fp{12} 7 discovery doors & \fp{2} 4--5 entry records, broken biometric, laptop rewritten every visit & \fp{5} call number unexplained, shelf may not match OPAC; \fp{12} scattered search & \fp{3} seats held by belongings, nobody acts; \fp{4} full room points nowhere; \fp{6} dead socket has no library loop \\
+\lane{Wait points (W)} & None & \textbf{W1}: Queue at register, bag rack and laptop token (4 of 11) & \textbf{W3}: Waiting for a rack helper to locate book & \textbf{W2}: Walking the reading room hunting for a free carrel \\
+\lane{Moments of truth} & \textbf{MOT1}: ``Is it open and are there seats free tonight?'' & None & \textbf{MOT3}: ``Is the book actually on the shelf?'' & \textbf{MOT2}: ``Can I find a free seat in exam week?'' (fails for 4 of 9) \\
+\lane{Problem level} & System & Service (rooted in system) & Touchpoint (\fp{5}), Service (\fp{12}) & Service, rooted in system \\
+\lane{Fragments (SF)} & SF-16, SF-22, SF-08, SF-33 & SF-01, SF-15, SF-42, SF-43, SF-05, SF-41 & SF-07, SF-28, SF-08, SF-44, SF-21 & SF-13, SF-32, SF-09, SF-14, SF-45 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{table}
-\centering\footnotesize
-\caption{As-is service blueprint, part B: the rest of the visit and after}
+\centering\small
+\caption{As-is service blueprint, part B: stages 5 to 8 (second half of the visit and after)}
 \label{tab:asisB}
-\renewcommand{\arraystretch}{1.75}
-\begin{tabularx}{\linewidth}{@{}L{2.6cm}YYYY@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{2.3cm}YYYY@{}}
 \toprule
-\textbf{Layer} & \textbf{5 Study and step away} & \textbf{6 Borrow, renew, return} & \textbf{7 Ask for what is not held} & \textbf{8 Leave} \\
+\textbf{Layer} & \textbf{5 Study and step away (DURING)} & \textbf{6 Borrow, renew, return (DURING)} & \textbf{7 Ask for what is not held / Off-campus (DURING)} & \textbf{8 Leave and after (AFTER)} \\
 \midrule
-\rowcolor{lanePE}\lane{Physical evidence} & Books, bag, bottle and laptop on empty carrels; ``not responsible for loss'' sign; no break space & Counter (10 AM to 8 PM), paper book card, ID card, biometric, overdue email & Book request form, library email; no page for papers or inter-library loan & Token, bag counter, exit; items left at closing go to security \\
-\rowcolor{laneCA}\lane{Customer actions} & Leaves items to hold the seat; away 15 to 60 minutes or longer & Hands over book and ID, fills card, gives fingerprint; returns or renews with the book before 8 PM & Emails the librarian or fills the form; waits & Returns token, collects bag, leaves; claims forgotten items next day \\
+\rowcolor{lanePE}\lane{Physical evidence} & Books, bag, water bottle and laptop left on empty carrels; ``not responsible for loss'' sign; no break area & Circulation counter (10 AM--8 PM), paper book card, ID card, biometric scanner, OPAC hold screen, overdue email & Online Book Requisition Form, \texttt{librarian@} email, e-journals ``Get VPN Details'' link; \textbf{no ILL or accessibility page} & Laptop token return, bag counter, exit gate; security overnight item store; No-Dues certificate slip \\
+\rowcolor{laneCA}\lane{Customer actions} & Leaves belongings on desk to guard seat while stepping out for dinner/call (10 of 11; 5 away 15--60 min, 2 over 1 hr) & Hands book and ID to counter before 8 PM, fills card, scans fingerprint; places OPAC hold; brings physical book to renew; brings fine receipt & Emails librarian for paywalled paper / ILL (10--20/sem) or fills book purchase form; connects via IT VPN off campus; waits & Returns token, collects bag, exits; claims forgotten items from security next day; collects No-Dues at graduation \\
 \lineinteraction{5}
-\rowcolor{laneFS}\lane{Frontstage actions} & \emph{No frontstage} & Circulation staff issue, return and renew & Librarian replies by email; the book appears on the shelf & Security returns items after checking ownership \\
+\rowcolor{laneFS}\lane{Frontstage actions (visible)} & \emph{No direct frontstage interaction} (no staff rounds or daytime held-items desk) & Circulation staff issue, discharge, renew books (in under 5 min) and verify fine receipts (10 AM--8 PM Mon--Sat; Sun returns only) & Librarian replies by email when paper/ILL arrives; purchased book placed on new-arrivals shelf; \emph{no frontstage for off-campus VPN} & Gate attendant returns bag; security guard verifies ownership and returns forgotten items next day; counter stamps No-Dues \\
 \linevisibility{5}
-\rowcolor{laneBS}\lane{Backstage actions} & No release or held-items process & Loan kept in LIBSYS, on a paper card and on biometric; reservation notice when returned; overdue notice after the due date & Download from own subscriptions or borrow through the ILL network; for books: compile, check duplicates, committee list, order, accession and Dewey (5 to 7 days) & Security collects items at closing \\
+\rowcolor{laneBS}\lane{Backstage actions (invisible)} & No seat-release rule, no held-items shelf or log; housekeeping cleans around unattended items & Loan recorded 3 ways (LIBSYS + paper card + biometric); reservation queue & Download from subscriptions or request via ILL partner network (copyright check); acquisition duplicate check, LAC list, PO, 2--3 day processing & Security sweeps reading room at closing and stores items overnight (no shared log with library); clearance check \\
 \lineinternal{5}
-\rowcolor{laneSP}\lane{Support processes} & Library rules: ``not responsible for loss'' & LIBSYS10 circulation and RFID; payment gateway and finance & Library committee; vendors; finance; other libraries & Security agency \\
+\rowcolor{laneSP}\lane{Support processes} & Library policy: ``not responsible for any loss'' & LIBSYS10 circulation module & LAC approval cycle; book vendors; finance; partner libraries / DELNET; IT VPN servers & Outsourced security agency (CFS); academic clearance (Academic Office); UGC/NAAC standards audits \\
 \midrule
-\lane{Phygital handoff} & \phys\ only & \phys\hto\human\hto\digi\ book, staff, LIBSYS and card & \digi\hto\human\hto\digi\ email, librarian, PDF & \phys\hto\human\ store, guard \\
-\lane{Failure point} & \fp{3} a rule with no owner & Counter closed while building open; renewal needs the book & No status from request to arrival & Next-day claim only \\
-\lane{Wait point} & Walking back early to guard the seat & Hold waits for counter hours & Committee, supply, 5 to 7 days & Next day for forgotten items \\
+\lane{Touchpoint type} & \phys\ physical; institutional (rule) & \human\ human, \phys\ physical, \digi\ digital & \digi\ digital, \human\ human, institutional & \human\ human, \phys\ physical, institutional \\
+\lane{Phygital handoff} & \phys\ only (no handoff) & \phys\hto\human\hto\digi\ book, staff, LIBSYS + card & \digi\hto\human\hto\digi\ email, librarian, PDF (or \phys\ print) & \phys\hto\human\ closing sweep to security store \\
+\lane{Fail points (FP)} & \fp{3} seat rule has no owner or break space; \fp{14} no named night/emergency lead & \fp{7} counter shut after 8 PM while building open, 24h hold clock runs while shut; \fp{8} renewal needs book, reminder late; \fp{15} fine receipt by hand & \fp{9} purchase silent from submit to shelf; \fp{10} ILL invisible on one inbox; \fp{11} off-campus VPN failure falls between library and IT & \fp{13} no daytime lost-and-found, closing claim unwritten; \fp{14} night evacuation/first-aid unnamed; \fp{15} manual No-Dues \\
+\lane{Wait points (W)} & Hurrying back early to guard seat & \textbf{W7}: Hold pickup waits for counter hours (10 AM--8 PM) & \textbf{W4}: LAC wait + 4--8 wk vendor + 2--3 day processing; \textbf{W5}: ILL wait & \textbf{W6}: Next-day wait to claim forgotten item from security \\
+\lane{Moments of truth} & \textbf{MOT6}: ``Are my seat and belongings still there?'' & \textbf{MOT3}: Leaving counter with issued book in under 5 min (works well) & \textbf{MOT4}: Requested paper arrives; \textbf{MOT5}: Off-campus VPN login works & \textbf{MOT7}: ``Can I recover my forgotten charger or notebook?'' \\
+\lane{Problem level} & Service, rooted in system & Service (\fp{7}), Touchpoint (\fp{8}, \fp{15}) & Service (\fp{9}, \fp{10}), System (\fp{11}) & Service (\fp{13}, \fp{15}), System (\fp{14}) \\
+\lane{Fragments (SF)} & SF-13, SF-06, SF-10, SF-26, SF-27 & SF-02, SF-03, SF-04, SF-18, SF-31, SF-34, SF-35, SF-46 & SF-17, SF-24, SF-29, SF-30, SF-20, SF-38, SF-47, SF-48 & SF-10, SF-12, SF-19, SF-36, SF-49, SF-50 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 \end{landscape}
 
+\subsection{Complete Registers of Fail Points (FP1--FP15), Wait Points (W1--W7), Moments of Truth (MOT1--MOT7), and Handoffs (H1--H14)}
+
+Class 9 teaches that a service blueprint exists to expose single points of failure (``red flags''), bottlenecks, and cross-line handoffs (Class 9, slides 22--24). Tables~\ref{tab:allfps} and~\ref{tab:allhandoffs} document all 15 fail points, 7 wait points, 7 moments of truth, and 14 handoffs across the as-is blueprint.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All 15 blueprint fail points (FP1--FP15), 7 wait points (W1--W7), and 7 moments of truth (MOT1--MOT7)}
+\label{tab:allfps}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}lL{4.8cm}L{1.8cm}L{2.8cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Blueprint fail point (lectures p.~22, 24)} & \textbf{Stage(s)} & \textbf{Linked fragments} & \textbf{Layer where failure starts} \\
+\midrule
+\fp{1} & Official hours only online; no board or seat count at entrance & 1 \hto\ 4 & SF-16, SF-22, SF-12 & Backstage (no named page/board owner) \\
+\fp{2} & One visit recorded 4--5 ways at the door; broken biometric; laptop rewritten & 2 & SF-01, SF-15, SF-42, SF-43 & Support (3 units share door tech; no purpose rule) \\
+\fp{3} & ``Do not reserve seats'' notice with no time limit, rounds, or shelf & 4 \hto\ 5 & SF-13, SF-06, SF-32 & Backstage (no seat management process) \\
+\fp{4} & Reading room full in exams and library points nowhere & 4 & SF-09 & Support (Academic Office exam rooms unlinked) \\
+\fp{5} & Call number handed over as unexplained ``code''; shelf may not match OPAC & 3 & SF-07, SF-28, SF-44 & Frontstage \& Backstage (5-yearly stock check) \\
+\fp{6} & Broken socket, chair or light reported with no library-side loop & 4 & SF-14, SF-37, SF-45 & Support (tickets sit in CFS/IT queues unseen) \\
+\fp{7} & Counter closes at 8 PM while building open to midnight/1 AM; hold clock runs & 6 & SF-02, SF-03, SF-31, SF-46 & Backstage (counter hours vs.\ building hours) \\
+\fp{8} & Renewal requires physical book at counter; reminder sent only after due date & 6 & SF-04, SF-34 & Backstage (LIBSYS circulation settings) \\
+\fp{9} & Book purchase request silent from submit through LAC and 2--3 day processing & 7 & SF-29, SF-17 & Backstage (no single log or requester alert) \\
+\fp{10} & Paper requests and ILL (10--20/sem) invisible on one personal email inbox & 7 & SF-30, SF-24 & Across line of visibility (no front door or ticket) \\
+\fp{11} & Off-campus e-resource / VPN failure falls between library and IT & 7 & SF-20, SF-38 & Support (IT owns VPN; library owns subscription) \\
+\fp{12} & Seven separate discovery front doors; no first-year onboarding & 1, 3, 7 & SF-08, SF-33 & Frontstage \& Backstage (unlinked portals) \\
+\fp{13} & Forgotten items have no daytime route; closing security store has no shared log & 8 & SF-19 & Backstage (library \textbullet\ security handoff) \\
+\fp{14} & No named night duty, first-aid responder, fire warden, or accessible format route & 4, 5, 7, 8 & SF-10, SF-26, SF-27, SF-47, SF-48 & Support \& Backstage (safety/inclusion unclaimed) \\
+\fp{15} & Online fine payment requires bringing paper/email receipt; manual No-Dues & 6, 8 & SF-35, SF-36 & Backstage (finance/academic clearance link) \\
+\midrule
+\multicolumn{5}{@{}L{\textwidth}@{}}{\textbf{Wait points (bottlenecks):} \textbf{W1} Gate register/token queue (4/11) \textbullet\ \textbf{W2} Hunting for free carrel \textbullet\ \textbf{W3} Waiting for rack helper \textbullet\ \textbf{W4} LAC cycle + 4--8 wk vendor + 2--3 day processing \textbullet\ \textbf{W5} Informal ILL wait \textbullet\ \textbf{W6} Next-day claim from security \textbullet\ \textbf{W7} Hold waits for 10 AM--8 PM counter.} \\
+\multicolumn{5}{@{}L{\textwidth}@{}}{\textbf{Moments of truth (MOT):} \textbf{MOT1} Hours/seats check \textbullet\ \textbf{MOT2} Seat or no seat in exams \textbullet\ \textbf{MOT3} Book in hand (under 5 min issue works) \textbullet\ \textbf{MOT4} ILL/paper copy arrives \textbullet\ \textbf{MOT5} Off-campus VPN login \textbullet\ \textbf{MOT6} Seat \& belongings safe after break \textbullet\ \textbf{MOT7} Recovering forgotten item.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{As-is handoff register (H1--H14, Class 9 slide 24 ``key handoffs'')}
+\label{tab:allhandoffs}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}lL{3.8cm}L{2.2cm}L{2.3cm}L{1.4cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{From \hto\ To} & \textbf{What passes} & \textbf{Line crossed} & \textbf{Type} & \textbf{What happens when it fails} \\
+\midrule
+H1 & Library pages \hto\ Student & Hours and rules & Interaction & \digi\hto\human & Student has no board at door; rules learnt by correction (\fp{1}) \\
+H2 & Exam calendar \hto\ Library \hto\ Security/CFS & 1 AM extension, night cover & Internal interaction & \digi\hto\human & Undated exam notice; night duty unposted (SF-22, SF-10) \\
+H3 & Student \hto\ Gate staff \hto\ 3 records & Identity, laptop, bag & Interaction, Visibility & \phys\hto\human\hto\digi & Queue at door; lost token has no recovery route (\fp{2}) \\
+H4 & ``Do not reserve'' notice \hto\ Nobody & Seat rule & Interaction only & \phys\hto\emph{none} & Held seats stay held for hours (\fp{3}, SF-13) \\
+H5 & Reading room \hto\ Library office & Seat occupancy/demand & Visibility & \phys\hto\emph{none} & Librarian sees no queue, assumes ``everything is fine'' (SF-32) \\
+H6 & Student \hto\ Staff \hto\ CFS or IT queue & Facility or desktop fault & Visibility, Internal & \human\hto\digi & Broken socket or chair stays unfixed with no update (\fp{6}) \\
+H7 & Web OPAC \hto\ Helper \hto\ Stack rack & Dewey call number & Interaction & \digi\hto\human\hto\phys & Student cannot read code alone; empty shelf (\fp{5}) \\
+H8 & Counter \hto\ LIBSYS + Card + Biometric & Book loan transaction & Visibility, Internal & \human\hto\digi\phys & Hidden staff workload keeping 3 duplicate records (SF-18) \\
+H9 & LIBSYS \hto\ Student & Hold ready, overdue notice & Visibility & \digi\hto\human & 24h hold expires while counter shut; reminder late (\fp{7}, \fp{8}) \\
+H10 & Requester \hto\ Acquisition \hto\ LAC \hto\ Vendor \hto\ Cataloguing \hto\ Requester & Book purchase request \& 2--3 day processing & All three lines & \digi\hto\human\hto\phys & Complete silence from submission to shelf (\fp{9}, SF-17, SF-29) \\
+H11 & User \hto\ Librarian \hto\ Partner library \hto\ User & Paper / ILL request (10--20/sem) & All three lines & \digi\hto\human\hto\digi & 6 of 11 unaware service exists; single inbox (\fp{10}, SF-30) \\
+H12 & User \hto\ IT VPN \hto\ Publisher platform & Off-campus authentication & Internal interaction & \digi\hto\emph{none} & User gives up when VPN fails; library never sees ticket (\fp{11}) \\
+H13 & Reading room \hto\ Security \hto\ Overnight store \hto\ Owner & Forgotten items at closing & Visibility & \phys\hto\human & No daytime lost-and-found; next-day claim unwritten (\fp{13}) \\
+H14 & Payment gateway \hto\ Student \hto\ Counter & Online overdue fine receipt & Interaction & \digi\hto\human\hto\phys & Student must carry or email receipt to clear record (\fp{15}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsection{What the blueprint shows}
 
 Class 9 says a blueprint exists to find single points of failure, bottlenecks and redundant manual handoffs
-(lectures, slide 22). Ours shows all three.
+(lectures, slide 22). Ours shows all three:
 \begin{itemize}
 \item \textbf{Single points of failure.} Three stages have no frontstage at all, and in two of them (finding a seat,
   stepping away) there is no backstage either. The ``Do not reserve seats'' notice is a frontstage sign with nothing
-  behind it.
-\item \textbf{Bottlenecks.} The door and the counter's closing time are the two places where students wait or lose
-  the chance to act.
-\item \textbf{Redundant manual handoffs.} A visit is recorded four times at the door and a loan three times at the
-  counter. The work is real but adds nothing for the student.
+  behind it. Of the 15 fail points, 12 start below the line of visibility (7 in the library's backstage, 5 in the support layer).
+\item \textbf{Bottlenecks.} The door (W1), the reading-room seat hunt (W2), the LAC purchase cycle (W4), and the counter's 8 PM closing time (W7) are the places where students wait or lose the chance to act.
+\item \textbf{Redundant manual handoffs.} A visit is recorded four to five times at the door (H3) and a loan three times at the
+  counter (H8). The work is real but adds nothing for the student.
 \end{itemize}
 Lecture 2 asks a hard question: ``did you actually design a service, or did you map a system?'' (Class 7, slide 9).
-At this point we had mapped a system. Most of the failure points start below the line of visibility, in a missing
-owner, process or flow. That told us our redesign would mostly add owners and processes behind existing touchpoints,
-and would add new touchpoints only where the student needs one.
+At this point we had mapped a system. Because 12 of the 15 failure points start below the line of visibility, our redesign must pair every frontstage touchpoint with a named backstage owner, process, and log.
 
-\section{Ranking the service fragments}
+\section{Service Fragmentation: All 50 Fragments Across Frontstage, Backstage, and the Line of Visibility}
+\label{sec:allfragments}
 
 Lecture 1 defines fragmentation as what happens when different people design different pieces of a service and
-nobody designs the whole (Lecture 1, slide 37). Working through the blueprint stage by stage, we registered
-\textbf{41 service fragments}: 12 between touchpoints the student meets, 16 between backstage providers, and 13 across
-the line of visibility. We rated each by how often students meet it and how much it costs them when they do. The
-ratings are team judgements from the evidence, not measurements.
+nobody designs the whole (Lecture 1, slide 37), and Class 10 notes that a service is fragmented ``if each activity is handled independently without coordination'' (Class 10, slide 41). A backstage failure can fail the entire service even when the visible touchpoint works (Lecture 1, slides 35--36).
 
-\begin{figure}[H]
+Walking through our 78-point audit (\texttt{deliverables/11-fragment-points-audit.md}) and the as-is blueprint stage by stage, we registered \textbf{50 service fragments (SF-01 to SF-50)} across three structural boundaries:
+\begin{enumerate}
+\item \textbf{Within the Frontstage (Frontstage \,{\scriptsize\faIcon{arrows-alt-h}}\,  Frontstage, 16 fragments: SF-01 to SF-12, SF-42 to SF-45):} The user meets multiple visible touchpoints that do not coordinate with each other (e.g., four records at one entrance door; a counter that closes at 8 PM while the building stays open until midnight/1 AM and the reading room runs 24x7; a 24-hour hold pickup clock that ticks while the counter is shut; seven unlinked search portals; small printed spine labels with no tactile or audio route).
+\item \textbf{Within the Backstage and Support Layers (Backstage \,{\scriptsize\faIcon{arrows-alt-h}}\,  Backstage/Support, 17 fragments: SF-13 to SF-28, SF-46):} Invisible handoffs between library sections, committees, or boundary units where nobody owns the end-to-end chain (e.g., the ``Do not reserve seats'' notice with no staff round or holding shelf behind it; facility faults disappearing into CFS/IT queues; entry hardware split across three units; no named maintainer for web pages; book purchases waiting on LAC meetings; off-campus VPN failures falling between library and IT; Thesis Cell and library keeping four different thesis counts; returns reshelved with no documented routine).
+\item \textbf{Across the Line of Visibility (Frontstage \,{\scriptsize\faIcon{arrows-alt-h}}\,  Backstage, 17 fragments: SF-29 to SF-41, SF-47 to SF-50):} Breaks where a student acts in front and nothing comes back from behind, or where student demand never crosses the line of visibility to reach library decisions (e.g., 10--20 ILL and paper requests per semester running out of one personal email inbox with no front page or ticket status; book requesters hearing nothing during the LAC wait or 2--3 days of technical processing; reading-room seat demand never counted, leading the librarian to believe ``everything is fine''; zero first-year onboarding; no request route for audiobooks, braille, book donations, or study-visit learnings).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={rounded corners=2pt,draw=#1,fill=white,text width=3.9cm,align=left,font=\tiny,inner sep=3.5pt},
+  hdr/.style={rounded corners=2pt,fill=#1,text=white,font=\scriptsize\bfseries,minimum width=4.1cm,minimum height=0.55cm,align=center},
+  arr/.style={{Latex[length=1.8mm]}-{Latex[length=1.8mm]},thick,#1}]
+  % 3 columns for the 3 fragmentation zones
+  \node[hdr=accent!90!black] (h1) at (0,0) {1. WITHIN FRONTSTAGE (16)};
+  \node[hdr=brand] (h2) at (5.3,0) {2. WITHIN BACKSTAGE (17)};
+  \node[hdr=fail] (h3) at (10.6,0) {3. ACROSS VISIBILITY LINE (17)};
+  \node[box=accent!90!black,anchor=north] (b1) at (0,-0.4) {
+    \textbf{Touchpoint to Touchpoint}\\
+    \textbullet\ \textbf{SF-01, 42, 43:} 4--5 entry records; broken biometric; laptop rewritten every visit\\
+    \textbullet\ \textbf{SF-02, 03, 04:} Counter 10--8 vs.\ building 9--12/1 AM \& RR 24x7; 24h hold clock ticks while shut; renewal needs book\\
+    \textbullet\ \textbf{SF-05, 07, 08, 44:} Floor book rules; unexplained call number; 7 search doors; sight-only stacks\\
+    \textbullet\ \textbf{SF-06, 09, 10, 11, 12, 45:} No break spot; full room points nowhere; no night route; scattered contacts; no closing warning; uneven desk power};
+  \node[box=brand,anchor=north] (b2) at (5.3,-0.4) {
+    \textbf{Provider to Provider / Support}\\
+    \textbullet\ \textbf{SF-13:} Seat notice author vs.\ nobody acting on floor\\
+    \textbullet\ \textbf{SF-14, 15, 20:} Faults in CFS/IT queues; entry tech split across 3 units; VPN falls between library \& IT\\
+    \textbullet\ \textbf{SF-16, 22:} No named owner for hours/rules or exam-mode switch\\
+    \textbullet\ \textbf{SF-17, 18, 46:} Acquisition chain gated by LAC; loan logged 3 ways; unowned return-to-shelf routine\\
+    \textbullet\ \textbf{SF-19, 21, 23, 24, 25, 26, 27, 28:} Closing lost items; 4 thesis counts; no student on LAC; personal inboxes; workspace cleared; night safety \& accessibility unclaimed; 5-yr stock check};
+  \node[box=fail,anchor=north] (b3) at (10.6,-0.4) {
+    \textbf{Frontstage to Backstage}\\
+    \textbullet\ \textbf{SF-30, 29:} Paper/ILL (10--20/sem) \& book purchases have no status back to user (silent 2--3 day processing)\\
+    \textbullet\ \textbf{SF-32:} Seat demand never crosses line to staff (``everything is fine'')\\
+    \textbullet\ \textbf{SF-33:} No onboarding; rules learnt by correction\\
+    \textbullet\ \textbf{SF-31, 34, 35, 36:} Hold notice channel unwritten; reminder only after due date; fine receipt by hand; manual No-Dues\\
+    \textbullet\ \textbf{SF-37, 38, 39, 40, 41:} Desktop faults; publisher blocks; stats unshared; course lists unmatched; visitor let-in\\
+    \textbullet\ \textbf{SF-47, 48, 49, 50:} No route for audiobooks, braille, study-visit ideas, or book/kit donations};
+\end{tikzpicture}
+\caption{Structural map of all 50 service fragments across the three service boundaries}
+\label{fig:fragzones}
+\end{figure}
+
+{\small
+\begin{longtable}{@{}lL{1.7cm}L{5.1cm}L{2.3cm}L{1.3cm}cc@{}}
+\caption{Complete master register of all 50 service fragments (SF-01 to SF-50)}
+\label{tab:all50sf}\\
+\toprule
+\textbf{ID} & \textbf{Boundary} & \textbf{Fragment name and mechanism} & \textbf{Owner today} & \textbf{Level} & \textbf{Sev.} & \textbf{Freq.} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Boundary} & \textbf{Fragment name and mechanism} & \textbf{Owner today} & \textbf{Level} & \textbf{Sev.} & \textbf{Freq.} \\
+\midrule\endhead
+SF-01 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Four or five entry records for one visit (register, biometric, token, bag, RR register) & Split (Lib/Sec/IT) & Service & High & High \\
+SF-02 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Counter shut after 8 PM \& Sun issue while building open to midnight/1 AM & Circulation & Service & Med & Med \\
+SF-03 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & 24-hour hold pickup clock runs while counter is shut & Circulation & Touchpt & Med & Low \\
+SF-04 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Book renewal requires carrying the physical book to counter & Circulation & Touchpt & Med & Med \\
+SF-05 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Personal/issued book rules differ by floor (banned in stacks, allowed in RR) & Gate / Circulation & Touchpt & Low & Low \\
+SF-06 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & No break/call space near reading room, so items stay on desk to hold spot & None & Service & Med & High \\
+SF-07 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Dewey call number handed over as unexplained ``code''; no floor map & Helpers & Touchpt & Med & Med \\
+SF-08 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Seven separate front doors to discovery (OPAC, e-journals, theses, IRINS, etc.) & Unlinked & Service & Med & High \\
+SF-09 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Full reading room in exams points nowhere (overflow classrooms unlinked) & None & System & Med & Med \\
+SF-10 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & No stated after-midnight entry/exit route or duty contact for 24x7 reading room & Unknown & Service & Med & Low \\
+SF-11 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Many contact addresses/extensions with no ``ask here for X'' routing table & Library team & Service & Med & Med \\
+SF-12 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & No fixed closing warning or announcement before 8 PM or midnight close & Circulation / Guard & Touchpt & Med & Med \\
+SF-13 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & ``Do not reserve seats'' notice has no owner, time limit, round or holding shelf & None & Service & High & High \\
+SF-14 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Facility faults (sockets, chairs, A/C) go to CFS/IT queues library cannot track & CFS / IT & System & Med & Med \\
+SF-15 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Entry hardware/records split across Library, Security and IT with no purpose rule & Lib / Sec / IT & System & Med & High \\
+SF-16 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & No named owner or ``last checked'' date for hours, FAQ and rules pages & None & System & High & High \\
+SF-17 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Acquisition requests arrive across 3 channels with no single log; gated by LAC & Acquisition / LAC & System & Med & Low \\
+SF-18 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Every book loan recorded 3 ways (LIBSYS10 + paper book card + biometric) & Circulation & Touchpt & Low & High \\
+SF-19 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Forgotten items collected only at closing by security; no daytime lost-and-found & Security & Service & Med & Low \\
+SF-20 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Off-campus e-resource / VPN failures fall between Library and IT Help Portal & Library / IT & System & High & Low \\
+SF-21 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Theses split between Thesis Cell and library with 4 conflicting counts & Thesis Cell / Lib & System & Med & Low \\
+SF-22 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Exam-mode hours extension chain across calendar, security and CFS unowned & Unknown & System & Med & Med \\
+SF-23 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Library Advisory Committee has no student member and no ``You said, we did'' loop & LAC & System & Med & Med \\
+SF-24 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Help Portal ``Library Office'' has 0 tickets while requests sit in personal inboxes & Individual staff & Service & Med & Med \\
+SF-25 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Adjacent workspace cleared for placement tests without library coordination & Academic Office & System & Low & Low \\
+SF-26 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Emergency first-aid responder and night fire evacuation warden unnamed & Lib / CFS / Sec & System & Med & Low \\
+SF-27 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Supp & Accessibility (step-free route, assistive PC, formats) unclaimed by any unit & None & System & Med & Low \\
+SF-28 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Stock checked only every 5 years; OPAC can say ``available'' when shelf is empty & LAC stock team & Service & Low & Low \\
+SF-29 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Book purchase requester hears nothing during LAC wait and 2--3 day processing & Acquisition & Service & Med & Low \\
+SF-30 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Paper requests and ILL (10--20/sem) run invisibly on one email inbox with no status & Librarian & Service & High & Med \\
+SF-31 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Reservation ready-notice channel undocumented; user may miss 24h pickup & Circulation & Touchpt & Med & Low \\
+SF-32 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Reading-room seat demand never crosses line of visibility to staff or LAC & None & System & High & High \\
+SF-33 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & No first-year library onboarding; rules learnt from signs, friends or correction & None & Service & High & High \\
+SF-34 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Overdue email sent only after due date; no pre-due reminder & Circulation & Touchpt & Low & Med \\
+SF-35 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Online fine payment requires student to bring/email receipt to clear record & Circulation / Fin & Touchpt & Low & Low \\
+SF-36 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & No-Dues clearance link between counter, Help Portal and academics unwritten & Circulation & Service & Low & Low \\
+SF-37 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Library desktop fault passes User \hto  Staff \hto  IT with no status & Library / IT & Service & Low & Low \\
+SF-38 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Publisher bulk-download IP block has no status alert to campus users & E-resource admin & Service & Low & Low \\
+SF-39 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Circulation and e-resource usage statistics collected but never shared with users & Library & System & Low & Med \\
+SF-40 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Course reading lists not matched to library holdings before semester starts & Acquisition / Fac & Service & Low & Low \\
+SF-41 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & External visitor gate let-in and office approval handoff unwritten & Library / Gate & Touchpt & Low & Low \\
+SF-42 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Fingerprint biometric reader is non-functional but remains an unclarified door step & IT / Gate & Touchpt & Low & High \\
+SF-43 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Laptop make and serial rewritten on paper every visit for the same device & Security & Service & Med & High \\
+SF-44 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Book stacks rely on small printed labels; cannot be navigated without sight & None & Service & Med & Low \\
+SF-45 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Front & Not every carrel reaches a working power socket; no charger lending at desk & CFS / Desk & Touchpt & Med & Med \\
+SF-46 & Back \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Returned books move to shelves with no daily sorting routine or hold-check gate & Circulation & Service & Low & Med \\
+SF-47 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & No audiobooks in catalogue, no headphones to borrow, no listening corner & None & Service & Low & Unk \\
+SF-48 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & No request route to Sugamya Pustakalaya, Bookshare, Drishti or a braille press & None & Service & Med & Low \\
+SF-49 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Learnings from incoming MLISc visits and outgoing peer visits have no route to LAC & Librarian & System & Low & Low \\
+SF-50 & Front \,{\scriptsize\faIcon{arrows-alt-h}}\,  Back & Donated textbooks and student study kit (calculators, notes) have no intake route & None & Service & Low & Low \\
+\bottomrule
+\end{longtable}}
+
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=9.4cm,y=7.2cm,font=\tiny]
   \fill[faillight] (0.5,0.5) rectangle (1,1);
@@ -356,29 +569,29 @@ ratings are team judgements from the evidence, not measurements.
   \node[below,font=\scriptsize] at (0.5,-0.02) {how often students meet it \faIcon{long-arrow-alt-right}};
   \node[rotate=90,above,font=\scriptsize] at (-0.02,0.5) {how much it costs them \faIcon{long-arrow-alt-right}};
   \foreach \x/\y/\k/\t/\c [count=\i] in {
-    0.80/0.86/1/Seat rule with no owner/fail,
-    0.93/0.70/2/Four entry records/fail,
-    0.87/0.79/3/No owner of hours and rules/fail,
-    0.72/0.80/4/Seat demand unseen/fail,
-    0.65/0.71/5/No onboarding/fail,
-    0.45/0.76/6/Paper requests and ILL invisible/accent,
-    0.25/0.70/7/Off-campus failure has no owner/accent,
-    0.62/0.55/8/Counter closed while building open/fail,
-    0.15/0.62/9/No accessible formats/accent,
-    0.38/0.58/10/Repairs with no library loop/accent,
-    0.78/0.59/11/{No place to pause, items stay}/fail,
-    0.70/0.42/12/Many starting points for search/brand,
-    0.22/0.52/13/Purchase request silent/accent,
-    0.86/0.20/14/Loan recorded three ways/brand,
-    0.48/0.24/15/Reminder only after due date/muted}{
+    0.80/0.86/1/SF-13 Seat rule with no owner/fail,
+    0.93/0.70/2/SF-01 Four entry records \& laptop/fail,
+    0.87/0.79/3/SF-16 No owner of hours and rules/fail,
+    0.72/0.80/4/SF-32 Seat demand unseen/fail,
+    0.65/0.71/5/SF-33 No onboarding/fail,
+    0.45/0.76/6/SF-30 Paper requests \& ILL invisible/accent,
+    0.25/0.70/7/SF-20 Off-campus failure has no owner/accent,
+    0.62/0.55/8/SF-02 Counter closed while building open/fail,
+    0.15/0.62/9/SF-27 \& 48 No accessible formats/accent,
+    0.38/0.58/10/SF-14 Repairs with no library loop/accent,
+    0.78/0.59/11/{SF-06 No place to pause, items stay}/fail,
+    0.70/0.42/12/SF-08 Many starting points for search/brand,
+    0.22/0.52/13/SF-29 Purchase request silent/accent,
+    0.86/0.20/14/SF-18 Loan recorded three ways/brand,
+    0.48/0.24/15/SF-34 Reminder only after due date/muted}{
     \node[circle,fill=\c,text=white,font=\tiny\bfseries,inner sep=1pt,minimum size=11pt] at (\x,\y) {\k};
     \node[anchor=west,font=\scriptsize] at (1.05,1.02-\i*0.066) {\textcolor{\c}{\textbf{\k}}\ \ \t};}
 \end{tikzpicture}
-\caption{Service fragments by frequency and cost to students (team judgement from the evidence)}
+\caption{Priority service fragments plotted by frequency and cost to students (team judgement from evidence)}
 \label{fig:quadrant}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{The top ten service fragments}
 \label{tab:top10}
@@ -386,16 +599,16 @@ ratings are team judgements from the evidence, not measurements.
 \toprule
 \textbf{Rank} & \textbf{Fragment} & \textbf{Where it sits} & \textbf{Why it ranks here} \\
 \midrule
-1 & A seat rule with no owner or process & Backstage to backstage & The brief's exam pain; 10 of 11 leave items; 4 of 9 could not always find a seat \\
-2 & One visit recorded four ways at the door & Frontstage to frontstage & 7 of 11 met a delay or doubt; happens on every visit \\
-3 & No owner of hours and rules & Backstage to backstage & Two published closing times; students gave three \\
-4 & The library cannot see seat demand & Across the line & Explains why the librarian sees ``everything fine'' \\
-5 & No onboarding & Across the line & Root of the awareness gap: rules learnt by correction \\
-6 & Paper requests and ILL on one inbox & Across the line & Real service, no page, form or status; 6 of 11 unaware \\
-7 & Off-campus failure falls between library and IT & Backstage to support & 5 of 11 would ask nobody or do not know whom \\
-8 & Counter closed while the building is open & Frontstage to frontstage & Four to five hours every evening with no borrowing \\
-9 & No accessible formats & Backstage to support & No service in any document for students who cannot read print \\
-10 & Repairs with no library loop & Backstage to support & Faults wait in other units' queues \\
+1 & SF-13: A seat rule with no owner or process & Backstage to backstage & The brief's exam pain; 10 of 11 leave items; 4 of 9 could not always find a seat \\
+2 & SF-01 (with SF-42, 43): One visit recorded four ways at the door & Frontstage to frontstage & 7 of 11 met a delay or doubt; happens on every visit \\
+3 & SF-16: No owner of hours and rules & Backstage to backstage & Timings only online; rules learnt by correction \\
+4 & SF-32: The library cannot see seat demand & Across the line & Explains why the librarian sees ``everything fine'' \\
+5 & SF-33: No onboarding & Across the line & Root of the awareness gap: rules learnt by correction \\
+6 & SF-30: Paper requests and ILL (10--20/sem) on one inbox & Across the line & Real service, no page, form or status; 6 of 11 unaware \\
+7 & SF-20: Off-campus failure falls between library and IT & Backstage to support & 5 of 11 would ask nobody or do not know whom \\
+8 & SF-02: Counter closed while the building is open & Frontstage to frontstage & Four to five hours every evening with no borrowing \\
+9 & SF-27 \& SF-48: No accessible formats or braille route & Across the line & No service in any document for students who cannot read print \\
+10 & SF-14: Repairs with no library loop & Backstage to support & Faults wait in other units' queues \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -405,13 +618,13 @@ ratings are team judgements from the evidence, not measurements.
 From the ranking we chose the three failure points that the poster's panel 04 asks for: specific moments where poor
 backstage coordination causes visible frontstage frustration. Each card below links the two sides.
 
-\begin{failbox}{\fp{1}\ \ Seven doors, two answers: the library's information has no owner}
+\begin{failbox}{\fp{1}\ \ Seven doors, no single guide: the library's information has no owner}
 \begin{tabularx}{\linewidth}{@{}L{3.4cm}Y@{}}
-\textbf{Frontstage frustration} & Students cannot be sure when the reading room closes, do not know what the library offers, and start with Google. Searching means choosing between the OPAC, the theses list, e-journal pages, the open-access list and the publications site. \\
-\textbf{Backstage cause} & No single owner of hours, rules and how-to information. Each page and list is kept separately, so they drift apart. There is no onboarding. \\
+\textbf{Frontstage frustration} & Students have no hours or seat board at the door, do not know what the library offers, and start with Google. Searching means choosing between the OPAC, the theses list, e-journal pages, the open-access list and the publications site. \\
+\textbf{Backstage cause} & No single owner of hours, rules and how-to information. Each page and list is kept separately. There is no onboarding. \\
 \textbf{Handoff that breaks} & Library pages \hto\ student \\
 \textbf{Problem level} & System \\
-\textbf{Evidence} & Hours page ``24 x 7'' against FAQ and brochure ``9 AM to 3 AM''; students answered 3 AM (6), 24 hours (3), midnight (1), don't know (1); 7 went to Google first; 6 did not know about theses or paper requests; rules learnt from signs (6), friends (4), staff correction (3) \\
+\textbf{Evidence} & Official hours (Mon-Sat 9 AM to midnight, Sun/holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7) are only online; 7 went to Google first; 6 did not know about theses or paper requests; rules learnt from signs (6), friends (4), staff correction (3) \\
 \end{tabularx}
 \end{failbox}
 
@@ -450,7 +663,7 @@ With the evidence in, we returned to the eight parts of the brief from Chapter~\
 (Figure~\ref{fig:briefparts}) and gave each a verdict. This is the step that kept us from designing for a problem
 that is not there.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Each part of the Option 16 brief, with the verdict from our evidence}
 \label{tab:briefverdict}
@@ -497,7 +710,7 @@ shelf does not hold.
 into the night. When students cannot find, trust or keep what the library offers, that investment does not reach
 their learning, and the time lost falls in exam weeks, when it costs the most.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Service boundaries}
 \label{tab:boundaries}
@@ -520,7 +733,7 @@ How Might We questions turn a problem into an invitation to design without fixin
 wrote them from the failure points and gaps, never from a solution we already liked. We then used laddering: asking
 ``why?'' gives a broader question, and asking ``how?'' gives a narrower one (Figure~\ref{fig:ladder2}).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{How Might We questions}
 \label{tab:hmw}
@@ -541,7 +754,7 @@ HMW9 & let the library see demand for seats and requests without watching anyone
 \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   q/.style={rounded corners=3pt,text width=10.4cm,align=left,font=\scriptsize,inner sep=5pt},

@@ -23,17 +23,17 @@ Tags: **PS** public/library document · **RP** team-reported · **UK** unknown �
 |---|---|---|---|---|
 | LS-01 | Membership and identity | Students, faculty, staff, family (family card applied to LAC Chair); ID card essential for all services; lost ID → report and block | — | PS |
 | LS-02 | Entry and presence | Open access (open stacks); personal books/printed material not allowed in main library; library not responsible for items left; ID mandatory | Room hoarding (belongings) | PS; bag rule, laptop token, biometric RP only |
-| LS-03 | Hours | Mon-Sat 9 AM-midnight; Sun/holidays 10 AM-5 PM; 359 days; end-sem exams to 1 AM; circulation 10 AM-8 PM; Sun/holidays returns & renewals | Exam periods | PS, with contradictions (§5) |
+| LS-03 | Hours | Mon-Sat 9 AM-midnight; Sun/holidays 10 AM-5 PM; 359 days; end-sem exams to 1 AM; circulation 10 AM-8 PM; Sun/holidays returns & renewals; reading room 24x7 | Exam periods | PS |
 | LS-04 | Discovery | Web OPAC (search, browse, new additions, ISBN/accession search, My Account); Dewey call numbers; new arrivals monthly lists; publisher catalogues on notice board opposite counter; reference desk | Confusing procedures | PS |
 | LS-05 | Borrowing (issue) | Collect in person at circulation counter with ID; "fully automated" LIBSYS + RFID; loan limits by category | Book reservations | PS; practice (paper card, roll number, ID retained, biometric) RP |
 | LS-06 | Reservation (holds) | Only via Web OPAC, only when book is on loan; max two; collect within 24 h of intimation else cancelled | **Physical book reservations** | PS; how "intimation" is sent UK |
 | LS-07 | Return, renewal, fines, loss, no-dues | Return at counter in hours; renewal once, bring the book; fines Rs 1/day (15 days) then Rs 2/day; online payment + submit receipt; loss → replace; no-dues certificate; overdue email reminders | — | PS, contradictions (§5) |
-| LS-08 | Book request / acquisition | Online form (institutional email + password), <= Rs 2000 each, 4 weeks Indian / 6-8 weeks foreign; LAC approval before ordering; book exhibitions each semester start; faculty urgent online purchase route | Confusing procedures; brief's "ILL" gap | PS; requester notification UK |
+| LS-08 | Book request / acquisition | Online form (institutional email + password), <= Rs 2000 each, 4 weeks Indian / 6-8 weeks foreign; LAC approval before ordering; a book exhibition every year; faculty urgent online purchase route | Confusing procedures; brief's "ILL" gap | PS; requester notification UK |
 | LS-09 | Reference collection and theses ("archives") | Reference books not for loan (PhD exception with faculty recommendation); theses and project reports reference-only, photocopy allowed; theses list online | **Physical archives** | PS |
 | LS-10 | Print journals and magazines | Subscribed list with shelf locations (e.g. D1, D2); 4 newspapers | — | PS |
 | LS-11 | Digital resources | e-journals (IEEE, ACM, Springer, ScienceDirect, JSTOR, SCOPUS, etc.), e-books (core textbooks, PACKT, ACS, LNCS), databases (IndiaStat, Manupatra, EPW RF), e-magazines incl. Harvard Business Review via Edzter; user guide per resource; open access list; fair-use rules (no bulk download); off-campus via VPN ("Get VPN details" link) | **Digital research database access** | PS; onboarding and support route UK |
 | LS-12 | Library computers | For e-journals/e-resources and academic use; strict desktop policy; report faults to staff | — | PS; number and use UK |
-| LS-13 | Reading room | First floor, **54 seats** [Manual p.10, 'Reading Room Facility': 'seating capacity of 54 users'], for users' own books; hours "Open 24x7" [Hours] vs "9 AM-3 AM" [FAQ]; 4 newspapers | Room hoarding; quiet zone; exam periods | PS |
+| LS-13 | Reading room | First floor, **54 seats** [Manual p.10, 'Reading Room Facility': 'seating capacity of 54 users'], for users' own books; hours Open 24x7 [Hours]; 4 newspapers | Room hoarding; quiet zone; exam periods | PS |
 | LS-14 | Study seating in main library | Not described (no seat count, zoning, or seat rules) | Room hoarding; noise | **UK** |
 | LS-15 | Group study rooms and booking | **No group room or booking service in any library document.** Reported rooms are outside the library (R-22) | **Group study room bookings** | Absent from library service (PS by absence; confirm) |
 | LS-16 | Inter-library loan | **Not offered in any document.** Manual aims "to ensure networking among the libraries of similar organizations"; inbound visitor reference access exists (no borrowing) | **Inter-library loans** | Absent (confirm) |
@@ -115,7 +115,7 @@ In 01d I marked "54-seat reading room", "Reading Room 24x7" and the "2026 Librar
 | Study places | Library = reading rooms (own material only, groups allowed, silent) + study areas (benches by the racks). Workspace is not library | LS-13/LS-14 confirmed as the library's two study services; workspace = boundary |
 | Noise | No noise conflicts seen; librarian agrees (R-35) | Brief's "noise conflicts" not observed at IIITH so far |
 | Belongings | Left anywhere in exam weeks, for many reasons; nobody seen acting (R-33) | FR-02 supported by team observation; still single-source |
-| Not-held book | Email request → reply → bought → ~14 days to register before issue (R-36); web form/OPAC route for <= Rs 2000 not tried (R-42) | LS-08 has two request channels; extra 14-day backstage step after arrival (accession, cataloguing, tagging per manual) |
+| Not-held book | Email request → reply → bought → 2 to 3 days to register before issue (R-36); web form/OPAC route for <= Rs 2000 not tried (R-42) | LS-08 has two request channels; extra 14-day backstage step after arrival (accession, cataloguing, tagging per manual) |
 | Document delivery | Users email librarians for papers they cannot access; librarians download and send (R-39) | **New informal service LS-20**, the nearest thing to ILL; email-based, untracked (Help Portal shows no tickets) |
 | Computers | Only for e-resources; not placement assessments (R-38) | LS-12 unchanged; placement use = boundary, not library |
 | Rules learning | Website, friends, staff correction only (R-37) | No onboarding touchpoint (LS-18 gap) |
@@ -124,7 +124,7 @@ In 01d I marked "54-seat reading room", "Reading Room 24x7" and the "2026 Librar
 
 **Revised fragmentation ranking (H; reason)**
 1. **FR-02 Seat use in exam periods** — the brief's "hoarding" matches team observation; no rule, no actor, library disclaims items. Highest pain fit.
-2. **FR-05 Not-held resources** (purchase request + informal document delivery) — real journeys exist: two or three request channels (email, form, OPAC), long backstage (LAC approval, procurement, ~14-day registration), no tracking; it is the library's substitute for the brief's ILL.
+2. **FR-05 Not-held resources** (purchase request + informal document delivery) — real journeys exist: two or three request channels (email, form, OPAC), long backstage (LAC approval, procurement, 2-to-3-day registration), no tracking; it is the library's substitute for the brief's ILL.
 3. **FR-01 Information and onboarding** — contradictions in documents plus rules learnt by correction; cuts across all branches.
 4. **FR-04 Digital access discoverability** — rich offer, low awareness among non-research students; may be "not needed".
 5. **FR-06 Counter process**, **FR-07 Archives** — lower pain.
@@ -143,7 +143,6 @@ In 01d I marked "54-seat reading room", "Reading Room 24x7" and the "2026 Librar
 - **Team and librarian report no problems (R-45, E-004).** Treated as data: a low-complaint service can still hold invisible costs (manual and duplicated work, untracked email requests, waiting time, unawareness). Next evidence should come from non-team students (non-users, first-years, research scholars), not from more opinion questions.
 
 ## 12. Update 2026-11-27 — brochure (SRC-21)
-- C-1 now: reading room **9 AM-3 AM** in FAQ and brochure vs **24x7** on Working Hours page (2 sources vs 1).
 - Bag rule is now PS: bags and belongings kept at a **property counter near the entrance**; visitor's register signed every time; no personal/issued books in stack area; silence, mobiles off; belongings not to be left unattended.
 - Draft blueprint v0: deliverables/06-as-is-blueprint-draft-v0.md. Student survey: research/13-student-survey.md.
 

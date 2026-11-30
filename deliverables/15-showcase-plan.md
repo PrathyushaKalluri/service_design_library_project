@@ -94,7 +94,7 @@ One isometric, low-poly, cutaway building on a single plinth, walls cut at about
 
 | Zone | What's in it | Blueprint stage it serves | Layers it shows |
 |---|---|---|---|
-| A. Outside and entrance gate | Glass doors, one-tap gate, bag counter, register on a side table (fallback), hours board with "last checked" date | 1 Check hours, 2 Enter | Physical evidence, customer, frontstage (guard) |
+| A. Outside and entrance gate | Glass doors, one-tap gate, bag counter, register on a side table (fallback), official hours board | 1 Check hours, 2 Enter | Physical evidence, customer, frontstage (guard) |
 | B. Counter and kiosk | Circulation counter, one self-issue kiosk, 24-hour book drop, holds shelf | 5 Borrow and return | All five |
 | C. Stacks | Four rack rows with range labels, floor map at the end, one shelf-end light | 4 Find a book | Physical evidence, customer, backstage (reshelving) |
 | D. Reading room | 54 carrels shown as about 12 to keep it light, seat tally board at the door, Back-by cards, 4 write-on carrels, charging strip | 3 Find a seat, 4 Study and step away | All five |
@@ -112,7 +112,7 @@ Eight stops plus an overview, in journey order. Each stop is a camera position a
 | # | Stop | Camera on | Phase | Before/after shows |
 |---|---|---|---|---|
 | 0 | Overview | Whole plinth, ecosystem ring visible | n/a | Fail point pins (before) or intervention pins (after) |
-| 1 | Plan the visit | Hours board plus a phone overlay | Before | Two closing times vs one dated answer and Exam Mode |
+| 1 | Plan the visit | Hours board plus a phone overlay | Before | Hours only online vs official hours board at the door and online (9 AM-midnight, counter 10 AM-8 PM, reading room 24x7) |
 | 2 | Enter | Gate and bag counter | During | Register, fingerprint, token, second register vs one tap with laptop saved |
 | 3 | Find a seat | Reading room door and tally board | During | Held seats with bags vs tally board and "if full, try" board |
 | 4 | Study and step away | Carrels, charging, write-on film | During | Bag holding a seat vs Back-by card and staff round |
@@ -163,7 +163,7 @@ This panel is the poster's panel 5, live. Build it from the same data file and e
 
 One switch, top right: **As-is / Redesigned**. Optionally a third state, **New building**, for the conveyor sorter, lockers and built-in desks.
 
-- In the scene, every changed object exists twice, tagged `asis` or `tobe`. The toggle flips visibility with a short fade. As-is pieces: paper register, fingerprint reader with an "out of order" note, "Do not reserve seats" notice with bags on empty desks, two different hours notices, paper card file.
+- In the scene, every changed object exists twice, tagged `asis` or `tobe`. The toggle flips visibility with a short fade. As-is pieces: paper register, fingerprint reader with an "out of order" note, "Do not reserve seats" notice with bags on empty desks,  paper card file.
 - In the overlay, Feels shows the as-is emotion with the dip marked, or the redesigned emotion with the change named.
 - In the blueprint panel, as-is shows fail points (❌), wait points (⏳) and moments of truth (🎯) from doc 12 section 7.3; redesigned shows the starred changed cells from section 10.4.
 - The overview stop in as-is mode draws the emotional curve across the stages with the three biggest dips pinned to the places they happen. That's poster panel 4 in the scene.

@@ -2,7 +2,7 @@
 
 This note redesigns what happens behind the line of visibility at the IIITH library. It starts from the as-is backstage in `research/18-ecosystem-evidence-pack.md` (sections 3.4, 5.7 to 5.12, 6.2, 6.3) and `deliverables/12-library-service-ecosystem-and-blueprint.md` (sections 6 and 7), and the 2026 Library Manual. It adds outside practice and tools with numbers where we found them.
 
-**How to read the numbers.** Web research ran on 29 Nov 2026: 20 searches, then three pages opened in full (DELNET, INFLIBNET ONOS, SOUL features) after a usage limit paused the tools. Every other outside figure comes from search-result summaries. The sources table says which is which. Treat every outside number as a starting point for a quote or a check, not as a fact about IIITH. Rupee figures for US sources aren't converted. Library numbers (54 reading-room seats, about 46,000 books, Rs 2000 request cap, about 14 days processing, stock check every 5 years) come from the manual, brochure and team reports.
+**How to read the numbers.** Web research ran on 29 Nov 2026: 20 searches, then three pages opened in full (DELNET, INFLIBNET ONOS, SOUL features) after a usage limit paused the tools. Every other outside figure comes from search-result summaries. The sources table says which is which. Treat every outside number as a starting point for a quote or a check, not as a fact about IIITH. Rupee figures for US sources aren't converted. Library numbers (54 reading-room seats, about 46,000 books, Rs 2000 request cap, 2 to 3 days processing, stock check every 5 years) come from the manual, brochure and team reports.
 
 **Design stance.** Most of the breaks are handoffs with no owner and no loop back, not missing software. So the order is: fix the handoff and the record first, then switch on what LIBSYS 10 may already do, and only then buy hardware or change systems. Data is collected as counts and totals, never as a record of who sat where or who came in when.
 
@@ -21,7 +21,7 @@ This note redesigns what happens behind the line of visibility at the IIITH libr
 |---|---|---|---|---|
 | P1 | Request intake (books, papers, ILL) | Three channels, personal inboxes, no log | One form, one shared queue with ticket numbers | SF-17, SF-24, SF-29, SF-30 |
 | P2 | Purchase approval | Every title waits for an LAC meeting | Librarian approves single copies under Rs 2000 inside a term budget; LAC ratifies | SF-17, SF-29 |
-| P3 | Ordering, receipt, cataloguing, processing | About 14 days from arrival to issue, all in house | Shelf-ready supply and copy cataloguing; requester gets a hold | SF-17, SF-29, SF-40 |
+| P3 | Ordering, receipt, cataloguing, processing | About 2 to 3 days from arrival to issue, all in house | Keep in-house processing (2 to 3 days); requester gets a hold and an email. Shelf-ready supply not needed now | SF-17, SF-29, SF-40 |
 | P4 | Paper requests and ILL | Real service with no page, owner or log | Same queue; written steps; DELNET or named partners; turnaround target | SF-30, SF-24 |
 | P5 | Circulation records | Loan kept in LIBSYS, on a paper card and by biometric | LIBSYS is the only loan record | SF-18, SF-15 |
 | P6 | Notices (holds, due dates, fines) | Overdue email only; hold notice channel unknown | Pre-due reminder, hold-ready notice, gateway payment matched by staff | SF-31, SF-34, SF-35, SF-03 |
@@ -79,12 +79,12 @@ Each process gives: as-is steps, where it breaks, to-be steps, owner, tool, roug
 
 ### P3. Ordering, receipt, cataloguing and processing
 
-**As-is.** Order with a recognised vendor (discount up to 20% Indian, 25% foreign). Receive books, certify the invoice, send to finance. Accession number on the title page, secret page and invoice; AACR2 entry in LIBSYS; Dewey call number; RFID tag (the manual doesn't say, we infer it); shelf. About 14 days from arrival to issue (team report). The requester isn't told.
+**As-is.** Order with a recognised vendor (discount up to 20% Indian, 25% foreign). Receive books, certify the invoice, send to finance. Accession number on the title page, secret page and invoice; AACR2 entry in LIBSYS; Dewey call number; RFID tag (the manual doesn't say, we infer it); shelf. About 2 to 3 days from arrival to issue (team report). The requester isn't told.
 
-**Where it breaks.** Every record is built in house, one book at a time. The requester can't see the 14 days and doesn't get the book first.
+**Where it breaks.** Processing itself is quick: 2 to 3 days of technical work (due date, book card, labelling, asset management entry). What breaks is that the requester can't see it and doesn't get the book first. Because in-house processing is already fast, a shelf-ready vendor contract is not a priority; the studies below are kept as background only.
 
 **To-be.**
-1. Run an annual rate contract with two or three vendors that includes shelf-ready supply: a MARC21 record sent before or with the books, spine label with the Dewey number, and an RFID tag programmed to the library's format. Accession numbers can be pre-assigned in blocks to the vendor or added on receipt.
+1. Keep the 2 to 3 days of in-house technical processing (due date, book card, labelling, asset management entry). An optional shelf-ready vendor contract is only worth considering if future volume outgrows in-house capacity.
 2. For titles the vendor can't supply records for, copy catalogue first. IndCat, INFLIBNET's free union catalogue of Indian university libraries, gives records in MARC21 and MARCXML, with an Online Copy Cataloguing System for "copy" and "copy as new". WorldCat is the paid alternative. Original cataloguing only for local items such as theses and reports.
 3. On receipt, staff check the record and tag against the book rather than create them, then place a hold for the requester so the first issue goes to the person who asked.
 4. The OPAC shows "on order" and "in processing" records, so users see that a title is coming.
@@ -101,8 +101,8 @@ These are US and UK figures from before 2016. Indian vendors' processing charges
 
 **Owner.** Acquisitions and cataloguing staff; librarian for the vendor contract.
 **Tool.** LIBSYS cataloguing module with MARC import (ask the vendor whether LIBSYS 10 imports MARC21 files and supports Z39.50 search); IndCat.
-**Cost.** IndCat free. Shelf-ready: a per-book charge to negotiate (US examples $2 to $11 a book). Staff time saved goes to P4 and P8.
-**Metric.** Days from receipt to shelf (target 3 to 5 working days, from about 14). Days from request to "ready" message for requested titles. Share of records copied rather than created.
+**Cost.** IndCat free. Hold and email for the requester: zero extra cost (uses existing email/LIBSYS).
+**Metric.** Days from receipt to shelf (stay at 2 to 3). Days from request to "ready" message for requested titles. Share of records copied rather than created.
 
 ### P4. Paper requests and inter-library loan
 
@@ -281,12 +281,12 @@ These are US and UK figures from before 2016. Indian vendors' processing charges
 
 ### P13. Extended hours and exam mode
 
-**As-is.** The counter runs 10 AM to 8 PM; the building runs later, to 1 AM in exams, and the reading room to 3 AM or 24x7 depending on the page. Who triggers the exam extension, staffs it and announces it isn't known. Pages carry no owner or date.
+**As-is.** The counter runs Mon to Sat 10 AM to 8 PM; the building runs 9 AM to midnight (1 AM in exams; Sun and holidays 10 AM to 5 PM); and the reading room is open 24x7. Who triggers the exam extension, staffs it and announces it isn't written down, and there is no official hours board at the door.
 
 **Where it breaks.** Students plan on rumours; nobody is at the counter in the evening when the building is busiest.
 
 **To-be.**
-1. One owner (the librarian) and one source of hours: a single hours page with a "last checked" date; FAQ and brochure link to it rather than repeat it.
+1. One owner (the librarian) keeps the official hours board at the entrance and the Working Hours page on the website in step.
 2. An exam-mode checklist two weeks before each exam period: confirm extended hours with administration, tell security and CFS (lights, A/C, cleaning), post a dated notice, start the P10 headcount, open the book drop, set the roster.
 3. Evening cover in exam weeks, 8 PM to closing, by paid student assistants under one staff supervisor on call: returns, simple issues, the headcount, fault reports. Security stays responsible for the building.
 4. After each exam period, a short review of headcounts and faults decides the next period's hours.
@@ -296,7 +296,7 @@ These are US and UK figures from before 2016. Indian vendors' processing charges
 **Owner.** Librarian; security and CFS as named contacts.
 **Tool.** Checklist and roster sheet; hours page.
 **Cost.** Student assistant hours: about 5 hours a night times nights in exam weeks times the institute's hourly rate (not known to us). Two exam periods of two weeks at 6 nights a week is about 120 hours a year per assistant post.
-**Metric.** Hours notice posted at least 7 days before exams (yes or no); evening returns and issues handled; zero conflicting hours across pages.
+**Metric.** Hours notice posted at least 7 days before exams (yes or no); evening returns and issues handled; entrance board and website match.
 
 ### P14. No-dues
 
@@ -368,8 +368,8 @@ flowchart LR
     l2{"A3 Single copy under Rs 2000 and inside the term budget?"}
     l3["A4 Librarian approves now"]
     l4["A5 Bigger item: e-approval by email, 5 working days"]
-    l5["A6 Order with rate contract vendor, shelf ready"]
-    l6["A7 Accession, copy MARC from IndCat or vendor, check RFID tag"]
+    l5["A6 Order with rate contract vendor"]
+    l6["A7 Technical processing (2 to 3 days): accession, copy MARC from IndCat, due date, book card, label, RFID tag"]
     l7["A8 Hold placed for the requester"]
     l8["B2 Check own subscriptions and ONOS or eSS access"]
     l9["B3 Not held: ask DELNET or partner library"]
@@ -384,7 +384,7 @@ flowchart LR
   end
   subgraph S["SUPPORT: vendor, finance, CFS, IT, DELNET"]
     direction TB
-    s1["Vendor ships with MARC record, spine label, RFID tag"]
+    s1["Vendor supplies books under rate contract"]
     s2["Finance pays certified invoice"]
     s3["DELNET or partner sends copy"]
     s4["CFS or IT fixes and closes the ticket"]
@@ -415,7 +415,7 @@ What changes against the as-is blueprint (section 7 of the main deliverable):
 |---|---|---|
 | User to library, requests | Form, personal email, exhibition slip; no reply | One form, ticket number, auto reply |
 | Library to LAC | Every title waits for a meeting | Envelope set once a term; delegated approval; ratification |
-| Vendor to cataloguing | Book arrives bare; 14 days in house | Book arrives with record, label, tag; 3 to 5 days |
+| Vendor to cataloguing | Book arrives bare; 2 to 3 days in house | Same 2 to 3 days; hold and email for the requester at the end |
 | Cataloguing to requester | Nothing | Hold placed and "ready" message |
 | Library to other libraries | Librarian's own contacts, no log | DELNET or named partners, logged on the ticket |
 | Library to CFS and IT | Ticket raised, no loop back | Ticket number on the fault sheet, weekly chase, fixed board |

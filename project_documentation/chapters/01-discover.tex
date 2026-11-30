@@ -20,7 +20,7 @@ library could use.
 Class 10 lists the dimensions a team should investigate for a whole university. We adapted that list to one
 service, the library, and wrote one question for each dimension (Table~\ref{tab:areas}).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Areas of investigation for the library}
 \label{tab:areas}
@@ -49,7 +49,7 @@ the library publishes its rules, hours, collections and procedures.
 
 \subsection{What we read}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Documents studied in desk research}
 \label{tab:docs}
@@ -69,7 +69,7 @@ Research analytics portal (IRINS) & How IIITH research output and faculty profil
 \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{subfigure}{0.48\textwidth}\centering
 \includegraphics[height=5.2cm]{figures/photos/brochure-1.jpg}
@@ -91,7 +91,7 @@ Librarian as member secretary. It meets at least three times in each semester, a
 and electronic resources, reviews budgets and staff strength, and recommends plans to the management. The
 librarian told us that the committee meets often and that library staff and faculty sit on it together.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   b/.style={rounded corners=3pt,minimum height=0.8cm,text width=2.6cm,align=center,font=\scriptsize},
@@ -122,7 +122,7 @@ else, from buying a book to giving it a call number, happens out of sight.
 
 Table~\ref{tab:rules} lists the main rules that shape a student's library journey, as the documents state them.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Main service rules, as published by the library}
 \label{tab:rules}
@@ -153,44 +153,36 @@ Seats & Reading room: ``do not reserve seats'', ``do not leave belongings unatte
 \end{tabularx}
 \end{table}
 
-\subsection{When is the library open? It depends on where you look}
+\subsection{When is the library open? Three clocks across the building}
 
-The hours are the first thing a student checks before an evening of study. We put every published version of the
-hours on one 24-hour line (Figure~\ref{fig:hours}). The building, the counter and the reading room keep three
-different clocks, and the reading room has two published closing times.
+The hours are the first thing a student checks before an evening of study. We put the official timings from the Working Hours page on one 24-hour line (Figure~\ref{fig:hours}): the main building opens Monday to Saturday from 9 AM to midnight (1 AM during end-semester exams) and Sunday and holidays from 10 AM to 5 PM; the circulation counter runs Monday to Saturday from 10 AM to 8 PM (returns and renewals on Sundays and holidays); and the reading room is open 24x7.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=0.42cm,y=0.78cm,font=\scriptsize]
   % axis 9 AM (0) to 9 AM next day (24)
   \foreach \h/\l/\yy in {0/9 AM/0.55,3/12 PM/0.55,6/3 PM/0.55,9/6 PM/0.55,11/8 PM/0.55,15/12 AM/0.55,16/1 AM/0.95,18/3 AM/0.55,21/6 AM/0.55,24/9 AM/0.55}{
-    \draw[muted!40] (\h,0.3) -- (\h,-5.3);
+    \draw[muted!40] (\h,0.3) -- (\h,-4.3);
     \node[muted,font=\tiny] at (\h,\yy) {\l};}
-  \foreach \y/\lbl in {0/Library building (Mon to Sat),-1/Library building (exam days),-2/Circulation counter,-3/Reading room (FAQ and brochure),-4/Reading room (Working Hours page)}{
+  \foreach \y/\lbl in {0/Library building (Mon to Sat),-1/Library building (exam days),-2/Circulation counter (Mon to Sat),-3/Reading room (24x7)}{
     \node[anchor=east,font=\scriptsize] at (-0.2,\y-0.2) {\lbl};}
   \fill[brand!70,rounded corners=2pt] (0,-0.45) rectangle (15,0.05);
   \fill[brand!70,rounded corners=2pt] (0,-1.45) rectangle (16,-0.95);
   \fill[accent,rounded corners=2pt] (1,-2.45) rectangle (11,-1.95);
-  \fill[change!80,rounded corners=2pt] (0,-3.45) rectangle (18,-2.95);
-  \fill[fail!75,rounded corners=2pt] (0,-4.45) rectangle (24,-3.95);
-  \node[text=white,font=\tiny\bfseries] at (7.5,-0.2) {9 AM to midnight};
+  \fill[change!80,rounded corners=2pt] (0,-3.45) rectangle (24,-2.95);
+  \node[text=white,font=\tiny\bfseries] at (7.5,-0.2) {9 AM to midnight (Sun/holidays 10 AM to 5 PM)};
   \node[text=white,font=\tiny\bfseries] at (8,-1.2) {9 AM to 1 AM};
   \node[text=white,font=\tiny\bfseries] at (6,-2.2) {10 AM to 8 PM};
-  \node[text=white,font=\tiny\bfseries] at (9,-3.2) {9 AM to 3 AM};
-  \node[text=white,font=\tiny\bfseries] at (12,-4.2) {open 24 x 7};
-  \draw[fail,very thick,decorate,decoration={brace,amplitude=4pt}] (24.3,-2.95) -- (24.3,-4.45)
-     node[midway,right=5pt,text=fail,font=\scriptsize\bfseries,align=left] {two published\\answers};
-  \draw[accent,very thick,decorate,decoration={brace,amplitude=4pt,mirror}] (11,-5.0) -- (16,-5.0)
+  \node[text=white,font=\tiny\bfseries] at (12,-3.2) {open 24 x 7};
+  \draw[accent,very thick,decorate,decoration={brace,amplitude=4pt,mirror}] (11,-4.0) -- (16,-4.0)
      node[midway,below=4pt,text=accent!80!black,font=\scriptsize\bfseries,align=center] {building open,\\counter closed};
 \end{tikzpicture}
-\caption{The library's published hours on one 24-hour line}
+\caption{The library's official hours on one 24-hour line}
 \label{fig:hours}
-\figsource{Sources: ``Working Hours'' page (building, counter, exam days, and ``Reading Room: Open 24 X 7'' in the side panel), FAQ page and printed brochure (reading room 9 AM to 3 AM).}
+\figsource{Source: ``Working Hours'' page (building Mon-Sat 9 AM to midnight, Sun and holidays 10 AM to 5 PM; exam days to 1 AM; circulation counter 10 AM to 8 PM; Reading Room: Open 24 X 7).}
 \end{figure}
 
-Two gaps show up at once. First, a student who checks the reading room's closing time gets a different answer
-depending on the page. Second, for four hours every evening, and five in exam weeks, the building is open but the
-counter is closed. Nobody can borrow, return or renew a book in those hours.
+For four hours every evening, and five in exam weeks, the building is open and the reading room runs 24x7, but the counter is closed. Nobody can borrow, return or renew a book in those hours.
 
 \subsection{Where the documents disagree}
 
@@ -198,7 +190,7 @@ Reading all the documents side by side, we listed every place where two of them 
 (Table~\ref{tab:contradictions}). A student who reads one page gets one rule, and a student who reads another page
 gets another.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Contradictions inside the library's own documents}
 \label{tab:contradictions}
@@ -206,7 +198,6 @@ gets another.
 \toprule
 \textbf{Topic} & \textbf{One document says} & \textbf{Another document says} \\
 \midrule
-Reading room hours & ``Open 24 X 7'' (Working Hours page) & 9 AM to 3 AM next day (FAQ and brochure) \\
 Research scholar loans & 5 books for two months (manual) & 10 books full time, 5 part time (rules page) \\
 OPAC login & ``No need to give password'' (FAQ) & Roll number and password, activated by email (OPAC page) \\
 Automation & ``Fully automated'' with LIBSYS (manual) & Paper issue card, ID card and biometric used alongside the software at the counter (our observation of the issue process) \\
@@ -222,9 +213,7 @@ Number of theses & 1,749 (collections page) & 1,917 entries (theses list) and 1,
 The documents describe the service the library \emph{intends} to give. They are detailed about collections,
 committees and fines. They are silent about the things that decide a student's evening: who acts on a held seat,
 who is on duty after the counter closes, how a reservation notice reaches the student, how a paper request is
-handled, and how a student who cannot read print is served. And on the one question every student asks first,
-``when does it close?'', the documents disagree. This told us which questions to take to the librarian and to
-students in Stage 2.
+handled, and how a student who cannot read print is served. This told us which questions to take to the librarian and to students in Stage 2.
 \end{insightbox}
 
 \section{Analysis of Help Portal data}
@@ -267,7 +256,7 @@ the same mechanism fits IIITH, so for each area we also noted what failed elsewh
 \toprule
 \textbf{Service area} & \textbf{IIITH today} & \textbf{IIT Delhi} & \textbf{IIIT Delhi} & \textbf{IIT Hyderabad} & \textbf{Ashoka, IIM Ahmedabad} & \textbf{Abroad (NTU, DTU, MIT, Stanford, Strathclyde)} \\
 \midrule
-\textbf{Hours} & Building to midnight, reading room ``24x7'' or ``to 3 AM'' & Reading area to 3 AM, 24 hours in end-semester exams & Several floors open 24/7 & Reading area to 1:50 AM, ground floor 24 hours on weekdays & Ashoka 24x7 except Friday night; IIM Ahmedabad 24x7 & DTU: building 24/7 by card and PIN, staffed 9 to 6. Stanford: all-night space with ID \\
+\textbf{Hours} & Building 9 AM to midnight (1 AM in exams; Sun/holidays 10 AM to 5 PM), counter 10 AM to 8 PM, reading room 24x7 & Reading area to 3 AM, 24 hours in end-semester exams & Several floors open 24/7 & Reading area to 1:50 AM, ground floor 24 hours on weekdays & Ashoka 24x7 except Friday night; IIM Ahmedabad 24x7 & DTU: building 24/7 by card and PIN, staffed 9 to 6. Stanford: all-night space with ID \\
 \textbf{Entry} & Register, biometric, laptop token and property counter & Property counter & One card at the door & Not published & IIM Ahmedabad: kiosk slip shown to security & One card credential; lockers or open bag areas \\
 \textbf{Seats} & ``Do not reserve seats'' notice, no process & Seat may be reassigned if left for about one hour & Live occupancy page & Not published & Ashoka: 520+ seats with a power outlet at every station & NTU: over 75\% free seating, 15-minute check-in for booked seats \\
 \textbf{Self-service and returns} & RFID since 2018; issue only at the counter & Kiosk and book drop round the clock & 24/7 book drop & Not published & Self-check kiosks; IIM Ahmedabad kiosk 24 hours with email receipt & MIT: holds lockers 24/7, 5 days to collect \\
@@ -299,7 +288,7 @@ the same mechanism fits IIITH, so for each area we also noted what failed elsewh
 \end{table}
 \end{landscape}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
   num/.style={rounded corners=4pt,fill=brandlight,minimum width=3.7cm,minimum height=2.1cm,align=center,text width=3.4cm,inner sep=4pt}]
@@ -320,7 +309,7 @@ research groups for work that a library could use. Table~\ref{tab:research} list
 of them address a gap the documents show clearly: the library has no service for students who cannot read print,
 and its theses and guides exist only in English.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{IIITH research groups whose work fits a library need}
 \label{tab:research}
@@ -345,7 +334,7 @@ SERC usability lab, CSTAR & Usability studies; privacy research & Test the searc
 We closed Stage 1 by listing the opportunities and threats the context gives any redesign
 (Table~\ref{tab:ot}), as Class 10 suggests (lectures, slide 34).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
 \caption{Opportunities and threats for a library redesign}
 \label{tab:ot}
@@ -377,7 +366,7 @@ We closed Stage 1 by listing the opportunities and threats the context gives any
 
 \begin{decisionbox}
 \begin{itemize}
-\item The library's documents describe a \textbf{detailed intended service} but disagree with each other on hours,
+\item The library's documents describe a \textbf{detailed intended service} but disagree with each other on
   loans, login, fines and counts. \textbf{Information} became our first suspected fragment.
 \item Two parts of the brief are \textbf{not library services} on paper: group study rooms and a described
   inter-library loan. We kept both as questions for the librarian.

@@ -13,7 +13,8 @@ We mapped how the IIITH Library works today, front stage and backstage, found wh
 | Redesign concept in detail | [deliverables/14-redesign-concept.md](deliverables/14-redesign-concept.md) |
 | Backstage redesign | [research/19-backstage-redesign.md](research/19-backstage-redesign.md) |
 | How we present it | [deliverables/15-showcase-plan.md](deliverables/15-showcase-plan.md) |
-| Report (LaTeX, compiles with tectonic) | [deliverables/report/](deliverables/report/) |
+| Full Project Documentation (LaTeX + compiled PDF, all 9 stages, Hospital-style tables, 91 stakeholders, 50 fragments, 60 IPs, As-Is & To-Be blueprints) | [project_documentation/main.tex](project_documentation/main.tex) · [Reimagining_the_IIITH_Library_Project_Documentation.pdf](Reimagining_the_IIITH_Library_Project_Documentation.pdf) |
+| Report PDF copy | [deliverables/report/main.pdf](deliverables/report/main.pdf) |
 
 ## Redesign showcase (web)
 
@@ -22,7 +23,7 @@ Live once GitHub Pages is on (Settings → Pages → main / docs): https://prath
 | Page | File |
 |---|---|
 | Explainer | [docs/index.html](docs/index.html) |
-| 3D journey (being reworked) | [docs/journey-3d.html](docs/journey-3d.html) |
+| 3D journey (stop by stop: physical setup, app, staff work) | [docs/journey-3d.html](docs/journey-3d.html) |
 | Tap In: card or QR entry, saved laptop | [docs/prototypes/tap-in.html](docs/prototypes/tap-in.html) |
 | Find It: catalogue, map to the shelf, accessible mode | [docs/prototypes/find-it.html](docs/prototypes/find-it.html) |
 | Hold It: step away with a back-by time | [docs/prototypes/hold-it.html](docs/prototypes/hold-it.html) |

@@ -104,8 +104,10 @@
   .device.desktop .screen { padding: 14px; }
   @media (max-width: 400px) { .stage { padding: 12px; } .device.phone { border-width: 6px; border-radius: 24px; } }
 
-  /* Simple layout: one column, a Before/After strip under the device */
-  .proto { grid-template-columns: minmax(0, 1fr) !important; max-width: 820px; margin: 0 auto; }
+  /* Side-by-side on wide screens so Before/After notes stay above the fold */
+  @media (min-width: 960px) { .proto { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } .notes { position: sticky; top: 76px; } }
+  .tab-grp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tab-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); margin-right: 4px; }
   .notes { gap: 0; }
   .bstrip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
   .bstrip p { margin: 0; font-size: 15px; }
@@ -141,15 +143,23 @@
   <p class="lede">Can't find it or open it? Ask once, get a ticket.</p>
   <p class="hintline">Pick a tab and click through the steps.</p>
 
-  <div class="tabs-row">
-    <div class="switcher" id="tabs" role="group" aria-label="Choose a view">
-      <button type="button" data-tab="ask" aria-controls="panel-ask" aria-pressed="true">Ask once</button>
-      <button type="button" data-tab="requests" aria-controls="panel-requests" aria-pressed="false">My requests</button>
-      <button type="button" data-tab="audiobooks" aria-controls="panel-audiobooks" aria-pressed="false">Audiobooks</button>
-      <button type="button" data-tab="braille" aria-controls="panel-braille" aria-pressed="false">Braille on request</button>
-      <button type="button" data-tab="exchange" aria-controls="panel-exchange" aria-pressed="false">Give and take</button>
-      <button type="button" data-tab="staff" aria-controls="panel-staff" aria-pressed="false">Staff view</button>
-      <button type="button" data-tab="changed" aria-controls="panel-changed" aria-pressed="false">What changed</button>
+  <div class="tabs-row" id="tabs" style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
+    <div class="tab-grp">
+      <span class="tab-lbl">Student touchpoints</span>
+      <div class="switcher" role="group" aria-label="Student touchpoints">
+        <button type="button" data-tab="ask" aria-controls="panel-ask" aria-pressed="true">Ask once</button>
+        <button type="button" data-tab="requests" aria-controls="panel-requests" aria-pressed="false">My requests</button>
+        <button type="button" data-tab="audiobooks" aria-controls="panel-audiobooks" aria-pressed="false">Audiobooks</button>
+        <button type="button" data-tab="braille" aria-controls="panel-braille" aria-pressed="false">Braille route</button>
+        <button type="button" data-tab="exchange" aria-controls="panel-exchange" aria-pressed="false">Give and take</button>
+      </div>
+    </div>
+    <div class="tab-grp">
+      <span class="tab-lbl">Backstage &amp; review</span>
+      <div class="switcher" role="group" aria-label="Backstage and review">
+        <button type="button" data-tab="staff" aria-controls="panel-staff" aria-pressed="false">Staff view (backstage)</button>
+        <button type="button" data-tab="changed" aria-controls="panel-changed" aria-pressed="false">What changed</button>
+      </div>
     </div>
   </div>
 
@@ -301,7 +311,7 @@
         <div class="stat-row">
           <div class="count"><b>48</b>requests logged</div>
           <div class="count"><b>4</b>median working days to fill</div>
-          <div class="count"><b>83%</b>ILL fill rate (5 of 6)</div>
+          <div class="count"><b>12</b>ILL requests this semester (real range: 10 to 20)</div>
         </div>
         <h3 id="bars-h">Requests by type</h3>
         <div class="bars" id="bars-type" aria-labelledby="bars-h"></div>
@@ -697,7 +707,11 @@
       else { player.playing = true; player.timer = setInterval(tick, 1000); announce('Playing ' + player.book.t); }
       t.setAttribute('aria-pressed', String(player.playing)); t.textContent = player.playing ? 'Pause' : 'Play';
     } else if (t.id === 'pl-back' || t.id === 'pl-fwd') {
-      player.pos = Math.max(0, Math.min(CH_LEN - 1, player.pos + (t.id === 'pl-fwd' ? 15 : -15))); tick(); player.pos -= player.speed; tick();
+      player.pos = Math.max(0, Math.min(CH_LEN, player.pos + (t.id === 'pl-fwd' ? 15 : -15)));
+      var nEl = $('#pl-now'), sEl = $('#pl-seek');
+      if (nEl) nEl.textContent = fmt(player.pos);
+      if (sEl) { sEl.value = Math.floor(player.pos); sEl.setAttribute('aria-valuetext', fmt(player.pos) + ' of ' + fmt(CH_LEN)); }
+      announce((t.id === 'pl-fwd' ? 'Forward' : 'Back') + ' 15 seconds, now at ' + fmt(player.pos));
     } else if (t.id === 'pl-mark') {
       var m = $('#pl-ch').options[player.ch].text + ', ' + fmt(player.pos);
       player.marks.push(m);
@@ -710,7 +724,7 @@
     }
   });
   $('#player').addEventListener('change', function (e) {
-    if (e.target.id === 'pl-ch') { player.ch = parseInt(e.target.value, 10); player.pos = 0; tick(); player.pos = 0; $('#pl-now').textContent = fmt(0); $('#pl-seek').value = 0; announce('Jumped to ' + e.target.options[player.ch].text); }
+    if (e.target.id === 'pl-ch') { player.ch = parseInt(e.target.value, 10); player.pos = 0; $('#pl-now').textContent = fmt(0); $('#pl-seek').value = 0; announce('Jumped to ' + e.target.options[player.ch].text); }
   });
   $('#player').addEventListener('input', function (e) {
     if (e.target.id === 'pl-seek') { player.pos = parseInt(e.target.value, 10); $('#pl-now').textContent = fmt(player.pos); e.target.setAttribute('aria-valuetext', fmt(player.pos) + ' of ' + fmt(CH_LEN)); }
@@ -826,7 +840,7 @@
     announce(isB ? 'Resource exchange' : 'Donate books');
   });
   var don = null;
-  var DON_FLOW = ['Offered', 'Checking duplicates and condition', 'Decided, title by title', 'Thank you'];
+  var DON_FLOW = ['Offered online (or dropped at box)', 'Catalogue duplicate check', 'Dropped at desk & condition check', 'Decided, title by title'];
   function renderDonate(focus) {
     var s = $('#don-screen');
     if (!don) {
@@ -848,7 +862,7 @@
       var html = '<h3 id="don-h" tabindex="-1">Your offer <span class="rid" style="font-family:var(--mono);font-size:13px;color:var(--ink-3)">' + esc(don.id) + '</span></h3><ol class="tl">';
       DON_FLOW.forEach(function (st, i) {
         var cls = i < don.at ? 'done' : (i === don.at ? (i === DON_FLOW.length - 1 ? 'done' : 'now') : 'next');
-        var d = i === 0 ? don.titles.length + ' book' + (don.titles.length > 1 ? 's' : '') + ', ' + don.cond.toLowerCase() : (i === 1 ? 'Acquisition checks each title against the catalogue' : (i === 2 ? 'Added to the collection, or on the exchange shelf' : 'Bring them to the circulation desk any day'));
+        var d = i === 0 ? don.titles.length + ' book' + (don.titles.length > 1 ? 's' : '') + ', ' + don.cond.toLowerCase() : (i === 1 ? 'Acquisition checks each title against LIBSYS' : (i === 2 ? 'Drop books at circulation desk or entrance donation box' : 'Added to collection (2-3 day processing) or placed on exchange shelf'));
         html += '<li class="' + cls + '">' + esc(st) + '<span class="d">' + esc(d) + '</span></li>';
       });
       html += '</ol>';
@@ -886,15 +900,31 @@
     var t = tf.value, o = $('#staff-owner').value;
     var rows = myRequests.map(function (r) {
       var done = r.at === r.statusList.length - 1;
-      return [r.id, r.type, r.role, TYPES[r.type].owner, r.statusList[r.at], 0, done ? 'Closed' : 'Start: ' + r.statusList[Math.min(r.at + 1, r.statusList.length - 1)], true];
+      return [r.id, r.type, r.role, TYPES[r.type].owner, r.statusList[r.at], 0, done ? 'Closed' : 'Next: ' + r.statusList[Math.min(r.at + 1, r.statusList.length - 1)], true];
     }).concat(STAFF.slice().reverse());
     rows = rows.filter(function (r) { return (t === 'all' || r[1] === t) && (o === 'all' || r[3] === o); });
     $('#staff-body').innerHTML = rows.length ? rows.map(function (r) {
       var closed = /^Closed/.test(r[6]);
-      return '<tr' + (r[7] ? ' class="mine"' : '') + '><td style="font-family:var(--mono);font-size:13px;white-space:nowrap">' + esc(r[0]) + '</td><td>' + esc(TYPES[r[1]].short) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td><span class="pill ' + (closed ? 'change' : (r[5] > 7 ? 'warn' : '')) + '">' + esc(r[4]) + '</span></td><td>' + (closed ? 'closed in ' + r[5] : r[5]) + '</td><td>' + esc(r[6]) + '</td></tr>';
+      var actHtml = closed ? '<span class="muted">Closed</span>' : '<button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12px" data-staff-adv="' + esc(r[0]) + '">' + esc(r[6]) + ' &rarr;</button>';
+      return '<tr' + (r[7] ? ' class="mine"' : '') + '><td style="font-family:var(--mono);font-size:13px;white-space:nowrap">' + esc(r[0]) + '</td><td>' + esc(TYPES[r[1]].short) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td><span class="pill ' + (closed ? 'change' : (r[5] > 7 ? 'warn' : '')) + '">' + esc(r[4]) + '</span></td><td>' + (closed ? 'closed in ' + r[5] : r[5]) + '</td><td>' + actHtml + '</td></tr>';
     }).join('') : '<tr><td colspan="7" class="muted">No requests match these filters.</td></tr>';
     $('#staff-count').textContent = rows.length + ' request' + (rows.length === 1 ? '' : 's') + ' shown';
   }
+  $('#staff-body').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-staff-adv]'); if (!b) return;
+    var id = b.getAttribute('data-staff-adv');
+    var mine = myRequests.filter(function (x) { return x.id === id; })[0];
+    if (mine && mine.at < mine.statusList.length - 1) {
+      mine.at++; mine.dates[mine.at] = mine.at === mine.statusList.length - 1 ? '3 Dec' : '1 Dec';
+      renderStaff(); announce('Updated ' + id + ' to: ' + mine.statusList[mine.at] + '. Status email sent to student.'); alertToast(id + ' -> ' + mine.statusList[mine.at]);
+      return;
+    }
+    var stRow = STAFF.filter(function (x) { return x[0] === id; })[0];
+    if (stRow) {
+      stRow[4] = 'Ready (notified)'; stRow[6] = 'Closed';
+      renderStaff(); announce('Completed ' + id + '. Status email sent to requester.'); alertToast(id + ' marked Ready & closed');
+    }
+  });
   tf.addEventListener('change', function () { renderStaff(); setNote(tf.value === 'vpn' ? 'staff-vpn' : 'staff-log'); });
   $('#staff-owner').addEventListener('change', function () { renderStaff(); setNote(this.value === 'IT (routed)' ? 'staff-vpn' : 'staff-log'); });
   function bars(el, data, max, alt, unit) {
@@ -935,6 +965,7 @@
     if (TABS.indexOf(id) < 0) id = 'ask';
     $$('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === id)); });
     TABS.forEach(function (t) { $('#panel-' + t).hidden = t !== id; });
+    $('aside.notes').hidden = id === 'changed';
     if (id !== 'audiobooks' && player.playing) { stopTimer(); renderPlayer(); }
     if (id === 'ask') renderAsk(false);
     if (id === 'requests') { renderRequests(); setNote('req-list'); }

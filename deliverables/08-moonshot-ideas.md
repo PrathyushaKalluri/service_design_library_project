@@ -14,7 +14,7 @@ We wrote these as a service design strategist and a librarian sitting at the sam
 *Enhance* · Touches: circulation closes at 8 PM while the building runs to midnight (1 AM in exams) [PS]; R-47 kiosk hesitation · Wild ●● · First test: count how many people are in the library at 9 PM on three evenings.
 
 **M-02 Exam Mode.** Two weeks before end-sems the whole library switches modes at once. Hours, seat rules, quiet zones, signage and the website change together, so nobody has to piece the rules together from three pages. It's announced like a festival, not buried in a notice.
-*New* · Touches: F1, C-1, C-2, E-005 (5 of 11 gave an answer other than the most-cited 3 AM) · Wild ● · First test: a one-page Exam Mode poster and email drafted with the librarian.
+*New* · Touches: F1 (exam hours to 1 AM, reading room 24x7, seat rule and count announced together) · Wild ● · First test: a one-page Exam Mode poster and email drafted with the librarian.
 
 **M-03 Holds lockers.** RFID lockers by the entrance where reserved and requested items wait round the clock. The value isn't speed. It's that students can pick things up after 8 PM.
 *New* · Touches: 24-hour pickup rule for reservations [PS]; after-hours gap; R-47 · Wild ●●● (new building) · First test: ask how many reservations lapse because students missed the 24-hour window.
@@ -51,7 +51,7 @@ We wrote these as a service design strategist and a librarian sitting at the sam
 *New* · Touches: ILL invisible (R-46); trust · Wild ●● · First test: ask the librarian the typical turnaround today.
 
 **M-13 You asked, we bought.** A shelf and a web page of books bought because a student asked. The requester automatically gets the first hold and an email when it's ready.
-*Enhance* · Touches: purchase route 4 to 8 weeks plus ~14 days processing (R-36); no requester notice found · Wild ● · First test: email the last ten requesters when their book is ready.
+*Enhance* · Touches: purchase route 4 to 8 weeks plus 2 to 3 days processing (R-36); no requester notice found · Wild ● · First test: email the last ten requesters when their book is ready.
 
 **M-14 Library quest.** A 30-minute orientation trail for first-years: find a book by call number, request a paper, open an e-journal off campus, peek at a thesis from your future lab. Finishing it unlocks something small and useful.
 *New* · Touches: E-005 "didn't know it existed" counts (theses 6, paper request 6, reservation 5, OPAC 4, VPN 4); R-37 · Wild ● · First test: run it with five students and time it.

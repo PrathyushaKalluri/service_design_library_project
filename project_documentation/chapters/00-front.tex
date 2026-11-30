@@ -5,29 +5,13 @@
 \addcontentsline{toc}{chapter}{Abstract}
 \markboth{Abstract}{}
 
-This document records how we studied and redesigned the IIITH Library service for Project Option 16 of the
-PD1.402 Service Design course. The brief asked us to redesign the journey of using campus library resources,
-from physical book reservations and group study rooms to inter-library loans and digital research databases,
-with friction in exam periods as the main challenge.
+This document records the complete end-to-end service design process for the IIITH Library under Project Option 16 of the PD1.402 Service Design course (Monsoon 2026). The brief asked us to redesign the multi-touchpoint service journey for utilizing campus library resources --- from physical book reservations and group study room bookings to inter-library loans and digital research database access --- addressing exam-period room hoarding, noise conflicts, and archive or repository discovery.
 
-We did not start from a solution. We first mapped the whole library as a service system. We read 24 pages of
-the library website, the 2026 Library Manual and the printed brochure. We observed and photographed the
-library, interviewed the librarian to understand the backstage, spoke to the academic office about the
-spaces around the library, and ran a student survey to understand the frontstage. We then compared IIITH with
-libraries in India and abroad, and with research groups inside IIITH.
+Rather than jumping to an app or isolated product fix, we followed the course's system-first methodology (Lectures 1, 2, and Classes 8--10) and our own \emph{Hospital Visit Service in India} frontstage/backstage reference framework. First, we mapped the entire existing library ecosystem across 22 catalogued services and \textbf{91 stakeholders} (21 service user groups, 19 library staff and governance roles, 16 boundary institute units, 16 facilities, housekeeping, repair and safety roles, and 19 external providers). Second, we conducted multi-method field research: reading 24 library web pages, the 14-page 2026 Library Manual, the printed brochure, and the institute Help Portal; photographing physical touchpoints; interviewing the librarian on backstage processes (learning that new books take 2 to 3 days of technical processing, inter-library loan handles 10 to 20 requests per semester, yearly book exhibitions run on campus, and UGC/NAAC inspections audit standards); speaking with the academic office; running an anonymous student survey (n = 11); benchmarking 20 Indian and global academic libraries; and scanning 16 IIITH research labs.
 
-We found a library that works well at the counter and breaks at its edges. Its own pages give two different
-answers to when the reading room closes, and students gave three different answers. One visit is recorded four
-ways at the door, and 7 of 11 students met a delay or a doubt there. A notice says ``do not reserve seats'' but
-nobody stands behind it, and 10 of 11 students leave some or all of their things on the desk when they step
-away. Valuable services such as theses, paper
-requests and e-journals stay unknown to most students. Noise, which the brief named, was checked and is not a
-problem here.
+Third, we mapped the journeys of \textbf{16 stakeholder groups} (users, library staff, security, housekeeping, repair technicians, emergency responders, and reciprocal study visits) and decomposed the service through the six \textbf{IDENTIFY} lenses of Class 7 (\emph{People, Technology, Physical things, Processes, Rules, Information}) plus \emph{Time} (Lecture 1). Fourth, we audited the service for \textbf{fragmentation} --- finding \textbf{50 service fragments (SF-01 to SF-50)} across three structural boundaries: 16 within the frontstage, 17 within the backstage, and 17 across the line of visibility. We synthesized these into the full 5-layer, 3-line \textbf{As-Is Service Blueprint} (Class 9 format) with 15 fail points (FP1--FP15), 7 wait points (W1--W7), 7 moments of truth (MOT1--MOT7), and 14 phygital handoffs (H1--H14).
 
-From these three failure points we set a service vision and design principles, generated 36 ideas and chose a
-connected concept: \textbf{Tap, Find, Borrow, Stay}. One tap to enter, one place to find anything, self-service
-to borrow at any hour and a fair, powered desk to stay at, with accessible formats built on IIITH's own
-research. The to-be service blueprint shows who delivers each change, in front of the student and behind.
+Finally, we formulated \textbf{60 traceable improvement points (IP-01 to IP-60)}, evaluated them through six rigorous selection criteria (selecting 50 for the redesign, deferring 10 to later phases with measurable triggers, and explicitly rejecting 15 inappropriate ideas such as seat-booking apps, individual tracking sensors, and issue conveyor belts), and developed the interconnected redesign concept \textbf{``Tap, Find, Hold, Ask, Backstage Loop''} (plus three new physical corners and a self-service RFID issue/renewal kiosk for after-hours use), complete with the 5-layer \textbf{To-Be Service Blueprint}, interactive web and 3D prototypes, desktop walkthrough validation, and a three-phase rollout plan.
 
 % =====================================================================
 \chapter*{The project at a glance}
@@ -51,35 +35,27 @@ research. The to-be service blueprint shows who delivers each change, in front o
     group rooms, inter-library loans and digital databases.\\[5pt]
     \textbf{Challenge.} Exam-period friction: room hoarding, noise between quiet and group zones, and confusing
     access to archives and digital repositories.\\[5pt]
-    \textbf{Our scope.} Everything the IIITH Library runs. Other units appear only where the library depends
-    on them.};
+    \textbf{Our scope.} Everything the IIITH Library runs. Boundary units (CFS, IT, security, academic office) are mapped where the library depends on them.};
   \node[col,fill=brandlight] (b2) at (4.25,-1.1) {%
-    \faIcon{globe}\ \ 24 library web pages, the 2026 manual, the brochure\\[3pt]
-    \faIcon{camera}\ \ Field observation with photos\\[3pt]
-    \faIcon{user-tie}\ \ Librarian interview for the backstage\\[3pt]
+    \faIcon{globe}\ \ 24 library web pages, 2026 manual, brochure\\[3pt]
+    \faIcon{camera}\ \ Field observation with 12+ photos\\[3pt]
+    \faIcon{user-tie}\ \ Librarian interview on backstage operations\\[3pt]
     \faIcon{building}\ \ Academic office conversation\\[3pt]
-    \faIcon{poll}\ \ Student survey for the frontstage, 11 responses\\[3pt]
-    \faIcon{balance-scale}\ \ Benchmarks of 20 libraries\\[3pt]
+    \faIcon{poll}\ \ Student survey (n = 11, counts only)\\[3pt]
+    \faIcon{balance-scale}\ \ Benchmarks of 20 libraries (58 sources)\\[3pt]
     \faIcon{flask}\ \ 16 IIITH research groups scanned\\[3pt]
-    \faIcon{project-diagram}\ \ 22 services, 91 stakeholders and 41 service gaps mapped};
+    \faIcon{project-diagram}\ \ 22 services, 91 stakeholders, 16 journeys, 50 fragments, 60 IPs};
   \node[col,fill=faillight] (b3) at (8.5,-1.1) {%
-    \fp{1}\ \textbf{Seven doors, two answers.} Information is scattered and contradicts itself. Students
-    guess the closing time and go to Google first.\\[5pt]
-    \fp{2}\ \textbf{One visit, four records.} Register, biometric, laptop token and bag counter. 7 of 11 met a
-    delay or doubt.\\[5pt]
-    \fp{3}\ \textbf{A rule with nobody behind it.} ``Do not reserve seats'' has no owner. 10 of 11 leave
-    their things on the desk when they step away.\\[5pt]
-    \textbf{Also:} the counter closes at 8 PM while the library runs to midnight, and nothing serves students
-    who cannot read print.};
+    \fp{1}\ \textbf{Seven doors, no single guide.} Official hours (Mon--Sat 9 AM--midnight, Sun 10 AM--5 PM, counter 10 AM--8 PM, reading room 24x7) are only online with no board or seat count at the door.\\[5pt]
+    \fp{2}\ \textbf{One visit, four records.} Register, broken biometric, laptop token and bag counter. 7 of 11 met a delay or doubt.\\[5pt]
+    \fp{3}\ \textbf{A rule with nobody behind it.} ``Do not reserve seats'' has no owner. 10 of 11 leave items when stepping away.\\[5pt]
+    \textbf{Also:} 50 total fragments (16 frontstage, 17 backstage, 17 cross-line); counter closes at 8 PM; no accessible formats.};
   \node[col,fill=changelight] (b4) at (12.75,-1.1) {%
-    \textbf{\faIcon{id-card}\ \ TAP.} One tap at the gate records the visit and the laptop.\\[4pt]
-    \textbf{\faIcon{search}\ \ FIND.} One search for books, theses, papers, hours and rules, with a status for every
-    request.\\[4pt]
-    \textbf{\faIcon{book}\ \ BORROW.} A self-service kiosk to issue, renew and return when the counter is closed.\\[4pt]
-    \textbf{\faIcon{chair}\ \ STAY.} A powered desk with a ``back by'' marker, a fair away limit and a held-items
-    shelf.\\[4pt]
-    \textbf{\faIcon{universal-access}\ \ FOR EVERYONE.} Audiobooks, Braille and theses in Indian languages from IIITH
-    research.};
+    \textbf{\faIcon{id-card}\ \ TAP IN.} One ID card tap logs the visit and saved laptop.\\[4pt]
+    \textbf{\faIcon{search}\ \ FIND IT.} One search with shelf map, braille/audio wayfinding, and weekly RFID shelf reads.\\[4pt]
+    \textbf{\faIcon{chair}\ \ HOLD IT.} Powered desk, 45-min ``Back by'' corner, staff rounds, logged held-items shelf.\\[4pt]
+    \textbf{\faIcon{comment-dots}\ \ ASK ONCE.} One tracked ticket for papers, ILL (10--20/sem), book buys, and Drishti/press Braille \& audiobooks.\\[4pt]
+    \textbf{\faIcon{cogs}\ \ BACKSTAGE LOOP \& KIOSK.} 24x7 drop, after-hours RFID kiosk, 2--3 day processing hold, monthly LAC dashboard.};
   \draw[arr] ([yshift=-0.45cm]h1.east) -- ([yshift=-0.45cm]h2.west);
   \draw[arr] ([yshift=-0.45cm]h2.east) -- ([yshift=-0.45cm]h3.west);
   \draw[arr] ([yshift=-0.45cm]h3.east) -- ([yshift=-0.45cm]h4.west);
@@ -88,15 +64,11 @@ research. The to-be service blueprint shows who delivers each change, in front o
 
 \vspace{6pt}
 \begin{keybox}{The one-line problem}
-The IIITH Library works well once a student reaches the counter, but the edges of the service have no owner:
-information that disagrees with itself, a door that records one visit four ways, and a seat rule that nobody
-acts on. Students fill these gaps with guesswork, queues and bags left on desks.
+The IIITH Library works well once a student reaches the counter (issue takes under 5 minutes), but the edges of the service have no backstage owner: official hours and seat counts are not at the door, entry records one visit four ways, a seat notice has no process behind it, and real services like inter-library loan run invisibly out of one email inbox.
 \end{keybox}
 
 \begin{keybox}{The one-line answer}
-Give every edge an owner and a simple touchpoint: \textbf{Tap} to enter, \textbf{Find} anything in one place,
-\textbf{Borrow} at any hour, \textbf{Stay} at a fair and powered desk, and make all of it work for
-\textbf{everyone}.
+Pair every frontstage touchpoint with a named backstage owner and log: \textbf{Tap In} once at the door, \textbf{Find It} alone with a shelf map, \textbf{Hold It} fairly with a 45-minute back-by corner and staff round, \textbf{Ask Once} with a tracked ticket and accessible formats, and sustain it through a \textbf{Backstage Loop} and after-hours self-service.
 \end{keybox}
 
 % =====================================================================
@@ -104,20 +76,14 @@ Give every edge an owner and a simple touchpoint: \textbf{Tap} to enter, \textbf
 \addcontentsline{toc}{chapter}{How to read this document}
 \markboth{How to read this document}{}
 
-The chapters follow the nine-stage service design method taught in Class 10 of the course. Each chapter is one
-stage. It opens with the course objective for that stage and a strip that shows where we are in the project.
-It closes with a green box called \emph{Decisions and what changed}, so the reader can follow how our thinking
-moved from one stage to the next. This document covers stages 1 to 7. The prototype and its validation are
-the next two stages and are presented separately.
+The chapters follow the nine-stage service design methodology taught in Class 10 of PD1.402, integrated with the frontstage/backstage structural decomposition of our \emph{Hospital Visit Service in India} reference map. Each chapter opens with the course objective and a stage progress strip, and closes with a green \emph{Decisions and what changed} box showing how evidence drove every decision.
 
 \begin{center}
 \begin{tikzpicture}[x=1.78cm,font=\scriptsize\sffamily]
-\foreach \i/\lbl in {1/Discover,2/Research,3/Map,4/Define,5/Envision,6/Ideate,7/Blueprint}{
+\foreach \i/\lbl in {1/Discover,2/Research,3/Map,4/Define,5/Envision,6/Ideate,7/Blueprint,8/Prototype,9/Validate}{
   \node[draw=brand,fill=brand,text=white,rounded corners=2pt,minimum width=1.62cm,minimum height=0.62cm] at (\i,0) {\textbf{\i}\ \lbl};}
-\foreach \i/\lbl in {8/Prototype,9/Validate}{
-  \node[draw=muted!50,fill=white,text=muted,rounded corners=2pt,minimum width=1.62cm,minimum height=0.62cm,dashed] at (\i,0) {\textbf{\i}\ \lbl};}
-\draw[decorate,decoration={brace,amplitude=5pt,mirror},brand] (0.55,-0.45) -- (7.45,-0.45)
-  node[midway,below=6pt,text=brand,font=\scriptsize\bfseries]{covered in this document};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror},brand] (0.55,-0.45) -- (9.45,-0.45)
+  node[midway,below=6pt,text=brand,font=\scriptsize\bfseries]{All 9 stages documented in full in this report};
 \end{tikzpicture}
 \end{center}
 
@@ -127,27 +93,28 @@ the next two stages and are presented separately.
 \toprule
 \textbf{Mark} & \textbf{Meaning} \\
 \midrule
-\fp{1}\ \fp{2}\ \fp{3} & The three top failure points of today's service (poster panel 04) \\
-\chg{text} & A new touchpoint, trigger or policy in the to-be service (poster panel 05) \\
-\phys\ \ \human\ \ \digi & Physical space, human staff and digital interface. \phys\hto\human\ marks a phygital handoff, where control passes from one to the other \\
-{\color{fail}\faIcon{long-arrow-alt-right}}\ red arrow & Conflicting incentives between two stakeholders (poster panel 02) \\
-\sv{6} & A count from our student survey. The survey had 11 responses, so we give counts and never percentages \\
-\rate{2} & A team rating on a three-point scale, used only when comparing ideas \\
-\colorbox{laneFS}{\strut\ frontstage\ }\ \colorbox{laneBS}{\strut\ backstage\ }\ \colorbox{laneSP}{\strut\ support\ } & Blueprint layers, using the five layers and three lines of Class 9 \\
+\fp{1}\ \fp{2}\ \dots\ \fp{15} & Blueprint failure points (FP1--FP15), with \fp{1}, \fp{2}, \fp{3} as the three headline poster panel 04 failure points \\
+\textbf{SF-01}--\textbf{SF-50} & The 50 service fragments (16 frontstage, 17 backstage, 17 across the line of visibility) \\
+\textbf{IP-01}--\textbf{IP-60} & The 60 traceable improvement points (50 selected for the redesign, 10 for a later phase) \\
+\chg{text} & A new touchpoint, automated trigger or policy shift in the to-be service blueprint (poster panel 05) \\
+\phys\ \ \human\ \ \digi & Physical space, human staff and digital interface. \phys\hto\human\ marks a phygital handoff \\
+{\color{fail}\faIcon{long-arrow-alt-right}}\ red arrow & Conflicting incentives between two stakeholders on the concentric ecosystem map (poster panel 02) \\
+\sv{6} & A count from our student survey (n = 11, 6 B.Tech/dual degree, 5 M.Tech; counts only, never percentages) \\
+\rate{2} & A team rating on a three-point scale used in the multi-criteria decision matrix \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-\section*{Words we use}
-\begin{description}[leftmargin=0pt,itemsep=0pt,font=\bfseries\color{brand}]
-\item[Frontstage] What the student sees, touches or meets: pages, signs, counters, staff at a desk.
-\item[Backstage] Work done by library staff that the student does not see: cataloguing, records, buying books.
-\item[Support] Systems, vendors, committees and other institute units that the library staff depend on.
-\item[Fragment] A break in how the service runs: a handoff nobody owns, information that does not flow, or a
-  rule with nobody acting on it (Lecture 1, slide 37).
-\item[Failure point] A moment where a backstage gap shows up as frustration in front of the student
-  (Class 9, slides 22 and 24).
-\item[Boundary unit] An institute unit outside the library, such as Campus Facilities and Services (CFS), IT
-  or security. We map where the library depends on them but we do not redesign their work.
+\section*{Core service design terms from the lectures}
+\begin{description}[leftmargin=0pt,itemsep=1pt,font=\bfseries\color{brand}]
+\item[Frontstage (Visible)] What the user sees, touches or meets: web pages, signs, desks, kiosks, and frontline staff (Lecture 1, slide 21; Class 7, slide 11; Class 8, slide 13).
+\item[Backstage (Invisible)] Work done by library staff and internal systems that the user never sees: acquisition, 2--3 day cataloguing, shelving, request queues, and committee approvals (Class 7, slide 11; Class 8, slide 14).
+\item[Support processes] Institute units, external vendors, IT infrastructure, and governance bodies that backstage operations depend on (Class 9, slide 19).
+\item[Line of interaction] Separates customer actions from visible frontstage staff or interface actions (Class 9, slide 20).
+\item[Line of visibility] Separates visible frontstage actions from invisible backstage actions (Class 9, slide 20).
+\item[Line of internal interaction] Separates direct operational library staff from support processes, boundary units, and external vendors (Class 9, slide 20).
+\item[Service fragmentation] When different people design or run linked pieces of a service independently without coordination, forcing the user to stitch the journey together (Lecture 1, slide 37; Class 10, slide 41).
+\item[Failure point (FP), Wait point (W), Moment of truth (MOT)] Single points of failure (``red flags''), queue/wait bottlenecks, and high-stakes trust moments in a blueprint (Class 9, slides 22--24; \emph{This Is Service Design Doing}, p.~81).
+\item[Boundary unit] An institute unit outside the library (CFS, IT, security agency, academic office, finance). We map every handoff to them, but do not redesign their internal operations (DEC-010).
 \end{description}
 \clearpage

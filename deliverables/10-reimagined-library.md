@@ -42,7 +42,7 @@ These are role sketches built from what the team found. They aren't real people.
 ### P2. M.Tech student in end-sem week
 - Goal: long, quiet hours with their own notes, a seat they can count on, and breaks without losing it.
 - Current pain:
-  - Three answers to "when does the reading room close?": 24x7 on the Working Hours page, 9 AM to 3 AM in the FAQ and brochure (C-1, 02 §12). In E-005, 6 said 3 AM, 3 said 24 hours, 1 said midnight and 1 didn't know.
+  - Timings live only on the website (building Mon-Sat 9 AM to midnight, Sun and holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7, 1 AM in end-sem exams), with no official hours or seat board at the entrance.
   - Seats that look taken with nobody there (E-002 notice, E-003 photo, R-33). 4 of 11 couldn't always find a seat last exam time (3 sometimes, 1 often). 10 of 11 leave items when they step away, and 7 have been away for 15 minutes or more (E-005).
   - A rule with no backstage: the notice says "Do not reserve seats" but nobody checks, releases or holds items (H8, 02 §10).
   - Counter-evidence to keep in view: the team thinks claimed seats rarely block anyone because other study places exist (R-44). The M.Tech group was 5 of the 11 respondents.
@@ -84,7 +84,7 @@ After. Before end-sems the Exam Mode email arrives [NEW] with hours, the Back-by
 
 ### P2. M.Tech in end-sem week: "Check, Tap, Sit, Ask"
 
-Before. At 6 PM in the hostel they open the library's hours page [ENHANCED]. There's one answer now; the FAQ and brochure just link to it. Exam Mode is on [NEW]. Under the hours sits a timestamped total, "Reading room: about 41 of 54 in use, 6 PM" [NEW], from the desk's hourly tally.
+Before. At 6 PM in the hostel they open the library's hours page [ENHANCED]: building open 9 AM to midnight (1 AM in exams), counter 10 AM to 8 PM, reading room 24x7. The same official hours sit on a board at the door. Exam Mode is on [NEW]. Under the hours sits a timestamped total, "Reading room: about 41 of 54 in use, 6 PM" [NEW], from the desk's hourly tally.
 
 During. They tap their ID card at the entrance [NEW], so there's no register and no second record. The bag goes to the property counter [SAME]. They take a carrel with a write-on surface [NEW] and spend two hours deriving on the desk itself, photographing it before wiping. At 8:30 they go to dinner. They write "Back by 9:20" in the marked corner of the desk [NEW], inside the 45-minute limit posted at the door [NEW]. At 9:10 a staff round passes [NEW], sees a valid time and moves on. Across the room a seat with books and no time since 7 PM gets freed. Its items go to the held-items shelf at the desk, logged with the seat number and time [NEW], and a slip on the desk says where they are. Later they ask the Ask desk [ENHANCED] for a paper the course cites and get a ticket number.
 
@@ -110,7 +110,7 @@ After. At semester's end their studio team writes a new explain-it card for the 
 
 Before. Three weeks before term, the library emails each instructor a one-page reading-list check [NEW] (pilot with one willing instructor first). They reply with their list. Library staff match it to holdings and e-resources and flag titles with too few copies [NEW]. Those go on a short-loan course shelf [NEW], and the urgent online purchase route covers the one missing text [SAME]. The course page links straight to it.
 
-During. Mid-semester a research collaborator cites a paper IIITH doesn't hold. The faculty member uses the same portal request their students use [ENHANCED] and sees "asking another library" two days later. They raise a standing purchase request for a series. They can see where it is in the approval cycle [NEW], including the committee meeting it's waiting for, so the 4-to-8-week order time and roughly 14 days of processing (LS-08, R-36) are no longer a silence. On the library committee [SAME], they see a new standing item: what students said at the exit cards and in the "you said, we did" board [NEW], plus a student member at the table (M-30) [NEW].
+During. Mid-semester a research collaborator cites a paper IIITH doesn't hold. The faculty member uses the same portal request their students use [ENHANCED] and sees "asking another library" two days later. They raise a standing purchase request for a series. They can see where it is in the approval cycle [NEW], including the committee meeting it's waiting for, so the 4-to-8-week order time and 2 to 3 days of processing (LS-08, R-36) are no longer a silence. On the library committee [SAME], they see a new standing item: what students said at the exit cards and in the "you said, we did" board [NEW], plus a student member at the table (M-30) [NEW].
 
 After. At term's end the library sends three numbers [NEW]: how often the course shelf was used, how many e-resource sessions came from the course link, and which titles nobody touched. Nothing about individual students. The reading-list question in R-17 ("why don't they issue books?") now has data behind it instead of a guess.
 
@@ -125,7 +125,7 @@ How the columns map to the 5-layer blueprint: Touchpoint = physical evidence. St
 | # | Stage | Student action | Touchpoint (physical evidence) | Frontstage | Backstage | Support | Phygital handoff | Fixes |
 |---|---|---|---|---|---|---|---|---|
 | B1 | Before: decide | Plans to study in the library tonight | Exam Mode email; poster in hostel and at entrance | Exam Mode announced as one switch: hours, seat rule, count link (M-02) | Exam Mode checklist run on a fixed date when the exam calendar is out | Exam calendar (academic office, boundary) | D > P (email, then poster) | F1 |
-| B2 | Before: check hours | Looks up when the reading room closes | One hours page; FAQ and brochure link to it with no hours of their own | Page shows one answer with "last checked" date | Named staff role updates the single hours record whenever the exam calendar or policy changes | Web hosting (IT, boundary); Librarian approves | D | F1 (C-1, C-2) |
+| B2 | Before: check hours | Looks up library and counter hours | Official hours page and entrance board | Board and website show official timings (9 AM-midnight, counter 10 AM-8 PM, reading room 24x7, 1 AM in exams) | Named staff role keeps the hours board and page updated whenever the exam calendar or policy changes | Web hosting (IT, boundary); Librarian approves | D | F1 (C-1, C-2) |
 | B3 | Before: check how busy | Sees whether it's worth the walk | "About 41 of 54 in use, 6 PM" on the hours page and a board at the door | Desk staff post the hourly total | Hourly tally by desk staff (start); later gate entry and exit counts | Later: RFID gate data (UNKNOWN, IT/security boundary). Totals only, never who | H > P > D | F2, F3 (4 of 11 couldn't always find a seat, E-005) |
 | D1 | During: get in | Taps ID card at the entrance | Card reader; one sign: "Tap. Bag to counter. That's it." | Gate staff help if the tap fails | One entry record replaces register plus biometric. Laptop logged on the same record if security agrees | ID card and gate RFID (UNKNOWN); security owns gate (boundary) | P > D, with H as fallback | F2 (6 of 11 had delay or doubt, E-005) |
 | D2 | During: bags | Leaves bag at property counter | Numbered counter shelf and token; lost-token sign | Counter staff take bag, give token [SAME] | Lost-token process written down | Security (boundary) | P > H | F2 (lost token 1, counter unclear 3, E-005) |
@@ -176,8 +176,8 @@ Owner names a role, not a person, and is PROPOSED until the librarian agrees. "N
 ### Information, hours and rules
 | ID | What changes | Owner | Now / new building | Cheap test |
 |---|---|---|---|---|
-| RP-01 | One hours record. The Working Hours page becomes the single source; FAQ and brochure link to it and stop repeating hours (C-1, C-2) | Librarian names one staff role | Now | Ask the librarian which hours are current, fix the pages, then ask 10 students a week later |
-| RP-02 | Exam Mode: hours, seat rule, count link and signage switch on together before end-sems (M-02) | Librarian | Now | One poster and one email before the next end-sems; check how many students can state the closing time |
+| RP-01 | Official hours board at the door and on the website (Mon-Sat 9 AM to midnight, Sun/holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7, 1 AM in exams) | Librarian names one staff role | Now | Put the official hours board at the entrance and check with 10 students a week later |
+| RP-02 | Exam Mode: exam hours (open to 1 AM), seat rule, count link and signage switch on together before end-sems (M-02) | Librarian | Now | One poster and one email before the next end-sems |
 | RP-03 | One rules sheet that agrees with every page: loan limits, fines, OPAC password, lost-book cost (C-3 to C-6, C-10) | Circulation section | Now | List every contradiction for the librarian to rule on in one sitting |
 | RP-04 | Reconcile thesis counts and explain why they differ (C-8) | Reference section | Now | One-line note on the theses page |
 
@@ -286,7 +286,7 @@ These come from desk research on IIITH's own centres ([research/14](../research/
 - No cameras or seat sensors tied to people. Every count in this design is a total. The held-items log records seat, time and objects, never who. Watching individuals would cost the trust the Back-by rule depends on.
 - No kiosk to fix a queue that doesn't exist. The library already hesitated for this reason (R-47), and in E-005 everyone who issued did so in under 5 minutes. If a kiosk comes, it's for service after 8 PM (RP-19).
 - No fines or penalties for leaving items. The problem is a rule with no backstage (H8), not bad students. Belongings get left for many reasons, including sitting an exam (R-33). The fix is a fair limit, a round and a way to get things back.
-- No 24x7 reading room push. The hours conflict (C-1) is about one honest answer, not longer hours. Benchmarks show 24/7 can be empty at 3 AM (09 §1.2), so count first.
+- No extra late-night expansion without counting first. The reading room is already open 24x7 and the main library stays open until 1 AM during end-semester exams; count night use before adding more staffed hours.
 - No noise overhaul now. Students and the librarian don't report noise conflict (E-005, R-35). Sound zones wait for the new building, where they cost little if designed in.
 - No group-room booking system inside the library. Group rooms aren't a library service (LS-15) and sit in other buildings (R-22). Adding one needs space, policy and committee approval, so it's a new-building question (RP-14).
 - No redesign of security, CFS, IT, hostel or academic office processes. Where a library idea needs them (the gate, furniture, the portal, hostel shelves) we name the dependency and stop there.

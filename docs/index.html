@@ -94,7 +94,7 @@
   .floor-label.end { text-anchor: end; }
   .stair-link { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
   #ff { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-  .js .iso-wrap:not(.lifted) #ff { transform: translateY(46px); }
+  .js .iso-wrap:not(.lifted) #ff { transform: none; }
   @media (max-width: 640px) { .floor-label { display: none; } }
   .hs {
     position: absolute; transform: translate(-50%, -50%);
@@ -231,11 +231,12 @@
         <li class="pill">Two floors, 54 reading seats</li>
       </ul>
     </div>
-    <div class="video" role="img" aria-label="Video walkthrough placeholder. Link to be added.">
+    <div class="video">
       <div>
-        <div class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" style="color:var(--brand)"/></svg></div>
-        <p>Video walkthrough: link to be added</p>
-        
+        <a href="journey-3d.html" class="play" aria-label="Open 3D walkthrough" style="text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Zm0 0v18M3 7.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="color:var(--brand)"/></svg></a>
+        <p style="margin-bottom:6px">Walk the redesigned library in 3D</p>
+        <p class="muted" style="margin:0 0 12px;font-weight:400">Every physical setup change, screen, staff routine and rule, stop by stop.</p>
+        <a class="btn primary" href="journey-3d.html" style="text-decoration:none">Open 3D journey</a>
       </div>
     </div>
   </section>
@@ -277,14 +278,14 @@
       </div>
       <div><span class="lbl" id="mode-lbl">When</span>
         <div class="switcher mode" role="group" aria-labelledby="mode-lbl" id="modes">
-          <button type="button" data-mode="before" aria-pressed="true">Before: today</button>
-          <button type="button" data-mode="after" aria-pressed="false">After: redesign</button>
+          <button type="button" data-mode="before" aria-pressed="false">Before: today</button>
+          <button type="button" data-mode="after" aria-pressed="true">After: redesign</button>
         </div>
       </div>
     </div>
     <div class="explore">
       <figure class="stage" style="margin:0">
-        <div class="iso-wrap is-before" id="iso">
+        <div class="iso-wrap" id="iso">
           <svg id="iso-svg" role="img" aria-labelledby="iso-title"><title id="iso-title">Isometric drawing of the two-floor library: the ground floor with the gate, property shelves, circulation desk, stacks, a listening and accessible corner, an exchange and donation corner and a book drop; the first floor with the 54-seat reading room.</title></svg>
           <div id="hotspots" role="group" aria-label="Stops in the library"></div>
         </div>
@@ -309,7 +310,7 @@
         <p class="one">One card tap. Laptop saved once.</p>
         <details class="more"><summary>What changes</summary>
         <h4>For users</h4>
-        <p>Tap your ID card, or show the QR from it. The screen says "Laptop: grey Dell, ends 4F2. Taking it in?" and one tap confirms. Bag to a numbered shelf. A top 10 rules card on your first visit.</p>
+        <p>Tap your ID card, or show the QR from it. The screen says "Laptop: grey Dell, ends 7Q2. Taking it in?" and one tap confirms. Bag to a numbered shelf. A top 10 rules card on your first visit.</p>
         <h4>Backstage</h4>
         <p>The broken fingerprint reader is retired. One gate record with a written purpose and retention period. Security reads the same record at exit. Hourly totals feed the seat tally.</p>
         <h4>Fragments fixed</h4>
@@ -361,9 +362,9 @@
         <p class="one">An owner and a log behind each fix.</p>
         <details class="more"><summary>What changes</summary>
         <h4>For users</h4>
-        <p>Mostly things that stop going wrong: one answer for the hours, a book drop for when the counter's shut, returned books back by the next morning, a reminder before the due date, and a "you said, we did" board.</p>
+        <p>Mostly things that stop going wrong: official hours on a board at the door and online, a book drop for when the counter's shut, returned books back by the next morning, a reminder before the due date, and a "you said, we did" board.</p>
         <h4>Backstage</h4>
-        <p>One hours record and an Exam Mode checklist. A morning drop check-in. A fault log with a Friday chase. One loan record. Monthly totals, never individuals, on one page for the library committee.</p>
+        <p>An official hours board and an Exam Mode checklist. A morning drop check-in. A fault log with a Friday chase. One loan record. Monthly totals, never individuals, on one page for the library committee.</p>
         <h4>Fragments fixed</h4>
         <ul><li>No owned source of hours and rules</li><li>Counter shut while the building's open</li><li>Faults with no library loop</li><li>Returns to shelf with no routine</li><li>No student voice in decisions</li></ul></details>
         <a class="btn primary" href="prototypes/tap-in.html">Try the prototype (staff view)</a>
@@ -555,18 +556,18 @@
   }
   // 18 carrel chairs + 36 table chairs = 54 seats
   var ground = [
-    [1, 0.8, 0, 5.5, 0.5, 1.8, 'shelf'], [1, 2.4, 0, 5.5, 0.5, 1.8, 'shelf'],
-    [1, 4.0, 0, 5.5, 0.5, 1.8, 'shelf'], [1, 5.6, 0, 5.5, 0.5, 1.8, 'shelf'],
-    [0.4, 6.9, 0, 3.2, 2.7, 0.04, 'new'],
-    [1.0, 7.6, 0, 1.8, 0.9, 0.6, 'new'], [1.1, 8.8, 0, 0.4, 0.4, 0.4, 'new'], [2.0, 8.8, 0, 0.4, 0.4, 0.4, 'new'],
-    [3.9, 7.4, 0, 2.6, 2.2, 0.04, 'new'],
-    [4.1, 7.6, 0, 2.2, 0.5, 1.3, 'new'], [5.2, 8.6, 0, 0.8, 0.7, 0.6, 'new'],
-    [6.8, 8.9, 0, 2.0, 0.6, 1.1, 'shelf'],
-    [9.6, 5.2, 0, 3.2, 1.0, 1.0, 'desk'], [12.0, 3.9, 0, 0.8, 1.3, 1.0, 'desk'],
-    [10.4, 9.5, 0, 0.25, 0.6, 1.1, 'wall'], [11.7, 9.5, 0, 0.25, 0.6, 1.1, 'wall'], [10.95, 9.75, 0, 0.3, 0.25, 0.9, 'shelf'],
-    [14.4, 10.5, 0, 0.9, 0.8, 1.0, 'new']
+    [7.5, 0.8, 0, 5.5, 0.5, 1.8, 'shelf'], [7.5, 2.4, 0, 5.5, 0.5, 1.8, 'shelf'],
+    [7.5, 4.0, 0, 5.5, 0.5, 1.8, 'shelf'], [7.5, 5.6, 0, 5.5, 0.5, 1.8, 'shelf'],
+    [0.4, 4.2, 0, 2.6, 2.4, 0.04, 'new'],
+    [0.8, 4.8, 0, 1.8, 0.9, 0.6, 'new'], [0.9, 5.9, 0, 0.4, 0.4, 0.4, 'new'], [1.8, 5.9, 0, 0.4, 0.4, 0.4, 'new'],
+    [10.2, 7.4, 0, 2.6, 2.2, 0.04, 'new'],
+    [10.4, 7.6, 0, 2.2, 0.5, 1.3, 'new'], [11.5, 8.6, 0, 0.8, 0.7, 0.6, 'new'],
+    [0.6, 7.6, 0, 2.0, 0.6, 1.1, 'shelf'],
+    [4.4, 5.2, 0, 3.2, 1.0, 1.0, 'desk'], [4.4, 3.9, 0, 0.8, 1.3, 1.0, 'desk'],
+    [3.4, 9.5, 0, 0.25, 0.6, 1.1, 'wall'], [4.7, 9.5, 0, 0.25, 0.6, 1.1, 'wall'], [3.95, 9.75, 0, 0.3, 0.25, 0.9, 'shelf'],
+    [6.2, 9.5, 0, 0.9, 0.8, 1.0, 'new']
   ];
-  for (var s2 = 0; s2 < 5; s2++) ground.push([12.4, 3.0 - (s2 + 1) * 0.5, 0, 1.4, 0.5, 0.3 * (s2 + 1), '']);
+  for (var s2 = 0; s2 < 5; s2++) ground.push([2.2, 3.0 - (s2 + 1) * 0.5, 0, 1.4, 0.5, 0.3 * (s2 + 1), '']);
 
   var ff = document.createElementNS(NS, 'g'); ff.setAttribute('id', 'ff');
   var gf = document.createElementNS(NS, 'g'); gf.setAttribute('id', 'gf');
@@ -583,10 +584,10 @@
   text(gf, P(-0.6, 3, 0), 'Ground floor', 'floor-label end');
 
   var link = document.createElementNS(NS, 'path');
-  var a1 = P(13.1, 0.3, 1.6), a2 = P(13.1, FY + 9.6, FZ);
+  var a1 = P(2.9, 0.3, 1.6), a2 = P(2.9, FY + 9.6, FZ);
   link.setAttribute('d', 'M' + a1[0] + ',' + a1[1] + ' L' + a2[0] + ',' + a2[1]);
   link.setAttribute('class', 'stair-link');
-  svg.appendChild(ff); svg.appendChild(link); svg.appendChild(gf);
+  svg.appendChild(ff); svg.appendChild(gf); svg.appendChild(link);
 
   var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   pts.forEach(function (p) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
@@ -595,14 +596,14 @@
   svg.setAttribute('viewBox', minX.toFixed(1) + ' ' + minY.toFixed(1) + ' ' + VW.toFixed(1) + ' ' + VH.toFixed(1));
 
   var SPOTS = [
-    { id: 'gate', name: 'Gate and entry', stage: 'Enter', at: [11.1, 9.8, 1.9], iv: 'Tap In', fixes: 'one visit recorded four or five ways; a fingerprint reader that doesn\'t work; a laptop written down every visit' },
-    { id: 'bags', name: 'Property shelves', stage: 'Enter', at: [7.8, 9.2, 2.0], iv: 'Tap In and Hold It', fixes: 'lost property with no daytime route' },
-    { id: 'stacks', name: 'Stacks', stage: 'Find', at: [3.7, 3.0, 2.6], iv: 'Find It', fixes: 'call number not explained; catalogue says available, shelf empty; stacks can\'t be found without sight' },
+    { id: 'gate', name: 'Gate and entry', stage: 'Enter', at: [4.1, 9.8, 1.9], iv: 'Tap In', fixes: 'one visit recorded four or five ways; a fingerprint reader that doesn\'t work; a laptop written down every visit' },
+    { id: 'bags', name: 'Property shelves', stage: 'Enter', at: [1.6, 7.9, 2.0], iv: 'Tap In and Hold It', fixes: 'lost property with no daytime route' },
+    { id: 'stacks', name: 'Stacks', stage: 'Find', at: [10.2, 3.0, 2.6], iv: 'Find It', fixes: 'call number not explained; catalogue says available, shelf empty; stacks can\'t be found without sight' },
     { id: 'reading', name: 'Reading room, first floor', stage: 'Study and step away', at: [7, FY + 5.2, FZ + 1.4], iv: 'Hold It', fixes: 'a seat rule with no owner; no place to pause, so items stay; seat demand the library can\'t see; desks without power' },
-    { id: 'desk', name: 'Circulation desk', stage: 'Borrow and ask', at: [11.2, 5.7, 1.8], iv: 'Ask Once', fixes: 'paper requests nobody can see; requests in personal inboxes; many contacts and no "ask here"' },
-    { id: 'listen', name: 'Listening and accessible corner', stage: 'Ask and study', at: [1.8, 8.1, 1.4], iv: 'Ask Once', fixes: 'no audiobooks and nowhere to listen; no route to braille or accessible formats; accessibility that nobody owns', isNew: true },
-    { id: 'swap', name: 'Exchange and donation corner', stage: 'Study and leave', at: [5.2, 7.9, 2.0], iv: 'Ask Once', fixes: 'donations and kit with no way in', isNew: true },
-    { id: 'drop', name: 'Book drop', stage: 'Return and leave', at: [14.85, 10.9, 1.8], iv: 'Backstage Loop', fixes: 'counter shut while the building\'s open; returns with no routine back to the shelf; a hold clock that runs while the counter\'s shut', isNew: true }
+    { id: 'desk', name: 'Circulation desk', stage: 'Borrow and ask', at: [6.0, 5.7, 1.8], iv: 'Ask Once', fixes: 'paper requests nobody can see; requests in personal inboxes; many contacts and no "ask here"' },
+    { id: 'listen', name: 'Listening and accessible corner', stage: 'Ask and study', at: [1.7, 5.2, 1.4], iv: 'Ask Once', fixes: 'no audiobooks and nowhere to listen; no route to braille or accessible formats; accessibility that nobody owns', isNew: true },
+    { id: 'swap', name: 'Exchange and donation corner', stage: 'Study and leave', at: [11.5, 7.9, 2.0], iv: 'Ask Once', fixes: 'donations and kit with no way in', isNew: true },
+    { id: 'drop', name: 'Book drop', stage: 'Return and leave', at: [6.65, 9.9, 1.8], iv: 'Backstage Loop', fixes: 'counter shut while the building\'s open; returns with no routine back to the shelf; a hold clock that runs while the counter\'s shut', isNew: true }
   ];
 
   var PERSONAS = [
@@ -614,7 +615,7 @@
   var D = {
     gate: {
       ug: { b: ['A register, a fingerprint pad that doesn\'t work, and a laptop sheet.', 'Signs in, tries the pad, writes the laptop make and serial again.', 'Mildly annoyed. It\'s the same few minutes every visit.', 'One visit gets recorded four or five ways, and nobody can say what each record is for.'],
-            a: ['A card reader and a screen: "Laptop: grey Dell, ends 4F2. Taking it in?"', 'Taps the ID card and confirms the laptop with one tap.', 'In within seconds. Nothing to write.', 'One gate record with a written purpose and a retention period. Hourly totals feed the seat tally.'] },
+            a: ['A card reader and a screen: "Laptop: grey Dell, ends 7Q2. Taking it in?"', 'Taps the ID card and confirms the laptop with one tap.', 'In within seconds. Nothing to write.', 'One gate record with a written purpose and a retention period. Hourly totals feed the seat tally.'] },
       rs: { b: ['The same register and laptop sheet as everyone, late in the evening.', 'Writes the same laptop details for the hundredth time.', 'Resigned. Long days start with paperwork.', 'Laptop details live on paper sheets nobody searches.'],
             a: ['The same card reader, with the laptop already saved from the first visit.', 'Taps in, confirms the laptop, heads upstairs.', 'Like the library knows them.', 'The laptop is saved once on the member record. Staff can look it up by roll number if a card\'s forgotten.'] },
       vi: { b: ['A handwritten register and a fingerprint pad that are hard to find and use without sight.', 'Asks someone else to fill in the register.', 'Dependent on others before they\'ve even entered.', 'No library document says anything about access for blind or low-vision users.'],
@@ -626,11 +627,11 @@
     },
     bags: {
       ug: { b: ['Open shelves for bags, no numbers.', 'Leaves the bag and hopes it\'s still there later.', 'A little uneasy about valuables.', 'Lost property has no daytime route. Things reach security eventually.'],
-            a: ['Numbered shelves and a sign saying what to keep with you.', 'Leaves the bag on shelf 23 and remembers the number.', 'Settled.', 'Daytime lost and found runs from the held-items shelf and its log.'] },
+            a: ['Numbered shelves and a sign saying what to keep with you.', 'Leaves the bag on shelf 14 and remembers the number.', 'Settled.', 'Daytime lost and found runs from the held-items shelf and its log.'] },
       rs: { b: ['Bag shelves that are full by evening.', 'Squeezes the bag in wherever there\'s a gap.', 'Rushed.', 'Nobody owns the shelves, so nobody notices when they run out.'],
             a: ['Numbered shelves, with room to spare.', 'Picks a number and goes up.', 'Fine.', 'Shelf use shows up in the hourly totals, never with names.'] },
       vi: { b: ['Unmarked shelves that all feel the same.', 'Asks a guard where to leave the bag.', 'Unsure they\'ll find it again.', 'Nothing at the entrance is labelled for touch.'],
-            a: ['Braille and large-print numbers on every shelf.', 'Finds shelf 23 by touch, or a guard says the number.', 'Sure of where the bag is.', 'The labels are part of the accessible wayfinding kit.'] },
+            a: ['Braille and large-print numbers on every shelf.', 'Finds shelf 14 by touch, or a guard says the number.', 'Sure of where the bag is.', 'The labels are part of the accessible wayfinding kit.'] },
       staff: { b: ['Items left on the shelves at closing.', 'Carries them to security with no record.', 'Uneasy when someone comes back asking.', 'There\'s no daytime route for lost property.'],
             a: ['Unclaimed items and a log page.', 'Logs the place, time and items, then hands over to security at closing.', 'Covered. There\'s a paper trail.', 'The held-items log records place, time and items, never names.'] },
       guard: { b: ['Bags piling up by the entrance.', 'Watches the shelves while checking laptops.', 'Spread thin.', 'Two jobs at one door, with no written split.'],
@@ -669,8 +670,8 @@
             a: ['The same request door, with "a book in another format" as an option.', 'Asks for an accessible copy and gets statuses like anyone else.', 'Included.', 'Accessible formats come through accessible-format libraries, and braille from a braille press on request.'] },
       staff: { b: ['Requests in emails, slips and memory.', 'Tracks requests from a personal inbox.', 'Worried something\'s slipped through.', 'No shared log and no statuses.'],
             a: ['A shared queue to work between rounds.', 'Updates each ticket, and the status email goes out.', 'In control of the queue.', 'Every request has an owner and a status. The paper slip is the fallback.'] },
-      guard: { b: ['Students asking if the counter\'s still open.', 'Guesses at the hours.', 'Awkward.', 'Nobody owns the hours, and the library\'s pages give two answers.'],
-            a: ['One dated hours sheet at the door.', 'Points at it.', 'Easy.', 'One hours record with an owner and a date, and every page links to it.'] }
+      guard: { b: ['Students asking if the counter\'s still open.', 'Answers from memory.', 'Repetitive.', 'Timings are only on the website, with no board at the door.'],
+            a: ['An official hours board at the door.', 'Points at it.', 'Easy.', 'The official timings (open Mon-Sat 9 AM to midnight, Sun/holidays 10 AM to 5 PM, counter 10 AM to 8 PM, reading room 24x7) sit on the board and online.'] }
     },
     listen: {
       ug: { b: ['Nothing here today.', 'Finds audiobooks on their own, if at all.', 'Didn\'t know this could exist.', 'The library offers no audiobooks and has nowhere to listen.'],
@@ -710,7 +711,7 @@
     }
   };
 
-  var state = { persona: 'ug', mode: 'before', spot: 0 };
+  var state = { persona: 'ug', mode: 'after', spot: 0 };
   var iso = document.getElementById('iso');
   var hsWrap = document.getElementById('hotspots');
   var card = document.getElementById('spot-card');
@@ -803,23 +804,23 @@
   // each cell: [text, changed?, icons]
   var ROWS = [
     { name: 'Physical evidence', cells: [
-      ['Dated hours sheet', 1, 'pd'], ['Card reader, numbered bag shelves', 1, 'pd'], ['Map, call-number card, braille labels', 1, 'p'],
+      ['Official hours board', 1, 'pd'], ['Card reader, numbered bag shelves', 1, 'pd'], ['Map, call-number card, braille labels', 1, 'p'],
       ['Power, back-by card, held-items shelf', 1, 'p'], ['Counter; book drop; holds shelf', 1, 'p'], ['One form; accessible corner', 1, 'pd'], ['Closing warning', 1, 'p'] ] },
     { name: 'User actions', cells: [
       ['Checks hours, searches, asks', 1, 'd'], ['Taps card, confirms laptop', 1, 'pd'], ['Follows the map link', 1, 'd'],
       ['Writes a back-by time', 1, 'p'], ['Issues; drops returns any hour', 0, 'p'], ['Asks once, gets a ticket', 1, 'd'], ['Collects held items', 1, 'p'] ] },
     { line: 'Line of interaction', cls: 'l-int' },
     { name: 'Frontstage', cells: [
-      ['Hours page with an owner', 1, 'd'], ['Guard checks screen; paper fallback', 1, 'h'], ['Staff fetch on request', 1, 'h'],
-      ['Staff round checks times', 1, 'h'], ['Counter as today; hold email', 0, 'hd'], ['Status emails; book a librarian', 1, 'hd'], ['Guard reads gate record', 1, 'hd'] ] },
+      ['Self-service online and at door board (FP1)', 1, 'd'], ['Guard checks screen; paper fallback (FP2)', 1, 'h'], ['Find It map link; staff fetch on request (FP5)', 1, 'hd'],
+      ['Staff round checks back-by times (FP3)', 1, 'h'], ['Counter issue <5 min; hold-ready email (FP7)', 1, 'hd'], ['Status emails; book a librarian (FP9, FP10)', 1, 'hd'], ['Guard matches laptop on exit screen (FP13)', 1, 'hd'] ] },
     { line: 'Line of visibility', cls: 'l-vis' },
     { name: 'Backstage', cells: [
-      ['Hours owner; Exam Mode checklist', 1, 'h'], ['One gate record; hourly totals', 1, 'd'], ['Range table; weekly RFID read', 1, 'd'],
-      ['Held-items log, no names', 1, 'h'], ['Morning drop check-in; reshelve next day', 1, 'h'], ['Shared request log, one owner', 1, 'd'], ['Monthly totals; you said, we did', 1, 'h'] ] },
+      ['Hours owner updates board; Exam Mode checklist (SF-16)', 1, 'h'], ['One gate record (30-day retention); hourly totals (SF-01)', 1, 'd'], ['Range table owner; weekly RFID shelf read (SF-11)', 1, 'd'],
+      ['Held-items log by seat and time, no names (SF-13)', 1, 'h'], ['Morning drop check-in; 2-3 day processing + hold (SF-02)', 1, 'h'], ['Shared request log, 10-20 ILL/sem tracked (SF-30)', 1, 'd'], ['Monthly totals for LAC & UGC/NAAC; you said, we did (SF-39)', 1, 'h'] ] },
     { line: 'Line of internal interaction', cls: 'l-in' },
     { name: 'Support', cells: [
-      ['LIBSYS, Help Portal', 0, 'd'], ['Security; IT hosting', 1, 'hd'], ['LIBSYS vendor; RFID handheld', 0, 'd'],
-      ['Facilities for power; committee', 1, 'h'], ['LIBSYS and RFID', 0, 'd'], ['Partner libraries; braille press', 1, 'h'], ['Library committee', 1, 'h'] ] }
+      ['IT hosts hours page; academic exam calendar', 0, 'd'], ['Security owns laptop rule; IT hosts gate record', 1, 'hd'], ['LIBSYS location note; existing RFID handheld', 0, 'd'],
+      ['CFS fixes audited sockets; LAC approves away limit', 1, 'h'], ['LIBSYS auto-sends 5-day hold and pre-due emails', 1, 'd'], ['ILL partner libraries, accessible libraries, braille press', 1, 'h'], ['LAC reviews monthly totals; CFS/IT close fault tickets', 1, 'h'] ] }
   ];
   var ICON = { p: ['i-phys', 'physical'], h: ['i-human', 'human'], d: ['i-digi', 'digital'] };
   var bp = document.getElementById('bp');
