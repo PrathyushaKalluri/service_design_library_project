@@ -1,0 +1,37 @@
+% =====================================================================
+% Stage 4, fold-out page: as-is service blueprint
+% Included through \afterpage in 04-define.tex
+% =====================================================================
+\begin{foldout}
+\begin{blueprint}[cols=8,colw=45mm,labelw=29mm]{As-is service blueprint. One evening in the library, from planning the visit to leaving}
+  \bpphases{{1/1/Before/phaseBefore},{2/7/During/phaseDuring},{8/8/After/phaseAfter}}
+  \bpsteps{{1. Plan the visit},{2. Enter},{3. Find a resource},{4. Find a seat},{5. Study and step away},{6. Borrow, renew, return},{7. Ask for what is not held},{8. Leave}}
+  \bpevidence{22mm}{{sdcard/{\iconPhysical\ notice board and brochure with the hours\\ \iconDigital\ the library website and catalogue; Google}},{sdcard/{\iconPhysical\ gates, visitor's register, fingerprint reader (often out of order), laptop token, property counter}},{sdcard/{\iconDigital\ catalogue screen \iconPhysical\ a call number on a slip, stacks with range labels\\ \iconDigital\ e-journal pages, the theses list}},{sdcard/{\iconPhysical\ 54 carrels, wall and floor sockets, the ``Do not reserve seats'' notice}},{sdcard/{\iconPhysical\ books, bag, bottle and laptop on empty carrels; the ``not responsible for loss'' notice}},{sdcard/{\iconPhysical\ counter (10 AM to 8 PM), paper book card, ID card, fingerprint reader\\ \iconDigital\ overdue email}},{sdcard/{\iconDigital\ book request form, the library's email; no page for papers or inter-library loan}},{sdcard/{\iconPhysical\ token, bag counter, exit; items left at closing go to security}}}
+  \bpactions{18mm}{{Checks the hours; searches for material, 7 of 11 on Google first},{Tries the fingerprint reader; if it fails, writes in the register; writes laptop details for a token; leaves the bag},{Searches the catalogue or asks staff; gets a call number; walks to the rack or waits for a helper},{Walks the room for a free carrel; goes elsewhere if none is free},{Leaves items to hold the seat; away 15 to 60 minutes or longer},{Hands over the book and ID; returns or renews with the book before 8 PM},{Emails the librarian or fills the form; waits},{Writes the out time, returns the token, collects the bag; claims forgotten items the next day}}
+  \bpline{interaction}{2,3,6,7,8}
+  \bpfront{19mm}{{nonecard/{No frontstage: self-service pages}},{sdcard/{\role{Security}Handle the register and issue the laptop token; send everyone to the register when the reader fails}},{sdcard/{\role{Reference staff}Search the catalogue; helpers fetch the book from the rack}},{nonecard/{No frontstage: the notice is the only ``actor''}},{nonecard/{No frontstage}},{sdcard/{\role{Circulation staff}Issue, return and renew}},{sdcard/{\role{Librarian}Replies by email; the book appears on the shelf}},{sdcard/{\role{Security}Returns forgotten items after checking ownership}}}
+  \bpline{visibility}{}
+  \bpback{33mm}{{sdcard/{\role{Library staff}Keep the website and catalogue}},{sdcard/{\role{Security}The register and the tokens kept by hand; no record of the laptop between visits; the purpose of each record is not written}},{sdcard/{\role{Library staff}Cataloguing, call numbers and shelving; e-resource administration}},{nonecard/{No seat process: no count, no time limit, no round}},{nonecard/{No release or held-items process}},{sdcard/{\role{Circulation staff}Loan kept in LIBSYS, on a paper card and by fingerprint; staff tell a student when a reserved book comes back; overdue notice after the due date}},{sdcard/{\role{Librarian}Download from IIITH's subscriptions or borrow through the loan network (10 to 20 a semester). Books: compile, check duplicates, committee list, order, technical processing (up to about 5 days)}},{sdcard/{\role{Security}Collects items at closing}}}
+  \bpline{internal}{}
+  \bpsupport{16mm}{{sdcard/{Web hosting (IT)}},{sdcard/{The fingerprint system (IT); the security agency}},{sdcard/{LIBSYS10 catalogue; publishers; IT network and VPN}},{sdcard/{CFS furniture, power and cleaning; classrooms opened in exams by the academic office}},{sdcard/{Library rules: ``not responsible for loss''}},{sdcard/{LIBSYS10 circulation and RFID; payment gateway and finance}},{sdcard/{Advisory committee, vendors, finance, other libraries}},{sdcard/{Security agency}}}
+  \bpextrahead
+  \bpextra[where control passes]{Handoff}{10mm}{{\hD\hto\hP{} page to building},{\hP\hto\hS\hto\hD{} register, staff, fingerprint},{\hD\hto\hS\hto\hP{} catalogue, helper, rack},{\hP{} only: no handoff exists},{\hP{} only: no handoff exists},{\hP\hto\hS\hto\hD{} book, staff, LIBSYS and card},{\hD\hto\hS\hto\hD{} email, librarian, PDF},{\hP\hto\hS{} store, guard}}
+  \bpspans{Failure point}{12mm}{{1/1/failbar/F2 several starting points; services unknown},{2/2/failbar/F1 same details, every visit},{3/3/failbar/F2 a number, not a place},{4/5/failbar/F3 seats held, and no process to act on them: a rule with no owner},{6/6/minorbar/Counter closed while the building is open; renewal needs the book},{7/7/minorbar/No status from request to arrival},{8/8/minorbar/Next-day claim only}}
+  \bpspans{Wait point}{10mm}{{2/2/waitbar/Queue at the register and token},{3/3/waitbar/Waiting for a helper},{4/4/waitbar/Walking the room for a seat},{5/5/waitbar/Walking back early to guard the seat},{6/6/waitbar/Holds and returns wait for counter hours},{7/7/waitbar/Committee, supply and processing},{8/8/waitbar/The next day for forgotten items}}
+  % handoffs and missing handoffs
+  \draw[handoff] (bp-D-2.south) -- (bp-F-2.north);
+  \draw[handoff] (bp-D-3.south) -- (bp-F-3.north);
+  \draw[handoff] (bp-D-6.south) -- (bp-F-6.north);
+  \draw[handoff] (bp-F-7.south) -- (bp-H-7.north);
+  \draw[handoff] (bp-D-8.south) -- (bp-F-8.north);
+  \missinghandoff{(bp-D-5.south)}{(bp-F-5.north)}{no one seen acting}
+  \missinghandoff{(bp-F-7.north)}{(bp-D-7.south)}{no status back}
+  \missinghandoff{(bp-F-2.south)}{(bp-H-2.north)}{no written purpose}
+  \spofat{bp-D-3}
+  \spofat{bp-D-7}
+  \spofat{bp-A-4}
+  \bplegend{Built from our walkthroughs of entry and issue, observation and photographs, the survey of 11 students, the librarian interview and the library's published rules. Single points of failure: the helper who fetches books, the librarian's mailbox, and a notice with nothing behind it.}
+\end{blueprint}
+\captionof{figure}[As-is service blueprint]{As-is service blueprint: what makes one evening in the library happen, and where it breaks}
+\label{fig:asisbp}
+\end{foldout}

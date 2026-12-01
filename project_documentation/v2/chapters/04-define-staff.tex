@@ -1,0 +1,31 @@
+% =====================================================================
+% Stage 4, fold-out page: staff journeys today
+% Included through \afterpage in 04-define.tex
+% =====================================================================
+\begin{foldout}
+\begin{journeymap}[cols=5,colw=72mm,labelw=30mm,name=sa]{Staff journey 1. The counter assistant, one counter day \textmd{\itshape (circulation staff)}}
+  \jmsteps{{1. Open the counter},{2. Issue books},{3. Returns, renewals and holds},{4. Questions from students},{5. Close at 8 PM}}
+  \jmactions{15mm}{{Opens the counter at 10 AM, with LIBSYS10 and the RFID system ready},{Takes the book and the ID card; fills the paper book card; enters the loan in LIBSYS; the student gives a fingerprint},{Takes returns at the counter; renews only with the book in hand; tells the student when a reserved book comes back},{Answers the same questions about rules again and again; helps students who ask for a book},{Closes the counter at 8 PM, while the building stays open}}
+  \jmtouch[Tools and records]{11mm}{{\iconDigital\ LIBSYS10, RFID},{\iconPhysical\ paper book card, ID card\\ \iconDigital\ LIBSYS, fingerprint system},{\iconDigital\ LIBSYS reservations\\ \iconPhysical\ the book itself},{\iconPhysical\ notices, the counter},{\iconPhysical\ the counter, shut}}
+  \jmpeople[Works with]{8mm}{{\iconPerson\ IT, for the devices},{\iconPerson\ the student; helpers who fetch from the rack},{\iconPerson\ the student},{\iconPerson\ students; reference staff and helpers},{\iconPerson\ security, for the building after 8 PM}}
+  \jmpain{13mm}{{Nothing we found},{\gtag{One loan, three records} The same loan goes on a card, into LIBSYS and onto the fingerprint system},{Renewal needs the book; how the ``ready'' notice reaches a student is not written anywhere},{Rules are learnt when staff correct students (3 of 11); no way to see how full the reading room is},{\gtag{Counter hours} Returns and renewals wait for the next counter day}}
+  \failcols{}
+\jmblock[cols=5,colw=72mm,labelw=30mm,name=sb]{Staff journey 2. Gate and security staff, one evening}
+  \jmsteps{{1. A student arrives},{2. Laptop and bag},{3. The student leaves},{4. Closing},{5. The next day}}
+  \jmactions{15mm}{{Watches the fingerprint reader; when it fails, sends everyone to the register},{Has students with a laptop write their entry and laptop details, and issues a laptop token},{Has the student write the out time, and takes back the laptop token},{Collects the items left in the library at closing},{Returns forgotten items after checking who owns them}}
+  \jmtouch[Tools and records]{11mm}{{\iconPhysical\ visitor's register\\ \iconDigital\ fingerprint reader},{\iconPhysical\ the register, laptop tokens},{\iconPhysical\ the register, laptop tokens},{\iconPhysical\ security's store},{\iconPhysical\ store and its log}}
+  \jmpeople[Works with]{8mm}{{\iconPerson\ the student; IT, which keeps the fingerprint system},{\iconPerson\ the student},{\iconPerson\ the student},{\iconPerson\ library staff},{\iconPerson\ the student}}
+  \jmpain{13mm}{{\ftag{F1} A queue for 4 of 11; 3 of 11 unsure whether to sign or press},{\ftag{F1} Laptop details written again on every visit, even twice a day},{\ftag{F1} A lost token has no way back (1 of 11)},{\ftag{F3} Items left on desks all evening, with no process to act on them},{Forgotten items can be claimed only the next day}}
+  \failcols{1,2,3}
+\jmblock[cols=5,colw=72mm,labelw=30mm,name=sc]{Staff journey 3. The librarian, requests and decisions}
+  \jmsteps{{1. A request arrives},{2. Decide},{3. Get it},{4. Tell the student},{5. Look back}}
+  \jmactions{15mm}{{Book recommendations arrive by email or the website form, in the same mailbox; a paper someone cannot open arrives by email},{For a book: compiles requests, checks for duplicates, lists them for the committee. Inter-library loan when a book cannot be bought, or for theses},{Downloads the paper and forwards it; orders the book; technical processing takes up to about five days; borrows from another library, 10 to 20 a semester},{Replies by email; the new book appears on the shelf},{Reviews e-resource use every year; the committee meets often with staff and faculty; repairs go as tickets to other units}}
+  \jmtouch[Tools and records]{11mm}{{\iconDigital\ mailbox, request form},{\iconDigital\ purchase list, LIBSYS},{\iconDigital\ publisher platforms, the loan network},{\iconDigital\ email \ \iconPhysical\ the shelf},{\iconDigital\ usage reports, Help Portal tickets}}
+  \jmpeople[Works with]{8mm}{{\iconPerson\ students and faculty},{\iconPerson\ the advisory committee},{\iconPerson\ vendors, finance, other libraries},{\iconPerson\ the requester},{\iconPerson\ the committee; IT and CFS}}
+  \jmpain{13mm}{{\gtag{Requests with no front door} No number and no log for a request},{Each title waits for a committee meeting},{The requester is not told while the book is processed},{\gtag{Requests with no front door} No status; 6 of 11 did not know they could ask for a paper},{Asked in general, ``everything is fine'': seat demand and request counts never reach the office}}
+  \failcols{}
+  \jmlegend{Built from our walkthroughs of entry and issue, the librarian interview and follow-up answers from staff, the survey of 11 students and the library's own rules. We did not observe a full staff shift or interview security staff, so no feelings are drawn for staff.}
+\end{journeymap}
+\captionof{figure}{Staff journeys today: the counter, the gate and the librarian}
+\label{fig:staffjourneys}
+\end{foldout}

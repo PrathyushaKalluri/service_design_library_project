@@ -1,4 +1,4 @@
-﻿% =====================================================================
+% =====================================================================
 % Stage 3: Map the service ecosystem
 % =====================================================================
 \chapter{Map the service ecosystem}
@@ -195,6 +195,76 @@ A service runs on what moves between its actors: things, money, approvals and in
 
 Three missing flows explain much of what students told us. A student who makes a request never hears where it stands. The library never hears how full the reading room gets, so ``everything is fine'' looks true from the office. And the catalogue gives a call number but not a place: no floor, no range, no map, so the student needs a helper to find the shelf.
 
+Two other kinds of flow complete the picture. Things and money move between the student, the library, vendors, finance, publishers and other libraries (Figure~\ref{fig:flowsmaterial}). Authority and responsibility show who decides and who carries the risk (Figure~\ref{fig:flowsauth}). The second map makes one thing plain: responsibility for a student's belongings sits with the student until closing, and then passes to security, with no step in between.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  fn/.style={draw=#1!55!black,fill=#1,rounded corners=2pt,align=center,text width=2.05cm,inner sep=3pt,font=\sffamily\scriptsize\bfseries},
+  mat/.style={-{Stealth[length=4.5pt]},line width=0.8pt,draw=amber!70!black},
+  mon/.style={-{Stealth[length=4.5pt]},line width=0.8pt,draw=deepgreen},
+  lab/.style={font=\sffamily\tiny,fill=white,inner sep=1pt,align=center}]
+\node[fn=amber,text=white] (st) at (0,0) {Student};
+\node[fn=softgreen] (gt) at (-4.7,1.5) {Gate and property counter};
+\node[fn=softgrey] (sec) at (-4.7,-1.5) {Security's store};
+\node[fn=softgreen] (cc) at (0,2.6) {Circulation counter};
+\node[fn=softgreen] (li) at (4.0,2.6) {Librarian};
+\node[fn=softgrey] (ol) at (8.0,2.6) {Other libraries};
+\node[fn=softyellow] (sh) at (4.0,0) {Stacks};
+\node[fn=softlilac] (aq) at (8.0,0) {Acquisition and processing};
+\node[fn=softgrey] (ven) at (8.0,-2.6) {Vendors};
+\node[fn=softgrey] (fin) at (4.0,-2.6) {Finance};
+\node[fn=softgrey] (pub) at (0,-2.6) {Publishers and the e-resource consortium};
+\draw[mat] (st) -- node[lab,sloped] {bag and laptop;\\a token back} (gt);
+\draw[mat] (st) -- node[lab,sloped] {items left\\at closing} (sec);
+\draw[mat,{Stealth[length=4.5pt]}-{Stealth[length=4.5pt]}] (st) -- node[lab] {books issued\\and returned} (cc);
+\draw[mat] (ol) -- node[lab] {loans and copies} (li);
+\draw[mat] (li) -- node[lab,sloped] {papers and loans} (st);
+\draw[mat] (ven) -- node[lab] {new books} (aq);
+\draw[mat] (aq) -- node[lab] {processed books} (sh);
+\draw[mat] (sh) -- node[lab] {books on the shelf} (st);
+\draw[mon] (aq) -- node[lab,sloped] {invoice} (fin);
+\draw[mon] (fin) -- node[lab] {payment} (ven);
+\draw[mon] (fin) -- node[lab] {subscriptions} (pub);
+\draw[mon] (st) -- node[lab,sloped,pos=0.45] {fines, at the counter\\or by an online link} (fin);
+\begin{scope}[shift={(-5.7,-3.9)},font=\sffamily\scriptsize]
+\draw[mat] (0,0) -- (0.8,0); \node[anchor=west] at (0.9,0) {things};
+\draw[mon] (2.4,0) -- (3.2,0); \node[anchor=west] at (3.3,0) {money};
+\end{scope}
+\end{tikzpicture}
+\caption{Flows of things and money in the library service}
+\label{fig:flowsmaterial}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  fn/.style={draw=#1!55!black,fill=#1,rounded corners=2pt,align=center,text width=2.05cm,inner sep=3pt,font=\sffamily\scriptsize\bfseries},
+  aut/.style={-{Stealth[length=4.5pt]},line width=0.9pt,draw=navy},
+  res/.style={-{Stealth[length=4.5pt]},line width=0.9pt,draw=amber!80!black,dash dot},
+  lab/.style={font=\sffamily\tiny,fill=white,inner sep=1pt,align=center}]
+\node[fn=softblue] (dir) at (-4.6,2.8) {Director};
+\node[fn=softblue] (com) at (0,2.8) {Library Advisory Committee};
+\node[fn=softgrey] (pub) at (4.6,2.8) {Publishers};
+\node[fn=softgreen] (lib) at (0,0.3) {Librarian and library staff};
+\node[fn=softgrey] (it) at (4.6,0.3) {IT and CFS};
+\node[fn=softgrey] (sec) at (-4.6,-2.4) {Security at the entry};
+\node[fn=amber,text=white] (st) at (0,-2.4) {Student};
+\draw[aut] (dir) -- node[lab] {appoints} (com);
+\draw[aut] (com) -- node[lab,right=1pt,fill=none] {approves purchases\\and policy} (lib);
+\draw[aut] (pub) -- node[lab,sloped] {licence terms: fair use,\\no bulk download} (lib);
+\draw[res] (lib) -- node[lab] {repairs,\\by tickets} (it);
+\draw[aut] ([xshift=-5mm]lib.south) -- node[lab,left=1pt,fill=none] {rules: ID card, loan\\limits, fines, the seat notice} ([xshift=-5mm]st.north);
+\draw[res] ([xshift=5mm]lib.south) -- node[lab,right=1pt,fill=none] {``not responsible for loss'':\\belongings stay with the student} ([xshift=5mm]st.north);
+\draw[aut] ([yshift=1.6mm]sec.east) -- node[lab,above=0.5pt,fill=none] {the register and the laptop token} ([yshift=1.6mm]st.west);
+\draw[res] ([yshift=-1.6mm]st.west) -- node[lab,below=0.5pt,fill=none] {items left at closing} ([yshift=-1.6mm]sec.east);
+\begin{scope}[shift={(-5.6,-3.7)},font=\sffamily\scriptsize]
+\draw[aut] (0,0) -- (0.8,0); \node[anchor=west] at (0.9,0) {authority: who decides};
+\draw[res] (4.0,0) -- (4.8,0); \node[anchor=west] at (4.9,0) {responsibility: who carries it};
+\end{scope}
+\end{tikzpicture}
+\caption{Authority and responsibility in the library service}
+\label{fig:flowsauth}
+\end{figure}
+
 \section{Five dimensions along one visit}
 
 An ecosystem can be read through five dimensions: people, process, technology, physical spaces, and policy and governance. Table~\ref{tab:fivedim} follows one visit through all five. Black text is what takes part; red italic text is what goes wrong.
@@ -208,11 +278,11 @@ An ecosystem can be read through five dimensions: people, process, technology, p
 \toprule
 & \textbf{Enter} & \textbf{Find a book} & \textbf{Study} & \textbf{Borrow} & \textbf{Ask for what is not held}\\
 \midrule
-\cellcolor{softyellow}People & Student, gate and security staff\bad{three owners of one door} & Student, reference staff, rack helpers\bad{a helper is needed to reach the shelf} & Student; no staff in the reading room\bad{nobody acts on held seats} & Circulation staff\bad{nobody after 8 PM} & Librarian, by email\bad{one person, no backup}\\
-\cellcolor{softgreen}Process & Register, fingerprint, token, bag deposit\bad{four records for one visit} & Search, read the call number, walk to the rack\bad{the call number is not explained} & Find a desk, step away\bad{no rule with a time limit} & Issue with card, LIBSYS and fingerprint\bad{one loan recorded three ways} & Email, then download or borrow from another library\bad{no log, no status}\\
+\cellcolor{softyellow}People & Student, gate and security staff\bad{the reader fails, so everyone is sent to the register} & Student, reference staff, rack helpers\bad{a helper is needed to reach the shelf} & Student; no staff in the reading room\bad{no process for held seats} & Circulation staff\bad{nobody after 8 PM} & Librarian, by email\bad{one person, no backup}\\
+\cellcolor{softgreen}Process & Fingerprint, or the register and a laptop token; bag deposit\bad{the same details written on every visit} & Search, read the call number, walk to the rack\bad{the call number is not explained} & Find a desk, step away\bad{no rule with a time limit} & Issue with card, LIBSYS and fingerprint\bad{one loan recorded three ways} & Email, then download or borrow from another library\bad{no log, no status}\\
 \cellcolor{softlilac}Technology & Fingerprint reader, RFID gate\bad{reader often out of order} & Online catalogue (OPAC)\bad{gives a number, not a place} & Wall and floor sockets\bad{no count of seats in use} & LIBSYS10, RFID tags\bad{no self-service after 8 PM} & Email, website form\bad{requests sit in personal inboxes}\\
 \cellcolor{softblue}Physical & Gate, register, bag counter, token\bad{queue at the register} & Stacks on two floors, range labels\bad{no floor map at the stacks} & 54 carrels, notices\bad{seats held by belongings} & Counter\bad{closed after 8 PM, no book drop} & No desk or sign for requests\bad{nowhere to ask in person}\\
-\cellcolor{softgrey}Policy and governance & Entry rules, the laptop rule\bad{purpose of each record not written} & Theses are reference-only\bad{6 of 11 did not know theses exist} & ``Do not reserve seats''; ``not responsible for loss''\bad{a rule with nobody behind it} & Renew once with the book; collect a hold within 24 hours\bad{the 24 hours run while the counter is shut} & Committee approval for every purchase\bad{the requester is not told}\\
+\cellcolor{softgrey}Policy and governance & Entry rules, the laptop rule\bad{purpose of each record not written} & Theses are reference-only\bad{6 of 11 did not know theses exist} & ``Do not reserve seats''; ``not responsible for loss''\bad{a rule with no process behind it} & Renew once with the book; collect a hold within 24 hours\bad{the 24 hours run while the counter is shut} & Committee approval for every purchase\bad{the requester is not told}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -232,7 +302,7 @@ People & Circulation staff, reference desk, rack helpers, gate and property coun
 Technology & Website, online catalogue, book request form, e-journal platforms, VPN, desktops, Wi-Fi, ID card, fingerprint reader, RFID gates, email & LIBSYS10 modules, RFID encoding, the fingerprint system, publisher access by campus network, usage statistics, the Help Portal\\
 Physical things & Entrance, register, property counter, gates, stacks with range labels, reading room with 54 carrels, desktops, notices & Staff offices, processing area, the store for items left at closing, new books waiting for processing\\
 Processes & Enter, search, find on the rack, issue, return, renew with the book, reserve on the catalogue, request a book, email for a paper, pay fines, leave & Compile requests, check duplicates, committee approval, order, receive, technical processing, shelve; download papers; borrow from other libraries; overdue notices; collect items at closing\\
-Rules & ID card for every service; register every time; bags to the counter; silence; loan limits; renew once; collect a hold in 24 hours; ``do not reserve seats'' & Committee approval for every purchase; the Rs 2000 request limit; licence terms and no bulk download; stock verification\\
+Rules & ID card for every service; the register for laptops, and for everyone when the reader fails; bags to the counter; silence; loan limits; renew once; collect a hold in 24 hours; ``do not reserve seats'' & Committee approval for every purchase; the Rs 2000 request limit; licence terms and no bulk download; stock verification\\
 Information & Hours and rules; catalogue entries with call numbers; overdue emails; reservation notices; replies to emails & Request lists for the committee; purchase orders and invoices; accession records; usage statistics; repair tickets. \textbf{No record of seat demand}\\
 Time & Building to midnight, 1 AM in exams; counter 10 AM to 8 PM; 14-day loans; a 24-hour window to collect a hold & Committee meetings; 4 to 8 weeks of supply; up to about 5 days of technical processing; a yearly review of e-resource use\\
 \bottomrule
@@ -281,6 +351,28 @@ Archives and other & S20 Theses and reference-only books & Theses list, referenc
 & S22 Print journals and magazines & Periodicals section & Not asked\\
 \end{longtable}
 
+Behind these 22 services runs supporting work that students rarely see (Table~\ref{tab:supportwork}). It keeps the services ready, and many of the gaps in the next section begin in it.
+
+\begin{table}[htbp]\centering\small
+\caption{Supporting work behind the 22 services}
+\label{tab:supportwork}
+\begin{tabularx}{\textwidth}{@{}L{3cm}YL{3.2cm}L{3.6cm}@{}}
+\toprule
+\textbf{Supporting work} & \textbf{What it keeps ready} & \textbf{Who does it} & \textbf{What students see of it}\\
+\midrule
+Acquisition and processing & Compiling requests, checking duplicates, the list for the committee, ordering, receiving, technical processing of up to about five days & Acquisition section, with the committee, vendors and finance & A requested book appears on the shelf, with no word in between\\
+Cataloguing and tagging & Call numbers, catalogue records and RFID tags & Cataloguing section & A call number, but no place\\
+Shelving and stock checks & Returned books back on the shelf; a full stock check every five years & Library staff & Whether a book is where the catalogue says\\
+E-resource licences & Subscriptions through publishers and the e-resource consortium; use reviewed every year & E-resource administration & Papers that open on campus, and through the VPN off campus\\
+Website, notices and lists & Pages, the FAQ, notices and new-arrival lists & Library staff & Rules learnt from signs and friends more than from the website\\
+Membership and visitors & An ID card for every service; visitors with letters may read on site & Library staff and the gate & The card, every time\\
+Belongings and items left behind & Bags at the property counter; items left at closing kept by security & Gate and security staff & A token, and a claim the next day\\
+Repairs and facilities & Furniture, power and cleaning, through tickets raised like everyone else's & CFS and IT, through the Help Portal & A fault, with no sign of when it will be fixed\\
+Decisions and learning & Purchases and policy approved by the committee; visits to and from other libraries; a yearly book exhibition & The Library Advisory Committee and the librarian & Nothing directly\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Gaps and dependencies}
 
 A fragmented service is one where each activity is handled on its own, without anyone holding the whole. Table~\ref{tab:gaps} lists where each part of a visit depends on someone outside the library team, or on nobody, and the gap that leaves.
@@ -292,7 +384,7 @@ A fragmented service is one where each activity is handled on its own, without a
 \toprule
 \textbf{Part of the visit} & \textbf{Depends on} & \textbf{Gap}\\
 \midrule
-Entering & Security staff, IT's fingerprint system & Four records owned by three units; nobody owns the whole door\\
+Entering & Security staff, the fingerprint reader & The reader often fails, and the same laptop details are written by hand on every visit\\
 Finding a book & Reference staff and helpers, the LIBSYS catalogue & The catalogue gives a call number but no place; finding the shelf needs a helper in counter hours\\
 Studying at a desk & CFS furniture, power and cleaning & Repairs go to queues the library cannot see\\
 Keeping a seat & Nobody & A notice with no process, owner or recovery route\\
@@ -310,7 +402,7 @@ Serving a student who cannot read print & Nobody & No service in any document\\
 3.1 & The library is one node in a network of 91 stakeholders, and only about a third of them ever meet a student. & Actor inventory\\
 3.2 & Six frictions come from two sensible goals with no process between them, never from bad behaviour. & Ecosystem map, survey\\
 3.3 & Three flows are missing: the status of a request, seat demand, and the shelf location of a book. & Value flows\\
-3.4 & The four records at the door belong to three owners: the library, the security agency and IT. & Walkthrough, five dimensions\\
+3.4 & At the door, a fingerprint reader that often fails and a register for laptops sit side by side, and nothing remembers a student's laptop from one visit to the next. & Walkthrough, five dimensions\\
 3.5 & Two needs have no owner at all: keeping a seat fairly and serving students who cannot read print. & Gaps and dependencies\\
 3.6 & Most of what goes wrong starts behind the line of visibility, in a missing owner, process or flow. & Service elements\\
 \end{findings}

@@ -1,0 +1,72 @@
+% Concentric stakeholder map with friction callouts, for the poster, panel 02.
+% Drawn at its final size on the poster: 197 x 126 mm.
+% Compile with Tectonic: tectonic -X compile ecosystem-map.tex
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{poster-colours}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={text=ink},
+  sn/.style={draw=#1, line width=0.8pt, fill=white, rounded corners=1pt, align=center, font=\fontsize{7}{8}\selectfont, inner sep=0.7mm, text width=18.5mm, execute at begin node={\hyphenpenalty=10000}},
+  tab/.style={fill=pnavy, text=white, rounded corners=1pt, font=\fontsize{6}{7}\selectfont\bfseries, inner sep=0.7mm},
+  fr/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=1.4pt, draw=fric},
+  halo/.style={line width=3.2pt, draw=white},
+  fnum/.style={circle, fill=fric, draw=white, line width=0.7pt, text=white, font=\fontsize{7}{8}\selectfont\bfseries, inner sep=0pt, minimum size=4.2mm}
+]
+\path (-68,-63) rectangle (130,63);
+% ---------------- rings ----------------
+\fill[ring4] (0,0) circle (62);
+\fill[ring3] (0,0) circle (51.5);
+\fill[ring2] (0,0) circle (40);
+\fill[ring1] (0,0) circle (27.5);
+\fill[core] (0,0) circle (10);
+\foreach \r in {10,27.5,40,51.5} \draw[white, line width=1.2pt] (0,0) circle (\r);
+\draw[pnavy, line width=1.1pt] (0,0) circle (62);
+\node[text=white, align=center, text width=16.5mm, font=\fontsize{6.4}{7.4}\selectfont\bfseries] at (0,0) {CORE SERVICE\\[0.4mm]{\mdseries\fontsize{6}{7}\selectfont Learning resources and a place to study}};
+\node[tab] at (0,-25.2) {PRIMARY USERS};
+\node[tab] at (0,-37.7) {FRONTLINE STAFF};
+\node[tab] at (0,-49.2) {BACKSTAGE OPERATORS};
+\node[tab] at (0,-59.3) {POLICY AND SYSTEM OWNERS};
+
+% ---------------- stakeholders ----------------
+\foreach \n/\a/\t in {pg/100/{PG students},ug/150/{UG and dual-degree students},vis/235/{Visitors with letters},fac/305/{Faculty},rs/30/{Research scholars}}
+  {\node[sn=edgeuser] (\n) at (\a:20) {\t};}
+\foreach \n/\a/\t in {lib/75/{Librarian},cc/140/{Circulation counter},gate/192/{Security at the gate},ref/0/{Reference desk and helpers}}
+  {\node[sn=edgestaff] (\n) at (\a:33.75) {\t};}
+\foreach \n/\a/\t in {eres/60/{E-resources},acq/100/{Acquisition and cataloguing},shelf/165/{Shelving and stock checks},web/215/{Website and notices},ill/330/{Paper requests and loans}}
+  {\node[sn=edgestaff] (\n) at (\a:45.75) {\t};}
+\foreach \n/\a/\t in {pub/30/{Publishers and vendors},fin/75/{Finance},it/128/{IT: network, VPN, fingerprint reader},cfs/180/{Campus Facilities: power, furniture},ol/355/{Other libraries},com/305/{Library Advisory Committee}}
+  {\node[sn=edgepolicy] (\n) at (\a:56.75) {\t};}
+
+% ---------------- frictions ----------------
+\foreach \a/\b in {ug/pg,lib/pg,gate/ug,com/fac,pub/rs,cc/ug} \draw[halo] (\a) -- (\b);
+\draw[fr] (ug) -- node[fnum] {1} (pg);
+\draw[fr] (lib) -- node[fnum] {2} (pg);
+\draw[fr] (gate) -- node[fnum] {3} (ug);
+\draw[fr] (com) -- node[fnum] {4} (fac);
+\draw[fr] (pub) -- node[fnum] {5} (rs);
+\draw[fr] (cc) -- node[fnum] {6} (ug);
+
+% ---------------- friction callouts ----------------
+\node[anchor=north west, font=\fontsize{9}{10.5}\selectfont\bfseries, text=fric, inner sep=0] at (70,61) {FRICTIONS};
+\node[anchor=north west, font=\fontsize{7}{8.4}\selectfont\bfseries, inner sep=0, text width=59mm] at (70,55.5) {Two sensible goals, no process between them};
+\foreach \k/\h/\w [count=\i] in {
+  1/{Keeping my seat vs a fair seat for others}/{a student who steps away and a student looking for a seat},
+  2/{``Not responsible for loss'' vs having to leave things}/{the library and students who keep their place},
+  3/{Records and control vs quick entry}/{security at the gate and students coming in},
+  4/{Careful, approved spending vs an urgent need}/{the advisory committee and people who request books},
+  5/{Licence rules vs reading from anywhere}/{publishers and scholars working off campus},
+  6/{Counter hours vs late study hours}/{a small counter team and students who study late}}
+{
+  \node[fnum] at (72.1,{45.7-(\i-1)*15}) {\k};
+  \node[anchor=north west, text width=54mm, align=left, inner sep=0, font=\fontsize{7.4}{8.8}\selectfont, execute at begin node={\hyphenpenalty=10000}] at (75.5,{47.7-(\i-1)*15})
+    {{\bfseries \h}\\[0.4mm]{\color{ptext}\fontsize{6.6}{7.8}\selectfont between \w}};
+}
+\node[anchor=north west, text width=59mm, align=left, inner sep=0, font=\fontsize{6.6}{7.8}\selectfont\itshape, text=ptext] at (70,-47)
+  {None of these comes from someone behaving badly. Each is a place where the service needs a process, an owner or a record.};
+\end{tikzpicture}
+\end{document}

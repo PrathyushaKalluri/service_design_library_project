@@ -22,7 +22,7 @@
 \usepackage[titles]{tocloft}
 \setlength{\cftbeforechapskip}{0.55em}
 \usepackage{titlesec}
-\usepackage{pdflscape,afterpage,float}
+\usepackage{afterpage,float}
 \usepackage[section]{placeins}
 % float-only pages start at the top instead of being centred
 \makeatletter
@@ -114,13 +114,14 @@
 % survey count
 \newcommand{\sv}[1]{\textbf{#1 of 11}}
 % handoff letters: P physical space, S staff, D digital screen
+% (built once in boxes, so they can also be used inside diagrams)
 \newcommand{\hmark}[2]{\tikz[baseline=(m.base)]\node[circle,inner sep=0.6pt,minimum size=9pt,fill=#1,text=white,font=\sffamily\bfseries\tiny](m){#2};}
-\newcommand{\hP}{\hmark{navy}{P}}
-\newcommand{\hS}{\hmark{amber}{S}}
-\newcommand{\hD}{\hmark{deepgreen}{D}}
+\newsavebox{\hPbox}\newsavebox{\hSbox}\newsavebox{\hDbox}
+\AtBeginDocument{\sbox{\hPbox}{\hmark{navy}{P}}\sbox{\hSbox}{\hmark{amber}{S}}\sbox{\hDbox}{\hmark{deepgreen}{D}}}
+\newcommand{\hP}{\usebox{\hPbox}}
+\newcommand{\hS}{\usebox{\hSbox}}
+\newcommand{\hD}{\usebox{\hDbox}}
 \newcommand{\hto}{\,$\rightarrow$\,}
-% shade a changed cell in the to-be blueprint
-\newcommand{\cc}{\cellcolor{softgreen}}
 % a row of three dots for ratings in the decision table (0 to 3 filled)
 \newcommand{\dotsrate}[1]{\tikz[baseline=-0.6ex]{\foreach \i in {1,2,3}{\pgfmathparse{\i<=#1?1:0}\ifnum\pgfmathresult=1\fill[navy] (\i*0.24,0) circle (0.085);\else\draw[navy,line width=0.5pt] (\i*0.24,0) circle (0.085);\fi}}}
 
@@ -154,12 +155,28 @@
     cycle list={{fill=bar,draw=none}}},
 }
 
-% ---------- service blueprint lines (used inside blueprint tables) ----------
-\newcommand{\dashfill}[1]{\xleaders\hbox to 6pt{\hss{\color{#1}\rule[0.55ex]{3.5pt}{0.8pt}}\hss}\hfill}
-\newcommand{\bpline}[3]{\multicolumn{#1}{@{}c@{}}{\makebox[\linewidth]{\dashfill{#2}\ {\color{#2}\tiny\bfseries #3}\ \dashfill{#2}}}\\}
-\newcommand{\lineinteraction}[1]{\bpline{#1}{bar}{LINE OF INTERACTION}}
-\newcommand{\linevisibility}[1]{\bpline{#1}{deepred}{LINE OF VISIBILITY}}
-\newcommand{\lineinternal}[1]{\bpline{#1}{midgrey}{LINE OF INTERNAL INTERACTION}}
+% ---------- journey maps and service blueprints ----------
+\input{figures/sdmacros}
+
+% ---------- fold-out pages ----------
+% Large maps and blueprints sit on an A3 page in landscape shape. The page is
+% made wider, not rotated, so it reads the same way as the rest of the report.
+\makeatletter
+\newenvironment{foldout}{%
+  \clearpage
+  \paperwidth=420mm \paperheight=297mm
+  \pdfpagewidth=420mm \pdfpageheight=297mm
+  \newgeometry{layoutwidth=420mm,layoutheight=297mm,left=14mm,right=14mm,top=16mm,bottom=14mm,headsep=5mm,footskip=8mm,headheight=15pt}%
+  \fancyhfoffset{0pt}\setlength{\headwidth}{\textwidth}%
+  \centering
+}{%
+  \clearpage
+  \paperwidth=210mm \paperheight=297mm
+  \pdfpagewidth=210mm \pdfpageheight=297mm
+  \restoregeometry
+  \fancyhfoffset{0pt}\setlength{\headwidth}{\textwidth}%
+}
+\makeatother
 
 % ---------- figure helpers ----------
 \tikzset{

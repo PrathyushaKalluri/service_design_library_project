@@ -1,0 +1,25 @@
+% =====================================================================
+% Stage 4, fold-out page: as-is journey map of one student
+% Included through \afterpage in 04-define.tex
+% =====================================================================
+\begin{foldout}
+\begin{journeymap}[cols=8,colw=45mm,labelw=29mm]{As-is journey. One student, one evening in the library \textmd{\itshape (from the survey, our observation and walkthroughs, the librarian interview and the library's rules)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/7/During/phaseDuring},{8/8/After/phaseAfter}}
+  \jmsteps{{1. Plan the visit},{2. Enter},{3. Find a resource},{4. Find a seat},{5. Study and step away},{6. Borrow or return},{7. Ask for what is not held},{8. Leave}}
+  \jmactions{19mm}{{Checks the hours on the notice board or website; searches, often on Google first},{Tries the fingerprint reader; if it fails, signs the register; writes laptop details for a token; leaves the bag},{Searches the catalogue or asks staff; gets a call number; waits for a helper or walks to the rack},{Walks the reading room looking for a free carrel},{Studies own notes; steps out to eat or take a call},{Brings the book and ID card to the counter before 8 PM; renews with the book in hand},{Emails the librarian for a paper, or fills the book request form},{Writes the out time, returns the token, collects the bag}}
+  \jmtouch{15mm}{{\iconPhysical\ notice board, brochure\\ \iconDigital\ website, Google},{\iconPhysical\ register, fingerprint reader, laptop token, property counter},{\iconDigital\ catalogue (OPAC)\\ \iconPhysical\ call number, racks, range labels},{\iconPhysical\ carrels, the ``Do not reserve seats'' notice},{\iconPhysical\ desk, sockets, notices},{\iconPhysical\ counter, book card, fingerprint reader},{\iconDigital\ email, request form},{\iconPhysical\ gate, bag counter}}
+  \jmpeople{9mm}{{Nobody},{\iconPerson\ gate and security staff},{\iconPerson\ reference staff, rack helpers},{Nobody},{Nobody},{\iconPerson\ circulation staff},{\iconPerson\ the librarian, by email},{\iconPerson\ gate staff}}
+  \jmthoughts{13mm}{{What does the library have on this topic?},{Register or fingerprint? Where does my bag go?},{What does this number mean? Which floor?},{Is that seat taken?},{Will my seat still be here when I return?},{Can I renew without bringing the book?},{Did they get my email? When will it come?},{Did I leave anything behind?}}
+  \jmcurve{44mm}{{1/0.65/above/Hours are posted; the search starts on Google},{2/-0.56/below/Register? Fingerprint? Token?},{3/-0.73/above/A code, then a helper},{4/-1.37/below/Seats held by bags},{5/-1.14/below/Will my seat still be here?},{6/1.37/above/Issued in under 5 minutes},{7/-0.56/below/Email sent, no status},{8/0.65/above/Bag back, token returned}}
+  \jmrow[thought]{Feeling}{}{7mm}{{Unsure},{Slowed down},{Lost},{Frustrated},{Anxious},{Satisfied},{Waiting},{Relieved}}
+  \jmpain{14mm}{{Several starting points; services unknown},{Queue, doubt, a lost token},{Racks hard for 3 of the 6 who used them; a helper is needed},{Seats held by belongings},{No one seen acting on held seats},{Counter closed after 8 PM; renewal needs the book},{No acknowledgement and no status},{Items left behind wait for the next day}}
+  \jmwait{11mm}{{},{\iconWait\ queue at the register and token},{\iconWait\ waiting for a helper},{\iconWait\ walking the room for a seat},{\iconWait\ walking back early to guard the seat},{\iconWait\ holds and returns wait for counter hours},{\iconWait\ committee, supply and processing},{\iconWait\ the next day for forgotten items}}
+  \jmhidden{14mm}{{Catalogue, theses list and e-journal pages kept apart},{No record of the laptop kept between visits},{Cataloguing, call numbers, shelving},{No seat process at all},{No release or held-items process},{One loan on a card, in LIBSYS and by fingerprint},{Download, loan network, committee, vendor, processing},{Security's store and log}}
+  \jmrow[extracell]{Workaround}{what students do instead}{14mm}{{Google; ask seniors},{Wait; ask staff},{Ask a helper, or give up and use Google},{Go elsewhere (3), to the hostel (1), or sit at a held seat (1)},{Leave items on the desk (10 of 11)},{Come back the next day},{Find it elsewhere (4 of 11)},{Collect items the next day}}
+  \jmtags{7mm}{{\ftag{F2}},{\ftag{F1}},{\ftag{F2}},{\ftag{F3}},{\ftag{F3}},{\gtag{Counter hours}},{\gtag{Requests with no front door}},{}}
+  \failcols{1,2,3,4,5}
+  \jmlegend{The curve shows the direction of the experience at each step, placed from survey answers and what we saw; it is not a measurement. Counts are out of 11 survey responses.}
+\end{journeymap}
+\captionof{figure}{As-is journey map: one student, one evening in the library, with the three failure points}
+\label{fig:journey}
+\end{foldout}

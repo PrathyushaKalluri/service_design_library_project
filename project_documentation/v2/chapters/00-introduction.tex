@@ -1,4 +1,4 @@
-﻿% =====================================================================
+% =====================================================================
 % Stage 0: Introduction and framing
 % =====================================================================
 \chapter{Introduction and framing}
@@ -100,7 +100,7 @@ A library can be read at four levels (Figure~\ref{fig:ladder}). Each level asks 
 \label{fig:ladder}
 \end{figure}
 
-A student who cannot find a book seems to need a better search screen. But the cause may sit in a call number that nobody explains, a shelf label that is hard to read, or a helper who is busy elsewhere. A student who cannot find a seat seems to need a booking app, but the cause may be a seat rule that nobody acts on. So we studied the library as a system first, and decided to design products only where the system needs them.
+A student who cannot find a book seems to need a better search screen. But the cause may sit in a call number that nobody explains, a shelf label that is hard to read, or a helper who is busy elsewhere. A student who cannot find a seat seems to need a booking app, but the cause may be a seat rule with no process behind it. So we studied the library as a system first, and decided to design products only where the system needs them.
 
 \section{The parts of the service}
 
@@ -120,6 +120,28 @@ Touchpoints & Gate, visitor register, bag counter, laptop token, catalogue, shel
 Information & Hours, rules, call numbers, due dates, reservation notices, replies to requests\\
 Rules & ID card for every service, loan limits, fines, seat notices, purchase approvals, licence terms\\
 Time & Building hours, counter hours, loan periods, exam weeks, the time a request takes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each part of the service is also a sequence with a start and an end. Before research, we wrote down for each main service when it starts, who takes part, what the student wants from it and when it is complete (Table~\ref{tab:anatomy}). This told us what to look for in each one: where it starts, where it can stall, and how a student knows it is done.
+
+\begin{table}[htbp]\centering\small
+\caption{The main services as sequences (first reading)}
+\label{tab:anatomy}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}L{3.1cm}L{3.1cm}YL{3cm}@{}}
+\toprule
+\textbf{Service} & \textbf{Starts when} & \textbf{Who takes part} & \textbf{The student wants} & \textbf{Complete when}\\
+\midrule
+Entry and exit & A student arrives at the library & The student, gate and security staff & To get in quickly with their things & They leave with everything they brought\\
+Finding a book & A student needs a title or a topic & The student, the catalogue, reference staff & The book in hand & The book is found, or known to be out\\
+Borrowing, return and renewal & A student wants to take a book away & The student, circulation staff & To take the book home and keep the loan in order & The loan is closed\\
+Reserving a book & A wanted book is out on loan & The student, the catalogue, circulation staff & To be next, and to know when it is ready & The student collects it\\
+The reading room & A student needs a place to study & The student, other students & A seat, quiet, and freedom to step away & The student leaves\\
+Digital resources & A student needs a paper or an e-book & The student, publishers' platforms, the VPN, library staff & The full text, wherever they are & The text is open\\
+Requests for what is not held & The library does not have it, or it will not open & The student, the librarian, the committee, vendors, other libraries & A copy, and to know when it will come & The copy arrives and the request is closed\\
+Theses and reference books & A student needs a thesis or a reference work & The student, reference staff & To consult it & It has been consulted\\
+Information and help & A student has a question & The student, staff, the website, signs & A correct answer before acting & The question is answered\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -186,15 +208,11 @@ We worked in nine stages that move from understanding to making (Figure~\ref{fig
 4 Define & Affinity mapping, insights, personas, as-is journey and blueprint, fragment ranking, How Might We questions & Three failure points, problem statement, design questions\\
 5 Envision & Audit of today's service, vision, design principles, measures & Agreed vision and principles\\
 6 Ideate & Ideas from questions, wishes, journeys and other libraries; idea portfolio; selection questions & Five interventions and the service architecture\\
-7 Develop & To-be journey, to-be blueprint, handoffs, backstage processes, rollout plan & A blueprint ready for prototyping\\
-8 Prototype & Interactive prototypes, desktop walkthroughs by the team & Working prototypes, changes from seven walkthroughs\\
+7 Develop & To-be journey, to-be blueprint, handoffs, backstage processes, limits and workarounds & A blueprint ready for prototyping\\
+8 Prototype & Desktop walkthroughs, design decisions, interactive prototypes & Working prototypes and the decisions behind them\\
 9 Validate & Tests with students and library staff & The next step, not part of this report\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The stages were not a straight line. The survey and the librarian interview changed our first blueprint, and noise, one of the brief's three challenges, dropped out once we checked it. An early concern about opening hours was also set aside: the hours are printed in the brochure and posted on the notice board, and they were not a problem. Each chapter ends with what we found and the questions we carried forward, so these turns stay visible.
-
-\section{Reading this report}
-
-Each stage chapter opens with its aim, methods and outcome, and ends with its findings and the questions carried forward. Survey results are counts out of 11 responses, never percentages. Our own photographs show no identifiable people. The failure points are marked \fp{1}, \fp{2} and \fp{3}. In blueprints, changes are shaded green, and the letters \hP, \hS{} and \hD{} mark where control passes between a space, a member of staff and a screen. Appendix~\ref{app:glossary} explains the terms we use.
+The stages were not a straight line. The survey and the librarian interview changed our first blueprint, and noise, one of the brief's three challenges, dropped out once we checked it. An early concern about opening hours was also set aside: the hours are printed in the brochure and posted on the notice board, and they were not a problem. Each chapter ends with what we found and the questions we carried forward, so these turns stay visible. Appendix~\ref{app:glossary} explains the terms we use.

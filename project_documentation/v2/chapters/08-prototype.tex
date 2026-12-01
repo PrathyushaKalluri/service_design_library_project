@@ -1,12 +1,25 @@
-﻿% =====================================================================
+% =====================================================================
 % Stage 8: Prototype and simulate
 % =====================================================================
 \chapter{Prototype and simulate}
 \label{ch:prototype}
 
 \stageintro{Make the to-be service tangible enough to walk through, and find what breaks before anyone tests it with students.}
-{Prototyping questions; an interactive web prototype suite (an explainer, a 3D journey and four touchpoint prototypes); desktop walkthroughs of seven scenarios, run by the team.}
-{A working prototype suite, seven walkthrough findings, and the changes they led to in the prototype and the blueprint.}
+{Prototyping questions; desktop walkthroughs of everyday and failure scenarios; the service design decisions they led to; an interactive web prototype suite: an overview of every change, the story of one visit in eight moments, and step-by-step prototypes of Tap In, Find It, Hold It and Ask Once, each with its staff side.}
+{A working prototype suite, the design decisions behind it, and a status for every change.}
+
+% a screenshot with a label under it: \shot{height}{file}{label}
+\newcommand{\shot}[3]{\begin{tabular}[t]{@{}c@{}}\includegraphics[height=#1]{figures/prototype/#2}\\[1pt]{\scriptsize\sffamily #3}\end{tabular}}
+% the staff side of one prototype: \btstable{caption}{label}{rows}
+\newcommand{\btstable}[3]{%
+\begin{table}[htbp]\centering\small
+\caption{#1}\label{#2}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}Y@{}}
+\toprule
+#3
+\bottomrule
+\end{tabularx}
+\end{table}}
 
 \section{What we wanted to learn}
 
@@ -19,135 +32,314 @@ A prototype is a question made tangible. Before building anything, we wrote down
 \toprule
 \textbf{Question} & \textbf{Built to answer it}\\
 \midrule
-Can a student enter with one tap and confirm a laptop without help from staff? & Tap In prototype\\
-Can a student, sighted or not, get from a search to the right shelf alone? & Find It prototype, with an accessible mode\\
-Does a written return time let a student step away calmly, and can staff run a fair round? & Hold It prototype\\
-Can one request route carry papers, loans, purchases and formats, with a status the student understands? & Ask Once prototype\\
-Do the staff steps behind each touchpoint fit together at normal times, at peak times and when something fails? & The staff view in each prototype, and the 3D journey\\
+Can a student enter with one tap and confirm a laptop without help from staff, and what happens when the card or the reader fails? & Tap In prototype\\
+Can a student get from a search to the right shelf alone, and can anyone who cannot use the map still get the book? & Find It prototype\\
+Does a timer clipped to the chair let a student step away calmly, and can staff run a fair round? & Hold It prototype\\
+Can one request route carry papers, purchases, audiobooks, braille, off-campus access and gifts of books, with a wait and a status the student understands? & Ask Once prototype\\
+Do the staff steps behind each touchpoint fit together at normal times, at peak times and when something fails? & ``Behind the scenes'' in each prototype, the Story and the Overview\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Our service design decisions}
+
+Building the prototype meant deciding how the service should show itself to a student and to staff. We tried these decisions in use through desktop walkthroughs: we stepped through everyday and failure scenarios, such as a peak exam evening at the door, a dinner break that runs late and a request that gets stuck, with one of us playing the student and another the member of staff. Table~\ref{tab:decisions} lists the decisions that held, and why.
+
+\begin{table}[htbp]\centering\small
+\caption{Our service design decisions, and why we made them}
+\label{tab:decisions}
+\begin{tabularx}{\textwidth}{@{}L{7.2cm}Y@{}}
+\toprule
+\textbf{Decision} & \textbf{Why}\\
+\midrule
+Tell the service as one visit: an Overview and a Story of eight moments & Each change is seen at the moment it helps the student, and the parts read as one service, not as separate fixes\\
+Four short prototypes, one task each, in four or five steps, each with ``Before'', ``After'' and ``Behind the scenes'' & The staff side matters as much as the student side, and every step shows what changes for both\\
+Physical things stay physical: Hold It has no screen, only a timer clip, a shelf and a slip & A seat rule needs a signal everyone can see and a person behind it (P3), not an app\\
+No app: every screen is a library web page with nothing to install, and every step has a route without a phone & A fallback for every screen (P8)\\
+Fallbacks are shown on the page: no card, the reader down, a visitor, a lost shelf number, a book not on the shelf & A service must not fail when one step does\\
+Accessibility in the same path for everyone: braille shelf labels, staff fetch, accessible seats, and formats through Ask Once & Accessible by default (P7), not a separate mode\\
+Counts, never names: the desk sees hourly totals, and the held-items log records seat, time and items & Count, never watch (P6)\\
+Only what can work in this building: the kiosk and the return sorter appear only as new-building items & Build on what works (P9); issuing a book is already quick\\
+Five interventions everywhere: four steps of a visit, and the Backstage Loop behind them & One story on every page, so a reader is never unsure where a change belongs\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{What we built}
 
-We built an interactive prototype suite as web pages, using demo data only and no real student data.
+We built the prototype suite as web pages, using demo data only and no real student data. It has three parts.
 
 \begin{itemize}
-\item \textbf{An explainer page} that tells the redesign end to end: the problem in numbers, the journey, the blueprint and the five interventions.
-\item \textbf{A 3D journey.} A model of the ground floor, the reading room and the back office, with a step-by-step walk through eight stops of a visit. It follows five people: a student (A), a research scholar (B), a student who uses a screen reader (C), a member of desk staff (D) and a security guard (E). At each stop it shows the physical setup, the screen the person sees and the staff work behind it, with a view of before and after.
-\item \textbf{Four touchpoint prototypes}: Tap In, Find It, Hold It and Ask Once. Each has a \emph{student view}, a \emph{staff view} of the backstage, and a \emph{what changed} view that sets today against the redesign.
+\item \textbf{The Overview.} One student's evening visit, Tap, Find, Hold, Ask, told as eight moments, with a floor plan that shows where every object goes and a list of all 39 changes. Each change is marked as one of four types: a physical object, an app or screen, a staff process, or a rule (Figure~\ref{fig:overviewhero}).
+\item \textbf{The Story.} The same eight moments played one line at a time, with the place on the left and the screen the student sees on the right. Each scene can be flipped between today and after the redesign.
+\item \textbf{Four step-by-step prototypes}: Tap In, Find It, Hold It and Ask Once. Each walks through one task in four or five steps. Every step says where it happens, shows the screen or the object, and sets today's experience (``Before'') against the redesign (``After''). A ``Behind the scenes'' view shows the staff side: what staff see, what happens when something is not right, what changed, and how we would know it works.
 \end{itemize}
 
-The prototypes are clickable pages, not working systems. Physical parts of the service, such as the write-on desk corner, the signs and the shelf labels, appear as drawings inside the pages. This was enough to walk through each scenario step by step and see where it broke.
+The prototypes are clickable pages, not working systems. Physical parts of the service, such as the timer clip, the bag shelves, the signs and the shelf labels, appear as drawings inside the pages. Screens that would be a library web page are shown on a phone, with nothing to install; each has a route without a phone (Section~\ref{sec:handoffs}).
+
+We also showed the prototype to library staff, to show them how the redesigned service would work in the library. Their response was positive: they liked the concept and said it was good.
 
 \begin{figure}[htbp]\centering
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/tapin-gate.jpg}
-\caption{Student view: one tap of the ID card at the gate}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/tapin-staff.jpg}
-\caption{Staff view: one gate record, with the laptop on the same line}
-\end{subfigure}
-\caption{Tap In prototype}
+\includegraphics[width=\textwidth]{figures/prototype/index-hero.png}
+\caption{The Overview page: one visit, and the four types of change used across the suite}
+\label{fig:overviewhero}
+\end{figure}
+
+\section{The Story of one visit}
+
+The Story follows Student A, who comes to the library after class, through eight moments: arriving at the gate, dropping a bag and keeping a laptop, finding a book, studying and stepping away, asking for something the library lacks, listening or getting a book in braille, borrowing and returning, and leaving. Each moment names what Student A touches, the screen they see, the staff habit behind it and the rule that makes it work (Figure~\ref{fig:story} and, in full, Figure~\ref{fig:storymap} on a fold-out page). The floor plan places every object in the building (Figure~\ref{fig:floorplan}).
+
+\afterpage{\input{chapters/08-prototype-story}}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/prototype/story-main.png}
+\caption[The Story page at its first moment]{The Story page at its first moment: the gate today, with the visitor register and the fingerprint reader, beside the gate screen that replaces them. Play steps through the visit one line at a time}
+\label{fig:story}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/prototype/index-plan-after.png}
+
+\vspace{4pt}
+{\footnotesize\sffamily
+\begin{tabular}{@{}lll@{}}
+1 Gate card reader & 6 Holds shelf & 11 Held-items shelf\\
+2 Numbered bag shelves & 7 Listening and accessible corner & 12 Seat total board\\
+3 Floor map and call-number card & 8 Exchange and donation corner & 13 QR fault stickers\\
+4 Shelf-end labels with braille & 9 Ask desk & 14 Accessible seats\\
+5 Book drop & 10 Flip timer clips & 15 ``You said, we did'' board\\
+\end{tabular}}
+\caption[Floor plan from the Overview page]{Floor plan from the Overview page: where every object goes, on the ground floor (gate, stacks, desks) and the first floor (reading room, 54 seats)}
+\label{fig:floorplan}
+\end{figure}
+
+\section{Tap In}
+
+Tap In follows a student from the gate to the exit (Figure~\ref{fig:tapin}, Table~\ref{tab:tapinsteps}). A tap of the ID card replaces the fingerprint reader, the register and the laptop token, and a numbered shelf replaces the bag rack. A student without the card shows a QR code on the phone, or the desk looks them up by roll number (Figure~\ref{fig:tapin}, step 1b).
+
+\begin{figure}[htbp]\centering
+\shot{3.9cm}{tapin-1-gate}{1 At the gate}\hspace{3mm} \shot{3.9cm}{tapin-1b-qr}{1b No card: QR code}\hspace{3mm} \shot{3.9cm}{tapin-2-laptop}{2 Laptop}\hspace{3mm} \shot{3.9cm}{tapin-3-bag}{3 Bag}\hspace{3mm} \shot{3.9cm}{tapin-4-inside}{4 Inside}\hspace{3mm} \shot{3.9cm}{tapin-5-exit}{5 Leaving}\hspace{3mm} \shot{3.9cm}{tapin-5b-bye}{5 Tapped out}
+\caption{Tap In prototype, step by step}
 \label{fig:tapin}
 \end{figure}
 
+\begin{table}[htbp]\centering\small
+\caption{Tap In: where each step happens, and what changes}
+\label{tab:tapinsteps}
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}L{3.1cm}YY@{}}
+\toprule
+\textbf{Step} & \textbf{Where} & \textbf{Before} & \textbf{After}\\
+\midrule
+1 At the gate & Gate screen, at the library door & A fingerprint reader that often fails, so everyone is sent to the register & One tap with the ID card you already carry\\
+2 Laptop & Gate screen & Write the laptop details in the register, every visit & Laptop saved once; one tap to confirm\\
+3 Bag & Bag shelves, next to the gate & Bags left on a rack that is often full or unclear & A numbered shelf, saved on the visit\\
+4 Inside & The student's phone & The laptop written down again on every visit, even twice a day & One visit record; nothing to carry\\
+5 Leaving & Exit screen, at the door & Write the out time in the register and hand back the token & Tap out; laptop and shelf checked on screen\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\btstable{Tap In behind the scenes}{tab:tapinbts}{%
+\textbf{Staff view} & The exit screen lists each student leaving with the time, the laptop, the bag shelf and a check (``Matches'', or ``Nothing to check''). Security sees the laptop on screen; nothing to write at exit.\\
+\textbf{When something is not right} & No card: a QR code on the phone, or the desk looks up the roll number. Reader down: the paper register comes back for that hour, and staff key it in later. A visitor gets a day pass from the desk, on the same record.\\
+\textbf{What changed} & The register for laptops becomes a card tap, with paper kept as a fallback. The fingerprint reader is retired. The laptop token becomes a saved laptop and one tap. The bag rack becomes a numbered shelf, saved on the visit.\\
+\textbf{How we would know} & Time five students through entry, with a target of under 30 seconds. Ask the entry question again: today 7 of 11 met at least one delay or doubt. Count lost laptop tokens: today 1 of 11 misplaced one at exit. The desk sees hourly totals only, never names.\\}
+
+\section{Find It}
+
+Find It goes from a search to the book in hand (Figure~\ref{fig:findit}, Table~\ref{tab:finditsteps}). The result says where the book is in words, the map on the phone is the same one that hangs at the entrance, and the label at the end of the shelf matches the record. If the book is not there, the student asks for it to be fetched (step 5b).
+
 \begin{figure}[htbp]\centering
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/findit-map.jpg}
-\caption{``Map it'': the floor, the range and a route to the shelf}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/findit-access.jpg}
-\caption{The same step in accessible mode, with high contrast}
-\end{subfigure}
-\caption{Find It prototype}
+\shot{4cm}{findit-1-search}{1 Search}\hspace{3mm} \shot{4cm}{findit-2-result}{2 Result}\hspace{3mm} \shot{4cm}{findit-3-map}{3 Map}\hspace{3mm} \shot{4cm}{findit-4-shelf}{4 Shelf}\hspace{3mm} \shot{4cm}{findit-5-done}{5 Done}\hspace{3mm} \shot{4cm}{findit-5b-fetch}{5b Fetch request}
+\caption{Find It prototype, step by step}
 \label{fig:findit}
 \end{figure}
 
+\begin{table}[htbp]\centering\small
+\caption{Find It: where each step happens, and what changes}
+\label{tab:finditsteps}
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}L{3.1cm}YY@{}}
+\toprule
+\textbf{Step} & \textbf{Where} & \textbf{Before} & \textbf{After}\\
+\midrule
+1 Search & Library website, on the phone & Seven search pages; most students try Google first & One ``Start here'' box for books, papers and theses\\
+2 Result & Library website & ``On shelf'', with a code nobody explains & Where it is, in words, plus a map\\
+3 Map & Map on the phone, the same as the one on the entrance wall & No floor map; racks are hard to find & A map from every record, and the same one at the door\\
+4 Shelf & Label on the shelf end, in the stacks & Shelf labels that do not match the catalogue & Range, numbers and subject, with braille\\
+5 Done & The student's phone & Not there? Ask around, or give up & Not there? Staff fetch it and tell you\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\btstable{Find It behind the scenes}{tab:finditbts}{%
+\textbf{The physical parts} & The entrance map: the same floor map, on the wall by the gate. The call-number card: a pocket card that explains a number such as 006.31 GOO in three lines. Shelf-end labels: the range, the number span and the subject, with braille, matching the catalogue.\\
+\textbf{Staff view} & Fetch requests from the catalogue: desk staff, as they come in. A shelf read with the RFID handheld: stack staff, every week, one range a day. ``On shelf'' records that are wrong: fixed by stack staff after each read. The map and the labels: updated by the librarian the same day a range moves.\\
+\textbf{How we would know} & ``The racks were hard'': today 3 of the 6 who used the racks; ask again after a month. ``Looked on Google first'': today 7 of 11; ask again. Fetch requests a day, tallied at the desk. Missing items at each shelf read, which should fall.\\}
+
+\section{Hold It}
+
+Hold It covers a seat in the reading room, from picking it to coming back (Figure~\ref{fig:holdit}, Table~\ref{tab:holditsteps}). There is no screen in this service: the prototype draws the timer clip, the tray, the seat and the held-items shelf. It shows both endings, back in time (step 5) and late (steps 4b and 5b), and an accessible seat, which needs no timer.
+
 \begin{figure}[htbp]\centering
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/holdit-corner.jpg}
-\caption{Student view: the desk and its write-on ``back by'' corner}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/holdit-staff.jpg}
-\caption{Staff view: the reading room during a round}
-\end{subfigure}
-\caption{Hold It prototype}
+\shot{3.6cm}{holdit-1-seat}{1 Pick a seat}\hspace{3mm} \shot{3.6cm}{holdit-2-timer}{2 Take a timer}\hspace{3mm} \shot{3.6cm}{holdit-3-away}{3 Step away}\hspace{3mm} \shot{3.6cm}{holdit-4-green}{4 Away: green}\hspace{3mm} \shot{3.6cm}{holdit-5-back}{5 Back in time}\hspace{3mm} \shot{3.6cm}{holdit-4b-red}{4b Away too long: red}\hspace{3mm} \shot{3.6cm}{holdit-5b-slip}{5b A slip on the desk}\hspace{3mm} \shot{3.6cm}{holdit-2b-accessible}{2b Accessible seat}
+\caption[Hold It prototype, step by step]{Hold It prototype, step by step, with both endings. The demo runs fast; in the prototype 45 minutes pass in 18 seconds}
 \label{fig:holdit}
 \end{figure}
 
-\begin{figure}[htbp]\centering
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/askonce-form.jpg}
-\caption{One form for anything the library can get}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/askonce-tracker.jpg}
-\caption{``My requests'': every request with its status}
-\end{subfigure}
+\begin{table}[htbp]\centering\small
+\caption{Hold It: where each step happens, and what changes}
+\label{tab:holditsteps}
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}L{2.8cm}YY@{}}
+\toprule
+\textbf{Step} & \textbf{Where} & \textbf{Before} & \textbf{After}\\
+\midrule
+1 Pick a seat & Reading room, on the way in & A ``Do not reserve seats'' notice with no process behind it & Free seats are obvious; timers show who has just stepped out\\
+2 Take a timer & Timer tray at the reading-room door & Nothing to show that a seat is held & One timer clip holds the chair and the desk\\
+3 Step away & The seat & Leave things and hope & Twist the timer once\\
+4 While away & The seat, while the student is gone & Nobody knows if the student is coming back & Green while time is left; red when it runs out\\
+5 Back & The seat & Things wait for security at closing & Flip it to ``here''. If late: fixed rounds, items on a logged shelf, and a slip that says where\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\vspace{6pt}
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/askonce-staff.jpg}
-\caption{Staff view: one shared log, with an owner and a status for each request}
-\end{subfigure}
-\caption{Ask Once prototype}
+\btstable{Hold It behind the scenes}{tab:holditbts}{%
+\textbf{Staff view: the round} & Rounds at fixed times, on the half hour, posted at the door. A green timer or ``here'': walk past. A red timer: the items go to the held-items shelf by the door, and a slip on the desk says where. Accessible seats are exempt and never swept. Spare timers go back in the tray at closing.\\
+\textbf{The held-items log} & Seat, round, items and when they were collected; for example seat 14, the 9:30 round, a laptop and a bag, collected at 9:41. No names.\\
+\textbf{What changed} & Rule: the ``Do not reserve seats'' notice becomes an away limit of 45 minutes, to be agreed with students. Signal: items on a desk with no time become a flip timer clip on the chair, green then red. Who checks: no round today becomes a staff round at fixed times. Belongings: instead of waiting for security at closing, they go to a held-items shelf with a log and a slip on the desk. Software: none, before or after; it is a physical service.\\
+\textbf{How we would know} & An exit card, ``Found a seat?'': today 4 of 9 sometimes did not. Items moved at each round: few, and nothing lost. Students away for over an hour: today 2 of 11; there should be fewer.\\}
+
+\section{Ask Once}
+
+Ask Once is one place to ask for anything the library can get (Figure~\ref{fig:askonce}, Table~\ref{tab:askoncesteps}). The student picks what they need, gives two details, and gets a ticket number, an expected wait and the name of the section that handles it. The status then moves step by step until the request is ready. Each of the six needs has its own two details, wait, owner and steps (Table~\ref{tab:needs}).
+
+\begin{figure}[htbp]\centering
+\shot{4.1cm}{askonce-1-pick}{1 What do you need?}\hspace{3mm} \shot{4.1cm}{askonce-2-details}{2 Two details}\hspace{3mm} \shot{4.1cm}{askonce-3-ticket}{3 Ticket: a paper}\hspace{3mm} \shot{4.1cm}{askonce-4-status}{4 Status}\hspace{3mm} \shot{4.1cm}{askonce-4c-ready}{4 Ready}\hspace{3mm} \shot{4.1cm}{askonce-3b-braille}{3 Ticket: braille}
+\caption[Ask Once prototype, step by step]{Ask Once prototype, step by step, for a paper; the last screen is the ticket for a braille request}
 \label{fig:askonce}
 \end{figure}
 
-\begin{figure}[htbp]\centering
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/journey3d.jpg}
-\caption{The 3D journey: stops, markers and the staff work at each one}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.49\textwidth}\centering
-\includegraphics[width=\linewidth]{figures/prototype/explainer.jpg}
-\caption{The explainer page: the redesign end to end}
-\end{subfigure}
-\caption{The 3D journey and the explainer page}
-\label{fig:journey3d}
-\end{figure}
-
-\section{How the walkthroughs ran}
-
-We tested the prototype suite ourselves before showing it to anyone else, using desktop walkthroughs. In a desktop walkthrough a team steps through a service scenario on a small scale, one step at a time, with team members playing each role. We chose seven scenarios that cover normal times, the exam peak and moments when something fails. For each one, one of us played the student and another played the member of staff or the guard, and we stepped through the prototype screen by screen. We noted every point where a step was unclear, impossible or wrong, changed the prototype or the blueprint, and walked the scenario again.
-
-\section{Seven scenarios and what changed}
-
-Table~\ref{tab:walkthroughs} records the seven scenarios, what went wrong in the first version, and what we changed in response.
-
-\begin{longtable}{@{}L{0.6cm}L{3.2cm}L{2cm}L{4cm}L{4.2cm}@{}}
-\caption{Desktop walkthrough scenarios, what we found and what we changed}\label{tab:walkthroughs}\\
+\begin{table}[htbp]\centering\small
+\caption{Ask Once: where each step happens, and what changes}
+\label{tab:askoncesteps}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}L{3.2cm}YY@{}}
 \toprule
-& \textbf{Scenario} & \textbf{Roles} & \textbf{What went wrong in the first version} & \textbf{What we changed}\\
+\textbf{Step} & \textbf{Where} & \textbf{Before} & \textbf{After}\\
+\midrule
+1 What do you need? & Library website, on the phone & Many contacts; no ``ask here'' & One place for anything the library can get\\
+2 Two details & Library website & Differs by need (Table~\ref{tab:needs}) & Two fields; the library routes the request\\
+3 Ticket & Library website, and email & Submit, then silence & A ticket number and an expected wait\\
+4 Status & ``My requests'', and an email at each step & No idea where it is & A status at every step, then ``ready''\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{The six needs in Ask Once, as the prototype routes them}
+\label{tab:needs}
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{2.1cm}L{3cm}L{1.5cm}L{1.9cm}Y@{}}
+\toprule
+\textbf{Need} & \textbf{Today} & \textbf{The two details} & \textbf{Expected wait} & \textbf{Handled by} & \textbf{Status steps}\\
+\midrule
+Paper: a PDF the library does not have & Email the librarian, if you know to & DOI or title; needed by & About 3 days & Reference & Received; checking our subscriptions; asking another library; ready, PDF by email\\
+Book: ask the library to buy it & A purchase form, then silence & Title or ISBN; for which course & About 7 days & Acquisition & Received; checking the catalogue; ordered; ready, held at the desk\\
+Audiobook: listen to a book & No audiobooks at all & Title; how to listen (the listening corner, with headphones on loan, or on the phone) & About 2 days & Librarian, accessible formats & Received; finding it on the audiobook platform; ready to listen\\
+Braille, or e-text or large print & Nothing exists for braille & Title or chapter; format (braille print, braille-ready file, audio or e-text) & About 3 weeks for print & Librarian, accessible formats & Received; file found in an accessible library; at the braille press; ready at the desk\\
+Help off campus: a database will not open & IT or library? Nobody owns it & Which database or site; what happens (asks to log in, will not load, says no access) & 1 working day & IT, then reference & Received; IT checking access; reference checks that it works; fixed\\
+Give a book: donate or swap & No clear way to pass books on & Book title; donate it to the library, or put it on the exchange shelf & About 7 days & Acquisition & Received; drop it at the desk with a slip; duplicate and condition check; added, with an email saying which\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\btstable{Ask Once behind the scenes}{tab:askoncebts}{%
+\textbf{Staff view: one shared log} & Each row is a ticket, with the need, the owner, the status and the days so far; for example a braille request owned by the librarian for accessible formats, at the braille press after 9 days. Every row has an owner, and anyone at the desk can read any ticket.\\
+\textbf{The physical parts} & The request desk: a paper slip for anyone who would rather not use the form, which staff log the same way. The listening and accessible reading corner: on the ground floor, step-free, with headphones on loan, a screen-reader computer and a scanner. The exchange shelf and donation box by the entrance: notes, books and calculators, nothing with a name on it.\\
+\textbf{How we would know} & Requests a month and the median days to fill them, from the log. ``Didn't know I could ask'': today 6 of 11; ask again. Audiobook and braille requests filled: there is no record today.\\}
+
+\section{Every change, and what the prototype shows}
+
+The Overview lists every change the redesign makes, 39 in all, with where it goes, who owns it and what it costs (Table~\ref{tab:changes}). Two of them are for the new library building only. What the redesign deliberately does not do is listed in Table~\ref{tab:notchosen}, and the Overview shows the same list.
+
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{4.3cm}L{3.3cm}L{2.2cm}L{0.9cm}L{1.6cm}@{}}
+\caption{All 39 changes on the Overview page, by type}\label{tab:changes}\\
+\toprule
+\textbf{Change} & \textbf{What it does} & \textbf{Where} & \textbf{Owner} & \textbf{Cost} & \textbf{Part of}\\
 \midrule\endfirsthead
 \toprule
-& \textbf{Scenario} & \textbf{Roles} & \textbf{What went wrong} & \textbf{What we changed}\\
+\textbf{Change} & \textbf{What it does} & \textbf{Where} & \textbf{Owner} & \textbf{Cost} & \textbf{Part of}\\
 \midrule\endhead
 \bottomrule\endfoot
-T1 & Entry with a laptop and a backpack on a peak exam evening & Exam-week regular, gate guard & A first-time visitor could not tell whether their laptop was already saved, and ``no bag today'' still assigned a bag shelf & The saved laptop is shown on the tap; a one-time registration at the gate desk is the fallback; a proper ``no bag today'' state\\
-T2 & Stepping away for dinner for 35 minutes and for 65 minutes & Exam-week regular, desk staff on a round & The desk looked like a screen rather than a physical corner, and an unattended laptop was shown being moved to the open shelf & The desk corner became a physical write-on surface; laptops go to a locked cupboard, never the open shelf; on time and late became two clear outcomes\\
-T3 & Borrowing and renewing a textbook at 9:30 PM, after the counter has closed & Student & The 3D journey mentioned a kiosk but did not show how it would work & The kiosk flow for the new building is shown step by step: tap the ID card, place the book on the reader, get a receipt\\
-T4 & A blind student finding a book, and asking for Braille chapters & The listener & The accessible mode hid the floor map, leaving low-vision users with no visual orientation & The high-contrast map stays visible beside spoken directions, Braille shelf labels and a one-tap fetch; the Drishti and braille press route was added to Ask Once\\
-T5 & A research scholar blocked by a paywall off campus at 11:30 PM & The paper hunter & The scholar could not tell whether to raise an IT ticket for the VPN or email the librarian & A joint library and IT ``reading from home'' guide inside Ask Once, with a one-step fallback to a paper request\\
-T6 & Donating a textbook at the end of a semester, and following its processing & A graduating student, acquisition staff & The timeline showed a later step finished before an earlier one, and the processing time shown was wrong & The steps now follow in order, and the processing time shown was corrected\\
-T7 & Staff moving tickets and freeing expired seats in the back office & Counter assistant & The staff tables were fixed pages, so the walkthrough could not show a staff action & The staff views became interactive: freeing a seat or moving a ticket updates both the staff and the student view\\
-\end{longtable}
+\rowcolor{softgrey}\multicolumn{6}{@{}l}{\textbf{Physical objects: things a student can touch or see in the building}}\\
+Gate card reader & Tap the ID once; the register and fingerprint pad go & Right gate pillar, 1.1 m high & Librarian, IT & Low & Tap In\\
+Numbered bag shelves & A bag in any free cubby, on a numbered shelf & Property counter wall, 40 cubbies & Security & Low & Tap In\\
+Floor map and call-number card & See where every range is before walking & Entrance wall, facing the gate & Reference section & Low & Find It\\
+Shelf-end labels with braille & Range and call numbers in large print and braille & End panel of every range, 30 by 20 cm & Reference section & Low & Find It\\
+Book drop & Return at any time without the counter & Wall slot right of the gate & Circulation & Medium & Backstage Loop\\
+Holds shelf & A reserved book waits in a numbered slot & By the door, before the gate & Circulation & Low & Ask Once\\
+Listening and accessible corner & Screen-reader computer, headphones, scanner, pickup shelf & Ground floor, step-free & Librarian & Medium & Ask Once\\
+Exchange and donation corner & Take one, leave one; donations are logged & Ground floor, by the ask desk & Library committee & Low & Ask Once\\
+Ask desk & One place to ask for anything the library lacks & Next to the circulation desk & Reference section & Low & Ask Once\\
+Flip timer clips & Twist to 45 minutes when leaving; green, then red; no writing & Every reading-room chair; tray at the door & Librarian & Low & Hold It\\
+Socket strips at carrels & Plug in at every carrel & Under the desk lip of each carrel & Maintenance & Medium & Hold It\\
+Held-items shelf & Moved things wait by seat number, not lost & Reading-room desk, by the door & Desk staff & Low & Hold It\\
+Seat total board & See free seats before climbing up & Outside the reading-room door, A3 & Desk staff & Low & Hold It\\
+QR fault stickers & Report a broken thing in ten seconds & Every carrel, computer and socket bank & Librarian & Low & Backstage Loop\\
+Accessible seats & Marked seats, a wide desk, never swept & Reading room, nearest the door & Librarian & Low & Hold It\\
+``You said, we did'' board & See what changed because students asked & By the exit, A2 corkboard & Librarian & Low & Backstage Loop\\
+Return sorter (new building only) & Sorts returns by floor; decided on volume & New building, behind the drop & Circulation & High & Backstage Loop\\
+\rowcolor{softgrey}\multicolumn{6}{@{}l}{\textbf{Apps or screens: a web page, the gate screen or the catalogue; nothing to install}}\\
+Gate screen & Greets the student and confirms the laptop in one tap & On a post at eye height by the gate & IT & Medium & Tap In\\
+Saved laptop & Saved once; the guard sees the same record & The student's library web page & IT, security & Low & Tap In\\
+Catalogue shows floor and range & Floor, range, shelf and a ``Map it'' link & Every catalogue result & Reference section & Low & Find It\\
+Reserve and hold-ready email & ``On loan? Reserve it''; the email says which slot & Catalogue and inbox & Circulation & Low & Find It\\
+Ask Once form and status emails & One form, one ticket, updates until it is ready & Web, catalogue and desk computer & Reference section, IT & Low & Ask Once\\
+Audiobooks and accessible formats & Borrow audiobooks; accessible copies on request & Library web page & Librarian, library committee & Medium & Ask Once\\
+QR fault page & Pick what is wrong; it lands in the library's log & Opens from any sticker & Librarian & Low & Backstage Loop\\
+Return receipt email & Proof the book is back, even from the drop & Inbox & Circulation & Low & Backstage Loop\\
+Self-issue kiosk after 8 PM (new building only) & Borrow after the counter closes & New building, by the gate & Circulation, IT & High & Backstage Loop\\
+\rowcolor{softgrey}\multicolumn{6}{@{}l}{\textbf{Staff processes: what staff do differently, behind the counter}}\\
+Reading-room rounds & Items on red-timer seats go to the shelf, logged by seat and time & Reading room, on the half hour & Desk staff & Low & Hold It\\
+One shared request log & Every request has an owner and a status & Reference, buying, circulation & Reference section & Low & Ask Once\\
+Weekly RFID shelf read & ``On shelf'' in the catalogue means on the shelf & A few ranges each week & Circulation & Low & Find It\\
+Returns shelved next morning & Returned books can be found the next day & Drop, trolley, shelf & Circulation & Low & Backstage Loop\\
+Braille on request & Braille copies, with a date given at the start & Librarian to a braille press & Librarian & Medium & Ask Once\\
+The library's own fault log & Faults tracked to fixed, then posted on the board & Desk, reviewed monthly & Librarian & Low & Backstage Loop\\
+Paper register as backup & If the reader is down, staff look the student up by roll number & Circulation desk & Desk staff & Low & Tap In\\
+\rowcolor{softgrey}\multicolumn{6}{@{}l}{\textbf{Rules: a policy, posted where students will see it}}\\
+Gate record purpose and retention & Students know what is recorded, why, and for how long & Sign on the left gate pillar & Librarian & Low & Tap In\\
+Away limit of 45 minutes & Step away without losing the desk; no resetting the timer while away & On the timer clip, posted at the door & Library committee & Low & Hold It\\
+Held items logged without names & Seat, time and items only, never who & Held-items log & Library committee & Low & Hold It\\
+Accessible seats never swept & These seats keep their things, always & Accessible seats & Librarian & Low & Hold It\\
+First hold to the requester; 5-day pickup & Asked for it? You read it first & Ask Once and the holds shelf & Library committee & Low & Ask Once\\
+Lost-number route & Show the ID, get the bag, no argument & Posted at the property counter & Security & Low & Tap In\\
+\end{longtable}}
 
-\section{What the walkthroughs cannot tell us}
+Not every change is shown in the same depth. Table~\ref{tab:status} sorts the design by what the prototype demonstrates, what it only draws, what this report specifies without a prototype, what depends on someone else's agreement, and what waits for later. It is a reminder of how far each part has been worked out, and of what a test would need to cover.
 
-The walkthroughs were run by the team, on a prototype the team built. They found what was missing, unclear or broken in the flow, and they changed the design. They cannot tell us whether students will trust a written return time, whether staff can fit the rounds into a real exam evening, or whether a request route will be used once it exists. Those answers need real students and library staff, which is the next stage of the project.
+\begin{table}[htbp]\centering\small
+\caption{How far each part of the design has been worked out}
+\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}L{3.4cm}Y@{}}
+\toprule
+\textbf{Status} & \textbf{Meaning} & \textbf{Parts of the design}\\
+\midrule
+Demonstrated & Shown step by step in a prototype & Card tap and gate screen, saved laptop, numbered bag shelf, exit screen, QR code and roll-number fallback; one search box, floor, range and map, shelf-end label, fetch request; timer clip, round, held-items shelf and slip, accessible seat; Ask Once form, ticket, expected wait, owner and status\\
+Drawn on the Overview & Shown in the Story or on the floor plan, but not as a step-by-step flow & Book drop and receipt, holds shelf and hold email, QR fault page and the ``you said, we did'' board, listening corner, exchange and donation corner, seat total board, socket strips, purpose sign\\
+Specified only & Described in this report, not in the prototype & Rules card on the first visit, charger lending, tonight's open rooms on the seat board, online renewal and a reminder before the due date, a ``reading from home'' guide, Google Scholar links, fifteen minutes with a librarian, faster approvals, one loan record in LIBSYS, the exam-week checklist\\
+Needs agreement & Depends on staff time, a policy, a budget or another unit & The 45-minute limit (students, committee); round times (desk staff); retiring the fingerprint reader and register (security, IT); the card reader and screens (IT); power at the carrels (CFS); accessible-format memberships and the braille press (committee, budget); faster approvals (committee)\\
+Later & Waits for demand to show, or for the new building & Self-issue kiosk after 8 PM and a return sorter (new building only); DELNET, single sign-on and paid student assistants if the numbers support them\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Findings}
 
 \begin{findings}
-8.1 & The prototype suite makes every intervention tangible: four touchpoint prototypes with student and staff views, a 3D journey and an explainer page. & Prototype suite\\
-8.2 & Seven walkthroughs found problems in every area, from a laptop that could not be confirmed to staff views that could not act. & Walkthroughs T1 to T7\\
-8.3 & The walkthroughs changed the design itself: laptops go to a locked cupboard, the map stays visible in accessible mode, and library and IT share one ``reading from home'' route. & Walkthroughs T2, T4, T5\\
-8.4 & The prototypes have not yet been tried by students or library staff. & This stage\\
+8.1 & The prototype suite shows the redesign as one visit: an overview of 39 changes, the story of eight moments, and four step-by-step prototypes, each with its staff side. & Prototype suite\\
+8.2 & Our design decisions put the visit first: one Overview, one Story and four short prototypes, with the staff side on every page. & Design decisions\\
+8.3 & Physical things stay physical, no step needs an app or a phone, and accessibility is part of the same path for everyone. & Design decisions, principles\\
+8.4 & Each part of the design has a status: demonstrated, drawn, specified only, needing agreement, or later. The parts that need agreement are the ones a test must cover first. & Status table\\
+8.5 & The prototypes have been tried in our own walkthroughs, not yet by students or library staff. & This stage\\
 \end{findings}
 
 \subsection*{Questions carried into the next stage}

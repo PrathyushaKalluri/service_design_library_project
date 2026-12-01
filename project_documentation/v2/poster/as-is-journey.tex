@@ -1,0 +1,67 @@
+% As-is diagnosis for the poster, panel 04: a condensed journey map with its backstage row. The three failure points are given as text on the poster.
+% Drawn at its final size on the poster: 257 x 96 mm.
+% Compile with Tectonic: tectonic -X compile as-is-journey.tex
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.symbols}
+\input{poster-colours}
+
+\newcommand\colx[1]{{23+29.1*(#1-1)+14.55}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={text=ink},
+  rowlab/.style={anchor=west, align=left, text width=20mm, font=\fontsize{7}{8.2}\selectfont\bfseries, text=pnavy, inner sep=0, execute at begin node={\hyphenpenalty=10000}},
+  cellbase/.style={align=center, text width=26.4mm, inner sep=0.5mm, font=\fontsize{7}{8.2}\selectfont, execute at begin node={\hyphenpenalty=10000}},
+  head/.style={cellbase, fill=pnavy, text=white, font=\fontsize{7}{8.2}\selectfont\bfseries, minimum width=28.4mm, minimum height=7mm},
+  act/.style={cellbase, signal, signal to=east, signal from=west, signal pointer angle=125, fill=actiony, minimum width=28.4mm, minimum height=12mm},
+  pain/.style={cellbase, fill=fricl, minimum width=28.4mm, minimum height=12mm},
+  fpt/.style={circle, fill=fric, draw=white, line width=0.6pt, text=white, font=\fontsize{7}{8}\selectfont\bfseries, inner sep=0, minimum size=4.2mm},
+  back/.style={cellbase, fill=greyl, minimum width=28.4mm, minimum height=12mm},
+  card/.style={draw=fric, line width=0.9pt, fill=white, rounded corners=1.5pt, minimum width=110mm, minimum height=26.4mm, anchor=north west},
+]
+\path (0,0) rectangle (257,96);
+% phases
+\fill[ring2!70] (23.3,91.6) rectangle (51.8,95.6); \node[font=\fontsize{6.4}{7}\selectfont\bfseries] at (37.5,93.6) {BEFORE};
+\fill[goodl] (52.4,91.6) rectangle (226.4,95.6); \node[font=\fontsize{6.4}{7}\selectfont\bfseries] at (139.4,93.6) {DURING THE VISIT};
+\fill[porangel] (227,91.6) rectangle (255.6,95.6); \node[font=\fontsize{6.4}{7}\selectfont\bfseries] at (241.3,93.6) {AFTER};
+% stage headers
+\foreach \t [count=\i] in {{Plan the visit},{Enter},{Find a book},{Find a seat},{Study and step away},{Borrow or return},{Ask for what is missing},{Leave}}
+  {\node[head] at (\colx{\i},87.3) {\t};}
+% what the student does
+\node[rowlab] at (0,76.6) {What the student does};
+\foreach \t [count=\i] in {{Searches online; most start on Google},{Reader fails: writes in the register, laptop details again},{Gets a call number; waits for a helper},{Walks the room looking for a free desk},{Leaves things on the desk to keep the seat},{Book issued at the counter in minutes},{Emails the librarian, then waits},{Writes the out time, returns the token, takes the bag}}
+  {\node[act] at (\colx{\i},76.6) {\t};}
+% how it feels
+\node[rowlab] at (0,56.75) {How it feels\\[0.6mm]{\mdseries\fontsize{6.2}{7.2}\selectfont from our survey and observation}};
+\fill[goodl] (23.3,56.75) rectangle (255.6,69);
+\fill[fricl] (23.3,44.5) rectangle (255.6,56.75);
+\draw[white, line width=1pt] (23.3,56.75) -- (255.6,56.75);
+\node[anchor=north west, font=\fontsize{6}{7}\selectfont\itshape, text=good, inner sep=0.5mm] at (23.3,69) {calm, in control};
+\node[anchor=south west, font=\fontsize{6}{7}\selectfont\itshape, text=fric, inner sep=0.5mm] at (23.3,44.5) {anxious, losing time};
+\draw[pnavy, line width=1.3pt] plot[smooth, tension=0.55] coordinates {(37.55,60.34) (66.65,53.65) (95.75,52.75) (124.85,49.24) (153.95,50.46) (183.05,64.26) (212.15,53.65) (241.25,60.34)};
+\foreach \i/\y/\p/\t in {1/60.34/above/Starts on Google,2/53.65/below/{Register? Laptop again?},3/52.75/above/{A code, not a place},4/49.24/below/Seats held by bags,5/50.46/below/{},6/64.26/above/Quick issue,7/53.65/below/{No reply, no status},8/60.34/above/{Out, bag back}}
+  {\def\abv{above}\ifx\p\abv\def\anc{south}\def\ys{1mm}\else\def\anc{north}\def\ys{-1mm}\fi
+   \fill[pnavy] (\colx{\i},\y) circle (0.8);
+   \node[anchor=\anc, yshift=\ys, font=\fontsize{6.8}{7.8}\selectfont, align=center, text width=26mm, inner sep=0.3mm, execute at begin node={\hyphenpenalty=10000}] at (\colx{\i},\y) {\t};}
+\node[anchor=north, font=\fontsize{6.8}{7.8}\selectfont, inner sep=0.3mm] at (153.95,48.1) {Will my seat be gone?};
+% what goes wrong
+\node[rowlab] at (0,37) {What goes wrong};
+\foreach \t [count=\i] in {{Many places to start; services unknown},{Queue and doubt at the door},{Racks hard to find without help},{Desks look taken by bags},{No time limit or round for held seats},{Counter shuts at 8 PM},{No number and no status for a request},{Forgotten things wait till the next day}}
+  {\node[pain] at (\colx{\i},37) {\t};}
+% line of visibility
+\draw[pnavy, line width=1.3pt] (23.3,29.6) -- (255.6,29.6);
+\node[anchor=west, font=\fontsize{6}{7}\selectfont\itshape\bfseries, text=pnavy, inner sep=0] at (0,29.6) {Line of visibility};
+% backstage
+\node[rowlab] at (0,22.3) {Backstage\\[0.6mm]{\mdseries\fontsize{6.2}{7.2}\selectfont what the student does not see}};
+\foreach \t [count=\i] in {{Catalogue, theses list and e-journals on separate pages},{No record of the laptop kept between visits},{Call numbers given at cataloguing; no map from record to shelf},{No seat count and no seat process},{A ``do not reserve'' notice; no time limit, round or release},{One loan recorded on a card, in the library software and by fingerprint},{Committee approval, then vendor and processing},{Forgotten items go to the security store and log}}
+  {\node[back] at (\colx{\i},22.3) {\t};}
+% failing steps outlined
+\foreach \i in {2,3,4,5} \draw[fric, line width=1pt, rounded corners=1.5pt] ({23+29.1*(\i-1)+0.2},15.7) rectangle ({23+29.1*\i-0.2},91.2);
+\node[fpt] at (\colx{2},13.1) {1}; \node[fpt] at (\colx{3},13.1) {2}; \node[fpt] at ({23+29.1*4},13.1) {3};
+% legend
+\node[anchor=west, font=\fontsize{6.4}{7.6}\selectfont, text=ptext, inner sep=0, text width=232mm] at (23.3,5.2)
+  {\textcolor{fric}{\textbf{Red numbers and red outlines}}: the three failure points. \textbf{The curve}: how the visit feels at each step; its lowest dips are the failure points. \textbf{Line of visibility}: the student does not see the work below it.};
+\end{tikzpicture}
+\end{document}

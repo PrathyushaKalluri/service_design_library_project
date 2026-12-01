@@ -1,0 +1,113 @@
+% To-be service blueprint for the poster, panel 05. Drawn at its final size on the poster: 374 x 125 mm.
+% Compile with Tectonic: tectonic -X compile to-be-blueprint.tex
+\documentclass[border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.symbols,shapes.geometric}
+\input{poster-colours}
+\definecolor{tapin}{HTML}{123F73}
+\definecolor{findit}{HTML}{2E7D32}
+\definecolor{holdit}{HTML}{6A4C9C}
+\definecolor{askonce}{HTML}{C76A0A}
+\definecolor{loop}{HTML}{56606B}
+\definecolor{lineblue}{HTML}{2F8FD0}
+\definecolor{iconP}{HTML}{123F73}
+\definecolor{iconS}{HTML}{C76A0A}
+\definecolor{iconD}{HTML}{2E7D32}
+
+% handoff icons: physical place or object, staff, digital screen
+\newsavebox\boxP \newsavebox\boxS \newsavebox\boxD
+\sbox\boxP{\tikz[baseline=-0.8mm,x=1mm,y=1mm]{\draw[iconP,fill=white,line width=0.6pt] (-1.5,-1.8) rectangle (1.5,1.8); \draw[iconP,line width=0.5pt] (-0.9,0.9)--(0.9,0.9) (-0.9,0)--(0.9,0) (-0.9,-0.9)--(0.5,-0.9);}}
+\sbox\boxS{\tikz[baseline=-0.8mm,x=1mm,y=1mm]{\fill[iconS] (0,1.0) circle (0.85); \fill[iconS] (-1.5,-1.9) arc (180:0:1.5) -- cycle;}}
+\sbox\boxD{\tikz[baseline=-0.8mm,x=1mm,y=1mm]{\draw[iconD,fill=iconD!15,line width=0.6pt,rounded corners=0.3mm] (-2,-0.7) rectangle (2,1.8); \draw[iconD,line width=0.6pt] (-0.8,-1.8)--(0.8,-1.8) (0,-0.7)--(0,-1.8);}}
+\newcommand\iP{\usebox\boxP}\newcommand\iS{\usebox\boxS}\newcommand\iD{\usebox\boxD}
+\newcommand\ito{\,{\color{ptext}$\rightarrow$}\,}
+\newcommand\subt{\mdseries\fontsize{5.8}{6.8}\selectfont\itshape\color{ptext}}
+\newcommand\colx[1]{{31+42.875*(#1-1)+21.44}}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={text=ink},
+  rowlab/.style={anchor=west, align=left, text width=28mm, font=\fontsize{7}{8.2}\selectfont\bfseries, text=pnavy, inner sep=0, execute at begin node={\hyphenpenalty=10000}},
+  sub/.style={font=\fontsize{5.8}{6.8}\selectfont\itshape, text=ptext},
+  base/.style={align=center, text width=38.5mm, inner sep=0.6mm, font=\fontsize{6.9}{8.1}\selectfont, rounded corners=1pt, execute at begin node={\hyphenpenalty=10000}},
+  new/.style={base, fill=newfill, draw=newedge, line width=0.9pt, minimum width=41.4mm},
+  old/.style={base, fill=white, draw=edgepolicy!60, line width=0.6pt, minimum width=41.4mm},
+  quiet/.style={base, draw=edgepolicy!60, dotted, line width=0.7pt, text=ptext, font=\fontsize{6.9}{8.1}\selectfont\itshape, minimum width=41.4mm},
+  act/.style={base, signal, signal to=east, signal from=west, signal pointer angle=125, fill=actiony, rounded corners=0pt, minimum width=41.8mm, minimum height=10.5mm},
+  head/.style={base, fill=pnavy, text=white, font=\fontsize{7.2}{8.4}\selectfont\bfseries, rounded corners=0pt, minimum width=42.3mm, minimum height=6.5mm},
+  band/.style={font=\fontsize{6.6}{7.6}\selectfont\bfseries, text=white, minimum height=4.6mm, inner sep=0},
+  tag/.style={fill=newedge, text=white, font=\fontsize{5.6}{6.4}\selectfont\bfseries, rounded corners=0.6pt, inner sep=0.5mm, anchor=east},
+  fix/.style={font=\fontsize{6.4}{7.4}\selectfont\bfseries, rounded corners=1pt, inner sep=0.6mm, minimum height=4.6mm},
+  touch/.style={diamond, fill=lineblue, inner sep=0, minimum size=2.6mm},
+  linelab/.style={anchor=west, font=\fontsize{6.2}{7.2}\selectfont\itshape\bfseries, text=pnavy, inner sep=0},
+]
+\path (0,0) rectangle (374,125.2);
+
+% ---------------- interventions band ----------------
+\node[rowlab] at (0,122.3) {Intervention};
+\foreach \a/\b/\c/\t in {1/1/findit/FIND IT,2/2/tapin/TAP IN,3/3/findit/FIND IT,4/5/holdit/HOLD IT,6/6/loop/BACKSTAGE LOOP,7/7/askonce/ASK ONCE,8/8/loop/TAP IN AND BACKSTAGE LOOP}
+  {\fill[\c] ({31+42.875*(\a-1)+0.3},120) rectangle ({31+42.875*\b-0.3},124.6);
+   \node[band] at ({31+42.875*(\a+\b-1)/2},122.3) {\t};}
+% ---------------- stages ----------------
+\foreach \t [count=\i] in {{1. Plan the visit},{2. Enter},{3. Find a book},{4. Find a seat},{5. Study and step away},{6. Borrow and return},{7. Ask for what is missing},{8. Leave}}
+  {\node[head] at (\colx{\i},115.6) {\t};}
+
+% ---------------- physical evidence ----------------
+\node[rowlab] at (0,105.5) {Physical evidence\\[0.3mm]{\subt what the student sees}};
+\foreach \s/\c [count=\i] in {new/{One search box; floor, range and a map on every record},new/{Card reader, gate screen, numbered bag shelves},new/{Floor map at the entrance; shelf labels in braille},new/{Seat total board; timer tray at the door},new/{Flip timer on the chair: green, then red},new/{Counter; book drop by the gate; holds shelf},new/{One request form or a paper slip; listening corner},new/{Exit screen; QR stickers to report faults}}
+  {\node[\s, minimum height=11.5mm] (A\i) at (\colx{\i},105.5) {\c};}
+% ---------------- student actions ----------------
+\node[rowlab] at (0,92.6) {Student actions};
+\foreach \c [count=\i] in {{Searches once and sees where the book is},{Taps the ID card; confirms the laptop},{Follows the map; matches the shelf label},{Picks a free seat; clips on a timer},{Twists the timer to 45 minutes and steps out},{Borrows at the counter; returns any time},{Asks once; gets a ticket and a wait},{Taps out; reports anything broken}}
+  {\node[act] (B\i) at (\colx{\i},92.6) {\c};}
+% line of interaction
+\draw[lineblue, densely dotted, line width=1pt] (31,84.8) -- (374,84.8);
+\node[linelab] at (0,84.8) {Line of interaction};
+\foreach \i in {2,3,5,6,7,8} \node[touch] at (\colx{\i},84.8) {};
+% ---------------- frontstage ----------------
+\node[rowlab] at (0,76.2) {Frontstage\\[0.3mm]{\subt staff the student meets}};
+\foreach \s/\c [count=\i] in {quiet/{None needed: self-service},new/{Desk staff step in only if a tap fails},new/{Staff fetch the book if it is not there},quiet/{None needed: the rounds free the seats},new/{Staff round on the half hour: a red timer, and things go to the shelf},old/{Counter issues and returns, as today},new/{The ticket owner sends each status},new/{Security checks the exit screen}}
+  {\node[\s, minimum height=11mm] (D\i) at (\colx{\i},76.2) {\c};}
+% line of visibility
+\draw[pnavy, line width=1.3pt] (31,67.4) -- (374,67.4);
+\node[linelab] at (0,67.4) {Line of visibility};
+% ---------------- backstage ----------------
+\node[rowlab] at (0,58.7) {Backstage\\[0.3mm]{\subt work the student\\does not see}};
+\foreach \s/\c [count=\i] in {new/{Shelf list updated the day a range moves},new/{One visit record with the laptop and the bag shelf},new/{A weekly RFID shelf read corrects the records},new/{Seat count on the board every hour},new/{Held-items log: seat, time and items, no names},new/{Book drop checked in each morning; email receipt},new/{One shared log; every ticket has an owner},new/{The library's own fault log, chased until fixed}}
+  {\node[\s, minimum height=11mm] (F\i) at (\colx{\i},58.7) {\c};}
+\node[tag] at ([xshift=-1.5mm]F2.north east) {AUTOMATIC};
+\node[tag] at ([xshift=-1.5mm]F5.north east) {RULE};
+\node[tag] at ([xshift=-1.5mm]F6.north east) {AUTOMATIC};
+% line of internal interaction
+\draw[lineblue, densely dotted, line width=1pt] (31,50) -- (374,50);
+\node[linelab] at (0,50) {Line of internal interaction};
+% ---------------- support ----------------
+\node[rowlab] at (0,42) {Support processes\\[0.3mm]{\subt systems, rules, other units}};
+\foreach \s/\c [count=\i] in {old/{Library catalogue (LIBSYS)},new/{Card reader and screens (IT, security)},old/{The handheld RFID reader the library has},new/{Power at the carrels (Campus Facilities)},new/{45-minute away limit, agreed with students},new/{Holds wait 5 days; a kiosk only in the new building},new/{Accessible-format libraries; a braille press},new/{The committee posts ``you said, we did''}}
+  {\node[\s, minimum height=10mm] (H\i) at (\colx{\i},42) {\c};}
+\node[tag] at ([xshift=-1.5mm]H5.north east) {RULE};
+\node[tag] at ([xshift=-1.5mm]H6.north east) {RULE};
+% ---------------- handoffs (phygital markers) ----------------
+\node[rowlab] at (0,30.2) {Handoff\\[0.3mm]{\subt where control passes}};
+\foreach \ic/\c [count=\i] in {{\iD\ito\iP}/{screen to shelf},{\iP\ito\iD\quad\iS}/{card to screen; staff if it fails},{\iD\ito\iP\quad\iD\ito\iS}/{map to shelf; fetch request},{\iP}/{board, tray and seat},{\iP\ito\iS\ito\iP}/{timer, round, shelf},{\iP\ito\iD}/{book drop to email receipt},{\iD\ito\iS\ito\iD}/{request, owner, status},{\iP\ito\iD}/{tap out; QR to fault log}}
+  {\node[align=center, font=\fontsize{6.4}{7.4}\selectfont, text width=40mm, inner sep=0, fill=greyl, rounded corners=1pt, minimum height=9mm] at (\colx{\i},30.2) {\ic\\[0.6mm]\c};}
+% ---------------- answers ----------------
+\node[rowlab] at (0,20.4) {Problem it fixes\\[0.3mm]{\subt from the as-is map}};
+\foreach \i/\t/\c in {1/{Scattered search}/fric,2/{Same details, every visit}/fric,3/{A number, not a place}/fric,4/{Desks held by bags}/fric,5/{No limit on held seats}/fric,6/{Counter shut after 8 PM}/edgepolicy,7/{No request status}/edgepolicy,8/{No way to report faults}/edgepolicy}
+  {\node[fix, fill=\c, text=white] at (\colx{\i},20.4) {\t};}
+% ---------------- legend ----------------
+\fill[greyl!60, rounded corners=1.5pt] (31,1) rectangle (374,13.6);
+\node[anchor=west, font=\fontsize{6.8}{8}\selectfont, inner sep=0] at (33,9.6) {\textbf{Legend}\quad
+  \tikz[baseline=-0.8mm]\node[draw=newedge,fill=newfill,line width=0.9pt,minimum width=6mm,minimum height=3mm,inner sep=0]{};\ new or changed in the redesign\quad
+  \tikz[baseline=-0.8mm]\node[draw=edgepolicy!60,fill=white,minimum width=6mm,minimum height=3mm,inner sep=0]{};\ unchanged\quad
+  \tikz[baseline=-0.8mm]\node[tag,anchor=center]{RULE};\ a new rule or policy\quad
+  \tikz[baseline=-0.8mm]\node[tag,anchor=center]{AUTOMATIC};\ happens by itself\quad
+  \tikz[baseline=-0.8mm]\node[touch]{};\ the student meets the service\quad
+  \tikz[baseline=-0.8mm]\node[fix,fill=fric,minimum height=3mm,minimum width=6mm]{};\ part of one of the top 3 failure points\quad
+  \tikz[baseline=-0.8mm]\node[fix,fill=edgepolicy,minimum height=3mm,minimum width=6mm]{};\ another gap we found};
+\node[anchor=west, font=\fontsize{6.8}{8}\selectfont, inner sep=0] at (33,4.6) {\textbf{Handoff icons}\quad \iP\ a physical place or object\quad \iS\ a member of staff\quad \iD\ a digital screen\qquad
+  \textbf{Lines}\quad dotted blue: interaction and internal interaction\quad solid navy: visibility (the student cannot see below it)};
+\end{tikzpicture}
+\end{document}

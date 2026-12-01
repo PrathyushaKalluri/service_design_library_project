@@ -1,0 +1,25 @@
+%% Service boundary, IIITH Library (poster panel 01). Paste into https://mermaid.live to edit.
+flowchart LR
+  START(["<b>START TRIGGER</b><br/>A student needs a book, a paper or a seat"])
+  END(["<b>END TRIGGER</b><br/>The student leaves with what they came for"])
+  subgraph SERVICE["THE LIBRARY SERVICE WE STUDIED AND REDESIGNED (one visit, on a normal day and in exam weeks)"]
+    direction LR
+    P["<b>Plan</b><br/>search, check hours"] --> E["<b>Enter</b><br/>gate, laptop, bag"] --> F["<b>Find</b><br/>catalogue to shelf"] --> S["<b>Study</b><br/>seat, step away"] --> B["<b>Borrow and return</b><br/>issue, renew, return"] --> A["<b>Ask</b><br/>papers, books, other formats"] --> L["<b>Leave</b><br/>exit, belongings"]
+  end
+  START --> P
+  L --> END
+  A -. "a request stays open until it is closed" .-> END
+  subgraph UNITS["CONNECTED, BUT NOT REDESIGNED: the library depends on these units"]
+    direction LR
+    U1["<b>IT</b><br/>network, VPN, gate devices"]
+    U2["<b>Campus Facilities</b><br/>power, furniture, cleaning"]
+    U3["<b>Security agency</b><br/>gate and closing"]
+    U4["<b>Academic office</b><br/>nearby spaces"]
+    U5["<b>Finance</b><br/>payments"]
+    U6["<b>Publishers and vendors</b><br/>books, e-resources"]
+  end
+  UNITS -.- SERVICE
+  subgraph OUT["OUT OF SCOPE"]
+    O1["Group study rooms in other buildings"]
+    O2["Hostel study spaces"]
+  end

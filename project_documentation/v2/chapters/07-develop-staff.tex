@@ -1,0 +1,34 @@
+% =====================================================================
+% Stage 7, fold-out page: staff journeys after the redesign
+% Included through \afterpage in 07-develop.tex
+% =====================================================================
+\begin{foldout}
+\begin{journeymap}[cols=5,colw=72mm,labelw=30mm,name=ta]{Staff journey 1, after the redesign. Circulation and desk staff, one day}
+  \jmsteps{{1. Morning},{2. Counter and fetches},{3. Reading-room rounds},{4. Shelf read},{5. Closing}}
+  \jmactions{13mm}{{Checks in the book drop with the previous day's date; sorts returns by floor and shelves them; puts holds on the holds shelf by the door},{Issues and returns on one LIBSYS record; takes fetch requests as they come in, keeps the book at the desk and emails the student},{Walks the reading room on the half hour, as posted at the door: green or ``here'', walk past; red, items to the held-items shelf with a slip},{Stack staff read one range a day with the handheld RFID reader and fix ``on shelf'' records that are wrong},{Puts spare timers back in the tray; hands unclaimed held items to security with the log; updates the seat total board}}
+  \jmtouch[Tools and records]{10mm}{{\iconPhysical\ drop bin, return trolley, holds shelf\\ \iconDigital\ LIBSYS},{\iconDigital\ LIBSYS, fetch requests, email},{\iconPhysical\ timers, held-items shelf, slips, the log},{\iconPhysical\ RFID handheld \iconDigital\ LIBSYS},{\iconPhysical\ timer tray, the log, seat total board}}
+  \jmpeople[Works with]{7mm}{{\iconPerson\ students, by email receipt},{\iconPerson\ the student who asked},{\iconPerson\ students; accessible seats are never swept},{\iconPerson\ the reference section},{\iconPerson\ security}}
+  \jmopp[What changes]{9mm}{{Returns at any hour, findable the next morning},{One record for each loan instead of three; a fetch is a normal request},{The seat rule has a person and a time behind it},{``On shelf'' in the catalogue means on the shelf},{Items left behind have a log and a route}}
+  \jmrow[extracell]{If a step fails}{}{10mm}{{Drop not checked in on time: the previous day's date, no fine},{Book not found: the record is corrected and the student is told},{Too few staff: fewer round times, posted at the door},{A range missed: read the next week},{A dispute over items: settled on the log}}
+  \failcols{}
+\jmblock[cols=5,colw=72mm,labelw=30mm,name=tb]{Staff journey 2, after the redesign. Gate and security staff}
+  \jmsteps{{1. A student arrives},{2. When something is not right},{3. Bags},{4. The student leaves},{5. Closing}}
+  \jmactions{13mm}{{Watches the gate; the student taps the card and confirms the laptop on the gate screen},{No card: the student shows a QR code, or the desk looks up the roll number. Reader down: the paper register for that hour. Visitor: a day pass},{Bags go on the numbered shelf the gate screen gives; a lost number is settled by showing the ID},{Reads the exit screen: time out, laptop, bag shelf, and whether they match},{Receives unclaimed held items from the desk, with the log}}
+  \jmtouch[Tools and records]{10mm}{{\iconPhysical\ card reader \iconDigital\ gate screen},{\iconDigital\ QR code \iconPhysical\ paper register, day pass},{\iconPhysical\ 40 numbered shelves, lost-number sign},{\iconDigital\ exit screen},{\iconPhysical\ held-items log, security's store}}
+  \jmpeople[Works with]{7mm}{{\iconPerson\ the student},{\iconPerson\ desk staff; IT for the reader},{\iconPerson\ the student},{\iconPerson\ the student},{\iconPerson\ desk staff}}
+  \jmopp[What changes]{9mm}{{Help only when a tap fails},{The record survives a failure},{A numbered shelf, saved on the visit},{Nothing to write at exit},{Items arrive with a seat, a time and a list}}
+  \jmrow[extracell]{If a step fails}{}{10mm}{{Card not read: QR code or desk lookup},{Paper entries keyed in later},{Show the ID at the counter},{Screen down: the laptop card in the ID holder, and the guard ticks a sheet},{Kept in security's lost and found, as today}}
+  \failcols{}
+\jmblock[cols=5,colw=72mm,labelw=30mm,name=tc]{Staff journey 3, after the redesign. The librarian}
+  \jmsteps{{1. Requests},{2. Accessible formats},{3. Faults},{4. Map and labels},{5. Each month}}
+  \jmactions{13mm}{{Owns the shared request log: every ticket has an owner, a status and an expected wait, and anyone at the desk can read it},{Finds the title through accessible-format libraries or the Drishti route; sends braille-ready files to a braille press and logs the days},{Faults from the QR stickers and the fault book land in the library's own log; chases each one to ``fixed''},{Updates the floor map and the shelf labels the same day a range moves},{Brings counts, never names, to the committee; posts ``you said, we did'' after each meeting}}
+  \jmtouch[Tools and records]{10mm}{{\iconDigital\ shared log, email},{\iconDigital\ partner libraries, audiobook platform \iconPhysical\ braille press},{\iconDigital\ fault log, maintenance tickets},{\iconPhysical\ range list, map, labels},{\iconDigital\ monthly page \iconPhysical\ board by the exit}}
+  \jmpeople[Works with]{7mm}{{\iconPerson\ reference, acquisition, IT},{\iconPerson\ partners, the press},{\iconPerson\ maintenance (CFS)},{\iconPerson\ stack staff},{\iconPerson\ the advisory committee}}
+  \jmopp[What changes]{9mm}{{Requests have a front door, an owner and a wait},{Inclusion becomes a stated service},{Repairs have a loop the student can see},{The map stays true to the shelves},{Demand reaches the people who decide}}
+  \jmrow[extracell]{If a step fails}{}{10mm}{{Owner away: the named backup takes the log},{Not allowed under copyright: staff explain and offer reading support},{Stuck in another queue: chased weekly, and the board says so},{A move missed: the weekly shelf read catches it},{Counts not collected: a weekly tally; the board shows the last update}}
+  \failcols{}
+  \jmlegend{Proposed. Built from the staff side of each prototype (``Behind the scenes'') and the to-be blueprint. Round times, limits and owners are those in the prototype and are to be agreed with the library.}
+\end{journeymap}
+\captionof{figure}[Staff journeys after the redesign]{Staff journeys after the redesign: the same three roles as in Figure~\ref{fig:staffjourneys}}
+\label{fig:staffjourneystobe}
+\end{foldout}

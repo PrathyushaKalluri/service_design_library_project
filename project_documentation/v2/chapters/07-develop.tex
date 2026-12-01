@@ -1,33 +1,35 @@
-﻿% =====================================================================
+% =====================================================================
 % Stage 7: Develop journeys and service blueprints
 % =====================================================================
 \chapter{Develop journeys and service blueprints}
 \label{ch:develop}
 
 \stageintro{Turn the five interventions into a working service: the journey a student will have, and everything that makes it happen.}
-{The to-be journey told as one evening, a to-be journey map, a to-be service blueprint with every change marked, a register of key handoffs with fallbacks, the backstage processes, policy changes, and a rollout in three phases.}
-{A to-be blueprint ready for prototyping, with owners, fallbacks and a rollout plan.}
+{The to-be journey told as one evening, a to-be journey map, a to-be service blueprint with every change marked, staff journeys after the redesign, a register of key handoffs with fallbacks, the backstage processes and policy changes, and the limits of the design with a workaround for each.}
+{A to-be blueprint ready for prototyping, with owners, fallbacks and a workaround for each limit.}
 
 \section{One evening after the redesign}
 
 We told the to-be journey through the exam-week regular, the M.Tech persona from Stage 4. The letters in the margin of each step show where control passes between a physical space \hP, a member of staff \hS{} and a digital screen \hD.
 
 \begin{quote}\small
-\textbf{6:45 PM, hostel.} \hD{} On the library website the student checks the reading room: 23 of 54 seats in use. They search for a networking textbook. The record says first floor, range 12, with a ``Map it'' link, and one copy is on the shelf.
+\textbf{6:45 PM, hostel.} \hD{} On the library website, on their phone, the student types a title into the one ``Start here'' box. The result says where the book is in words, ground floor, range G2, shelf 3, with a map. One copy is on the shelf.
 
-\textbf{7:40 PM, the gate.} \hP\hto\hD{} They tap their ID card. The screen shows the laptop they registered once at the start of the semester and asks ``Taking it in?''. One more tap. The bag goes on shelf 14. No register, no fingerprint, no token.
+\textbf{7:40 PM, the gate.} \hP\hto\hD{} They tap their ID card on the reader. The gate screen says hello and asks ``Laptop with you today?'', showing the laptop they saved once at the start of the semester. One more tap, and the screen gives them bag shelf 14. No register, no fingerprint, no token.
 
-\textbf{7:45 PM, the stacks.} \hD\hto\hP{} The map leads to range 12, and the label at the end of the shelf matches the record.
+\textbf{7:45 PM, the stacks.} \hD\hto\hP{} The map on the phone is the same one that hangs by the gate. It leads to range G2, where the label at the end of the shelf gives the range, the number span and the subject, in large print and braille, and matches the record. They borrow the book at the counter in a few minutes.
 
-\textbf{7:50 PM, the desk.} \hP{} A free carrel with power. The laptop goes on charge.
+\textbf{7:55 PM, the reading room.} \hP{} The seat total board outside the door shows free seats. Seat 14 is free and has power. They take a timer clip from the tray at the door and clip it to the chair.
 
-\textbf{8:50 PM, dinner.} \hP\hto\hS{} They write ``back by 9:35'' on the desk's write-on corner, inside the 45-minute limit posted at the door. At 9:15 a staff round passes, sees a valid time and moves on. Across the room, a desk that has held a bag with no time since 7 PM is freed: the bag goes to the held-items shelf, logged by seat and time, and a slip on the desk says where it is.
+\textbf{9:00 PM, dinner.} \hP\hto\hS{} They twist the timer to 45 minutes and go. It counts down on the chair, green while time is left. At the 9:30 round a member of desk staff sees green and walks past. Across the room a timer has gone red: the notebook and bottle on that desk go to the held-items shelf by the door, logged by seat, round and items, and a slip on the desk says where they are. At 9:40 the student is back and flips the timer to ``here''.
 
-\textbf{10:15 PM, a missing paper.} \hD\hto\hS{} A paper they need is not in IIITH's subscriptions. They fill the one request form and get a ticket number. Two days later the status reads ``asking another library'', and then ``ready'', with the paper attached.
+\textbf{10:15 PM, a missing paper.} \hD\hto\hS{} A paper they need is not in IIITH's subscriptions. In Ask Once they choose ``Paper'', give its title and the date they need it by, and get a ticket number, an expected wait of about three days and the section that handles it. The status comes by email: checking our subscriptions, asking another library, and then ``ready'', with the PDF.
 
-\textbf{11:30 PM, leaving.} \hP\hto\hD{} The counter closed at 8 PM, but they drop a finished book into the book drop at the entrance, tap out and collect the bag. The next morning the book is checked in with the previous day's date, and an email receipt arrives.
+\textbf{11:30 PM, leaving.} \hP\hto\hD{} The socket at their carrel stopped working during the evening, so before leaving they scan the QR sticker on the desk and pick ``No power''; the fault goes into the library's own log. The counter closed at 8 PM, but they drop a finished book into the book drop in the wall beside the gate. They tap out at the exit screen, which shows that the laptop matches and the bag is on shelf 14.
 
-\textbf{The same evening.} A classmate who uses a screen reader had asked once for the same textbook in an accessible format. The request went through the same route.
+\textbf{The next morning.} \hS\hto\hD{} The returned book is checked in with the previous day's date, and an email receipt arrives. Another email says a book they reserved is on the holds shelf by the door, in their slot, and will wait for 5 days.
+
+\textbf{The same evening.} A classmate who uses a screen reader had asked once, through the same form, for chapters of a course book in braille. The ticket named the librarian for accessible formats and an expected wait of about three weeks for the braille print. Meanwhile the audiobook was ready to borrow, with headphones, at the listening corner.
 \end{quote}
 
 \section{The journey at a glance}
@@ -37,18 +39,18 @@ Figure~\ref{fig:tobeglance} shows what changes at each stage of the visit, and F
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[font=\sffamily\scriptsize]
 \foreach \i/\t/\d/\h in {
- 1/{1 Plan the visit}/{A seat count and a map link before leaving}/{\hD},
- 2/{2 Enter}/{One tap; the laptop is on the same record}/{\hP\hto\hD},
- 3/{3 Find a resource}/{Floor, range and map; a fetch on request}/{\hD\hto\hP},
- 4/{4 Find a seat}/{A seat count at the door; power at the desk}/{\hP},
- 5/{5 Study and step away}/{A back-by time, a staff round, a held-items shelf}/{\hP\hto\hS},
- 6/{6 Borrow or return}/{The counter by day; the book drop at any hour}/{\hP\hto\hD},
- 7/{7 Ask for what is not held}/{One request, a ticket and a status}/{\hD\hto\hS},
- 8/{8 Leave}/{Tap out; held items logged}/{\hP\hto\hD}}
+ 1/{1 Plan the visit}/{One search box; floor, range, shelf and a map before leaving}/{\hD},
+ 2/{2 Enter}/{One tap; the laptop and the bag shelf on the same record}/{\hP\hto\hD},
+ 3/{3 Find a resource}/{A map and a shelf label that match; a fetch on request}/{\hD\hto\hP},
+ 4/{4 Find a seat}/{A seat total board at the door; a timer from the tray; power}/{\hP},
+ 5/{5 Study and step away}/{A flip timer, a staff round, a held-items shelf}/{\hP\hto\hS},
+ 6/{6 Borrow or return}/{The counter by day; the book drop at any hour; holds wait 5 days}/{\hP\hto\hD},
+ 7/{7 Ask for what is not held}/{One request, a ticket, an expected wait and a status}/{\hD\hto\hS},
+ 8/{8 Leave}/{Tap out; a QR sticker to report what broke}/{\hP\hto\hD}}
  {\pgfmathsetmacro{\x}{mod(\i-1,4)*3.95}\pgfmathsetmacro{\y}{-int((\i-1)/4)*2.7}
   \node[fill=navy,text=white,font=\sffamily\scriptsize\bfseries,text width=3.55cm,align=center,minimum height=0.55cm,anchor=north west] at (\x,\y) {\t};
   \node[draw=navy!40,fill=softgreen!60,text width=3.55cm,align=center,minimum height=1.3cm,anchor=north west] at (\x,\y-0.6) {\d\\[3pt]\h};}
-\node[fill=midgrey!85!black,text=white,text width=15.25cm,align=center,minimum height=0.55cm,anchor=north west,font=\sffamily\scriptsize] at (0,-5.5) {\textbf{For every student:} accessible formats, accessible desks and a fetch service at every stage};
+\node[fill=midgrey!85!black,text=white,text width=15.25cm,align=center,minimum height=0.55cm,anchor=north west,font=\sffamily\scriptsize] at (0,-5.5) {\textbf{For every student:} accessible formats, accessible seats that are never swept, braille shelf labels and a fetch service};
 \end{tikzpicture}
 \caption{The to-be journey: what changes at each stage, and where control passes between space, staff and screens}
 \label{fig:tobeglance}
@@ -77,9 +79,9 @@ Figure~\ref{fig:tobeglance} shows what changes at each stage of the visit, and F
 
 \section{The to-be service blueprint}
 
-The to-be blueprint is the centrepiece of the design (Tables~\ref{tab:tobeA} and~\ref{tab:tobeB}, on landscape pages). It uses the same eight stages and the same five layers and three lines as the as-is blueprint, so the two can be read side by side. Every new touchpoint, automatic trigger or change of policy is shaded green. A handoff row shows where control passes between a physical space \hP, a member of staff \hS{} and a digital screen \hD.
+The to-be blueprint is the centrepiece of the design (Figure~\ref{fig:tobebp}, on a fold-out page). It uses the same eight stages and the same five layers and three lines as the as-is blueprint, so the two can be read side by side. Every card that changes in the redesign has a green border. Below the layers, a handoff row shows where control passes between a physical space \hP, a member of staff \hS{} and a digital screen \hD; further rows say what changed at each stage, what happens when the step fails, and which failure point it answers.
 
-\afterpage{\input{chapters/07-develop-maps}}
+\afterpage{\input{chapters/07-develop-blueprint}}
 
 Three things stand out when the to-be blueprint is set beside the as-is one.
 
@@ -89,7 +91,14 @@ Three things stand out when the to-be blueprint is set beside the as-is one.
 \item \textbf{Handoffs that repeated work are gone.} The door records one visit once, and the counter records one loan once.
 \end{itemize}
 
+\section{A staff day after the redesign}
+
+The same three roles that we followed in Stage 4 now work differently (Figure~\ref{fig:staffjourneystobe}, on a fold-out page). The maps keep the same rows, so each can be set beside its as-is version, and add two rows: what changes for the role, and what the role does when a step fails. Most of the change is a matter of time moving from recording to helping. The counter assistant records one loan once, and the time saved goes into fetching books, the morning returns routine and the reading-room rounds. The gate staff stop writing laptops down and step in only when a tap fails. The librarian stops answering a mailbox one email at a time and owns a log that anyone at the desk can read.
+
+\afterpage{\input{chapters/07-develop-staff}}
+
 \section{Key handoffs and how the service recovers}
+\label{sec:handoffs}
 
 Every handoff in a blueprint is a place where the service can fail. Table~\ref{tab:handoffs} lists the key handoffs of the to-be service, what could go wrong at each, and how the service recovers.
 
@@ -100,25 +109,165 @@ Every handoff in a blueprint is a place where the service can fail. Table~\ref{t
 \toprule
 \textbf{ID} & \textbf{Handoff} & \textbf{Type} & \textbf{Owner} & \textbf{If it fails} & \textbf{Recovery or fallback}\\
 \midrule
-H1 & ID card \hto\ gate record & \hP\hto\hD & Library with security and IT & Card not read; network down & Gate staff record the visit by hand until the reader works\\
-H2 & Laptop registration \hto\ gate record & \hD & Security & A new or borrowed laptop & A one-time registration at the gate desk, the same day\\
-H3 & Search \hto\ shelf & \hD\hto\hP & Reference section & The book is not where the map says & The weekly shelf read catches it; reserve from the result; staff fetch\\
-H4 & Desk corner \hto\ staff round & \hP\hto\hS & Desk staff in exam weeks & Too few staff for a round & Fewer, fixed round times posted at the door; the rule stays on the sign\\
+H1 & ID card \hto\ gate record & \hP\hto\hD & Library with security and IT & No card; reader down; a visitor & No card: a QR code on the phone, or the desk looks up the roll number. Reader down: the paper register comes back for that hour and staff key it in later. A visitor gets a day pass from the desk, on the same record\\
+H2 & Saved laptop \hto\ gate and exit screens & \hD & Security & A new or borrowed laptop; the screen is down & The laptop is saved at the desk the same day; a laptop card in the ID holder, and the guard ticks a sheet\\
+H3 & Search \hto\ shelf & \hD\hto\hP & Reference section & The book is not where the map says & Staff fetch it and tell the student; the weekly shelf read corrects the record; reserve from the result\\
+H4 & Flip timer \hto\ staff round & \hP\hto\hS & Desk staff & Too few staff for a round & Fewer, fixed round times posted at the door; the rule stays on the timer\\
 H5 & Staff round \hto\ held-items shelf \hto\ student & \hS\hto\hP & Desk staff & The student loses the slip & Items returned on a matching description; the log is checked\\
 H6 & Held-items log \hto\ security at closing & \hS\hto\hS & Desk staff, security & An item is not claimed & Security's lost and found, with the log, as today\\
 H7 & Book drop \hto\ LIBSYS & \hP\hto\hD & Circulation section & The drop is not checked in on time & Checked in with the previous day's date; no fine for the delay\\
-H8 & Request \hto\ staff \hto\ status & \hD\hto\hS\hto\hD & Queue owner & A request is stuck at a step & The ticket number lets the student ask at the desk; the log shows the step\\
-H9 & Format request \hto\ partner library & \hS\hto\hD & Librarian with partners & A format is not allowed under copyright & Staff explain the rule and offer reading support in the library\\
-H10 & Counts \hto\ committee & \hS\hto\hS & Librarian, committee & Counts are not collected & Staff tally once a week; the board shows the date of the last update\\
+H8 & Request \hto\ owner \hto\ status & \hD\hto\hS\hto\hD & Owner of the ticket & A request is stuck at a step & The ticket number lets the student ask at the desk; the log shows the step and its days\\
+H9 & Format request \hto\ partner library or braille press & \hS\hto\hD & Librarian with partners & A format is not allowed under copyright & Staff explain the rule and offer reading support in the library\\
+H10 & Hold \hto\ holds shelf \hto\ requester & \hS\hto\hP & Circulation section & The hold is not collected & It waits 5 days, then goes to the next person\\
+H11 & QR sticker \hto\ library fault log \hto\ maintenance & \hP\hto\hD\hto\hS & Librarian & The fault waits in another unit's queue & The library chases it weekly and posts ``fixed'' on the board when it is done\\
+H12 & Counts \hto\ committee & \hS\hto\hS & Librarian, committee & Counts are not collected & Staff tally once a week; the board shows the date of the last update\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-No step in the to-be service needs a smartphone. The gate needs only the ID card. The write-on corner and the held-items slip are physical. Requests can be made at the desk on a paper slip, which staff log for the student. A service must not fail a student whose phone or network does not work.
+Some steps use a phone: the catalogue search and its map, the visit record, Ask Once and the fault page. Each is a library web page with nothing to install, and none of them needs a phone. The gate needs only the ID card. The same map hangs at the entrance, and the catalogue runs on any library computer. The timer, the slip and the held-items shelf are physical. A request can be made at the request desk on a paper slip, which staff log the same way, and a fault can be written in the paper fault book at the desk. A service must not fail a student whose phone or network does not work.
+
+\section{How each intervention runs}
+
+The handoffs above are the joins between steps. Figures~\ref{fig:sttapin} to~\ref{fig:stloop} show each intervention as a set of states: where a visit, a search, a seat, a request or a fault can be at any moment, how it moves on, and what happens when a step fails. Green states are the normal path, red states are when something goes wrong, and blue states are how staff recover. Every state and every recovery here is one that the prototype or the to-be blueprint already describes.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[stateinit] (i) at (0,0) {};
+\node[statenew] (s1) at (1.6,0) {Outside: the laptop saved once};
+\node[statenew] (s2) at (6.0,0) {In: one visit record, with the laptop and the bag shelf};
+\node[statenew] (s3) at (10.4,0) {Out: laptop and shelf checked on screen};
+\node[statefinal] (f) at (12.4,0) {};
+\node[statefail] (e1) at (4.0,2.3) {No ID card at the gate};
+\node[statefail] (e2) at (8.0,2.3) {Card reader down};
+\node[state] (v) at (4.0,-2.3) {A visitor};
+\node[statefail] (e3) at (10.4,-2.3) {Bag shelf number lost};
+\draw[transition] (i) -- (s1);
+\draw[transition] (s1) -- node[translabel,below=1pt,fill=none] {tap the card;\\confirm the laptop} (s2);
+\draw[transition] (s2) -- node[translabel,below=1pt,fill=none] {tap out} (s3);
+\draw[transition] (s3) -- (f);
+\draw[transition] (e1) -- node[translabel] {QR code, or roll\\number at the desk} (s2);
+\draw[transition] (e2) -- node[translabel] {paper register for that\\hour, keyed in later} (s2);
+\draw[transition] (v) -- node[translabel] {day pass from\\the desk} (s2);
+\draw[transition] (e3) -- node[translabel,right=1pt,fill=none] {show the ID\\at the counter} (s3);
+\end{tikzpicture}
+\caption{Tap In: the states of one visit record}
+\label{fig:sttapin}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[stateinit] (i) at (0,0) {};
+\node[statenew] (s1) at (1.6,0) {Searching: one ``Start here'' box};
+\node[statenew] (s2) at (5.0,0) {Located: floor, range, shelf and a map};
+\node[statenew] (s3) at (8.4,0) {At the range: the label matches};
+\node[statenew] (s4) at (11.8,0) {Copy in hand: borrow at the desk};
+\node[statefinal] (f) at (13.7,0) {};
+\node[statefail] (e1) at (5.0,2.4) {On loan};
+\node[state] (r1) at (9.4,2.4) {Reserved: an email names the slot; it waits 5 days};
+\node[statefail] (e2) at (8.4,-2.4) {Not on the shelf};
+\node[state] (r2) at (11.8,-2.4) {Staff fetch it and tell the student; if not found, the record is corrected};
+\draw[transition] (i) -- (s1);
+\draw[transition] (s1) -- (s2);
+\draw[transition] (s2) -- node[translabel,below=1pt,fill=none] {map} (s3);
+\draw[transition] (s3) -- node[translabel,below=1pt,fill=none] {found} (s4);
+\draw[transition] (s4) -- (f);
+\draw[transfail] (s2) -- (e1);
+\draw[transition] (e1) -- node[translabel,above=1pt,fill=none] {reserve it} (r1);
+\draw[transition] (r1) -- node[translabel,right=2pt,fill=none] {holds shelf} (s4);
+\draw[transfail] (s3) -- (e2);
+\draw[transition] (e2) -- node[translabel,above=1pt,fill=none] {fetch} (r2);
+\draw[transition] (r2) -- node[translabel,right=1pt,fill=none] {kept at\\the desk} (s4);
+\end{tikzpicture}
+\caption{Find It: the states from a search to a copy in hand}
+\label{fig:stfindit}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[stateinit] (i) at (0,0) {};
+\node[statenew] (s1) at (1.6,0) {Free seat};
+\node[statenew] (s2) at (5.1,0) {Occupied: timer on ``here''};
+\node[statenew] (s3) at (8.6,0) {Away: green, time left};
+\node[statefail] (e1) at (12.1,0) {Time up: red};
+\node[state] (r1) at (12.1,-2.5) {Things on the held-items shelf, logged; a slip on the desk};
+\node[statenew] (r2) at (8.6,-2.5) {Collected by the student, with the slip};
+\node[state] (r3) at (12.1,-4.9) {Not collected by closing: to security with the log};
+\node[state] (a) at (4.4,-2.5) {Accessible seat: no timer, never swept};
+\draw[transition] (i) -- (s1);
+\draw[transition] (s1) -- node[translabel,below=1pt,fill=none] {take a timer,\\clip it} (s2);
+\draw[transition] (s2) -- node[translabel,below=1pt,fill=none] {twist to\\45 minutes} (s3);
+\draw[transfail] (s3) -- node[translabel,below=1pt,fill=none] {time\\runs out} (e1);
+\draw[transition] (s3.north) to[bend right=40] node[translabel,pos=0.5] {back: flip to ``here''} (s2.north);
+\draw[transition] (e1.north) to[bend right=32] node[translabel,pos=0.5] {back before the round} ([xshift=4mm]s2.north);
+\draw[transition] (e1) -- node[translabel,right=1pt,fill=none] {round on the\\half hour} (r1);
+\draw[transition] (r1) -- (r2);
+\draw[transition] (r1) -- (r3);
+\draw[transition] (r1.south west) -- ++(0,-0.55) -| node[translabel,pos=0.25] {the seat is free again} ([xshift=-3mm]s1.south east);
+\draw[transition,dashed] (s1.south) |- node[translabel,pos=0.75] {an accessible seat} (a.west);
+\end{tikzpicture}
+\caption{Hold It: the states of a reading-room seat with the flip timer clip}
+\label{fig:stholdit}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[stateinit] (i) at (0,0) {};
+\node[statenew] (s1) at (1.6,0) {Received: a ticket and an expected wait};
+\node[statenew] (s2) at (5.0,0) {An owner, set by the need};
+\node[statenew] (s3) at (8.4,0) {In progress: the steps for that need};
+\node[statenew] (s4) at (11.8,0) {Ready: a PDF, at the desk, or to listen};
+\node[statefinal] (f) at (13.7,0) {};
+\node[state] (p) at (1.6,2.4) {A paper slip at the request desk};
+\node[statefail] (e1) at (8.4,2.4) {Stuck at a step};
+\node[state] (r1) at (11.8,2.4) {The student asks at the desk with the ticket; the log shows the step};
+\node[statefail] (e2) at (8.4,-2.4) {Not allowed under copyright};
+\node[state] (r2) at (11.8,-2.4) {Closed with the reason; reading support offered};
+\draw[transition] (i) -- (s1);
+\draw[transition] (p) -- node[translabel,right=1pt,fill=none] {logged the\\same way} (s1);
+\draw[transition] (s1) -- (s2);
+\draw[transition] (s2) -- (s3);
+\draw[transition] (s3) -- node[translabel,below=1pt,fill=none] {an email at\\each step} (s4);
+\draw[transition] (s4) -- (f);
+\draw[transfail] (s3) -- (e1);
+\draw[transition] (e1) -- (r1);
+\draw[transition] (r1) -- (s3);
+\draw[transfail] (s3) -- (e2);
+\draw[transition] (e2) -- (r2);
+\draw[transition] (r2) -| (f);
+\end{tikzpicture}
+\caption{Ask Once: the states of one request}
+\label{fig:staskonce}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[stateinit] (i) at (0,0) {};
+\node[statenew] (s1) at (1.6,0) {Reported: a QR sticker or the fault book};
+\node[statenew] (s2) at (5.0,0) {In the library's own fault log};
+\node[statenew] (s3) at (8.4,0) {Passed to maintenance or IT, with the ticket number};
+\node[statenew] (s4) at (11.8,0) {Fixed, and checked by the library};
+\node[statenew] (s5) at (11.8,-2.4) {Posted on the ``you said, we did'' board};
+\node[statefinal] (f) at (13.7,-2.4) {};
+\node[statefail] (e1) at (8.4,-2.4) {Waiting in another unit's queue};
+\node[state] (r1) at (5.0,-2.4) {Chased every week; the board says so};
+\draw[transition] (i) -- (s1);
+\draw[transition] (s1) -- (s2);
+\draw[transition] (s2) -- (s3);
+\draw[transition] (s3) -- (s4);
+\draw[transition] (s4) -- (s5);
+\draw[transition] (s5) -- (f);
+\draw[transfail] (s3) -- (e1);
+\draw[transition] (e1) -- (r1);
+\draw[transition] (r1) -- (s3);
+\end{tikzpicture}
+\caption{Backstage Loop: the states of a reported fault}
+\label{fig:stloop}
+\end{figure}
 
 \section{Backstage processes}
 
-The touchpoints above only last if the back office changes with them. Table~\ref{tab:processes} sets out the twelve backstage processes that sustain the redesign.
+The touchpoints above only last if the back office changes with them. Table~\ref{tab:processes} sets out the thirteen backstage processes that sustain the redesign.
 
 \begin{longtable}{@{}L{0.7cm}L{3.1cm}L{4.4cm}L{6.4cm}@{}}
 \caption{Backstage processes behind Tap, Find, Hold, Ask}\label{tab:processes}\\
@@ -129,18 +278,19 @@ The touchpoints above only last if the back office changes with them. Table~\ref
 & \textbf{Process} & \textbf{Today} & \textbf{In the redesign}\\
 \midrule\endhead
 \bottomrule\endfoot
-P1 & Request intake & Form, email and conversation; personal inboxes; no log & One form and one shared queue with ticket numbers; a queue owner and a named backup\\
+P1 & Request intake & Form, email and conversation; personal inboxes; no log & One form, or a paper slip at the request desk, and one shared log with ticket numbers. Every ticket has an owner, a status and an expected wait, and anyone at the desk can read it; the log has a named backup\\
 P2 & Purchase approval & Every title waits for a committee meeting & The librarian approves single copies under Rs 2000 within a term budget; the committee ratifies\\
 P3 & Technical processing & Up to about five days; the requester is not told & Keep in-house processing; place a hold for the requester and email them when the book is ready\\
 P4 & Paper requests and inter-library loan & A real service, about 10 to 20 loans a semester, with no page, owner or log & The same queue, written steps and a status at each step; a network such as DELNET later, if demand shows\\
 P5 & Loan records & One loan in LIBSYS, on a paper card and by fingerprint & LIBSYS is the only loan record\\
-P6 & Notices & An overdue email after the due date & A reminder before the due date; a hold-ready email with the pickup deadline\\
-P7 & Returns outside counter hours & No book drop & A locked book drop, checked in each morning with the previous day's date\\
-P8 & Shelf accuracy & A full stock check every five years & A few shelves read each week with the handheld RFID reader; missing items marked in the catalogue\\
-P9 & Facility faults & Tickets in other units' queues & A fault sheet at the desk and a note in each zone; the library logs each fault with its ticket number, chases it weekly and posts ``fixed''\\
-P10 & Seat and visit counts & No counts & Hourly counts in exam weeks, then gate totals; a monthly page for the committee\\
-P11 & E-resource use and access help & Use reviewed every year; access failures unseen & Use informs renewals; a shared route with IT for access problems\\
-P12 & Exam weeks & No written routine & A checklist that switches on the seat rule: cards out, round times posted, extended hours announced\\
+P6 & Notices & An overdue email after the due date & A reminder before the due date; an email receipt for every return; a hold-ready email naming the slot on the holds shelf. A hold waits 5 days, then goes to the next person\\
+P7 & Returns outside counter hours & No book drop & A locked book drop in the wall beside the gate, checked in each morning with the previous day's date; returns sorted by floor on a trolley and back on the shelf by the next working morning\\
+P8 & Shelf accuracy & A full stock check every five years & Stack staff read one range a day with the handheld RFID reader, so the shelves are read every week, and fix ``on shelf'' records that are wrong. The owner of the range list updates the map and the labels the same day a range moves\\
+P9 & Facility faults & Tickets in other units' queues & A QR sticker on every carrel, computer and socket bank opens a fault page, and a paper fault book stays at the desk. The library logs each fault with its ticket number, chases it weekly and posts ``fixed''\\
+P10 & Seat and visit counts & No counts & Hourly seat totals on the board outside the reading room, and gate totals; a monthly page for the committee. Counts only, never names\\
+P11 & E-resource use and access help & Use reviewed every year; access failures unseen & Use informs renewals; off-campus access problems come in through Ask Once and go to IT, then to the reference section to check that access works\\
+P12 & Exam weeks & No written routine & A checklist: timers in the tray, round times posted at the door, the held-items shelf cleared, extended hours announced\\
+P13 & Fetch requests & A helper fetches the book when a student asks at the counter & Fetch requests from the catalogue or the desk; desk staff fetch as they come in, keep the book at the desk and tell the student by email\\
 \end{longtable}
 
 \section{Policy changes}
@@ -154,35 +304,19 @@ Many changes in the blueprint are not objects or screens but rules and responsib
 \toprule
 \textbf{Change} & \textbf{Who agrees} & \textbf{Answers}\\
 \midrule
-A written purpose and deletion time for the entry record; drop the duplicate register and fingerprint step & Library with security and IT & \fp{1}\\
-Laptops registered once against the ID card, instead of a token on every visit & Security, IT & \fp{1}\\
-An owner for the shelf-range list & Librarian & \fp{2}\\
-An away limit for desks in exam weeks, with accessible desks exempt & Advisory committee & \fp{3}\\
-The library takes care of items on the held-items shelf; the ``not responsible for loss'' notice stays for items left elsewhere & Advisory committee & \fp{3}\\
-Counts only: seat and request totals are kept, never who sat or asked & Advisory committee & \fp{3}, privacy\\
+A written purpose and retention period for the gate record, on a sign at the gate; drop the duplicate register and fingerprint step & Library with security and IT & \fp{1}\\
+Laptops saved once against the ID card, instead of a token on every visit & Security, IT & \fp{1}\\
+A posted route for a lost bag-shelf number: show the ID, get the bag & Security & \fp{1}\\
+An owner for the shelf-range list, who updates it the same day a range moves & Librarian & \fp{2}\\
+An away limit of 45 minutes, set on the timer and agreed with students; no resetting it while away; accessible seats never swept & Advisory committee & \fp{3}\\
+The library takes care of items on the held-items shelf; unclaimed items go to security with the log at closing; the ``not responsible for loss'' notice stays for items left elsewhere & Advisory committee & \fp{3}\\
+Counts only: seat, request and held-item totals are kept, never who sat or asked; the held-items log records seat, time and items, never names & Advisory committee & \fp{3}, privacy\\
 Renewal without the book unless someone has reserved it & Committee; a LIBSYS setting & Counter hours\\
-A hold pickup window counted in service days, with the deadline in the email & Librarian & Counter hours\\
-Every request goes through one logged route with a status & Librarian; IT for the Help Portal & Requests\\
+Holds wait 5 days, then go to the next person; the first hold on a book bought on request goes to the person who asked & Librarian, committee & Counter hours, requests\\
+Every request goes through one logged route with an owner, a status and an expected wait & Librarian; IT for the web form & Requests\\
+Audiobooks open to every student; accessible formats need no extra form & Advisory committee & Inclusion\\
 Single copies under Rs 2000 approved by the librarian within a term budget & Advisory committee & Requests\\
 Accessible formats on request, within the copyright exception for persons with disabilities & Advisory committee & Inclusion\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Rollout in three phases}
-
-The redesign does not need to wait for a budget or a new building. Table~\ref{tab:rollout} stages it in three phases, each with a check that must pass before the next phase begins.
-
-\begin{table}[htbp]\centering\small
-\caption{Rollout in three phases}
-\label{tab:rollout}
-\begin{tabularx}{\textwidth}{@{}L{2.3cm}YL{2.8cm}L{3.4cm}@{}}
-\toprule
-\textbf{Phase} & \textbf{What gets done} & \textbf{Owners} & \textbf{Check before the next phase}\\
-\midrule
-1. This semester & Retire the fingerprint reader; a card scan and a paper laptop card at the door; numbered bag shelves; a printed map, call-number card and shelf labels; the back-by rule, rounds and held-items shelf in one exam week; a socket check and charger lending; one request door with a shared log; accessible-format memberships, one screen-reader computer and headphones; Braille on request through a press; a book drop, a returns routine and a fault sheet; hourly counts and the first monthly page & Librarian and desk staff & Entry gets faster; exit cards show seats freed without complaints; a month of request log; at least one accessible-format request handled end to end\\
-2. Next academic year & A card tap on one gate record with laptop confirmation; a catalogue map link with an accessible mode; weekly shelf reads; power where the check found gaps; status emails from the log; the full set of notices and online renewal; faster approvals and holds for requesters; a licensed audiobook platform; findable theses; single sign-on, DELNET and student assistants if the numbers support them & Librarian with security, IT, CFS and the LIBSYS vendor; the committee for rules and budget & One semester of numbers; security agrees which entry record goes; the committee signs off the seat rule and the term budget\\
-3. The new library building & Build in what phases 1 and 2 proved: a card-tap gate with a laptop lane, power at every desk, a step-free listening corner by the entrance, a break spot and a talk-allowed corner; a self-service kiosk for after 8 PM, holds lockers and a return sorter only if the numbers justify them & Librarian and committee with the building team & Each item has a trial from phase 1 or 2 and a use count\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -198,8 +332,8 @@ Every change in the to-be service can be traced back to evidence. Figure~\ref{fi
 \foreach \t [count=\c] in {Evidence,Insight,{Failure point or gap},{How Might We},Intervention,{Blueprint stage},Measure}
   {\node[th] at ({(\c-1)*2.2},0) {\t};}
 \foreach \r/\a/\b/\cc/\d/\e/\f/\g in {
- 1/{7 of 11 met a delay or doubt at entry}/{Insight 2}/{\textbf{F1}}/{HMW1}/{Tap In}/{Stage 2}/{Records per visit; entry problems},
- 2/{3 of 11 found the racks hard; 7 started with Google}/{Insight 3}/{\textbf{F2}}/{HMW2, HMW3}/{Find It}/{Stages 1 and 3}/{Racks found hard; Google first},
+ 1/{7 of 11 met a delay or doubt at entry}/{Insight 2}/{\textbf{F1}}/{HMW1}/{Tap In}/{Stage 2}/{Details written per visit; entry problems},
+ 2/{3 of the 6 rack users found them hard; 7 of 11 started with Google}/{Insight 3}/{\textbf{F2}}/{HMW2, HMW3}/{Find It}/{Stages 1 and 3}/{Racks found hard; Google first},
  3/{10 of 11 leave items; 4 of 9 found no seat}/{Insight 1}/{\textbf{F3}}/{HMW4, HMW5}/{Hold It}/{Stages 4 and 5}/{Seats not found; desks held past the limit},
  4/{Counter closes at 8 PM; building to midnight}/{Theme T6}/{Counter hours}/{HMW7}/{Backstage Loop}/{Stage 6}/{Returns after hours},
  5/{6 of 11 did not know they could ask for a paper}/{Insight 4}/{Requests}/{HMW6}/{Ask Once}/{Stage 7}/{Requests with a status},
@@ -217,27 +351,58 @@ Every change in the to-be service can be traced back to evidence. Figure~\ref{fi
 \label{fig:trace}
 \end{figure}
 
-\section{What the design does not fix}
+The chain ends with two more links: who owns each intervention, and what a test must show before it is built for good (Table~\ref{tab:testmust}).
 
-No service design removes every failure. These are the limits we see in our own design.
+\begin{table}[htbp]\centering\small
+\caption{Who owns each intervention, and what a test must show}
+\label{tab:testmust}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{2.3cm}L{3.4cm}Y@{}}
+\toprule
+\textbf{Intervention} & \textbf{Answers} & \textbf{Owner} & \textbf{What a test must show}\\
+\midrule
+Tap In & \fp{1} & The librarian, with security and IT & Students get through the door with one tap and confirm a laptop without help, faster than today and close to 30 seconds; the paper register works when the reader is down\\
+Find It & \fp{2}, inclusion & The reference section; circulation for shelf reads & Students reach the right shelf from a search without asking staff, and a fetch request reaches them when the book is not there\\
+Hold It & \fp{3} & The librarian and the library committee; desk staff for the rounds & Students understand and use the timer, staff keep the rounds, things on the shelf come back to their owners, and fewer students fail to find a seat\\
+Ask Once & Requests, inclusion & The reference section, with acquisition, the librarian for accessible formats, and IT & Students can make a request and understand its wait and its status; the shared log stays current; braille and audio requests can be filled\\
+Backstage Loop & Counter hours, one loan recorded three ways, repairs & The librarian; circulation for the drop and holds & Returns through the drop reach the shelf by the next morning, and faults reported by QR are logged, chased and posted as fixed\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\begin{itemize}
-\item \textbf{A written return time can be false.} The rule is built on trust on purpose; if misuse appears in the log, the answer is a shorter limit, not cameras.
-\item \textbf{The seat rule depends on staff time.} If staff cannot do rounds at peak hours, the rule falls back to a sign, so the rounds must match the staff the library has.
-\item \textbf{Some changes need others.} The gate and its records belong partly to IT and security, and a kiosk needs a budget decision judged by the hours it would add.
-\item \textbf{Accessible formats depend on copyright and on partners.} Some titles may not be convertible, and research tools need someone to keep them running.
-\item \textbf{Seats are still limited.} The design makes seats fair, not more numerous; the seat count at least tells students before they walk over.
-\end{itemize}
+\section{Limits of the design, and how we would work around them}
+
+No service design removes every failure. Table~\ref{tab:limits} lists the limits we see in our own design, and for each one a workaround that stays within the design and the prototype.
+
+\begin{table}[htbp]\centering\small
+\caption{Limits of the design, and a workaround for each}
+\label{tab:limits}
+\begin{tabularx}{\textwidth}{@{}L{5.4cm}Y@{}}
+\toprule
+\textbf{Limit} & \textbf{How we would work around it}\\
+\midrule
+\textbf{A timer can be twisted again.} Nothing stops someone resetting a timer while the seat is empty & The rule ``no resetting while away'' is printed on the timer and posted at the door. The held-items log shows how often seats are held past the limit; if misuse appears, the limit is shortened, not watched with cameras\\
+\textbf{A red timer waits for the next round.} With rounds on the half hour, a seat can stay held up to 30 minutes after its timer turns red & In exam weeks, when seats are scarce, desk staff add rounds, and a student who sees a red timer can ask the desk to clear that seat at once\\
+\textbf{Laptops go on an open shelf.} A laptop moved from a red seat goes on the held-items shelf with the log, like everything else & The shelf sits at the staffed reading-room desk, in view of staff, and things are handed back only against the slip and the ID card\\
+\textbf{A student with no bag is still given a shelf.} The gate screen gives a bag shelf on every visit & Add a ``no bag today'' answer at the gate screen, as there is for the laptop, so a shelf is given only when it is needed\\
+\textbf{The seat rule depends on staff time.} If staff cannot do the rounds, the rule falls back to a sign & Fewer, fixed rounds on normal days and more in exam weeks; paid student assistants on exam-week evenings, already kept as a later idea, if the counts support them\\
+\textbf{Some changes need IT, security, CFS or a budget.} The card reader, the screens and power at the carrels cannot be fitted by the library alone & Start with the paper versions, which need nobody else: the laptop card in the ID holder, the printed floor map and call-number card, shelf labels, paper request slips and the fault book\\
+\textbf{Accessible formats depend on copyright and on partners.} Some titles may not be allowed or available in another format & Offer the audiobook or reading support at the listening corner while a braille copy is on order, and tell the student the expected wait at the start, as Ask Once does\\
+\textbf{Seats are still limited.} The design makes seats fair, not more numerous & The seat total board shows free seats before students climb up, and in exams it names tonight's open rooms, the classrooms the academic office opens when the library is full\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Findings}
 
 \begin{findings}
 7.1 & Every new touchpoint in the to-be blueprint has an owner, a backstage process and a fallback. & To-be blueprint\\
 7.2 & Most changes sit behind the counter, where most failure points began: owners, logs, rules and single records. & As-is and to-be blueprints\\
-7.3 & The service works without a smartphone at every step. & Handoff register\\
-7.4 & The rollout starts this semester with changes that need almost no budget, and saves hardware for when the numbers justify it. & Rollout plan\\
+7.3 & Every phone step is a web page with nothing to install, and each has a route without a phone. & Handoff register\\
+7.4 & The staff side changes as much as the student side: time moves from recording to fetching, rounds and owning a log. & Staff journeys\\
+7.5 & Every limit of the design has a workaround, and most need printing, routines or a shared log rather than money. & Limits and workarounds\\
 \end{findings}
 
+\enlargethispage{3\baselineskip}
 \subsection*{Questions carried into Stage 8}
 \begin{enumerate}[label=\arabic*.]
 \item Can a student understand each new touchpoint without being told how it works?
