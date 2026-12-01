@@ -294,9 +294,9 @@
       svg: svg("The library gate, today and after",
         R(150, 60, 26, 212, "s-fl") + R(304, 60, 26, 212, "s-fl") + R(146, 46, 188, 16, "s-fl") + T(240, 58, "LIBRARY", "s-sm", "middle") +
         L(176, 180, 232, 180) + L(304, 180, 248, 180) +
-        R(154, 140, 18, 26, "s-old", 3) + '<circle cx="163" cy="153" r="5" class="s-ln"/>' + T(146, 132, "Fingerprint reader", "s-bad", "end") + T(146, 147, "(broken)", "s-bad", "end") +
+        R(154, 140, 18, 26, "s-old", 3) + '<circle cx="163" cy="153" r="5" class="s-ln"/>' + T(146, 132, "Fingerprint reader", "s-bad", "end") + T(146, 147, "(often fails)", "s-bad", "end") +
         R(20, 196, 110, 8, "s-wd") + L(30, 204, 30, 272) + L(120, 204, 120, 272) + R(40, 184, 70, 12, "s-old") + T(75, 176, "Visitor register", "s-bad", "middle") +
-        P(400, 272) + T(400, 190, "Sign, then press,", "s-sm", "middle") + T(400, 204, "then queue", "s-sm", "middle"),
+        P(400, 272) + T(400, 190, "Reader fails?", "s-sm", "middle") + T(400, 204, "Sign the register", "s-sm", "middle"),
         R(150, 60, 26, 212, "s-fl") + R(304, 60, 26, 212, "s-fl") + R(146, 46, 188, 16, "s-fl") + T(240, 58, "LIBRARY", "s-sm", "middle") +
         L(176, 180, 232, 180) + L(304, 180, 248, 180) +
         R(308, 146, 18, 30, "s-new", 3) + R(311, 151, 12, 8, "s-ln") +
@@ -305,7 +305,7 @@
         P(262, 272) +
         CO(1, 350, 196, 326, 165) + CO(2, 440, 64, 430, 84) + CO(3, 120, 92, 154, 108)),
       callouts: [["Card reader", "Right gate pillar, 1.1 m high", "Palm-sized box. Replaces register and fingerprint pad"], ["Gate screen", "On a post at eye height", "Small display, says hello and asks about your laptop"], ["Purpose sign", "Left pillar, A4", "Says what the entry record is for and how long it's kept"]],
-      today: ["Sign a register, then press a broken fingerprint pad", "Nobody can say who reads either record"],
+      today: ["Fingerprint reader often fails, so everyone signs the register", "Laptop details written again on every visit"],
       screen: { kind: "kiosk", label: "Gate screen", html: '<div class="bar"><span>Gate 1</span><span>6:12 PM</span></div><h4>Hi, Student A</h4><div class="row">Roll 2025XXXX01 <span class="ok">In</span></div><div class="row">Taking your saved laptop in?<br><b>Dell Latitude 5440, serial ends 7Q2</b></div><div><span class="b">Yes</span> <span class="b g">No laptop</span></div><p class="demo">Demo data</p>' },
       steps: ["Tap your ID card on the reader", "Screen asks: laptop with you?", "Tap Yes and walk in"],
       staff: "Paper register stays at the desk as backup; staff look up by roll number.",
@@ -315,8 +315,8 @@
       id: "bag", title: "Drop your bag, keep your laptop", product: "Tap In", try: "prototypes/tap-in.html",
       svg: svg("The property counter, today and after",
         R(30, 170, 270, 102, "s-wd") + '<g class="s-fg" opacity=".55"><rect x="50" y="128" width="50" height="42" rx="8"/><rect x="92" y="118" width="44" height="52" rx="8"/><rect x="140" y="132" width="56" height="38" rx="8"/><rect x="200" y="122" width="42" height="48" rx="8"/><rect x="236" y="138" width="50" height="32" rx="8"/></g>' +
-        T(165, 108, "Bags piled, no order", "s-bad", "middle") +
-        '<circle cx="350" cy="206" r="16" class="s-old"/>' + T(350, 211, "17", "s-tx", "middle") + T(350, 240, "Paper token", "s-bad", "middle") + T(350, 254, "easy to lose", "s-bad", "middle") +
+        T(165, 108, "Bag rack often full", "s-bad", "middle") +
+        T(350, 240, "Unsure where", "s-bad", "middle") + T(350, 254, "to keep the bag", "s-bad", "middle") +
         R(394, 170, 56, 36, "s-old") + L(388, 210, 456, 210) + T(422, 150, "Laptop written", "s-bad", "middle") + T(422, 164, "in by hand", "s-bad", "middle"),
         (function () { var s = R(30, 70, 260, 202, "s-new"); var n = 1; for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) { var x = 38 + c * 63, y = 78 + r * 64; s += R(x, y, 56, 56, "s-fl") + T(x + 28, y + 18, n, "s-ph", "middle"); if (n === 2 || n === 7 || n === 9) s += '<rect x="' + (x + 10) + '" y="' + (y + 26) + '" width="36" height="26" rx="6" class="s-fg" opacity=".55"/>'; n++; } return s; })() +
         T(160, 62, "Shelves 1 to 40", "s-ph", "middle") +
@@ -324,7 +324,7 @@
         R(346, 204, 56, 36, "s-new", 4) + T(374, 226, "LAPTOP", "s-ph", "middle") +
         CO(1, 300, 54, 280, 74) + CO(2, 446, 86, 428, 100) + CO(3, 430, 222, 402, 222)),
       callouts: [["Numbered bag shelves", "Property counter wall", "40 open cubbies, 35 x 35 cm each, wood"], ["Lost number sign", "Counter side, A4", "One posted route: show your ID, get your bag"], ["Laptop card", "Slips into your ID holder", "Backup if the screen is down; guard ticks a sheet"]],
-      today: ["Bags piled on a counter with a paper token", "Laptop details written by hand every visit"],
+      today: ["Bags on a rack that is often full", "Laptop details written by hand every visit"],
       screen: { kind: "phone", label: "Library web page on your phone, no install", html: '<div class="bar"><span>My library</span><span>6:13 PM</span></div><h4>Saved laptop</h4><div class="row"><b>Dell Latitude 5440</b><br>Serial ends 7Q2</div><div class="row"><span class="ok">Confirmed at gate, 6:12 PM</span></div><div class="row">Exit check: guard sees the same record</div><p class="demo">Demo data</p>' },
       steps: ["Save your laptop once, online", "Bag into any free numbered shelf", "Remember one number, nothing to carry"],
       staff: "Security reads the same gate record at exit, no second sheet.",

@@ -66,7 +66,7 @@
           <tr><td>10:44</td><td>Black HP, ends 9A1</td><td>22</td><td>Matches</td></tr>
         </tbody>
       </table>
-      <p class="muted">Security sees the laptop on screen. No book to read by hand.</p>
+      <p class="muted">Security sees the laptop on screen. Nothing to write at exit.</p>
     </div>
 
     <h2>When something's not right</h2>
@@ -81,11 +81,10 @@
       <table class="simple">
         <thead><tr><th scope="col">Record today</th><th scope="col">After</th></tr></thead>
         <tbody>
-          <tr><td>Visitor register</td><td>Card tap. Paper stays as fallback</td></tr>
+          <tr><td>Register for laptops</td><td>Card tap. Paper stays as fallback</td></tr>
           <tr><td>Fingerprint reader</td><td>Retired</td></tr>
           <tr><td>Laptop token</td><td>Saved laptop, one tap</td></tr>
-          <tr><td>Bag token</td><td>Numbered shelf</td></tr>
-          <tr><td>Reading-room register</td><td>Dropped</td></tr>
+          <tr><td>Bag rack</td><td>Numbered shelf, saved on the visit</td></tr>
         </tbody>
       </table>
     </div>
@@ -94,7 +93,7 @@
     <div class="card"><ul>
       <li>Time five students through entry. Target: under 30 seconds.</li>
       <li>Re-ask the entry question. Baseline: 7 of 11 met at least one delay or confusion.</li>
-      <li>Bags with no route back. Baseline: 1 of 11 lost a token.</li>
+      <li>Lost laptop tokens. Baseline: 1 of 11 misplaced one at exit.</li>
       <li>Desk sees hourly totals only, never names.</li>
     </ul></div>
   </section>
@@ -142,7 +141,7 @@
     reset: function () { return { qr: false, laptop: true, out: false }; },
     steps: [
       { key: 'gate', label: 'At the gate', where: 'Gate screen, at the library door', device: 'kiosk',
-        before: 'Sign a register, then a fingerprint reader that often fails.',
+        before: 'A fingerprint reader that often fails, so everyone is sent to the register.',
         after: 'One tap with the ID card you already carry.',
         html: function (st) {
           if (st.qr) return '<h2>Show your QR</h2><p class="sub">Hold your phone to the reader.</p>' + qr() +
@@ -153,7 +152,7 @@
             '<button type="button" class="link" data-set="qr:true">No card with me</button>';
         } },
       { key: 'laptop', label: 'Laptop', where: 'Gate screen', device: 'kiosk',
-        before: 'Write the laptop in a book, every visit.',
+        before: 'Write the laptop details in the register, every visit.',
         after: 'Laptop saved once. One tap to confirm.',
         html: function () {
           return '<h2>Hi, Student A</h2><p class="sub">Laptop with you today?</p>' +
@@ -162,14 +161,14 @@
             '<button type="button" class="btn big" data-set="laptop:false" data-go="next">No laptop today</button>';
         } },
       { key: 'bag', label: 'Bag', where: 'Bag shelves, next to the gate', device: 'scene',
-        before: 'A paper bag token. Lose it, no way back.',
+        before: 'Bags left on a rack that is often full or unclear.',
         after: 'A numbered shelf, saved on your visit.',
         html: function () {
           return '<h2>Bag goes on shelf 14</h2><p class="sub">The gate screen told you the number.</p>' + shelves() +
             '<button type="button" class="btn primary big" data-go="next">Bag is on shelf 14</button>';
         } },
       { key: 'inside', label: 'Inside', where: 'Your phone', device: 'phone',
-        before: 'One visit, four or five records.',
+        before: 'The laptop written down again on every visit, even twice a day.',
         after: 'One visit record. Nothing to carry.',
         html: function (st) {
           return '<span class="pill change tag">You\'re in</span><h2>Today\'s visit</h2>' +
@@ -180,7 +179,7 @@
             '<button type="button" class="btn primary big" data-go="next">Head out</button>';
         } },
       { key: 'exit', label: 'Leaving', where: 'Exit screen, at the door', device: 'kiosk',
-        before: 'Security reads the laptop book by hand.',
+        before: 'Write the out time in the register and hand back the token.',
         after: 'Tap out. Laptop and shelf checked on screen.',
         html: function (st) {
           if (!st.out) return '<h2>Leaving? Tap your card.</h2>' + reader +
