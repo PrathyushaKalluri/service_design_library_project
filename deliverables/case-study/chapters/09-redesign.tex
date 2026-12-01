@@ -1,0 +1,278 @@
+% Chapter 09
+\chapter{Detailed Redesign and Prototypes}\label{ch:redesign}
+
+% ---------- local layout helpers (no colours or styles defined here) ----------
+\providecommand\rdrow[2]{{\sffamily\bfseries\scriptsize\textcolor{navy}{#1}} & #2\\}
+\newenvironment{rdtable}[1]{%
+  \begingroup\footnotesize\renewcommand{\arraystretch}{1.1}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-30mm-2\tabcolsep\relax}@{}}
+  \caption{#1}\\\toprule\endfirsthead\toprule\endhead\bottomrule\endfoot}
+  {\end{longtable}\endgroup}
+
+The selected and conditional choices of \cref{ch:opportunities} are grouped into five propositions. Four meet the member at a moment of the visit: entering (PR-01 Tap In), finding a copy (PR-02 Find It), stepping away from a seat (PR-03 Hold It) and asking for anything the library can obtain (PR-04 Ask Once). The fifth (PR-05 Backstage Loop) is the set of owners, logs and routines that keep the other four true. Each proposition pairs something the member sees with one owner and one record behind it, and each digital step has a paper or staff alternative.
+
+Everything in this chapter is \evtag{proposed}. Card readers, ILMS display options, RFID handhelds, integration with the Help Portal, partner libraries, accessible-format providers and every commitment of staff time or of another unit are \evtag{unverified}. The prototypes (\id{P-01} to \id{P-05}) are static web pages with demo data and no back end; they show screens and the sequence of a visit, not that any integration exists or that any outcome follows. Each section closes by separating what the prototype demonstrates from what it simulates or leaves out, based on a walkthrough of the pages as they stand on 1 December 2026 (\id{EV-01}, \cref{ch:evaluation}).
+
+\section{PR-01 Tap In: one visit, one record}\label{sec:pr01}
+
+\begin{rdtable}{Tap In (PR-01): service specification. Design choices DC-01 to DC-04.}\label{tab:pr01}
+\rdrow{Problem and evidence}{The visit is recorded in a paper register, by a biometric reader that is not working \evref{T-49}{team account}, and in a security laptop book where details are rewritten on every visit \evref{T-51}{team account}. 7 of 11 respondents met at least one entry issue; queueing at the register or token desk was the most common (4) \evref{S-21}{self-report, n=11}. Entry was quick for most: 7 of 11 under a minute \evref{S-20}{self-report}. No document states what each record is for or who reads it (\id{FR-FS-01}, \id{FR-BS-02}).}
+\rdrow{Users and scenarios}{A student entering with a laptop and a bag; a member without an ID card that day; a visitor with a letter; a member returning after the reader has failed; security staff checking laptops at exit.}
+\rdrow{Experience and touchpoints}{Gate screen at the door: tap ID card; screen greets by name and asks ``Laptop with you today?'' with the saved laptop shown; screen gives a bag shelf number; numbered bag shelf beside the gate; at exit, a tap closes the visit and security sees the laptop on its screen.}
+\rdrow{Frontstage}{Card reader and gate screen; desk staff for exceptions; security at the exit screen.}
+\rdrow{Backstage}{One visit record per entry with in time, laptop flag and shelf number; hourly totals (counts only) feed the exam-week seat tally of Hold It; laptop details registered once, at the desk or on first visit.}
+\rdrow{Roles and decision rights}{Librarian writes the record's purpose and retention period and owns the bag shelves (decides). Security owns the laptop rule and decides whether its book can be replaced by the shared record. IT hosts the record if it lives outside the ILMS. The fingerprint reader is retired only by whoever owns its record (DC-03).}
+\rdrow{Data}{Roll number, time in and out, laptop make and last characters of serial, shelf number. Purpose: headcount and laptop check. Retention: short, stated on a sign. Desk sees hourly totals only, never names (as the prototype states). No biometric data.}
+\rdrow{Exceptions and human alternative}{No card: desk looks up the roll number, or the member shows a QR. Reader down: the paper register returns for that period and staff key entries in later. Visitor: a day pass from the desk on the same record. Laptop mismatch at exit: security checks by hand as today. Lost shelf number: desk reads it from the visit record.}
+\rdrow{Accessibility}{Card tap needs no fingerprint and no writing; the gate screen must be readable at seated height and have an audible confirmation; the desk lane is always open and never slower.}
+\rdrow{Dependencies and maintenance}{Card technology (RFID or barcode) unknown; whether the LIBSYS licence includes a gate module unknown; security agreement; a named owner for reader faults through the fault log of PR-05; laminated shelf numbers replaced when worn.}
+\rdrow{Change from today}{Register: replaced by card tap, paper kept as fallback. Fingerprint reader: retired. Laptop token and book: saved laptop, one tap. Bag token: numbered shelf. Reading-room register: dropped if the visit record serves its purpose.}
+\rdrow{Prototype demonstrates}{\id{P-01}: five steps (gate, laptop, bag, inside, leaving) on a gate screen and a phone view; ``Before'' and ``After'' lines per step; a staff exit screen with time, laptop, shelf and a match check; the three exceptions above; a ``what changed'' table by record.}
+\rdrow{Prototype simulates or omits}{The card read, the record store, the security agreement and retention. Its ``how we'd know'' panel uses the recomputed baseline: 7 of 11 met at least one entry issue (\id{S-21}). The 30-second entry target is a proposal, not derived from data. The page shows a phone ``today's visit'' view, which implies a member-facing app that no other part of the design requires.}
+\end{rdtable}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+  \node[stateinit] (s0) {};
+  \node[state, right=of s0] (out) {Outside, laptop registered once};
+  \node[stateproposed, right=13mm of out] (in) {In: visit record open, laptop flag, shelf no.};
+  \node[stateproposed, right=13mm of in] (closed) {Visit closed: laptop matched};
+  \node[statefinal, right=of closed] (f) {};
+  \node[statefail, below=12mm of out] (down) {Reader down};
+  \node[state, below=12mm of in] (paper) {Paper register entry, keyed later};
+  \node[state, above=10mm of in] (desk) {Desk lookup by roll number or QR};
+  \node[statefail, below=12mm of closed] (mis) {Laptop does not match};
+  \draw[transition] (s0) -- (out);
+  \draw[transition] (out) -- node[translabel,above]{tap card}(in);
+  \draw[transition] (in) -- node[translabel,above]{tap out}(closed);
+  \draw[transition] (closed) -- (f);
+  \draw[transfail] (out) -- node[translabel,left]{fault}(down);
+  \draw[transition] (down) -- node[translabel,below]{staff}(paper);
+  \draw[transition] (paper) -- (in);
+  \draw[transfail] (out) |- node[translabel,pos=.75,above]{no card}(desk);
+  \draw[transition] (desk) -- (in);
+  \draw[transfail] (in) -- node[translabel,above,sloped]{at exit}(mis);
+  \draw[transition] (mis) -- node[translabel,right]{security checks by hand}(closed);
+\end{tikzpicture}
+\caption{Tap In: states of one visit record (proposed). Green states are new; red states are exceptions with a staffed recovery.}\label{fig:st-tapin}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.36\linewidth,trim=0 400 0 0,clip]{prototypes/tap-in.png}
+\caption{Tap In prototype (\id{P-01}), step 2: the gate screen confirms the saved laptop. Demo data; no card reader or record behind the screen.}\label{fig:proto-tapin}
+\end{figure}
+
+\section{PR-02 Find It: from record to shelf}\label{sec:pr02}
+
+\begin{rdtable}{Find It (PR-02): service specification. Design choices DC-05 to DC-08, DC-23.}\label{tab:pr02}
+\rdrow{Problem and evidence}{The catalogue gives a call number without floor, range or map; 3 of the 6 respondents who used the racks rated finding a book hard, the only service besides laptop entry to draw a ``hard'' rating \evref{S-05}{self-report}. 7 of 11 looked first on Google \evref{S-24}{self-report}. Stock is verified in full only every five years \evref{D-38}{policy}, so ``available'' may not mean on the shelf (\id{FR-FS-02}, \id{FR-BS-13}).}
+\rdrow{Users and scenarios}{A first-year looking for a course text; a research student looking for a monograph; a member who cannot read small spine labels or cannot reach high shelves; a member who finds the copy missing.}
+\rdrow{Experience and touchpoints}{One ``start here'' search box for books, papers and theses; result shows ``On the shelf'', call number, floor and range with ``Show me the way''; the same floor map on the phone and on the entrance wall; a pocket call-number card; a shelf-end label giving range, number span and subject in large print and braille; ``Not on the shelf? Ask staff to fetch it''.}
+\rdrow{Frontstage}{Catalogue display, entrance map, shelf-end labels, desk staff who fetch.}
+\rdrow{Backstage}{Range table (start and end call number per shelf) with an owner; labels and map updated the same day a range moves; RFID shelf read one range a day; ``on shelf'' records corrected after each read; fetch requests tallied.}
+\rdrow{Roles and decision rights}{Librarian owns the range table and decides layout changes. Stack staff run shelf reads and correct records. Desk staff fetch. The ILMS vendor decides whether a location note and link can be shown (DC-06).}
+\rdrow{Data}{Range table; shelf-read exceptions (item, date, range); fetch tally by day. No member data beyond the loan itself.}
+\rdrow{Exceptions and human alternative}{Copy not found: staff fetch; if still missing, the missing-copy flow (PR-08, \cref{sec:pr08}) runs and the member is offered a reservation or a request through Ask Once. Map link unavailable: printed map and call-number card. Out of counter hours: printed map only.}
+\rdrow{Accessibility}{Braille and large-print shelf labels; staff fetch for members who cannot reach or read shelves; map with text directions (``Straight past the desk, second block''), not colour alone.}
+\rdrow{Dependencies and maintenance}{LIBSYS display options; availability of an RFID handheld; label printing; range table kept current at every shift of stock.}
+\rdrow{Change from today}{From ``ask staff, receive a code'' to a record that names the place, a map at the door that matches it, and labels that match both.}
+\rdrow{Prototype demonstrates}{\id{P-02}: five steps (search, result, map, shelf label, found) for a demo title; a route on a floor plan; a shelf-end label drawing; a fetch request option; a staff jobs table (fetch, shelf read, record fix, map update) with role and frequency.}
+\rdrow{Prototype simulates or omits}{Catalogue data, the map's accuracy (no survey of the floor), the RFID read, the braille itself. Its baseline line gives 3 of the 6 respondents who used the racks (\id{S-05}). An accessible mode with spoken directions, recorded for an earlier version in the evidence register, is not present in the current page.}
+\end{rdtable}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm and 8mm]
+  \node[stateinit] (s0) {};
+  \node[state, right=of s0] (srch) {Searching};
+  \node[stateproposed, right=of srch] (loc) {Located: floor, range, shelf};
+  \node[stateproposed, right=of loc] (rng) {At range, label matches};
+  \node[state, right=of rng] (got) {Copy in hand, issue at desk};
+  \node[statefinal, right=6mm of got] (f) {};
+  \node[statefail, below=12mm of rng] (miss) {Not on shelf};
+  \node[stateproposed, left=of miss] (fetch) {Staff fetch};
+  \node[statefail, below=10mm of fetch] (conf) {Missing confirmed};
+  \node[stateproposed, right=14mm of conf] (flag) {Flagged in catalogue; reserve or request offered};
+  \draw[transition] (s0) -- (srch);
+  \draw[transition] (srch) -- node[translabel,above]{result}(loc);
+  \draw[transition] (loc) -- node[translabel,above]{map}(rng);
+  \draw[transition] (rng) -- (got);
+  \draw[transition] (got) -- (f);
+  \draw[transfail] (rng) -- (miss);
+  \draw[transition] (miss) -- node[translabel,above]{ask}(fetch);
+  \draw[transition] (fetch) -- node[translabel,left]{found}(got.south west);
+  \draw[transfail] (fetch) -- node[translabel,left]{not found}(conf);
+  \draw[transition] (conf) -- node[translabel,above]{PR-08}(flag);
+\end{tikzpicture}
+\caption{Find It: states from search to a copy in hand (proposed), with the fetch and missing-copy recovery.}\label{fig:st-findit}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.36\linewidth]{prototypes/find-it-map.png}\hspace{6mm}
+\includegraphics[width=.36\linewidth]{prototypes/find-it-label.png}
+\caption{Find It prototype (\id{P-02}): the floor map with the route to range G2 (left) and the shelf-end label it must match (right). Demo catalogue data; the floor plan is not surveyed.}\label{fig:proto-findit}
+\end{figure}
+
+\section{PR-03 Hold It: stepping away with a flip timer clip}\label{sec:pr03}
+
+\begin{rdtable}{Hold It (PR-03): service specification. Design choices DC-09 to DC-11, DC-17.}\label{tab:pr03}
+\rdrow{Problem and evidence}{10 of 11 respondents leave their belongings to step away \evref{S-31}{self-report}; 5 for 15 to 60 minutes and 2 for over an hour \evref{S-32}{self-report}. A printed notice forbids reserving seats \evref{E-02}{observed} but no staff or student was seen acting on unattended seats \evref{T-33}{team account}, and belongings pass to security only at closing \evref{D-31}{policy}. The team decided that holding, not finding, is the problem \evref{T-50}{team decision} and that the hold uses a flip timer clip \evref{T-55}{team decision} (\id{FR-FS-04}, \id{FR-BS-01}, \id{FR-BS-07}).}
+\rdrow{Users and scenarios}{A student leaving for dinner in an exam week; a student who overstays; a student arriving to find no free seat; a member using an accessible seat; desk staff on an evening round.}
+\rdrow{Experience and touchpoints}{A tray of timer clips at the reading-room door; the member clips a timer to the chair back (it holds chair and desk); stepping away, the member twists it once to the away limit; it counts down by itself, green while time is left and red when it runs out; back at the seat, the member flips it to ``here''. Nothing is written and no phone is needed.}
+\rdrow{Frontstage}{Timer clip, posted away limit and round times at the door, staff round, slip on a freed desk (``Items: shelf by door''), held-items shelf at the desk.}
+\rdrow{Backstage}{Round schedule on the half hour in exam weeks; held-items log by seat, round time and items (no names); spare clips returned to the tray at closing; unclaimed items to security with the log; hourly seat totals (counts only).}
+\rdrow{Roles and decision rights}{Librarian sets the rule and the away limit after testing (EV-07, EV-08). Library Advisory Committee accepts custody and liability for the held-items shelf (DC-10, conditional). Desk staff walk rounds and release red seats; they do not judge reasons. Security receives unclaimed items at closing as today.}
+\rdrow{Data}{Held-items log (seat, round, items, collected time); count of clips in use per round. No names, no individual tracking (DC-43 rejected).}
+\rdrow{Exceptions and human alternative}{Clip forgotten or broken: the member tells the desk, staff note the seat on the round sheet. Member back after release: items collected from the shelf on sight of the slip. Dispute: desk staff decide on the log, not on a claim. Accessible seats: exempt and never swept. Clips run out: count shows demand; the rule still applies to unclipped belongings only after a stated grace period.}
+\rdrow{Accessibility}{Clip must be operable with one hand and show state by number and position as well as colour; exempt accessible seats; the posted rule in plain language and large print.}
+\rdrow{Dependencies and maintenance}{Committee approval of custody; staff time at rounds unmeasured; clip supply, cleaning and loss; the away limit is an open parameter (the prototype uses 45 minutes, which is not derived from data); exam-mode checklist (DC-17) to switch the routine on.}
+\rdrow{Change from today}{Rule: ``do not reserve seats'' notice becomes a posted away limit. Signal: belongings with no time become a clip that shows time left. Who checks: nobody becomes fixed rounds. Belongings: wait for security at closing become a logged shelf with a slip. Software: none before and none after.}
+\rdrow{Prototype demonstrates}{\id{P-03}: five steps (pick a seat, take a timer, twist to the limit, while away, back at the seat) with a drawn chair, desk and flip timer clip that counts down green and turns red; a seat grid with ``away, time left'', ``away, time up'' and accessible seats; a desk slip; a staff round view and a held-items log; a ``what changed'' table. The demo runs 45 minutes in 18 seconds.}
+\rdrow{Prototype simulates or omits}{The physical clip and its legibility at a distance, staff capacity, custody and liability, and whether members accept rounds. The 45-minute limit is shown as a value to be agreed with students; no agreement exists yet. Its target ``held items per round: few, nothing lost'' is an aim, not a measure.}
+\end{rdtable}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+  \node[stateinit] (s0) {};
+  \node[state, right=of s0] (free) {Free seat};
+  \node[stateproposed, right=of free] (here) {Occupied: clip on ``here''};
+  \node[stateproposed, right=12mm of here] (green) {Away, time left (green)};
+  \node[statefail, below=12mm of green] (red) {Away, time up (red)};
+  \node[stateproposed, left=12mm of red] (shelf) {Items on held-items shelf, slip on desk, logged};
+  \node[state, below=10mm of shelf] (coll) {Collected by member};
+  \node[statefail, right=12mm of coll] (close) {Unclaimed at closing};
+  \node[state, right=of close] (sec) {To security with log};
+  \node[state, above=8mm of free] (acc) {Accessible seat: exempt};
+  \draw[transition] (s0) -- (free);
+  \draw[transition] (free) -- node[translabel,above]{sit}(here);
+  \draw[transition] (here) -- node[translabel,above]{twist}(green);
+  \draw[transition] (green.north) to[bend right=25] node[translabel,above]{flip back}(here.north);
+  \draw[transfail] (green) -- node[translabel,right]{limit passes}(red);
+  \draw[transition] (red) -- node[translabel,above]{round}(shelf);
+  \draw[transition] (red.east) to[bend right=40] node[translabel,right]{back before round}(green.east);
+  \draw[transition] (shelf) -- node[translabel,left]{slip}(coll);
+  \draw[transfail] (shelf) -- (close);
+  \draw[transition] (close) -- (sec);
+  \draw[transition] (shelf.west) -| node[translabel,pos=.3,above]{seat released}(free.south);
+  \draw[transition] (free) -- (acc);
+\end{tikzpicture}
+\caption{Hold It: states of a reading-room seat with the flip timer clip (proposed). The away limit is an open parameter to be tested.}\label{fig:st-holdit}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.36\linewidth]{prototypes/hold-it-timer.png}\hspace{6mm}
+\includegraphics[width=.36\linewidth]{prototypes/hold-it-slip.png}
+\caption{Hold It prototype (\id{P-03}): the flip timer clip on the chair back counting down in green (left) and, after the limit, red with a slip on the desk pointing to the held-items shelf (right). Drawn objects and demo times only.}\label{fig:proto-holdit}
+\end{figure}
+
+\section{PR-04 Ask Once: one door, a ticket and a status}\label{sec:pr04}
+
+Ask Once is the request side of the service. It carries the two services the team placed in the redesign by decision: an audiobook service for all members and braille on request \evref{T-53}{team decision}. Neither has demand evidence; the case for them rests on the absence of any documented route \evref{D-52}{policy silence} and on equity of access.
+
+\begin{rdtable}{Ask Once (PR-04): service specification. Design choices DC-12 to DC-15, DC-25, DC-29.}\label{tab:pr04}
+\rdrow{Problem and evidence}{Paper and inter-library requests go by email to individual librarians \evref{T-39}{team account} and are not described in any library document \evref{D-52}{policy silence}; purchase requests have a form for low-cost books but no status (\id{FR-X-01}). 6 of 11 did not know they could ask for a paper; 5 of 11 had needed something the library lacked, 4 found it elsewhere and none asked the library \evref{S-16}{self-report}, \evref{S-25}{self-report}. 4 of 11 would ask staff for help with an e-resource, 3 did not know whom \evref{S-28}{self-report, hypothetical} (\id{FR-FS-05}, \id{FR-X-02}, \id{FR-X-10}, \id{FR-X-13}).}
+\rdrow{Users and scenarios}{A research student needing a paper outside subscriptions; a student asking the library to buy a book; any member wanting an audiobook; a member with a print disability asking for braille, e-text or large print; a member whose database will not open off campus; a member offering a book.}
+\rdrow{Experience and touchpoints}{``Can't find or open it? Ask once'' on the website, catalogue and desk; tiles for paper, book, audiobook, braille or other format, help off campus, give a book; two fields; a ticket number with an expected wait and the owner; ``My requests'' with status steps and an email at each step; a paper slip at the request desk; a listening and accessible reading corner (headphones on loan, screen-reader PC, scanner).}
+\rdrow{Audiobook service}{Open to all members: a licensed audiobook platform chosen by the committee, free public collections, headphones lent at the desk. A title not available becomes a request on the same route. Status: received, finding it on the platform, ready to listen.}
+\rdrow{Braille on request}{The member asks once for braille, e-text or large print. The librarian for accessible formats obtains a braille-ready file from an accessible-format library or by converting an accessible e-text, sends it to an external braille press, and tells the member the expected date and when it is ready to collect. Status: received, file found, at the braille press, ready at the desk. No in-house embosser (DC-45 rejected).}
+\rdrow{Frontstage}{Form, desk slip, status page and emails, request desk and listening corner.}
+\rdrow{Backstage}{One shared request log read by reference, acquisition, circulation and the librarian; every row has a ticket, type, owner, status and days open; first hold on a purchased book goes to the requester; monthly count and median days by type.}
+\rdrow{Roles and decision rights}{Reference owns paper and inter-library requests; acquisition owns purchase and donations; librarian for accessible formats owns audiobook, braille and format requests; IT owns off-campus access faults routed from the same form (conditional, DC-25). The committee decides the audiobook licence and any network membership (DC-35 deferred). Anyone at the desk can read any ticket.}
+\rdrow{Data}{What is needed to fill the request; no reason for wanting a paper is recorded. Accessible-format requests are handled discreetly and kept only as counts after closure.}
+\rdrow{Exceptions and human alternative}{Cannot fulfil (copyright, no source): closed with a reason and an alternative. No update within the stated wait: the log flags it and the librarian chases. Member prefers not to use the form: desk slip, logged by staff. Off-campus fault outside library control: passed to IT with the ticket number and the member told who has it.}
+\rdrow{Accessibility}{Form and status pages tested with a screen reader; step-free corner; discreet handling; braille, e-text and large print offered without proof beyond what a partner library requires.}
+\rdrow{Dependencies and maintenance}{Partner libraries and copyright rules; accessible-format providers and a braille press (unverified); audiobook licence budget; Help Portal category (IT); staff time to keep statuses current; promotion through induction (PR-06).}
+\rdrow{Change from today}{From personal inboxes and silence after submission to one door, a ticket, an owner and a status for every request type, including formats the library does not offer today.}
+\rdrow{Prototype demonstrates}{\id{P-04}: four steps (choose need, two details, ticket, status) for six request types with type-specific status steps and owners; a staff log with ticket, need, owner, status and days; physical parts (request desk slip, listening corner, exchange shelf and donation box).}
+\rdrow{Prototype simulates or omits}{Any integration, real turnaround, partners and copyright checks. The expected waits shown (for example ``about 3 weeks for print'' for braille) are demo values, not measurements. The baseline for audiobook and braille requests filled is ``no record'', since no log exists.}
+\end{rdtable}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm and 8mm]
+  \node[stateinit] (s0) {};
+  \node[stateproposed, right=of s0] (rec) {Received: ticket issued};
+  \node[stateproposed, right=of rec] (own) {Owner assigned by type};
+  \node[stateproposed, right=of own] (prog) {In progress: type-specific step};
+  \node[stateproposed, right=of prog] (ready) {Ready: PDF, desk, listen};
+  \node[statefinal, right=6mm of ready] (f) {};
+  \node[translabel,below=1mm of f] {closed};
+  \node[statefail, below=12mm of prog] (stall) {No update within stated wait};
+  \node[state, left=of stall] (chase) {Librarian chases, member told};
+  \node[statefail, below=12mm of ready] (nof) {Cannot fulfil};
+  \node[state, below=8mm of nof] (alt) {Closed with reason and alternative};
+  \node[state, above=9mm of prog, text width=62mm] (types) {Paper: checking subscriptions, asking another library\\ Braille: file found, at the braille press\\ Audiobook: finding it on the platform};
+  \draw[transition] (s0) -- (rec);
+  \draw[transition] (rec) -- (own);
+  \draw[transition] (own) -- (prog);
+  \draw[transition] (prog) -- (ready);
+  \draw[transition] (ready) -- (f);
+  \draw[transfail] (prog) -- (stall);
+  \draw[transition] (stall) -- (chase);
+  \draw[transition] (chase) -- (own);
+  \draw[transfail] (prog) -- (nof);
+  \draw[transition] (nof) -- (alt);
+  \draw[dependency] (types) -- (prog);
+\end{tikzpicture}
+\caption{Ask Once: states of one request (proposed). Every state change sends the member a status.}\label{fig:st-askonce}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.36\linewidth]{prototypes/ask-once-status.png}
+\caption{Ask Once prototype (\id{P-04}): status of a braille request. The steps and the owner are designed; the wait and the partners are not verified.}\label{fig:proto-askonce}
+\end{figure}
+
+\section{PR-05 Backstage Loop: owners, logs and routines}\label{sec:pr05}
+
+The Backstage Loop has no member-facing screen of its own. It is the work that keeps the other propositions true: one owned source for rules, an exam-mode routine, a fault log the library keeps whatever queue CFS or IT uses, a shift handover note, and a few numbers each semester to the Library Advisory Committee with a reply to members.
+
+\begin{rdtable}{Backstage Loop (PR-05): service specification. Design choices DC-16 to DC-20.}\label{tab:pr05}
+\rdrow{Problem and evidence}{26 contradictions across published channels \evref{C-01 to C-26}{published}; no owned single source (\id{FR-BS-03}). Faults leave the library's view once ticketed (\id{FR-BS-06}, unverified). No user channel to the committee \evref{D-25}{policy}, \evref{T-28}{team account} (\id{FR-BS-11}). Shift handover and cleaning readiness are undocumented (\id{FR-BS-14}, \id{FR-BS-15}). Usage figures are collected but not seen to reach decisions (\id{FR-X-04}, unverified).}
+\rdrow{Users and scenarios}{Library staff on any shift; the librarian; the committee; members who read a rule, report a fault or ask what happened to their suggestion.}
+\rdrow{Experience and touchpoints}{One rules and hours page with a ``last checked'' date; a dated exam-mode notice; QR fault labels on desks, sockets and machines; a ``fixed'' board; a ``you said, we did'' board each semester.}
+\rdrow{Frontstage}{Notices, board, QR labels; desk staff take fault reports in person.}
+\rdrow{Backstage}{Rules owner checks every channel each term; exam-mode checklist two weeks before exams; library fault log with ticket numbers of CFS and IT; Friday chase; handover note at each change of desk staff; semester sheet of counts (requests by type and median days, held items, faults and days to close, fetch requests, shelf-read exceptions).}
+\rdrow{Roles and decision rights}{Librarian names an owner for each loop. Committee receives the semester sheet and decides on rules, budget and deferred options. CFS and IT decide repair priority; the library decides only what it logs and chases.}
+\rdrow{Data}{Counts and dates only; no member names in any loop.}
+\rdrow{Exceptions and human alternative}{Owner absent: the handover note names the cover. Fault not closed after two chases: escalated by the librarian. Committee meeting missed: the board is updated anyway with what was done.}
+\rdrow{Accessibility}{Rules page in plain language and screen-reader friendly; accessible routes and seats on the readiness checklist (PR-15); fault reports accepted in person.}
+\rdrow{Dependencies and maintenance}{Staff time; committee calendar; CFS and IT queues; the loop fails if logs are kept but nobody reads them, so only numbers that go to the committee are kept.}
+\rdrow{Change from today}{From unowned channels, faults that disappear into other queues and decisions without feedback to named owners, a log the library keeps, and a reply to members.}
+\rdrow{Prototype demonstrates}{Staff views inside \id{P-01} to \id{P-04} (exit screen, staff jobs, round and held-items log, request log). The overview page \id{P-05} lists the loop as a fifth intervention.}
+\rdrow{Prototype simulates or omits}{No prototype of its own; no fault log, rules page or semester sheet was built. The loop is specified here and in \cref{ch:additional-services,ch:proposed-blueprints} only.}
+\end{rdtable}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm and 8mm]
+  \node[stateinit] (s0) {};
+  \node[stateproposed, right=of s0] (rep) {Reported: QR label or desk};
+  \node[stateproposed, right=of rep] (log) {In library fault log};
+  \node[state, right=of log] (pass) {Passed to CFS or IT, ticket no. noted};
+  \node[stateproposed, right=of pass] (fix) {Fixed and checked by library};
+  \node[stateproposed, below=12mm of fix] (board) {On ``fixed'' board; counted for semester sheet};
+  \node[statefinal, right=6mm of board] (f) {};
+  \node[statefail, below=12mm of pass] (open) {Open after two Friday chases};
+  \node[state, left=of open] (esc) {Librarian escalates};
+  \draw[transition] (s0) -- (rep);
+  \draw[transition] (rep) -- (log);
+  \draw[transition] (log) -- (pass);
+  \draw[transition] (pass) -- (fix);
+  \draw[transition] (fix) -- (board);
+  \draw[transition] (board) -- (f);
+  \draw[transfail] (pass) -- (open);
+  \draw[transition] (open) -- (esc);
+  \draw[transition] (esc) -- (pass.south west);
+\end{tikzpicture}
+\caption{Backstage Loop: states of a reported fault (proposed). The library owns the log and the chase; repair stays with CFS or IT.}\label{fig:st-loop}
+\end{figure}
+
+\section{How the propositions connect}\label{sec:connect}
+
+The propositions share records rather than screens. Tap In's hourly totals feed the seat tally that Hold It uses to judge demand in exam weeks. A copy that Find It cannot locate becomes a missing-copy case and, if confirmed, a reservation or an Ask Once request. Ask Once's log, Hold It's held-items log, Find It's shelf-read exceptions and the fault log all feed the Backstage Loop's semester sheet, which is the only route from these records to the committee. Removing any one of them leaves the others working, which keeps each reversible on its own.

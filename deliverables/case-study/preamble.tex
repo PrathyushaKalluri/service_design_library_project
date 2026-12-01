@@ -1,0 +1,97 @@
+% =====================================================================
+% preamble.tex  (XeLaTeX via tectonic)
+% =====================================================================
+\usepackage[a4paper,inner=27mm,outer=25mm,top=27mm,bottom=30mm,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=MatchLowercase]
+\usepackage[protrusion=true]{microtype}
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xstring}
+\usepackage{array,booktabs,tabularx,longtable,multirow,makecell}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont={bf,sf},textfont=normal,format=plain,justification=justified,singlelinecheck=true]{caption}
+\usepackage{subcaption}
+\usepackage[round,authoryear]{natbib}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip}
+\linespread{1.06}
+\setlist{itemsep=2pt,topsep=3pt}
+\providecommand\sdroot{}
+\graphicspath{{\sdroot figures/}{\sdroot figures/photos/}}
+
+\input{\sdroot figures/tikz/macros}
+
+% ---------- headings: restrained, sans, navy ----------
+\titleformat{\chapter}[display]
+  {\sffamily\color{navy}}{\fontsize{12}{14}\selectfont\MakeUppercase{\chaptertitlename}~\thechapter}
+  {4pt}{\fontsize{22}{26}\selectfont\bfseries}[\vspace{2pt}{\color{lineBlue}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\sffamily\bfseries\large\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{navy}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\sffamily\itshape\normalsize}{}{0em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- running heads ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[R]{\sffamily\footnotesize\color{tagText}\nouppercase{\leftmark}}
+\fancyhead[L]{\sffamily\footnotesize\color{tagText}Library Services at IIIT Hyderabad}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\sffamily\footnotesize\thepage}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+
+% ---------- tables ----------
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tablefont}{\small}
+\renewcommand{\thead}[1]{\textsf{\bfseries\footnotesize #1}}
+
+% ---------- fold-out and wide pages ----------
+% \begin{foldout} ... \end{foldout}: one or more A3 landscape pages (420 x 297 mm).
+% Text area 392 x 263 mm. Header and footer follow the new width.
+\makeatletter
+\newenvironment{foldout}{%
+  \clearpage
+  \paperwidth=420mm \paperheight=297mm
+  \pdfpagewidth=420mm \pdfpageheight=297mm
+  \newgeometry{layoutwidth=420mm,layoutheight=297mm,left=14mm,right=14mm,top=16mm,bottom=16mm,headsep=5mm,footskip=8mm,headheight=14pt}%
+  \fancyhfoffset{0pt}\setlength{\headwidth}{\textwidth}%
+  \centering
+}{%
+  \clearpage
+  \paperwidth=210mm \paperheight=297mm
+  \pdfpagewidth=210mm \pdfpageheight=297mm
+  \restoregeometry
+  \setlength{\headwidth}{\textwidth}%
+}
+\makeatother
+% A4 page turned to landscape (text area about 247 x 158 mm after rotation)
+\newenvironment{widepage}{\begin{landscape}\centering}{\end{landscape}}
+
+% ---------- prose helpers ----------
+\newcommand{\id}[1]{\textsf{\small #1}}                 % inline ID in prose
+\newcommand{\evref}[2]{(\id{#1}; #2)}                    % (S-21; self-report, n=11)
+
+% ---------- links ----------
+\usepackage[hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+  pdftitle={Library Services at IIIT Hyderabad: A Service Design Case Study},
+  pdfauthor={Prathyusha Kalluri; Praneeth Shada}}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{foldout}{figure}{figures}

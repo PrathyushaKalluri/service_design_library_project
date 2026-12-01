@@ -1,0 +1,106 @@
+YouTube transcript
+Video ID: CMmRp6NP-Hg
+Title: How do I find a book on the library shelves?
+Channel: University of Houston Libraries
+Language: en
+Captions: auto-generated
+Retrieved: 2026-12-01 via youtube-transcript-api
+
+[00:00] how do I find a book on the library
+[00:02] shelves a library building blocks video
+[00:04] brought to you by the University of
+[00:06] Houston libraries
+[00:08] while searching for sources for a class
+[00:10] project you find a book on the library
+[00:12] website that fits your research topic
+[00:15] perfectly
+[00:16] the website says the book is available
+[00:18] for checkout but with several floors of
+[00:21] bookshelves how can you find it you will
+[00:24] need to know two pieces of information
+[00:26] which library on campus has the book and
+[00:30] the call number for the book
+[00:32] in the location section of the search
+[00:34] result for this book you can find the
+[00:37] name of the library in the uh system
+[00:39] where the book is located you will also
+[00:42] see a string of letters and numbers
+[00:43] known as a call number
+[00:46] the call number can be used to find the
+[00:48] book's precise location within the
+[00:50] library the same way that a street
+[00:52] address can tell you the exact location
+[00:54] of a house
+[00:56] in order to use the call number to
+[00:58] locate the book you will need to look at
+[01:00] a directory called a call number guide
+[01:03] that shows how the call numbers
+[01:04] correspond to physical locations within
+[01:07] the library
+[01:09] these call number guides can be found in
+[01:12] frame displays throughout the library at
+[01:14] the information desk of the library and
+[01:16] on the uh libraries website
+[01:19] books in the library are organized by
+[01:22] their call numbers in alphabetical and
+[01:24] numerical order
+[01:26] this means that call numbers starting
+[01:28] with a will come before those starting
+[01:30] with b and call numbers beginning with
+[01:33] A123 will come before those starting
+[01:36] with a one two four
+[01:39] the rest of the call number comes after
+[01:41] a period and those numbers are treated
+[01:44] like decimals even though the decimal
+[01:46] part starts with a letter
+[01:48] so a book with the call number
+[01:50] A123 period A1 will come before 1 with
+[01:55] the call number
+[01:56] A123 period a12
+[02:00] let's look at an example
+[02:02] if you wanted to find the book Houston
+[02:04] wrap tapes an oral history of Bayou City
+[02:07] hip-hop you could find it using this
+[02:10] process
+[02:11] first look at the library name to see
+[02:14] that one copy is available at the uhmd
+[02:17] Anderson Library
+[02:18] notice that it is available in the
+[02:20] general collection which means that it's
+[02:22] on the main shelves of the library
+[02:25] there are a few other collection names
+[02:27] that might appear here
+[02:29] such as special collections if you want
+[02:31] to access a book from one of these other
+[02:34] collections contact Library staff to do
+[02:36] so
+[02:38] after the collection information you see
+[02:41] the call number for this book
+[02:44] ml3531 period w36 2018
+[02:49] the first letter of the call number is
+[02:52] in
+[02:52] using the call number guide we can see
+[02:55] that all the call numbers beginning with
+[02:58] LD through NX are on the same floor
+[03:01] which includes our call number that
+[03:03] starts with ML
+[03:05] that means that this book can be found
+[03:07] on the fourth floor in the brown area
+[03:11] when you arrive on the fourth floor you
+[03:13] will use the labels on the sides of the
+[03:15] shelves that identify the range of call
+[03:17] numbers on those shelves to find which
+[03:20] subdivision of the floor your book will
+[03:22] be in
+[03:23] then you will look at the labels on the
+[03:25] individual books on the shelves they
+[03:28] will be organized by their call numbers
+[03:29] in alphabetical and numerical order
+[03:32] follow these numbers and letters in
+[03:34] order to find the book you are looking
+[03:36] for
+[03:37] if you have questions about finding
+[03:39] books in the library or need assistance
+[03:41] accessing them we are happy to help ask
+[03:45] the staff at the information desk or
+[03:47] contact us at liveteach uh.edu

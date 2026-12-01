@@ -1,0 +1,198 @@
+% Chapter 08
+\chapter{Opportunities and Design Selection}\label{ch:opportunities}
+
+The fragmentation register (\cref{ch:fragmentation}) records where the library's service breaks. This chapter turns those breaks into problem statements and opportunity questions (O), lists the options considered for each (design choices, DC), and gives every option one of four statuses: selected, conditional, deferred or rejected. Two kinds of basis are kept apart throughout. A \emph{recorded team decision} is a choice the team made and logged during the project (\id{T-48} to \id{T-55}, from the team brief entries R-48 to R-54 and the brief of 30 November, and the decision log entries DEC). A \emph{recommendation} is the analytical proposal of this case study; it follows from the evidence but no one at the library has agreed to it. Neither kind is evidence that a change will work.
+
+\section{Recorded team decisions and the scope they set}\label{sec:team-decisions}
+
+\begin{table}[htbp]
+\centering\caption{Team decisions recorded before design selection, and what each one does to the option space. T numbers keep the original R numbers.}\label{tab:team-decisions}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{14mm}LL@{}}
+\toprule
+\thead{ID} & \thead{Decision or report as recorded} & \thead{Effect on selection}\\
+\midrule
+\id{DEC-010} & Library-only scope: other units are boundary nodes, not investigated (26 Nov) & Options that redesign security, IT, facilities or academic office work are out; where a library option depends on them, the dependency is named and the option is conditional\\
+\id{T-48} & Noise is not a problem; staff ask for quiet on the spot & Noise redesign rejected (DC-41); supported by \evref{S-33}{self-report, n=11: rarely 6, never 3}\\
+\id{T-49} & The biometric entry reader is not working at present & Repair-as-is rejected; entry options start from a reader that is already out of service\\
+\id{T-50} & Finding a seat is not a problem; holding one while away is & Occupancy displays and ``if full, try'' lists deferred; counterevidence kept: 4 of 9 exam-period attendees sometimes or often found no seat \evref{S-29}{self-report}\\
+\id{T-51} & Laptop details are written again on every visit & Supports the entry opportunity O-01\\
+\id{T-52} & Visitors come to see services; IIITH librarians visit other libraries & Visitor admission (O-14) and capture of visit learning (O-12) kept in scope\\
+\id{T-53} & Audiobook service for all and braille on request are in the redesign & Selected by decision (DC-12, DC-13); demand is unknown, evidence is absence of any route \evref{D-52}{policy silence}\\
+\id{T-54} & Library hours are not a problem & Hours changes rejected (DC-42); conflicting publication of hours stays an information problem under \id{FR-FS-03}\\
+\id{T-55} & Seat hold uses a flip timer clip & Selected by decision (DC-09); the away-limit value is an open parameter, not a decided number\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two earlier entries in the decision log were proposals that the team withdrew: narrowing early to study space or to book access (\id{DEC-006} to \id{DEC-008}, withdrawn by \id{DEC-009}). A later proposal to focus on exam-week seats (\id{DEC-012}) was not adopted as stated; its seat element survives only as the narrower holding problem in \id{T-50}. The library's own report that self-service kiosks were considered and held back because there is no queue \evref{I-04}{interview, reported} is a provider position, not a team decision, and is treated as evidence.
+
+\section{Strengths to preserve}\label{sec:strengths}
+
+A redesign that ignores what already works can damage it. The following are kept unchanged, and every option below was checked against them.
+\begin{itemize}
+  \item \textbf{Fast counter issue.} All seven respondents who had borrowed recently completed issue in five minutes or less \evref{S-22}{self-report, n=11}. Options that move issue to a kiosk add cost without a demonstrated wait to remove.
+  \item \textbf{Informal document delivery.} Librarians obtain papers the institute does not subscribe to, including from other institutions \evref{T-39}{team account}, \evref{T-46}{team account, source not stated}. The redesign gives this work a front door and a record; it does not replace the people doing it.
+  \item \textbf{Responsive purchase handling in the one case seen.} The team's emailed purchase request was answered and the book bought, with two to three days of processing before issue \evref{T-36}{team account, one case}.
+  \item \textbf{Quiet reading rooms and long opening hours} (\id{T-48}, \id{T-54}, \id{S-33}). No option changes zoning or hours.
+  \item \textbf{Existing infrastructure.} RFID tagging and partial automation since 2018 \evref{I-04}{reported}, an ILMS (LIBSYS) and an institute ID card. Options reuse these before buying anything.
+  \item \textbf{Staff presence on the floor.} Staff already correct behaviour in person (\id{T-48}, \id{S-34}: staff correction 3 of 11). Options lean on that presence rather than on screens.
+\end{itemize}
+
+\section{Problem statements and opportunity questions}\label{sec:opps}
+
+Each opportunity states the problem in service terms (who, which handoff, what fails), the fragmentation entries it answers, and an opportunity question. Status and confidence of the underlying entries are carried over from \cref{ch:fragmentation}; an opportunity built on an unverified hypothesis is first a research task.
+
+\begingroup\tablefont
+\begin{longtable}{@{}p{10mm}p{56mm}p{27mm}p{52mm}@{}}
+\caption{Opportunities (O). FR status in brackets: DM demonstrated mismatch, SR supported risk, UH unverified hypothesis.}\label{tab:opps}\\
+\toprule
+\thead{ID} & \thead{Problem statement} & \thead{Answers} & \thead{Opportunity question}\\
+\midrule\endfirsthead
+\toprule
+\thead{ID} & \thead{Problem statement} & \thead{Answers} & \thead{Opportunity question}\\
+\midrule\endhead
+\bottomrule\endfoot
+O-01 & One visit is recorded in a register, a broken biometric reader and a security laptop book; laptop details are rewritten each time; nobody states what each record is for. 7 of 11 met at least one entry issue \evref{S-21}{self-report}. & FR-FS-01 (DM), FR-BS-02 (SR) & How might one visit be recorded once, for a stated purpose, with a paper fallback when the reader fails?\\
+O-02 & A catalogue result gives a call number but no floor, range or map, and the shelf may not hold what the catalogue says. 3 of 6 respondents who used the racks rated finding a book hard \evref{S-05}{self-report}. & FR-FS-02 (DM), FR-BS-13 (UH), FR-BS-05 (SR) & How might a member go from a catalogue result to the right shelf alone, and get help when the copy is not there?\\
+O-03 & Members leave belongings to step away (10 of 11, \id{S-31}), some for over an hour (2 of 11, \id{S-32}); a notice forbids reserving seats but no one owns, signals or releases a held seat. & FR-FS-04 (DM), FR-BS-01 (SR), FR-BS-07 (SR) & How might a member step away for a stated time without losing the seat, and how might staff release an abandoned seat fairly and safely?\\
+O-04 & Paper, inter-library and purchase requests travel by personal email or a form with no status; members do not know they can ask (paper request: 6 of 11 did not know, \id{S-16}). & FR-FS-05 (SR), FR-X-01 (SR), FR-X-02 (DM), FR-BS-04 (SR), FR-X-13 (SR) & How might any request the library can fulfil enter through one door, carry an owner, and report its status until it closes?\\
+O-05 & No documented route exists for accessible formats, audiobooks or assisted use \evref{D-52}{policy silence}; demand is unknown. & FR-X-10 (SR), FR-BS-12 (SR) & How might a member with a print disability, or any member who prefers to listen, obtain a usable format through the same route as everyone else?\\
+O-06 & Rules, hours and counts differ by channel (26 contradictions, \id{C-01} to \id{C-26}); no one owns the single source. & FR-FS-03 (DM), FR-BS-03 (DM), FR-BS-10 (UH) & How might every published rule come from one owned, dated source, including exam-period arrangements?\\
+O-07 & Members learn rules from signs and friends, and discover services late or never (orientation 2 of 11, \id{S-34}). & FR-X-05 (DM) & How might new members meet what exists, and the few rules that matter, at the moments they need them?\\
+O-08 & An e-resource failure has no visible owner between library, IT and publisher; 3 of 11 did not know off-campus access exists \evref{S-27}{self-report}; no failure was reported. & FR-BS-08 (SR), FR-X-07 (UH) & How might an access failure be diagnosed once and routed to the party that can fix it, with the member told who has it?\\
+O-09 & Reservation notices use an unknown channel; renewal is tied to the physical book in one version of the rules; fine receipts and no-dues clearance are not linked. & FR-X-03 (SR), FR-FS-08 (SR), FR-X-06 (SR), FR-FS-06 (UH) & How might a loan close cleanly, with each notice, payment and clearance visible to the member?\\
+O-10 & Facility, cleaning, power and equipment faults leave the library's view once ticketed; shift handover is undocumented. & FR-BS-06 (UH), FR-BS-14 (UH), FR-FS-07 (UH), FR-BS-15 (UH) & How might the library know that its spaces are ready each day, and that a fault it reported is closed?\\
+O-11 & Theses have two owners and four published counts; published lists carry encoding and metadata errors. & FR-BS-09 (DM), FR-BS-16 (DM) & How might each thesis and each record pass through one handoff into one correct count and description?\\
+O-12 & Decisions are taken without a user channel, usage data does not reach them, and learning from study visits is not captured. & FR-BS-11 (SR), FR-X-04 (UH), FR-X-11 (UH) & How might demand, usage and outside learning reach the committee in a form it can act on, and return to members as a reply?\\
+O-13 & Course reading lists are not matched to holdings; donations have no route. & FR-X-08 (UH), FR-X-12 (UH) & How might the shelf be ready for a course before it starts, and offered material be accepted or declined on a rule?\\
+O-14 & The visitor admission step is not written down. & FR-X-09 (SR) & How might a visitor or visiting group know the steps before arriving, and staff admit them the same way each time?\\
+\end{longtable}
+\endgroup
+
+\section{Option portfolio and status}\label{sec:portfolio}
+
+Status follows four rules. \emph{Selected}: the option answers an FR with evidence, the library can own it, and it can start without another unit. \emph{Conditional}: it needs another unit, the committee, the ILMS vendor or a fact not yet known; the condition is named. \emph{Deferred}: it waits for demand evidence. \emph{Rejected}: the reason is stated. Status by team decision is marked \textsc{td}; all others are recommendations (\textsc{rec}).
+
+\begingroup\tablefont
+\begin{longtable}{@{}p{10mm}p{52mm}p{15mm}p{20mm}p{46mm}@{}}
+\caption{Design choices (DC) with status, basis and the opportunity they answer. Concept: PR-01 Tap In, PR-02 Find It, PR-03 Hold It, PR-04 Ask Once, PR-05 Backstage Loop; PR-06 to PR-15 are the additional services of \cref{ch:additional-services}.}\label{tab:dcs}\\
+\toprule
+\thead{ID} & \thead{Option} & \thead{Answers} & \thead{Status} & \thead{Reason and condition}\\
+\midrule\endfirsthead
+\toprule
+\thead{ID} & \thead{Option} & \thead{Answers} & \thead{Status} & \thead{Reason and condition}\\
+\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize PR-01 Tap In}}\\
+DC-01 & Card tap at the library door creates one visit record with a written purpose and retention period & O-01 & Conditional \textsc{rec} & Card technology (RFID or barcode) and an ILMS gate module are unknown; security and IT own parts of the record\\
+DC-02 & Laptop registered once and confirmed with one tap at entry and exit & O-01 & Conditional \textsc{rec} & Security owns the laptop rule; data retention to be agreed\\
+DC-03 & Retire the biometric reader rather than repair it & O-01 & Conditional \textsc{rec} & Its record's purpose is unknown (\id{FR-BS-02}); whoever owns it decides\\
+DC-04 & Numbered bag shelves with the shelf number given at entry & O-01 & Selected \textsc{rec} & Library-controlled furniture and signage; 1 of 11 misplaced a token \evref{S-21}{self-report}\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize PR-02 Find It}}\\
+DC-05 & Printed floor map, call-number card, and shelf-end range labels in large print and braille & O-02 & Selected \textsc{rec} & Library-controlled; needs a range table kept by a named role\\
+DC-06 & Catalogue record shows floor and range with a map link & O-02 & Conditional \textsc{rec} & Depends on LIBSYS display options; a separate page keyed by call number is the fallback\\
+DC-07 & Rolling RFID shelf read, missing items flagged in the catalogue & O-02 & Conditional \textsc{rec} & Whether a handheld reader came with the 2018 RFID package is unknown\\
+DC-08 & Staff fetch on request when a copy is not found & O-02, O-05 & Selected \textsc{rec} & Extends existing helper practice; staff capacity unmeasured\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize PR-03 Hold It}}\\
+DC-09 & Flip timer clip on the chair back signals ``away, time left'' and ``time up'' & O-03 & Selected \textsc{td} & \id{T-55}; the away limit is a parameter to test, not a fixed 45 minutes\\
+DC-10 & Fixed staff rounds; items at an expired seat moved to a logged held-items shelf with a slip on the desk & O-03 & Conditional \textsc{rec} & Committee must accept custody and liability; staff time at rounds is unknown\\
+DC-11 & Accessible seats marked and exempt from release & O-03, O-05 & Selected \textsc{rec} & Library-controlled; location and count of accessible seats to confirm\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize PR-04 Ask Once}}\\
+DC-12 & Audiobook service open to all members & O-05 & Selected \textsc{td} & \id{T-53}; licence and platform choice need committee budget\\
+DC-13 & Braille on request through an external braille press from a braille-ready file & O-05 & Selected \textsc{td} & \id{T-53}; partner organisations and turnaround unverified\\
+DC-14 & One request route (web form, desk slip) with ticket number, owner and status for paper, ILL, purchase, accessible format, off-campus help & O-04, O-05, O-08 & Selected \textsc{rec} & Library can run a form and a shared log now; a Help Portal category is conditional on IT\\
+DC-15 & Listening and accessible reading corner with a screen-reader PC & O-05 & Conditional \textsc{rec} & Space and a step-free route are unknown; CFS for power and furniture\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize PR-05 Backstage Loop}}\\
+DC-16 & One owned rules and hours page with a ``last checked'' date; other channels link to it & O-06 & Selected \textsc{rec} & Library-controlled web pages; FAQ and brochure updated at next print\\
+DC-17 & Exam-mode checklist and dated notice two weeks before each exam period & O-06, O-03 & Selected \textsc{rec} & Exam calendar from the academic office (boundary)\\
+DC-18 & Library-held fault log, QR fault labels, weekly chase and ``fixed'' board & O-10 & Selected \textsc{rec} & The log is the library's; closure depends on CFS and IT queues\\
+DC-19 & Semester numbers and a ``you said, we did'' reply to the Library Advisory Committee and members & O-12 & Conditional \textsc{rec} & Committee agrees to receive and respond\\
+DC-20 & Shift handover note at each change of desk staff & O-10 & Selected \textsc{rec} & Number of shifts and handover practice unknown\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Additional services (\cref{ch:additional-services})}}\\
+DC-21 & Induction pathway: entry card, first-week path, ``start here'' page (PR-06) & O-07 & Selected \textsc{rec} & Library-controlled; orientation slot from academic office\\
+DC-22 & Course-resource readiness checklist with faculty (PR-07) & O-13 & Conditional \textsc{rec} & Needs reading lists from faculty\\
+DC-23 & Missing-copy investigation flow (PR-08) & O-02 & Selected \textsc{rec} & Library-controlled\\
+DC-24 & Metadata correction loop with a report link (PR-09) & O-11 & Selected \textsc{rec} & Library-controlled\\
+DC-25 & E-access diagnosis decision tree shared with IT (PR-10) & O-08 & Conditional \textsc{rec} & IT must accept routed cases\\
+DC-26 & Thesis pathway: one handoff at award, one count (PR-11) & O-11 & Conditional \textsc{rec} & Thesis Cell agreement\\
+DC-27 & Renewal, payment matching and clearance flow; hold-ready and pre-due notices (PR-12) & O-09 & Conditional \textsc{rec} & LIBSYS notice capability; payment data from finance\\
+DC-28 & After-hours returns by locked book drop, checked in each morning (PR-13) & O-09 & Conditional \textsc{rec} & Placement and security of the drop; distinct from self-issue\\
+DC-29 & Accessible assistance route with named role on each shift (PR-14) & O-05 & Selected \textsc{rec} & Library-controlled; institute disability contact to confirm\\
+DC-30 & Space, cleaning and equipment readiness checklist, including a socket audit (PR-15) & O-10 & Selected \textsc{rec} & Library-controlled checklist; repairs by CFS\\
+DC-31 & Written visitor admission steps and a study-visit note template & O-14, O-12 & Selected \textsc{rec} & Library-controlled\\
+DC-32 & Donation acceptance rule & O-13 & Selected \textsc{rec} & Committee sets the rule once\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Deferred until demand evidence exists}}\\
+DC-33 & Self-check kiosk for after-hours issue & O-09 & Deferred & No queue \evref{I-04}{reported}; revisit with after-hours transaction counts\\
+DC-34 & Federated login (INFED) for off-campus access & O-08 & Deferred & Needs IT; revisit if routed access cases are frequent\\
+DC-35 & DELNET or similar network membership & O-04 & Deferred & Revisit after one semester of the request log\\
+DC-36 & Occupancy display and ``if full, try'' list & O-03 & Deferred & \id{T-50}: finding a seat is not the problem\\
+DC-37 & Holds lockers & O-09 & Deferred & Revisit if lapsed holds remain after notices\\
+DC-38 & Opt-in face entry & O-01 & Deferred & High privacy load for little gain over a card; only with a data-protection review\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Rejected}}\\
+DC-39 & Seat-booking app & O-03 & Rejected & Moves holding online; needs check-in policing; finding is not the problem\\
+DC-40 & Penalties, points or fines for held seats & O-03 & Rejected & Blames members for a rule with no backstage; harms shown elsewhere (\id{X-04})\\
+DC-41 & Noise redesign & none & Rejected \textsc{td} & \id{T-48}\\
+DC-42 & Change of opening hours & none & Rejected \textsc{td} & \id{T-54}\\
+DC-43 & Cameras, Wi-Fi tracking or seat sensors tied to people & O-03 & Rejected & Individual surveillance; totals are enough\\
+DC-44 & Conveyor issue belt, automated return sorter & O-09 & Rejected & No queue; volume too low to justify\\
+DC-45 & In-house braille embosser & O-05 & Rejected & Cost and upkeep against unknown demand; braille stays available on request (DC-13)\\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  colhead/.style={sdbase,fill=navy,text=white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,minimum width=36mm,minimum height=7mm},
+  chip/.style={sdbase,draw=cardEdge,fill=white,rounded corners=2pt,text width=33mm,minimum height=6.2mm,font=\sffamily\fontsize{7.5}{8.8}\selectfont},
+  chipsel/.style={chip,draw=support,line width=.9pt,fill=ragGood},
+  chipcon/.style={chip,draw=recovery,fill=ragPart},
+  chipdef/.style={chip,fill=extraGrey},
+  chiprej/.style={chip,draw=fail,dashed,fill=noneFill,text=fail}]
+  \node[colhead] at (0,0) {Selected (19)};
+  \node[colhead] at (39,0) {Conditional (13)};
+  \node[colhead] at (78,0) {Deferred (6)};
+  \node[colhead] at (117,0) {Rejected (7)};
+  \foreach \t [count=\i] in {{DC-04 Bag shelves},{DC-05 Map, labels, braille},{DC-08 Staff fetch},{DC-09 Flip timer clip \textsc{td}},{DC-11 Accessible seats},{DC-12 Audiobooks \textsc{td}},{DC-13 Braille on request \textsc{td}},{DC-14 One request route},{DC-16 One rules page},{DC-17 Exam-mode checklist},{DC-18 Fault log},{DC-20 Shift handover},{DC-21 Induction},{DC-23 Missing copy},{DC-24 Metadata loop},{DC-29 Assistance route},{DC-30 Readiness checklist},{DC-31 Visitor steps},{DC-32 Donations rule}}
+    {\node[chipsel] at (0,-2-\i*6.6) {\t};}
+  \foreach \t [count=\i] in {{DC-01 Card tap record},{DC-02 Laptop saved once},{DC-03 Retire biometric},{DC-06 Catalogue map link},{DC-07 RFID shelf read},{DC-10 Rounds, held shelf},{DC-15 Listening corner},{DC-19 Semester numbers},{DC-22 Course readiness},{DC-25 E-access tree},{DC-26 Thesis pathway},{DC-27 Notices, clearance},{DC-28 Book drop}}
+    {\node[chipcon] at (39,-2-\i*6.6) {\t};}
+  \foreach \t [count=\i] in {{DC-33 Self-check kiosk},{DC-34 Federated login},{DC-35 Network ILL},{DC-36 Occupancy display},{DC-37 Holds lockers},{DC-38 Opt-in face entry}}
+    {\node[chipdef] at (78,-2-\i*6.6) {\t};}
+  \foreach \t [count=\i] in {{DC-39 Seat-booking app},{DC-40 Seat penalties},{DC-41 Noise \textsc{td}},{DC-42 Hours \textsc{td}},{DC-43 Tracking people},{DC-44 Conveyor, sorter},{DC-45 Braille embosser}}
+    {\node[chiprej] at (117,-2-\i*6.6) {\t};}
+  \node[sdbase,text width=34mm,font=\sdCodeFont,text=tagText] at (39,-101) {moves to Selected when the named owner agrees};
+  \node[sdbase,text width=34mm,font=\sdCodeFont,text=tagText] at (78,-52) {moves to Conditional only on demand evidence (counts from logs or the ILMS)};
+  \node[sdbase,text width=34mm,font=\sdCodeFont,text=tagText] at (117,-62) {reopened only if the stated reason no longer holds};
+  \node[legendbox,text width=150mm] at (-18,-134) {{\sffamily\bfseries Legend}\quad green: selected; amber: conditional on a named owner or fact; grey: deferred; red dashed: rejected. \textsc{td} recorded team decision; all other statuses are recommendations of this study. Counts are of options, not of importance.};
+\end{tikzpicture}
+\caption{Design selection: forty-five options by status, with the evidence that would move each group.}\label{fig:selection}
+\end{figure}
+
+\section{Assessment of selected and conditional options}\label{sec:assessment}
+
+Effort and reversibility are team judgements on a three-point scale (low, medium, high), not cost estimates; no costs were obtained. Authority names who can say yes. ``Changes the decision'' states the evidence that would move the option to another status.
+
+\begingroup\tablefont
+\begin{longtable}{@{}p{10mm}p{37mm}p{26mm}p{32mm}p{36mm}@{}}
+\caption{Assessment of the core design choices. Benefit and provider implications are stated as intended effects, not results.}\label{tab:dc-assess}\\
+\toprule
+\thead{DC} & \thead{User benefit; provider implication} & \thead{Authority; effort; reversibility} & \thead{Accessibility; dependencies} & \thead{Changes the decision}\\
+\midrule\endfirsthead
+\toprule
+\thead{DC} & \thead{User benefit; provider implication} & \thead{Authority; effort; reversibility} & \thead{Accessibility; dependencies} & \thead{Changes the decision}\\
+\midrule\endhead
+\bottomrule\endfoot
+DC-01, 02 & One step at the door, no rewritten laptop details; security reads one record at exit & Librarian with security and IT; medium; high (paper register returns) & Card lane works without fine motor precision of a fingerprint; desk lookup by roll number; depends on card type and ILMS module & Security needs the separate laptop book for a stated reason; card is not machine-readable\\
+DC-03 & Removes a failing step; removes a record of unknown purpose & Record owner; low; medium & Fingerprint readers fail for some users; none & A documented use of the biometric record that no other record serves\\
+DC-05, 06 & Shelf found without asking; reference staff keep a range table & Librarian, LIBSYS vendor for DC-06; low to medium; high & Braille and large-print labels; staff fetch as alternative; range table must be kept current & Unaided shelf-finding test shows no gain over asking staff\\
+DC-07 & Catalogue stops saying ``available'' for missing items; stack staff read one range a day & Librarian; medium; high & None direct; handheld reader availability & Sample audit shows catalogue and shelf already agree\\
+DC-09 & Member sees and shows how long they are away; no app, nothing written & Librarian (rule), committee; low; high & Clip must be operable one-handed and readable by colour and number; exempt accessible seats & Members do not use the clip, or rounds cannot be staffed\\
+DC-10 & Seat freed without argument; belongings kept safe; staff walk fixed rounds & Committee (custody, liability); medium; high & Accessible seats never swept; held items logged by seat, not name; staff time & Any loss from the held-items shelf; complaints that rounds feel like policing\\
+DC-12, 13 & Audiobooks for any member; braille on request with a date & Committee (licence), librarian; medium; medium & Screen reader and headphones; depends on accessible-format partners and a braille press & No member takes up either service across two semesters after promotion (counts, not visits)\\
+DC-14 & One door, a ticket and a status; one shared log with owners & Librarian; low (form and sheet); high & Paper slip at the desk and staff entry for those who prefer it; IT for a portal category & Log shows almost no requests after promotion; staff cannot keep statuses current\\
+DC-16, 17 & One answer to a rule question; dated exam notice & Librarian; low; high & Plain-language and screen-reader friendly page; exam calendar & Audit finds channels already consistent\\
+DC-18, 30 & Faults reported in place and seen to close; spaces checked before opening & Librarian (log), CFS and IT (repair); low; high & Accessible routes and seats in the checklist; CFS response & Fault queues already report closure to the library\\
+DC-19 & Members see a reply to what they said; committee sees demand & Committee; low; high & Accessible formats of the reply & Committee declines a standing item\\
+\end{longtable}
+\endgroup

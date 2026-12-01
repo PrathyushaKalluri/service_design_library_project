@@ -1,0 +1,409 @@
+% Chapter 05
+\chapter{Stakeholder and Workplace Journeys}\label{ch:journeys}
+
+\providecommand\jto{\,$\rightarrow$\,}
+\providecommand\jboth{\,$\leftrightarrow$\,}
+
+This chapter follows thirteen people through the library: seven user journeys and six provider workplace journeys. Each journey is drawn as one map with the same rows, from the stage goal and the user's actions through touchpoints, information exchanged, dependencies, waits, exceptions and recovery, pain points, opportunities and the fragmentation entries of \cref{ch:fragmentation}. Every map carries an evidence row, and its title states how the journey is known.
+
+Four bases are used, and they are not equal. A \emph{self-reported} journey rests on the student survey (\id{S-00} to \id{S-36}; self-report, $n=11$, 27 to 28 November 2026), whose respondents are six B.Tech or dual-degree and five M.Tech students; it says nothing about research scholars, faculty, staff, visitors, first-years as a group, or disabled users. An \emph{observed} element rests on team photographs of 26 November 2026 (\id{E-01} to \id{E-12}), each showing one moment. A \emph{documented} journey follows published rules and descriptions (\id{D-01} to \id{D-52}); a policy does not show that the step happens. A \emph{reconstructed scenario} is assembled from documents, team accounts and stated absences where no participant from that group took part. The librarian account \id{I-02} has no recorded date, notes or consent log and is cited as undated and unverified wherever it appears.
+
+Experience markers appear only on the two maps where the survey asked about ease or difficulty at a step. Their height shows the direction of the self-reported answer (easy above the line, difficulty below), not its intensity, and no line joins them. No map carries invented feelings, quotes or timings; a wait is shown only where a document, the survey or a team account gives one, and otherwise reads ``unknown''.
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{The thirteen journeys, their focal actors and evidence basis.}\label{tab:journey-index}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{38mm}L>{\raggedright\arraybackslash}p{30mm}@{}}
+\toprule
+\thead{Map} & \thead{Focal actor} & \thead{Scope} & \thead{Basis}\\
+\midrule
+\Cref{fig:jm-exam} & UG student & Exam-period study visit, holding a seat while away & self-reported, observed, documented\\
+\Cref{fig:jm-notheld} & PG student or research scholar & A paper or book the library does not hold & reconstructed scenario\\
+\Cref{fig:jm-induction} & First-time user & First weeks: entry, rules, catalogue, first loan, other services & self-reported, documented\\
+\Cref{fig:jm-borrow} & Borrower & Search, shelf, issue, reservation, renewal, return, fines & self-reported, documented\\
+\Cref{fig:jm-eaccess} & Member off campus & Subscribed e-resources through VPN, and failure & documented, reconstructed\\
+\Cref{fig:jm-access} & Visually impaired or print-disabled user & Whole visit and an accessible format & reconstructed scenario\\
+\Cref{fig:jm-visit} & Visitor or study-visit group & Admission, tour, reference use, learning both ways & documented, observed (published images)\\
+\Cref{fig:jm-circ} & Circulation staff & One counter day & reconstructed scenario\\
+\Cref{fig:jm-librarian} & Librarian & Paper, inter-library and purchase requests & reconstructed scenario\\
+\Cref{fig:jm-acq} & Acquisition staff & Request to shelf & documented\\
+\Cref{fig:jm-security} & Security staff & Gate, exit, closing, forgotten items & reconstructed scenario\\
+\Cref{fig:jm-facilities} & Housekeeping and repair staff & Fault or cleaning need to closure & reconstructed scenario\\
+\Cref{fig:jm-it} & IT and e-resource administration & Subscription, access, devices, faults & documented\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{User journeys}\label{sec:user-journeys}
+
+\subsection{UG student: an exam-period study visit with a held seat}
+
+\textbf{Focal actor and scope.} A B.Tech or dual-degree student who comes to the first-floor reading room to study own material in an exam period, steps away for food or a call, and leaves at closing. Borrowing is in \cref{fig:jm-borrow}.
+\textbf{Evidence basis.} Survey items \id{S-20}, \id{S-21} and \id{S-29} to \id{S-35} (self-report, $n=11$; 9 attended in the last exam period), team photographs of the reading-room notices and of an unoccupied carrel with belongings (\id{E-01} to \id{E-03}; observed, one moment each), team accounts \id{T-23}, \id{T-33}, \id{T-49} to \id{T-51}, and the published hours (\id{D-05}, \id{D-06}). There was no timed observation of an exam week.
+\textbf{Key reading.} The pressure point is not finding a seat but leaving one: 10 of 11 respondents leave something behind when they step away \evref{S-31}{self-report, n=11}, and nothing tells anyone else whether the place is in use or for how long. Entry friction is common but short (7 of 11 met at least one issue, 7 of 11 got in in under a minute). The team's decisions that noise and opening hours are not problems \evref{T-48}{team decision} \evref{T-54}{team decision} are consistent with what the map shows.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 1. UG student, exam-period study visit with a held seat \textmd{\itshape (main actor: B.Tech or dual-degree student; self-reported, observed and documented)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/5/During/phaseDuring},{6/6/After/phaseAfter}}
+  \jmsteps{{1. Check hours and plan},{2. Enter with a laptop},{3. Find a seat},{4. Study},{5. Step away, leave items},{6. Return, leave, reclaim}}
+  \jmgoal{11mm}{{Know when the reading room is open in exam week},{Get in quickly with laptop and bag},{A desk in the reading room or near the racks},{Long, quiet study on own material},{Eat, take a call or rest without losing the place},{Leave with everything; recover anything forgotten}}
+  \jmactions{13mm}{{Checks the website, FAQ or brochure, or asks friends},{Signs register, leaves bag, writes laptop details, takes token},{Walks the reading room and benches; picks a free carrel},{Studies own notes; own books allowed in the reading room},{Leaves books, laptop or bag on the desk and goes out},{Returns token, collects bag, leaves at closing}}
+  \jmtouch{13mm}{{\iconDigital\ Working Hours page, FAQ\\ \iconPhysical\ brochure},{\iconPhysical\ register, bag rack, token\\ \iconPerson\ gate staff},{\iconPhysical\ carrels; ``do not reserve seats'' notice},{\iconPhysical\ desk, sockets, reading-room rules notice},{\iconPhysical\ the belongings themselves act as the hold signal},{\iconPhysical\ token, bag rack\\ \iconPerson\ security}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{Pages\jto user: reading room 24x7 or 9 AM to 3 AM (two answers)},{User\jto register and laptop log: name, laptop details, every visit},{Room\jto user: in use or free, read from belongings only},{Notices\jto user: silence, no food, take your laptop},{Nothing passes: no return time is shown to anyone},{Token\jboth laptop entry; forgotten items\jto security at closing}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{Whoever maintains each page; no owner or date shown},{Security at the gate; IT for the biometric reader, not working},{54 reading-room seats; furniture and power from campus facilities},{Cleaning, lights and power from campus facilities},{No staff role acts on a held seat},{Security closing round and item store}}
+  \jmhidden{13mm}{{Page updates by an unnamed maintainer; published hours and counts conflict},{Register and laptop log kept; reader, purpose and retention unknown},{No seat count, round or occupancy record},{Reshelving and cleaning around readers; schedules not published},{No process: no time limit, check or release of a held seat},{Closing sweep; items stored; no log documented}}
+  \jmwait{9mm}{{},{\iconWait\ queue at register or token: 4 of 11 (S-21)},{},{},{\iconWait\ time away 15 to 60 min for 5 of 11, over 1 h for 2 (S-32)},{\iconWait\ forgotten item held until claimed; period unknown}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{Conflicting hours: relies on friends or turns up to check},{Reader not working: register only (T-49); token misplaced at exit: 1 of 11},{No seat in exams: 2 went elsewhere on campus, 1 to hostel, 1 sat at a held seat (S-30)},{Talking: staff ask for quiet on the spot (T-48)},{No round, release or custody; the notice disclaims loss (E-02)},{Item left at closing: security confirms ownership later (D-31)}}
+  \jmpain{15mm}{{Four different beliefs about closing time among 11 respondents \eid{S-35} \eid{C-01}},{7 of 11 met at least one entry issue; laptop details written again each visit \eid{S-21} \eid{T-51}},{4 of 9 exam-time visitors sometimes or often found no seat \eid{S-29}},{No evidenced pain: noise rarely or never a disturbance for 9 of 11 \eid{S-33}},{10 of 11 leave items; a desk looks taken while empty \eid{S-31} \eid{E-03}},{No daytime route for forgotten items \eid{D-31}}}
+  \jmsignal{20mm}{{2/-1/S-21: 7 of 11 an entry issue},{3/-1/S-29: 4 of 9 no seat at times},{4/1/S-33: 9 of 11 rarely or never disturbed}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{One owned statement of hours on every channel},{One entry record; laptop registered once},{},{Keep: the silent reading room works},{A visible, time-limited away signal with a named owner},{A daytime lost-property point}}
+  \jmfr{7mm}{{\frtag{FR-FS-03} \frtag{FR-BS-03}},{\frtag{FR-FS-01} \frtag{FR-BS-02}},{\frtag{FR-BS-10}},{},{\frtag{FR-FS-04} \frtag{FR-BS-01}},{\frtag{FR-BS-07}}}
+  \jmevidence{9mm}{{\ev{D-06}{published} \ev{S-35}{self-report}},{\ev{S-21}{self-report} \ev{T-51}{team account}},{\ev{S-29}{self-report} \ev{T-50}{team decision}},{\ev{S-33}{self-report} \ev{E-01}{observed}},{\ev{S-31}{self-report} \ev{E-03}{observed}},{\ev{D-31}{policy} \ev{E-02}{observed}}}
+  \failcols{2,5}
+  \jmlegend{Basis: survey self-report ($n=11$, 27 to 28 Nov 2026), team photographs (26 Nov 2026), team accounts and published pages. Steps 2, 3 and 5 rest on self-report; steps 1 and 6 on documents. No exam week was observed.}
+\end{journeymap}
+\captionof{figure}{Journey 1: an exam-period study visit by a UG student, from checking hours to reclaiming a forgotten item. Failing steps are the entry records and the held seat.}\label{fig:jm-exam}
+\end{foldout}
+
+
+\subsection{PG student or research scholar: a paper or book the library does not hold}
+
+\textbf{Focal actor and scope.} An M.Tech student or research scholar who needs a specific paper or book for coursework or a thesis, finds it is not available, and tries to get it through the library: by email for a paper, by the purchase form for a book, or through a partner library.
+\textbf{Evidence basis.} Reconstructed scenario. Research scholars are absent from the survey, and no respondent had requested anything from the library, so the survey's follow-up questions on turnaround were never shown \evref{S-26}{self-report, structural non-response}. The map follows the request form and the acquisition procedure (\id{D-22} to \id{D-25}; policy), team accounts of informal paper delivery and of one purchase that was bought after an email (\id{T-36}, \id{T-39}, \id{T-42}), a report that inter-library loan happens (\id{T-46}; team account, source not stated) and the undated, unverified librarian account \id{I-02}.
+\textbf{Key reading.} The service works for those who ask (\id{T-36}), but asking depends on knowing: 6 of 11 respondents did not know that a paper can be requested and 5 had needed something the library lacked without asking \evref{S-25}{self-report, n=11}. Between submission and arrival the requester has no status, no reference and no stated approval wait.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 2. PG student or research scholar, a paper or book the library does not hold \textmd{\itshape (main actor: M.Tech student or scholar; reconstructed scenario)}}
+  \jmphases{{1/2/Before/phaseBefore},{3/5/During/phaseDuring},{6/6/After/phaseAfter}}
+  \jmsteps{{1. Hit a gap},{2. Find a route},{3. Ask: form or email},{4. Wait},{5. Receive},{6. Use and close}}
+  \jmgoal{11mm}{{A specific paper or book for coursework or a thesis},{Know whether the library can get it, and how},{Make one request that someone owns},{Know progress and an expected date},{A usable copy, digital or print},{Borrow the new book; know the request is closed}}
+  \jmactions{13mm}{{Meets a paywall or no OPAC record; Google is the first source for 7 of 11},{Reads the FAQ or request form, asks seniors, or emails a librarian},{Book: web form, institute login, up to 5 titles, Rs 2000 cap. Paper: email},{Waits; may find the item elsewhere meanwhile},{Paper: PDF or print by email. Book: reaches the shelf or the counter},{Issues the book at the counter, 10 AM to 8 PM}}
+  \jmtouch{13mm}{{\iconDigital\ publisher site, Web OPAC},{\iconDigital\ FAQ, Book Request Form page},{\iconDigital\ form (institute login) or email to library@ or librarian@},{No touchpoint: no status page; portal tracker shows 0 tickets},{\iconDigital\ email\\ \iconPhysical\ shelf or counter},{\iconPerson\ circulation desk\\ \iconPhysical\ ID card}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{Platform\jto user: access denied, or not held},{FAQ\jto user: recommend by form or email; no paper or loan route published},{User\jto library: title, author, copies; paper citation by email},{Library\jto user: acknowledgement, approval and status not documented},{Library\jto user: the file; a ``book is in'' notice is not documented},{Counter\jto LIBSYS: loan; nothing closes the request}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{Subscriptions and recognised IP ranges},{Pages kept by an unnamed maintainer},{The librarian's inbox; acquisition section},{Library Committee approval; vendor; partner institutions},{Copyright decides digital or print (T-46)},{Circulation hours; loan limits differ by page (C-04)}}
+  \jmhidden{13mm}{{Licence negotiation through publishers and the eSS consortium},{None: the route is learnt from people},{Request copied into a list, or answered personally (I-02, undated)},{Duplication check, committee list, order, invoice to finance},{Download from own subscriptions or a partner; accession, cataloguing, labels},{No log or count of requests found}}
+  \jmwait{9mm}{{},{},{},{\iconWait\ supply 4 weeks Indian, 6 to 8 weeks foreign (D-22); approval wait not stated},{\iconWait\ 2 to 3 days registration before issue (T-36, one case)},{}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{Off campus: VPN needed first (\cref{fig:jm-eaccess})},{Does not know the library can be asked: gives up or goes elsewhere},{Form needs a password; login rule differs by page (C-10)},{Request may rest in one inbox; follow-up is by personal email},{Over Rs 2000 or out of print: no route stated},{PhD reference loan needs a faculty recommendation (D-20)}}
+  \jmpain{15mm}{{5 of 11 needed something the library lacked; none asked the library \eid{S-25}},{Paper requests unknown to 6 of 11, purchase requests to 4 \eid{S-16} \eid{S-15}},{Two channels, both ending in email; no reference number \eid{T-42}},{No status at any point; no survey data on turnaround \eid{S-26}},{Works when asked: team case heard back, book bought \eid{T-36}},{}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{Show the request route where access fails},{One published route for paper, loan and purchase},{One intake with an owner and a reference},{Status stages with dates the requester can see},{A ready notice on one stated channel},{Close the request and count it as demand}}
+  \jmfr{7mm}{{\frtag{FR-X-05}},{\frtag{FR-X-02} \frtag{FR-FS-05}},{\frtag{FR-BS-04} \frtag{FR-X-13}},{\frtag{FR-X-01} \frtag{FR-BS-04}},{\frtag{FR-X-02}},{\frtag{FR-X-04}}}
+  \jmevidence{9mm}{{\ev{S-24}{self-report} \ev{S-25}{self-report}},{\ev{D-22}{policy} \ev{D-52}{absence}},{\ev{T-39}{team account} \ev{T-42}{team account}},{\ev{D-23}{policy} \ev{S-26}{no data}},{\ev{T-36}{team account} \ev{I-02}{unverified}},{\ev{D-07}{policy} \ev{D-09}{policy}}}
+  \failcols{2,4}
+  \jmlegend{Basis: request form and manual (policy), team accounts T-36, T-39, T-42, T-46, undated librarian account I-02 (unverified). No research scholar took part; every step is reconstructed.}
+\end{journeymap}
+\captionof{figure}{Journey 2: getting a paper or book the library does not hold. The route is learnt from people, and the wait has no status.}\label{fig:jm-notheld}
+\end{foldout}
+
+\subsection{First-time user: induction in the first weeks}
+
+\textbf{Focal actor and scope.} A student in the first weeks of using the library, from first hearing about it to discovering services beyond the reading room and the counter.
+\textbf{Evidence basis.} Survey items on how rules were learnt and on awareness of services (\id{S-34}, \id{S-01} to \id{S-19}; self-report, $n=11$), the team's own account of learning rules from the website, friends and staff correction (\id{T-37}), the brochure (\id{E-06}) and published rules. First-year status was not asked, so the map is reconstructed from respondents recalling their own start.
+\textbf{Key reading.} Induction exists but reaches few: 2 of 11 learnt rules at orientation, 6 from signs, 4 from friends, 3 when staff corrected them, and 2 never really learnt them \evref{S-34}{self-report, 19 selections}. What is learnt is the door and the counter; theses, paper requests and reservations stay unknown to about half the sample.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 3. First-time user, induction in the first weeks \textmd{\itshape (main actor: new student; self-reported and documented)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/5/During/phaseDuring},{6/6/After/phaseAfter}}
+  \jmsteps{{1. Hear about the library},{2. First entry},{3. Learn the rules},{4. First catalogue search},{5. First issue},{6. Discover other services}}
+  \jmgoal{11mm}{{Know what the library offers and how to start},{Get in without a mistake},{Know what is allowed where},{Turn a title into a shelf location},{Borrow a book for the first time},{Know about e-resources, requests and theses}}
+  \jmactions{13mm}{{Attends orientation if offered, picks up a brochure, asks seniors},{Follows others at the gate: register, bag, laptop token},{Reads signs, asks friends, or is corrected by staff},{Opens Web OPAC; asks staff for the ``code''},{Brings book and ID card to the counter in counter hours},{Hears from friends when a need arises, or never}}
+  \jmtouch{13mm}{{\iconPerson\ orientation\\ \iconPhysical\ brochure \iconDigital\ website},{\iconPhysical\ register, bag rack, token\\ \iconPerson\ gate staff},{\iconPhysical\ wall notices\\ \iconPerson\ staff on the floor},{\iconDigital\ Web OPAC\\ \iconPerson\ reference desk},{\iconPerson\ circulation desk\\ \iconPhysical\ ID card, book card},{\iconDigital\ website menu of 21 items}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{Brochure\jto user: services, hours, code of conduct (E-06)},{Gate\jto user: rules by demonstration, not in writing},{Signs\jto user; staff\jto user after a breach},{OPAC\jto user: a call number, not explained (T-13)},{Counter\jto user: due date; loan limit by category (D-09)},{Website\jto user: lists by platform, no starting point}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{Academic orientation schedule (boundary; not documented)},{Security staff at the gate},{Library notices; no owner of the rule text},{LIBSYS Web OPAC; Dewey labels on ranges},{Circulation staff; LIBSYS},{Page maintenance; IT's VPN page}}
+  \jmhidden{13mm}{{Brochure printing and distribution: date and reach unknown},{Records kept at the gate (\cref{fig:jm-security})},{Rule text in five places that disagree (C-01 to C-13)},{Cataloguing and classification (D-19)},{Loan recorded in LIBSYS and on a card (T-13)},{Subscriptions, lists and guides kept separately}}
+  \jmwait{9mm}{{},{},{},{},{\iconWait\ counter open 10 AM to 8 PM only (D-07)},{}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{Missed orientation: learns from friends},{Mistake corrected by staff on the spot},{2 of 11 never really learnt the rules},{Asks staff; a helper fetches the book (T-13)},{No physical ID card: no issue (S-23, 1 respondent)},{Google first for 7 of 11 (S-24)}}
+  \jmpain{15mm}{{Orientation reached 2 of 11 \eid{S-34}},{Unsure whether register or biometric counts: 3 of 11 \eid{S-21}},{Rules differ by channel \eid{C-12} \eid{S-35}},{OPAC unknown to 4 of 11 \eid{S-04}},{No pain evidenced: all 7 recent issues within 5 min \eid{S-22}},{Did not know theses 6, paper requests 6, reservation 5 of 11 \eid{S-14} \eid{S-16} \eid{S-08}}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{A whole-visit induction from entry to requests},{One entry step shown at the door},{One rules source used by every channel},{Explain the call number where it appears},{Keep: the issue step is quick},{A service menu by need, not by platform}}
+  \jmfr{7mm}{{\frtag{FR-X-05}},{\frtag{FR-FS-01}},{\frtag{FR-FS-03} \frtag{FR-BS-03}},{\frtag{FR-FS-02}},{},{\frtag{FR-X-05} \frtag{FR-FS-05}}}
+  \jmevidence{9mm}{{\ev{S-34}{self-report} \ev{E-06}{published}},{\ev{S-21}{self-report} \ev{T-37}{team account}},{\ev{S-34}{self-report} \ev{C-12}{documents}},{\ev{S-04}{self-report} \ev{T-13}{team account}},{\ev{S-22}{self-report} \ev{S-23}{self-report}},{\ev{S-14}{self-report} \ev{S-24}{self-report}}}
+  \failcols{1,6}
+  \jmlegend{Basis: survey self-report ($n=11$; first-year status not asked), team account T-37, brochure and web pages. No session with first-year students; the sequence is reconstructed from recalled learning.}
+\end{journeymap}
+\captionof{figure}{Journey 3: induction in the first weeks. Rules are learnt at the door and from signs; services beyond the counter are discovered late or not at all.}\label{fig:jm-induction}
+\end{foldout}
+
+\subsection{Borrower: search, shelf, issue, reservation, renewal and return}
+
+\textbf{Focal actor and scope.} A student borrower across one loan cycle: catalogue search, finding the copy, issue, a reservation when the copy is out, renewal, and return, including returns after the counter closes at 8 PM and on Sundays, fines and clearance.
+\textbf{Evidence basis.} Survey items on the service grid and the last issue (\id{S-04} to \id{S-08}, \id{S-17} to \id{S-19}, \id{S-22}, \id{S-23}; self-report, $n=11$, 7 recent issuers), the published loan rules and their conflicts (\id{D-07} to \id{D-16}, \id{C-03}, \id{C-07} to \id{C-09}; policy) and the team's account of the issue sequence (\id{T-13}, \id{T-24}). No counter session was observed.
+\textbf{Key reading.} The counter step works: all seven recent issues were completed within five minutes \evref{S-22}{self-report}. The difficulty sits on either side of it: finding the copy on the racks (hard for 3 of 6 users) and the parts of the cycle that depend on a notice or a rule the borrower cannot see, such as the reservation intimation, the renewal rule and the overdue reminder that comes only after the due date.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 4. Borrower, search to return including after counter hours \textmd{\itshape (main actor: student borrower; self-reported and documented)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/5/During/phaseDuring},{6/6/After/phaseAfter}}
+  \jmsteps{{1. Search},{2. Find on the shelf},{3. Issue at the counter},{4. Reserve and collect},{5. Renew},{6. Return, pay, clear}}
+  \jmgoal{11mm}{{Know if the library has it, and where},{The book in hand},{Leave with the loan recorded},{A copy that is out on loan},{Keep the book longer},{Return on time, also after hours; settle fines; no-dues}}
+  \jmactions{13mm}{{Searches Web OPAC or asks staff; only 2 of 11 had used OPAC},{Walks to the racks by call number; asks a helper},{Hands book and ID; card filled with roll number; staff enter the loan},{Reserves on OPAC (items on loan only); waits for intimation; collects},{Brings the book to the counter; allowed unless reserved},{Returns at the counter; pays a fine online or at the counter; submits receipt}}
+  \jmtouch{13mm}{{\iconDigital\ Web OPAC\\ \iconPerson\ reference desk},{\iconPhysical\ racks, range labels\\ \iconPerson\ helper},{\iconPerson\ circulation desk\\ \iconPhysical\ book card, ID card},{\iconDigital\ OPAC reservation; intimation channel not stated},{\iconPerson\ counter\\ \iconPhysical\ the book itself},{\iconPerson\ counter \iconDigital\ payment link, overdue email}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{OPAC\jto user: call number and status (record view not captured)},{Range label\jto user: Dewey number only},{User\jto card, LIBSYS, staff: roll number, ID, book},{Staff or LIBSYS\jto user: ready; collect within 24 h (D-13)},{Counter\jto LIBSYS: new due date},{LIBSYS\jto user: overdue email after the due date only (D-14)}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{LIBSYS10 and its vendor; catalogue quality},{Reshelving routine (undocumented); stock check every 5 years (D-38)},{LIBSYS, RFID; counter staffing},{Circulation staff send the intimation (I-02, undated)},{Two renewal rules (C-07)},{Payment gateway, finance; ``No Dues'' ticket (D-16)}}
+  \jmhidden{13mm}{{Cataloguing, classification, list publishing},{Return-to-shelf and shelf order; not documented},{Loan kept in LIBSYS and on a card; ID held at issue (T-13)},{Reservation queue held in LIBSYS},{Rule check: reserved or not},{Receipt matched to the account by hand (inference)}}
+  \jmwait{9mm}{{},{\iconWait\ waiting for a helper: unmeasured},{\iconWait\ under 2 min for 3, 2 to 5 min for 4 of 7 (S-22)},{\iconWait\ until the borrower returns; then 24 h to collect},{},{\iconWait\ after 8 PM: next counter day; Sunday hours unstated (C-03)}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{No record found: asks staff, or Google},{Shown available, not on the shelf: no documented route},{No ID card: no issue (S-23, 1 respondent)},{Window missed: reservation cancelled (D-13)},{Book reserved by another: return instead},{No after-hours drop documented; lost book rules conflict (C-06)}}
+  \jmpain{15mm}{{OPAC unknown to 4 of 11 \eid{S-04}},{Racks hard for 3 of 6 users \eid{S-05}},{One loan kept several ways (team account) \eid{T-13}},{Reservation unknown to 5 of 11 \eid{S-08}},{Must bring the book; rules conflict \eid{C-07}},{No pre-due reminder; two payment procedures \eid{D-14} \eid{C-08}}}
+  \jmsignal{20mm}{{2/-1/S-05: hard for 3 of 6 users},{3/1/S-22: all 7 done within 5 min},{6/1/S-17: easy for 5 of 6 users}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{Show floor and range with the call number},{A shelf check and a missing-copy route},{Keep the fast issue; drop duplicate records},{One stated ready-notice channel and window},{Renew without the book when not reserved},{Pre-due reminder; after-hours return; receipt matched in LIBSYS}}
+  \jmfr{7mm}{{\frtag{FR-FS-03}},{\frtag{FR-FS-02} \frtag{FR-BS-13}},{\frtag{FR-BS-05}},{\frtag{FR-X-03} \frtag{FR-FS-06}},{\frtag{FR-FS-08}},{\frtag{FR-X-06}}}
+  \jmevidence{9mm}{{\ev{S-04}{self-report} \ev{D-18}{published}},{\ev{S-05}{self-report} \ev{D-38}{policy}},{\ev{S-22}{self-report} \ev{T-13}{team account}},{\ev{D-13}{policy} \ev{C-09}{documents}},{\ev{D-12}{policy} \ev{S-18}{self-report}},{\ev{D-07}{policy} \ev{D-15}{policy}}}
+  \failcols{2,4}
+  \jmlegend{Basis: survey self-report ($n=11$; 7 had issued recently, 6 had used the racks), published loan rules (LIB03, LIB10, LIB28), team accounts T-13 and T-24. No counter session or reservation was observed.}
+\end{journeymap}
+\captionof{figure}{Journey 4: one loan cycle. The counter works; the steps that rely on the shelf or on a notice do not show the borrower what is happening.}\label{fig:jm-borrow}
+\end{foldout}
+
+\subsection{Member off campus: subscribed e-resources through VPN}
+
+\textbf{Focal actor and scope.} A student or scholar who needs a subscribed paper or e-book from a hostel room or from home, which requires the institute VPN, and what happens when access fails.
+\textbf{Evidence basis.} Published access rules and lists (\id{D-08}, \id{D-32} to \id{D-34}; policy and published), two screenshots of on-campus moments (\id{E-09}, \id{E-10}; observed), survey items on e-resource use and on whom respondents would ask (\id{S-11} to \id{S-13}, \id{S-27}, \id{S-28}; self-report), the ticket categories that place VPN with IT (\id{D-45}) and the undated, unverified account that failed access is handled by staff downloading and emailing (\id{I-02}). No respondent reported a failure \evref{S-27}{self-report, n=11}, so the failure and recovery steps are reconstructed.
+\textbf{Key reading.} On campus this is the smoothest route in the library: the platform recognises the institute address and the user does nothing. Off campus the route passes to IT's VPN, and a failure has no owner that the user can find: asked hypothetically, 4 of 11 would ask library staff, 3 did not know whom to ask and 2 would ask nobody \evref{S-28}{self-report}.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 5. Member off campus, subscribed e-resources through VPN \textmd{\itshape (main actor: student or scholar; documented, failure steps reconstructed)}}
+  \jmphases{{1/2/Before/phaseBefore},{3/5/During/phaseDuring},{6/6/After/phaseAfter}}
+  \jmsteps{{1. Need a source off campus},{2. Find the right platform},{3. Get VPN access},{4. Read or download},{5. Access fails},{6. Seek help, recover}}
+  \jmgoal{11mm}{{Read a paper or e-book from a hostel room or home},{Know which subscription covers it},{Be recognised as a member},{Use the full text within licence terms},{Understand why it failed},{Get the text another way}}
+  \jmactions{13mm}{{Searches Google or Scholar first; 7 of 11 start with Google},{Opens the library's e-journal, e-book and database pages},{Follows ``Get VPN details'' to IT's VPN; installs and connects},{Opens the platform and clicks ``Read'' (E-09)},{Meets a paywall, login loop or block},{Emails a librarian, asks friends, or gives up}}
+  \jmtouch{13mm}{{\iconDigital\ search engine, publisher site},{\iconDigital\ e-journals, e-books, databases pages and guides},{\iconDigital\ VPN page and client (IT)},{\iconDigital\ platform banner ``logged in to IIIT Hyderabad'' (E-10)},{\iconDigital\ error screen; no library status page},{\iconDigital\ email \iconPerson\ librarian\\ \iconDigital\ IT Help Portal}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{Platform\jto user: paywall unless the institute is recognised},{Library pages\jto user: platform lists, user guides},{IT\jto user: VPN credentials and setup},{Platform\jto user: recognised by IP address},{Platform\jto user: an error; nothing reaches the library},{User\jto librarian: citation; librarian\jto user: PDF (I-02)}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{Licences bought through publishers and the eSS consortium (D-33)},{Page maintenance; lists differ by page (C-21)},{IT Services VPN, a Help Portal category (D-45)},{Publisher IP ranges; fair-use rules (D-32)},{IT, publisher and library: no shared owner},{The librarian's own access and time}}
+  \jmhidden{13mm}{{Subscription renewals; usage reviewed yearly (I-02, undated)},{Lists and guides published per platform},{VPN accounts and network configuration},{Publisher monitors downloads; may block the institute},{IT ticket queue, if a ticket is raised},{Informal download and email delivery (T-39)}}
+  \jmwait{9mm}{{},{},{\iconWait\ setup time unknown},{},{},{\iconWait\ email reply time unknown}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{On campus no step is needed},{Title not in any list: request route (\cref{fig:jm-notheld})},{VPN fails: IT ticket; the library is not told},{Bulk download: whole institute may be blocked (D-32)},{No failures among 11 respondents (S-27)},{3 of 11 would not know whom to ask (S-28)}}
+  \jmpain{15mm}{{Google first for 7 of 11 \eid{S-24}},{Platform lists differ across FAQ, manual and web \eid{C-21}},{4 of 11 did not know off-campus access exists \eid{S-13}},{E-journals: 0 of 11 users; 10 knew, unused \eid{S-12}},{No failure data either way \eid{S-27}},{Hypothetical first contact: staff 4, don't know 3, nobody 2 \eid{S-28}}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{A library entry point at the search moment},{One subscription list from one source},{Explain the VPN step on library pages},{Keep: on-campus access needs no step},{A named owner and route for access faults},{Record paper deliveries as demand}}
+  \jmfr{7mm}{{\frtag{FR-X-05}},{\frtag{FR-FS-03} \frtag{FR-BS-03}},{\frtag{FR-BS-08}},{},{\frtag{FR-BS-08} \frtag{FR-X-07}},{\frtag{FR-X-02} \frtag{FR-FS-05}}}
+  \jmevidence{9mm}{{\ev{S-24}{self-report}},{\ev{D-34}{published} \ev{C-21}{documents}},{\ev{D-08}{published} \ev{S-13}{self-report}},{\ev{E-09}{observed} \ev{E-10}{observed}},{\ev{S-27}{self-report} \ev{D-45}{published}},{\ev{S-28}{self-report} \ev{I-02}{unverified}}}
+  \failcols{5,6}
+  \jmlegend{Basis: published access rules and lists, two on-campus screenshots (E-09, E-10), survey self-report ($n=11$), undated account I-02 (unverified). No off-campus session observed; steps 5 and 6 are reconstructed.}
+\end{journeymap}
+\captionof{figure}{Journey 5: subscribed e-resources from off campus. Access passes from the library's pages to IT's VPN, and a failure has no owner the user can see.}\label{fig:jm-eaccess}
+\end{foldout}
+
+\subsection{Visually impaired or print-disabled user (reconstructed)}
+
+\textbf{Focal actor and scope.} A member who cannot read standard print, from finding out what support exists to entering, finding material, obtaining an accessible format, using a desktop and leaving, including an evacuation.
+\textbf{Evidence basis.} Reconstructed scenario. No disabled or print-disabled person took part, and the survey did not ask about disability. Every cell follows what documents state or leave out: no library document describes accessibility, accessible formats or assistance roles \evref{D-52}{absence across LIB01 to LIB28}; entry relies on a handwritten register (\id{D-51}); the fire poster lists phone numbers without an assistance role (\id{E-04}; observed). The team has decided that the redesign includes an audiobook service and braille on request \evref{T-53}{team decision, no demand evidence}.
+\textbf{Key reading.} Nothing in the published service tells this user where to start. Informal help may exist (staff fetch books on request, papers are emailed as files), but none of it is stated, so whether this journey succeeds depends on who is on shift. Experience is unknown and is not drawn.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 6. Visually impaired or print-disabled user \textmd{\itshape (main actor: member with a print disability; reconstructed scenario, no participant)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/5/During/phaseDuring},{6/6/After/phaseAfter}}
+  \jmsteps{{1. Learn what support exists},{2. Enter},{3. Find material},{4. Get an accessible format},{5. Study and use a desktop},{6. Leave, or evacuate}}
+  \jmgoal{11mm}{{Know before coming what help is available},{Enter without a written step},{Locate the item without reading shelf labels},{Text as audio, braille or screen-readable file},{A desktop with assistive software},{Leave safely, including in an emergency}}
+  \jmactions{13mm}{{Searches website, FAQ and manual: no accessibility page (D-52)},{Is asked to write in the register and give laptop details},{Needs OPAC results and range labels read; asks staff},{Asks staff for an accessible copy; no route published},{Uses a library desktop; installing software not allowed (D-30)},{Follows the fire poster; lifts not to be used (E-04)}}
+  \jmtouch{13mm}{{\iconDigital\ website, FAQ},{\iconPhysical\ handwritten register\\ \iconPerson\ gate staff},{\iconDigital\ OPAC \iconPhysical\ range labels\\ \iconPerson\ staff},{\iconPerson\ staff in person or by email},{\iconDigital\ library desktop},{\iconPhysical\ fire poster\\ \iconPerson\ whoever is on shift}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{Pages\jto user: no accessibility statement or contact},{User\jto register: handwriting required},{Staff\jto user: location spoken, if asked},{User\jto staff: format need; receiver not named},{Policy\jto user: no installs, no personal accessories},{Poster\jto user: three phone numbers; no assistance role}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{Page owner (none named)},{Security; register design},{Staff availability; four staff share extension 1305 (D-27)},{Copyright rules; no braille or audio partner named},{IT desktop image (D-45)},{Safety roles, not named}}
+  \jmhidden{13mm}{{None documented},{None documented},{Fetch by a helper, as for other users (T-13)},{Informal download and email of papers (T-39) may serve a screen reader},{None documented},{Evacuation procedure without assisted route}}
+  \jmwait{9mm}{{},{},{\iconWait\ unknown},{\iconWait\ unknown},{},{}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{Calls the library; the extension is shared (D-27)},{Staff may write for the user: practice unknown},{Staff fetch: informal, not a stated service},{No format available: outcome unknown},{Own device: allowed in the reading room; desktop rules conflict (C-13)},{Assisted evacuation: no plan found}}
+  \jmpain{15mm}{{No published provision \eid{D-52}},{A written register is the only stated route \eid{D-51}},{Shelf finding is visual; racks hard for sighted users too \eid{S-05}},{No accessible-format route \eid{D-52}},{Assistive software not stated \eid{D-30}},{``Do not use lifts'' without an alternative \eid{E-04}}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{An accessibility statement and one contact},{An entry alternative to handwriting},{Staff fetch on request as a stated service},{Accessible-format and audiobook requests (T-53)},{Assistive software on at least one desktop},{A named assistance role in evacuation}}
+  \jmfr{7mm}{{\frtag{FR-X-10} \frtag{FR-FS-05}},{\frtag{FR-FS-01}},{\frtag{FR-FS-02}},{\frtag{FR-X-10}},{\frtag{FR-X-07}},{\frtag{FR-BS-12}}}
+  \jmevidence{9mm}{{\ev{D-52}{absence}},{\ev{D-51}{policy} \ev{T-51}{team account}},{\ev{D-27}{published} \ev{S-05}{self-report}},{\ev{D-52}{absence} \ev{T-53}{decision}},{\ev{D-30}{policy} \ev{C-13}{documents}},{\ev{E-04}{observed}}}
+  \failcols{1,4,6}
+  \jmlegend{Basis: documents and their absences only (D-52), one team photograph (E-04), team decision T-53. No disabled participant; every step is a reconstructed scenario and no experience is shown.}
+\end{journeymap}
+\captionof{figure}{Journey 6: a visually impaired or print-disabled user, reconstructed from documents and their absences. Every step depends on informal help that is not stated anywhere.}\label{fig:jm-access}
+\end{foldout}
+
+\subsection{Visitor or study-visit group}
+
+\textbf{Focal actor and scope.} Two related routes: an individual external visitor who may consult print material, and a group such as MLISc students who come to see how the library runs. The last step includes the reverse direction, IIITH librarians visiting other libraries.
+\textbf{Evidence basis.} The visitor rule in the FAQ (\id{D-03}; policy), conflicting membership statements (\id{C-11}), published images of an undated MLISc visit showing the entrance, gate barriers, a counter system demonstration, an office briefing and a stack tour (\id{E-14}, \id{D-43}; published), and the team's account that visitors come to see services and that IIITH librarians visit other libraries \evref{T-52}{team account}. No visitor was interviewed.
+\textbf{Key reading.} The library shows its work openly, which is a strength to keep. The let-in step at the gate is not written anywhere, and nothing records what either side learns from a visit.
+
+\begin{foldout}
+\begin{journeymap}[cols=6,colw=58mm,labelw=34mm]{Journey 7. Visitor or study-visit group \textmd{\itshape (main actor: external visitor or visiting group; documented and published images)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/4/During/phaseDuring},{5/6/After/phaseAfter}}
+  \jmsteps{{1. Arrange the visit},{2. Arrive at the gate},{3. Tour and demonstration},{4. Consult print material},{5. Leave},{6. Learning, both ways}}
+  \jmgoal{11mm}{{Permission and a date},{Be admitted as an individual or group},{See how the gate, stacks, counter and office work},{Read print material on site},{Exit without disturbing readers},{Carry ideas home; IIITH staff learn from others}}
+  \jmactions{13mm}{{Host institution or visitor contacts the library office; brings a letter},{Shows letter, institute ID and Aadhaar (individual, D-03); group let in},{Group tours entrance and stacks; sees counter system and office briefing},{Reads print on site; no borrowing (D-03)},{Leaves through the gate},{Visitors return to their course; IIITH librarians visit other libraries}}
+  \jmtouch{13mm}{{\iconPerson\ library office\\ \iconPhysical\ introduction letter},{\iconPhysical\ gate, register\\ \iconPerson\ security},{\iconPerson\ staff guide\\ \iconDigital\ counter system on screen},{\iconPhysical\ stacks, reading tables},{\iconPhysical\ gate},{\iconDigital\ events page with photographs}}
+  \jmrow[cell]{Information exchanged}{what passes, which way}{13mm}{{Visitor\jto office: letter, purpose; office\jto gate: not written},{Visitor\jto register: identity},{Staff\jto visitors: process demonstration},{No account is created; print only},{Register exit, if recorded},{Photographs published; no visit note found}}
+  \jmrow[peoplecell]{Dependencies}{people, systems, units behind it}{13mm}{{Librarian's approval (inference)},{Security on duty},{Staff time away from the counter (inference)},{Reference-only rules (D-20)},{Security},{Library Committee for any change (D-25)}}
+  \jmhidden{13mm}{{Approval and date fixed by the office},{Gate told, or not},{Staff prepare the demonstration},{Reprography as per copyright, if copies are needed (D-40)},{None documented},{Events page updated; ideas discussed informally (inference)}}
+  \jmrow[extracell]{Exceptions and recovery}{when the step fails}{14mm}{{No letter: rules differ on who may enter (C-11)},{Gate not told: let-in step unwritten},{Visit in an exam period: clash unknown},{Copy needed: reprographic service (D-40)},{},{Idea from a visit: path to change not recorded}}
+  \jmpain{15mm}{{Membership and visitor rules differ by page \eid{C-11}},{Let-in step not written \eid{D-52}},{No evidence either way},{},{},{Learning not captured \eid{T-52}}}
+  \jmrow[opp]{Opportunities}{directions, not yet selected}{11mm}{{A written visitor and group admission step},{Gate told in advance of a visit},{Keep: the library shows its work openly},{},{},{A one-page visit note to the committee}}
+  \jmfr{7mm}{{\frtag{FR-X-09}},{\frtag{FR-X-09} \frtag{FR-BS-02}},{},{},{},{\frtag{FR-X-11}}}
+  \jmevidence{9mm}{{\ev{D-03}{policy} \ev{C-11}{documents}},{\ev{D-03}{policy} \ev{D-51}{policy}},{\ev{E-14}{published} \ev{D-43}{published}},{\ev{D-03}{policy} \ev{D-40}{published}},{},{\ev{T-52}{team account}}}
+  \failcols{2,6}
+  \jmlegend{Basis: FAQ visitor rule (D-03), published images of an undated MLISc visit (E-14, D-43), team account T-52. No visitor or host staff interviewed; no waits are evidenced, so the wait row is omitted.}
+\end{journeymap}
+\captionof{figure}{Journey 7: an external visitor or study-visit group, and the reverse visits by IIITH librarians. The admission step and the learning from visits are unrecorded.}\label{fig:jm-visit}
+\end{foldout}
+
+\section{Provider workplace journeys}\label{sec:provider-journeys}
+
+The same service is a daily workplace for the people who run it. The six maps below follow a role through one working cycle. No staff, security, housekeeping or IT session took place, so each is reconstructed from published procedure, ticket categories, team accounts and the undated, unverified librarian account \id{I-02}; where a step is not described anywhere, the cell says so. The rows match the user maps except that the stage goal is given in the prose and actions are the provider's own.
+
+\providecommand\pjAct{12mm}\providecommand\pjRow{11mm}\providecommand\pjPain{12mm}\providecommand\pjSmall{6.5mm}
+
+\subsection{Circulation staff: one counter day}
+
+\textbf{Focal actor and scope.} A member of circulation staff from opening the counter at 10 AM to closing it at 8 PM, covering issue, return, renewal, reservations, fines, receipts and no-dues. The goal is a correct loan record and a borrower who leaves with the book.
+\textbf{Evidence basis.} Reconstructed scenario from the circulation rules (\id{D-07}, \id{D-10} to \id{D-16}; policy), the team's account of the issue sequence (\id{T-13}, \id{T-24}), the staff list (\id{D-27}) and \id{I-02} (undated, unverified) for reservation intimation.
+\textbf{Key reading.} One loan is written in several places, and the counter closes four hours before the building. Nothing documents how open items pass from one shift or one day to the next.
+
+\begin{widepage}
+\begin{journeymap}[cols=5,colw=42mm,labelw=28mm,gap=1mm]{Journey 8. Circulation staff, one counter day \textmd{\itshape (reconstructed scenario)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/4/During/phaseDuring},{5/5/After/phaseAfter}}
+  \jmsteps{{1. Open the counter},{2. Issue loans},{3. Returns, renewals, holds},{4. Fines, receipts, no-dues},{5. Close at 8 PM}}
+  \jmrow[action]{Provider actions}{}{\pjAct}{{Opens at 10 AM; LIBSYS, RFID and card files ready},{Takes book and ID; card filled with roll number; LIBSYS entry},{Discharges; renews with the book present; sends hold intimation},{Takes fine payment or receipt; issues no-dues on request},{Closes; the building stays open to midnight}}
+  \jmtouch{\pjRow}{{\iconSystem\ LIBSYS, RFID, card file},{\iconPerson\ student \iconPhysical\ book card, ID},{\iconSystem\ LIBSYS reservation queue},{\iconDigital\ payment link, email \iconPhysical\ receipt},{\iconPhysical\ counter shut}}
+  \jmrow[cell]{Information exchanged}{}{\pjRow}{{Previous day\jto today: no handover note documented},{Card, LIBSYS, ID held: one loan, several records},{Staff\jto reserver: ready notice, channel unstated},{Receipt\jto counter\jto account: reconciled by hand (inference)},{Returns after 8 PM wait for the next counter day}}
+  \jmrow[peoplecell]{Dependencies}{}{\pjRow}{{IT for RFID and biometric devices; LIBSYS vendor},{Six named staff, four on one extension (D-27)},{Renewal and hold rules that conflict (C-07, C-09)},{Finance, payment gateway; ``No Dues'' ticket},{Security for the building after 8 PM}}
+  \jmrow[extracell]{Exceptions and recovery}{}{\pjRow}{{Device down: manual fallback unknown},{No ID card: no issue (S-23)},{Hold not collected in 24 h: cancelled (D-13)},{Lost book: two replacement rules (C-06)},{Sunday: returns and renewals, hours unstated}}
+  \jmpain{\pjPain}{{Continuity between shifts undocumented \eid{D-52}},{Duplicate recording \eid{T-13}},{Reservation unknown to 5 of 11 users \eid{S-08}},{Two payment procedures published \eid{C-08}},{Counter and building windows differ \eid{D-07}}}
+  \jmrow[opp]{Opportunities}{}{\pjRow}{{A shift log of open items},{One loan record},{One stated ready-notice channel},{Receipt matched in LIBSYS},{An after-hours return route}}
+  \jmfr{\pjSmall}{{\frtag{FR-BS-15}},{\frtag{FR-BS-05}},{\frtag{FR-X-03} \frtag{FR-FS-06}},{\frtag{FR-X-06}},{\frtag{FR-FS-06}}}
+  \jmevidence{\pjSmall}{{\eid{D-07} \eid{D-45}},{\eid{T-13} \eid{T-24}},{\eid{D-13} \eid{I-02}},{\eid{D-15} \eid{C-08}},{\eid{D-05} \eid{C-03}}}
+  \failcols{2,3}
+  \jmlegend{Reconstructed from circulation rules (policy), team accounts T-13, T-24 and undated account I-02 (unverified). No counter staff session.}
+\end{journeymap}
+\captionof{figure}{Journey 8: a circulation counter day, reconstructed from rules and team accounts.}\label{fig:jm-circ}
+\end{widepage}
+
+\subsection{Librarian: paper, inter-library and purchase requests}
+
+\textbf{Focal actor and scope.} The librarian (or a delegate) handling a request for material the user cannot reach: a paywalled paper, an item from another library, or a purchase. The goal is a delivered copy and a closed request.
+\textbf{Evidence basis.} Reconstructed scenario. Team accounts state that faculty and students email librarians for inaccessible papers, which are downloaded and emailed (\id{T-39}), and that the library consults other institutions and supplies digital or print copies within copyright (\id{T-46}; source not stated). \id{I-02} (undated, unverified) adds that both form and email requests reach email. No library document describes paper delivery or inter-library loan \evref{D-52}{absence}; the portal's library tracker showed no tickets at capture (\id{D-44}).
+\textbf{Key reading.} A real service runs through one person's inbox. Its volume, turnaround and outcomes are not recorded, so neither cover during absence nor demand for subscriptions can be planned from it.
+
+\begin{widepage}
+\begin{journeymap}[cols=5,colw=42mm,labelw=28mm,gap=1mm]{Journey 9. Librarian, paper, inter-library and purchase requests \textmd{\itshape (reconstructed scenario)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/4/During/phaseDuring},{5/5/After/phaseAfter}}
+  \jmsteps{{1. Request arrives},{2. Triage},{3. Fulfil in house},{4. Go outside},{5. Deliver and close}}
+  \jmrow[action]{Provider actions}{}{\pjAct}{{Email to librarian@ or library@, form entry, or in person},{Checks holdings and subscriptions; decides download, partner or purchase},{Downloads from own subscriptions; emails the file},{Asks another institution, or passes to acquisition},{Sends a copy, digital or print, within copyright}}
+  \jmtouch{\pjRow}{{\iconDigital\ personal and shared inboxes},{\iconSystem\ LIBSYS, OPAC, publisher platforms},{\iconDigital\ publisher platform, email},{\iconDigital\ email to partner libraries (not named)},{\iconDigital\ email \iconPhysical\ print}}
+  \jmrow[cell]{Information exchanged}{}{\pjRow}{{Requester\jto librarian: citation, need},{Catalogue\jto librarian: held or not},{Librarian\jto requester: the file},{Librarian\jboth partner: request and copy},{No log or count; tracker at 0 tickets (D-44)}}
+  \jmrow[peoplecell]{Dependencies}{}{\pjRow}{{The inbox owner being present},{Licence terms (D-32)},{Subscriptions in force},{Informal partner relationships},{Copyright judgement}}
+  \jmwait{\pjSmall}{{},{},{},{\iconWait\ partner turnaround unknown},{}}
+  \jmrow[extracell]{Exceptions and recovery}{}{\pjRow}{{Librarian away: cover not documented},{Over Rs 2000 or out of print: route unstated},{Not subscribed: go outside},{Partner cannot supply: outcome not recorded},{User never asks: 6 of 11 did not know (S-16)}}
+  \jmpain{\pjPain}{{Requests held in a personal inbox \eid{T-39}},{Decision rules unwritten \eid{D-52}},{Workload invisible \evtag{inference}},{Inter-library loan in no document \eid{T-46}},{No demand count \eid{D-44}}}
+  \jmrow[opp]{Opportunities}{}{\pjRow}{{A shared intake with an owner},{Written triage rules},{Count deliveries},{Named partners and expected times},{A closure message and a log}}
+  \jmfr{\pjSmall}{{\frtag{FR-BS-04} \frtag{FR-FS-05}},{\frtag{FR-X-02}},{\frtag{FR-X-04}},{\frtag{FR-X-02}},{\frtag{FR-X-04} \frtag{FR-X-13}}}
+  \jmevidence{\pjSmall}{{\eid{T-39} \eid{D-22}},{\eid{I-02}},{\eid{T-39}},{\eid{T-46} \eid{D-52}},{\eid{D-44} \eid{S-16}}}
+  \failcols{1,5}
+  \jmlegend{Reconstructed from team accounts T-39, T-46 and undated account I-02 (unverified); no request log, no librarian session recorded.}
+\end{journeymap}
+\captionof{figure}{Journey 9: the librarian's handling of paper, inter-library and purchase requests.}\label{fig:jm-librarian}
+\end{widepage}
+
+\subsection{Acquisition staff: from request to shelf}
+
+\textbf{Focal actor and scope.} Acquisition and cataloguing staff from collecting requests to a processed book on the shelf. The goal is the right book, approved, paid for, catalogued and findable.
+\textbf{Evidence basis.} Documented procedure (\id{D-19}, \id{D-22} to \id{D-24}, \id{D-37}, \id{D-41}; LIB28 pp.\,4 to 7, policy), the form's stated supply times (\id{D-22}), one team purchase case with 2 to 3 days of processing before issue (\id{T-36}), and published new-arrival lists with metadata errors (\id{D-37}, \id{C-22}). A policy does not show that each step happens as written.
+\textbf{Key reading.} The procedure is the best-documented backstage chain in the library, yet it has no step that tells the requester anything, and the supply time promised on the form starts only after a committee approval whose timing is not stated.
+
+\begin{widepage}
+\begin{journeymap}[cols=5,colw=42mm,labelw=28mm,gap=1mm]{Journey 10. Acquisition staff, from request to shelf \textmd{\itshape (documented procedure)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/4/During/phaseDuring},{5/5/After/phaseAfter}}
+  \jmsteps{{1. Collect requests},{2. Check and list},{3. Committee approval},{4. Order, receive, pay},{5. Process, shelve, announce}}
+  \jmrow[action]{Provider actions}{}{\pjAct}{{Gathers form entries, emails, exhibition picks, faculty requisitions, gifts},{Duplication check in LIBSYS; prepares the list},{List goes to the Library Committee; orders follow approval},{Orders from a vendor; certifies the invoice to finance},{Accession, AACR2, Dewey, labels, RFID tag; shelf; new-arrivals list}}
+  \jmtouch{\pjRow}{{\iconDigital\ form, inbox; exhibitions},{\iconSystem\ LIBSYS acquisition},{\iconPerson\ committee meeting},{\iconPerson\ vendor \iconDigital\ invoice},{\iconSystem\ LIBSYS cataloguing \iconDigital\ list PDF}}
+  \jmrow[cell]{Information exchanged}{}{\pjRow}{{Requester\jto acquisition: titles},{LIBSYS\jto staff: already held?},{Committee\jto staff: approved list; minutes in 8 days},{Vendor\jto library: books, invoice; library\jto finance},{Catalogue\jto users: OPAC record, list; requester not told}}
+  \jmrow[peoplecell]{Dependencies}{}{\pjRow}{{Form login; ``separate forms'' stated, one exists (C-16)},{LIBSYS},{Meetings at least 3 per semester (policy); secretary role conflicts (C-14)},{Vendors reviewed yearly; finance},{Cataloguing staff time}}
+  \jmwait{\pjSmall}{{},{},{\iconWait\ to next meeting: unstated},{\iconWait\ 4 or 6 to 8 weeks (D-22)},{\iconWait\ 2 to 3 days (T-36)}}
+  \jmrow[extracell]{Exceptions and recovery}{}{\pjRow}{{Course lists not matched to holdings; donations without a route},{Already held: requester told? Not stated},{Not approved: reply not documented},{Delayed or out of print: chase route unstated},{Errors reach published lists (C-22)}}
+  \jmpain{\pjPain}{{No single log across channels \eid{D-44}},{},{Promised supply time excludes approval \eid{D-22}},{Requester sees nothing \eid{S-26}},{Irregular, error-prone lists \eid{D-37} \eid{C-22}}}
+  \jmrow[opp]{Opportunities}{}{\pjRow}{{One intake log},{Tell the requester ``already held''},{State approval timing},{Visible status stages},{Tell the requester when shelved}}
+  \jmfr{\pjSmall}{{\frtag{FR-BS-04} \frtag{FR-X-08} \frtag{FR-X-12}},{\frtag{FR-X-01}},{\frtag{FR-BS-04} \frtag{FR-X-04}},{\frtag{FR-X-01}},{\frtag{FR-BS-16} \frtag{FR-X-01}}}
+  \jmevidence{\pjSmall}{{\eid{D-22} \eid{D-41}},{\eid{D-23}},{\eid{D-23} \eid{D-25} \eid{C-14}},{\eid{D-22} \eid{D-24}},{\eid{D-19} \eid{D-37} \eid{T-36}}}
+  \failcols{3,4}
+  \jmlegend{Documented procedure (LIB28 pp.\,4 to 7, policy) and one team purchase case T-36; practice not observed.}
+\end{journeymap}
+\captionof{figure}{Journey 10: acquisition from request to shelf, as the manual describes it.}\label{fig:jm-acq}
+\end{widepage}
+
+\subsection{Security staff: gate, exit, closing and forgotten items}
+
+\textbf{Focal actor and scope.} A security staff member at the library gate across one shift: admitting users, the exit check, the closing round and returning forgotten items. The goal is that people and property go in and out as intended and the building closes safely.
+\textbf{Evidence basis.} Reconstructed scenario from team accounts of the laptop token, bag rule and biometric entry (\id{T-23}), of the reader not working (\id{T-49}) and of laptop details written again each visit (\id{T-51}); the survey's entry items (\id{S-20}, \id{S-21}); the brochure rule on the register and property counter (\id{D-51}); the FAQ's closing-time route for forgotten items (\id{D-31}); and the fire poster (\id{E-04}; observed). No security session took place.
+\textbf{Key reading.} The gate keeps the most records of any step in the library, and the reasons for each are not stated. Who is present after midnight, who leads an evacuation and how long forgotten items are kept are all undocumented.
+
+\begin{widepage}
+\begin{journeymap}[cols=5,colw=42mm,labelw=28mm,gap=1mm]{Journey 11. Security staff, gate, exit, closing and forgotten items \textmd{\itshape (reconstructed scenario)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/4/During/phaseDuring},{5/5/After/phaseAfter}}
+  \jmsteps{{1. Start the shift},{2. Admit users},{3. Exit check},{4. Closing round},{5. Return forgotten items}}
+  \jmrow[action]{Provider actions}{}{\pjAct}{{Takes post at the gate; roster and night cover not documented},{Watches the register; takes bags; laptop details written; token issued},{Takes the token back, matches the laptop, returns the bag},{Clears the building; collects forgotten items (D-31)},{Confirms ownership; hands the item back (D-31)}}
+  \jmtouch{\pjRow}{{\iconPhysical\ gate post},{\iconPhysical\ register, laptop log, token, bag rack},{\iconPhysical\ token, bag rack},{\iconPhysical\ reading room, desks},{\iconPhysical\ item store \iconPerson\ owner}}
+  \jmrow[cell]{Information exchanged}{}{\pjRow}{{Previous shift\jto next: handover undocumented},{User\jto register and log: identity, laptop details, each visit},{Token\jboth laptop entry},{Items\jto store: log not documented},{Owner\jto guard: proof of ownership}}
+  \jmrow[peoplecell]{Dependencies}{}{\pjRow}{{Security agency (boundary unit)},{IT biometric reader, not working (T-49)},{Bag space: rack full for some (S-21)},{Closing time: midnight, 1 AM in exams; reading room hours conflict (C-01)},{Library notice disclaims loss (E-01)}}
+  \jmwait{\pjSmall}{{},{\iconWait\ queue: 4 of 11 (S-21)},{},{},{\iconWait\ until claimed; retention unknown}}
+  \jmrow[extracell]{Exceptions and recovery}{}{\pjRow}{{Exam weeks: hours to 1 AM (D-05)},{Visitor with a letter: let-in step unwritten},{Token misplaced: 1 of 11 (S-21); recovery unknown},{Emergency: three numbers on the poster; role unnamed},{Unclaimed items: disposal unknown}}
+  \jmpain{\pjPain}{{Night role unknown \eid{D-52}},{Several records per visit \eid{S-21} \eid{T-51}},{Token loss handling unknown \eid{S-21}},{Who leads evacuation unknown \eid{E-04}},{No daytime route \eid{D-31}}}
+  \jmrow[opp]{Opportunities}{}{\pjRow}{{A shift note that covers the night},{One entry record},{Laptop registered once, not a token each visit},{Named closing and emergency roles},{A daytime lost-property point}}
+  \jmfr{\pjSmall}{{\frtag{FR-BS-15}},{\frtag{FR-FS-01} \frtag{FR-BS-02}},{\frtag{FR-FS-01}},{\frtag{FR-BS-12}},{\frtag{FR-BS-07}}}
+  \jmevidence{\pjSmall}{{\eid{D-52}},{\eid{T-23} \eid{T-51} \eid{S-21}},{\eid{S-21}},{\eid{D-31} \eid{E-04}},{\eid{D-31} \eid{E-01}}}
+  \failcols{2,4}
+  \jmlegend{Reconstructed from team accounts T-23, T-49, T-51, survey self-report S-21 ($n=11$), FAQ D-31 and photograph E-04. No security session.}
+\end{journeymap}
+\captionof{figure}{Journey 11: a security shift at the library gate, reconstructed.}\label{fig:jm-security}
+\end{widepage}
+
+\subsection{Housekeeping and repair staff: from a fault or cleaning need to closure}
+
+\textbf{Focal actor and scope.} Campus-facilities housekeeping and maintenance staff (cleaners, electricians, carpenters, air-conditioning technicians) responding to a need in the library, from the fault being noticed to the ticket being closed. These staff belong to a boundary unit; the map covers only what touches the library.
+\textbf{Evidence basis.} Reconstructed scenario from the Help Portal categories, which place housekeeping, electrical, furniture, carpentry and air-conditioning with Campus Facilities and desktops with IT (\id{D-45}; published), the desktop rule to report malfunctions to staff (\id{D-30}; policy), the photograph of one socket strip (\id{E-05}; observed), the only record behind the unverified entry on desks without working power (\id{FR-FS-07}) and \id{I-02} (undated, unverified) that repairs go by ticket. No housekeeping or facilities session took place, and cleaning schedules are not published \evref{D-52}{absence}.
+\textbf{Key reading.} Once a ticket enters another unit's queue the library has no stated view of it, and nothing returns to the person who noticed the fault. Whether cleaning and repairs fit around a reading room open late into the night is unknown.
+
+\begin{widepage}
+\begin{journeymap}[cols=5,colw=42mm,labelw=28mm,gap=1mm]{Journey 12. Housekeeping and repair staff, fault or cleaning need to closure \textmd{\itshape (reconstructed scenario)}}
+  \jmphases{{1/2/Before/phaseBefore},{3/4/During/phaseDuring},{5/5/After/phaseAfter}}
+  \jmsteps{{1. Need noticed},{2. Reported},{3. Assigned},{4. Work in the library},{5. Close and inform}}
+  \jmrow[action]{Provider actions}{}{\pjAct}{{A user or staff member sees a broken chair, light, socket or dirty area},{Library staff raise a Help Portal ticket under facilities or IT (I-02)},{Facilities assigns housekeeping, electrical, carpentry or A/C},{Technician or cleaner works, possibly around readers},{Ticket closed in the facilities queue}}
+  \jmtouch{\pjRow}{{\iconPhysical\ desk, socket, fixture},{\iconDigital\ Help Portal},{\iconSystem\ facilities queue, not visible to users},{\iconPerson\ staff on the floor},{\iconDigital\ portal status}}
+  \jmrow[cell]{Information exchanged}{}{\pjRow}{{User\jto staff: the fault, if told},{Staff\jto facilities: ticket},{Facilities\jto staff: assignment},{Technician\jboth library: access, timing},{Facilities\jto library or user: not documented}}
+  \jmrow[peoplecell]{Dependencies}{}{\pjRow}{{Users noticing and reporting},{Ticket categories (D-45)},{Facilities workforce (boundary unit)},{Opening to midnight, 1 AM in exams (D-05)},{Portal notifications}}
+  \jmwait{\pjSmall}{{},{},{\iconWait\ repair time unknown},{},{}}
+  \jmrow[extracell]{Exceptions and recovery}{}{\pjRow}{{Not reported: the fault stays},{Wrong category: rerouting unknown},{Parts unavailable: unknown},{Work during exams: arrangement unknown},{Repeat fault: no history in the library's view}}
+  \jmpain{\pjPain}{{Desks without power: unverified \eid{E-05}},{Library view of tickets unknown \eid{D-45}},{Cleaning schedule unpublished \eid{D-52}},{},{Reporter not told \evtag{inference}}}
+  \jmrow[opp]{Opportunities}{}{\pjRow}{{A report point at the desk},{Library sees its open faults},{Cleaning windows stated for long hours},{Agreed times for noisy work},{Tell the reporter when fixed}}
+  \jmfr{\pjSmall}{{\frtag{FR-FS-07}},{\frtag{FR-BS-06} \frtag{FR-X-13}},{\frtag{FR-BS-14}},{\frtag{FR-BS-14}},{\frtag{FR-BS-06}}}
+  \jmevidence{\pjSmall}{{\eid{E-05} \eid{D-30}},{\eid{D-45} \eid{I-02}},{\eid{D-45} \eid{D-52}},{\eid{D-05}},{\eid{D-52}}}
+  \failcols{2,5}
+  \jmlegend{Reconstructed from published ticket categories (D-45), documents' silence (D-52), photograph E-05 and undated account I-02 (unverified). No facilities session.}
+\end{journeymap}
+\captionof{figure}{Journey 12: a facilities fault or cleaning need in the library, reconstructed.}\label{fig:jm-facilities}
+\end{widepage}
+
+\subsection{IT and e-resource administration: subscription, access, devices and faults}
+
+\textbf{Focal actor and scope.} The library staff who manage subscriptions and lists, together with IT Services, which runs the VPN, the biometric and RFID devices and the desktops. The goal is that what is paid for can be reached, and that faults are found and fixed.
+\textbf{Evidence basis.} Documented: purchasing through publishers and the eSS consortium and the right to negotiate usage statistics (\id{D-33}), fair-use rules (\id{D-32}), published lists that differ (\id{D-34}, \id{C-21}), LIBSYS and RFID (\id{D-17}), IT ticket categories (\id{D-45}), the IP-recognition screenshot (\id{E-10}), the reader not working (\id{T-49}), and the unverified, undated statement that usage is reviewed yearly (\id{I-02}). No IT or e-resource staff session.
+\textbf{Key reading.} Spending and access are documented; use and failure are not. In the sample no respondent used e-journals (\id{S-12}) and no failure was reported (\id{S-27}), so the renewal decision has little user signal to draw on.
+
+\begin{widepage}
+\begin{journeymap}[cols=5,colw=42mm,labelw=28mm,gap=1mm]{Journey 13. IT and e-resource administration \textmd{\itshape (documented, with reconstructed fault steps)}}
+  \jmphases{{1/1/Before/phaseBefore},{2/4/During/phaseDuring},{5/5/After/phaseAfter}}
+  \jmsteps{{1. Subscribe and renew},{2. Configure access},{3. Publish lists, guides},{4. Keep devices running},{5. Faults and review}}
+  \jmrow[action]{Provider actions}{}{\pjAct}{{Library buys through publishers or eSS; committee reviews budget},{Publishers recognise institute IP; IT runs the VPN},{Library posts e-journal, e-book and database lists and guides},{IT supports reader, RFID, desktops, printers; LIBSYS vendor},{Faults reach IT tickets or a librarian's email; usage reviewed yearly}}
+  \jmtouch{\pjRow}{{\iconDigital\ publisher portals},{\iconDigital\ VPN service},{\iconDigital\ library web pages},{\iconSystem\ devices, LIBSYS},{\iconDigital\ Help Portal, email}}
+  \jmrow[cell]{Information exchanged}{}{\pjRow}{{Publisher\jto library: terms, usage statistics},{IT\jboth publisher: address ranges},{Library\jto users: lists that differ (C-21)},{IT\jboth library: device faults},{Usage\jto committee: yearly (I-02)}}
+  \jmrow[peoplecell]{Dependencies}{}{\pjRow}{{Budget approval; consortium},{IT network team (boundary unit)},{Page maintainer, not named},{IT Services queue},{Publisher statistics}}
+  \jmrow[extracell]{Exceptions and recovery}{}{\pjRow}{{Licence breach: access blocked for all (D-32)},{VPN fault: IT ticket},{Counts conflict across pages (C-18)},{Reader not working; duration unknown (T-49)},{Fault never reported: invisible}}
+  \jmpain{\pjPain}{{E-journals used by 0 of 11 \eid{S-12}},{VPN unknown to 4 of 11 \eid{S-13}},{Lists and counts conflict \eid{C-21}},{Reader down, no log \eid{T-49}},{Failure route unowned \eid{D-45}}}
+  \jmrow[opp]{Opportunities}{}{\pjRow}{{Use and failure data in renewals},{A library-side VPN guide},{One source for lists},{Device status known at the desk},{A named fault owner and status}}
+  \jmfr{\pjSmall}{{\frtag{FR-X-04}},{\frtag{FR-BS-08}},{\frtag{FR-BS-03} \frtag{FR-FS-03}},{\frtag{FR-BS-02} \frtag{FR-X-07}},{\frtag{FR-BS-08} \frtag{FR-X-07}}}
+  \jmevidence{\pjSmall}{{\eid{D-33} \eid{D-25}},{\eid{D-08} \eid{E-10}},{\eid{D-34} \eid{C-21}},{\eid{D-45} \eid{T-49}},{\eid{I-02} \eid{D-45}}}
+  \failcols{5}
+  \jmlegend{Documents, screenshot E-10, team account T-49 and undated account I-02 (unverified). No IT or e-resource staff session; step 5 is reconstructed.}
+\end{journeymap}
+\captionof{figure}{Journey 13: IT and e-resource administration around the library.}\label{fig:jm-it}
+\end{widepage}
+
+\section{Patterns across the journeys}\label{sec:journey-patterns}
+
+Read side by side, the thirteen maps show four recurring patterns, each of which \cref{ch:fragmentation} analyses as fragmentation.
+
+\textbf{The steps that work are the ones with a person and a record at the same place.} Issuing a book (\cref{fig:jm-borrow}) and on-campus e-resource access (\cref{fig:jm-eaccess}) are quick and drew no reported difficulty. Requests also work once someone emails the right person (\id{T-36}). These are strengths to keep, not to redesign.
+
+\textbf{Failing steps cluster where the user must wait for, or rely on, something they cannot see.} Held seats (\cref{fig:jm-exam}), reservation notices, the purchase and paper requests (\cref{fig:jm-notheld}) and off-campus access faults all pass through a backstage step with no status shown to the user and no named owner (\id{FR-FS-04}, \id{FR-X-01}, \id{FR-X-02}, \id{FR-X-03}, \id{FR-BS-08}).
+
+\textbf{Knowledge of the service travels by people, not by the service.} Rules are learnt from signs, friends and correction (\id{S-34}), the request route from seniors or by chance, and published rules disagree across five channels (\id{FR-FS-03}, \id{FR-BS-03}, \id{FR-X-05}). Users who do not know a service exists never appear as demand.
+
+\textbf{Provider work is held by individuals and boundary units without a shared record.} Requests sit in one inbox, faults in other units' queues, closing and night roles with an outside agency, and nothing documents how a shift hands over (\id{FR-BS-04}, \id{FR-BS-06}, \id{FR-BS-12}, \id{FR-BS-15}). The print-disabled user's journey (\cref{fig:jm-access}) depends entirely on this informal help.
+
+The largest evidence gaps are the groups with no session at all: research scholars, faculty, disabled users, visitors and every provider role. The provider maps in particular are reconstructions to be checked with the people who do the work, not accounts of it.

@@ -1,0 +1,475 @@
+\makeatletter
+% =====================================================================
+% figures/tikz/macros.tex
+% TikZ library for the case study: journey maps, service blueprints,
+% ecosystem maps, fragmentation chains, state diagrams, honest bar charts.
+% Colour tokens follow working-notes/02-mend-visual-spec.md section 7.3.
+% Usage notes for authors are in STYLE.md.
+% =====================================================================
+\usetikzlibrary{shapes.geometric,shapes.symbols,shapes.misc,arrows.meta,
+  positioning,calc,fit,backgrounds,shadows}
+
+% ---------- colour tokens ----------
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{navy}{HTML}{0D345E}
+\definecolor{navyMid}{HTML}{4A6786}
+\definecolor{lineBlue}{HTML}{42A6E1}
+\definecolor{phaseBefore}{HTML}{AAD7F2}
+\definecolor{phaseDuring}{HTML}{BADAB4}
+\definecolor{phaseAfter}{HTML}{FFE88C}
+\definecolor{actionYellow}{HTML}{FFE373}
+\definecolor{wants}{HTML}{F5F5F5}
+\definecolor{does}{HTML}{FFF8D9}
+\definecolor{says}{HTML}{FFF1B8}
+\definecolor{touch}{HTML}{E5F3FB}
+\definecolor{people}{HTML}{F0F8FD}
+\definecolor{hidden}{HTML}{E7EBEF}
+\definecolor{wrongSoft}{HTML}{FFEBEB}
+\definecolor{fail}{HTML}{BF0000}
+\definecolor{failMinor}{HTML}{FFDFBF}
+\definecolor{noneFill}{HTML}{FFF5F5}
+\definecolor{ragGood}{HTML}{DDEDDA}
+\definecolor{ragPart}{HTML}{FFE88C}
+\definecolor{ragBad}{HTML}{FFCCCC}
+\definecolor{support}{HTML}{47793E}
+\definecolor{extraGrey}{HTML}{F0F0F0}
+\definecolor{legendBg}{HTML}{F5F5F5}
+\definecolor{mot}{HTML}{FFF5CE}
+\definecolor{recovery}{HTML}{D96C00}
+\definecolor{tagGrey}{HTML}{E4E4E4}
+\definecolor{tagText}{HTML}{555555}
+\definecolor{cardEdge}{HTML}{C9C9C9}
+% flow colours (value-flow maps)
+\definecolor{flowInfo}{HTML}{2C7FB8}
+\definecolor{flowMaterial}{HTML}{8C5A2B}
+\definecolor{flowMoney}{HTML}{2E7D32}
+\definecolor{flowAuthority}{HTML}{0D345E}
+\definecolor{flowStatus}{HTML}{8A8A8A}
+
+% ---------- figure fonts (sizes are absolute, independent of body size) ----------
+\newcommand\sdTitleFont{\sffamily\bfseries\fontsize{12}{14}\selectfont}
+\newcommand\sdCellFont{\sffamily\fontsize{8.5}{10}\selectfont}
+\newcommand\sdLabelFont{\sffamily\bfseries\fontsize{8.5}{10}\selectfont}
+\newcommand\sdSubFont{\sffamily\itshape\fontsize{7}{8.2}\selectfont}
+\newcommand\sdCodeFont{\sffamily\fontsize{7}{8}\selectfont}
+
+% ---------- inline tags (safe inside TikZ nodes: no nested tikzpicture) ----------
+% Evidence type tag: \evtag{observed}
+\newcommand\evtag[1]{{\setlength\fboxsep{0.8pt}\colorbox{tagGrey}{\sdCodeFont\color{tagText}\strut #1}}}
+% Evidence ID with type: \ev{D-07}{policy}
+\newcommand\ev[2]{{\sdCodeFont\color{navy}#1}\,\evtag{#2}}
+% Bare evidence/source ID in a figure: \eid{S-21}
+\newcommand\eid[1]{{\setlength\fboxsep{0.8pt}\fcolorbox{lineBlue}{white}{\sdCodeFont\color{navy}\strut #1}}}
+% Fragmentation tag: \frtag{FR-BS-01}
+\newcommand\frtag[1]{{\setlength\fboxsep{1pt}\colorbox{fail}{\sdCodeFont\bfseries\color{white}\strut #1}}}
+% Design choice / opportunity tag: \dctag{DC-03}
+\newcommand\dctag[1]{{\setlength\fboxsep{1pt}\colorbox{ragGood}{\sdCodeFont\bfseries\color{support}\strut #1}}}
+% Role label inside a card: \role{Circulation desk} or \role[support]{LIBSYS}
+\newcommand\role[2][lineBlue]{{\sffamily\bfseries\fontsize{7.5}{9}\selectfont\color{#1}#2}\par}
+% Proposed marker for to-be blueprints
+\newcommand\proposedtag{{\setlength\fboxsep{0.8pt}\colorbox{support}{\sdCodeFont\bfseries\color{white}PROPOSED}}}
+
+% ---------- icon boxes (built once, reused inline) ----------
+\newsavebox\sd@boxTouch \newsavebox\sd@boxWait \newsavebox\sd@boxFailX
+\newsavebox\sd@boxPhys \newsavebox\sd@boxDigi \newsavebox\sd@boxPhyg
+\newsavebox\sd@boxPerson \newsavebox\sd@boxGear \newsavebox\sd@boxFlag
+\newsavebox\sd@boxMarker
+\AtBeginDocument{%
+  \sbox\sd@boxTouch{\tikz[baseline=-0.6ex]\node[diamond,fill=lineBlue,inner sep=0pt,minimum size=2.6mm]{};}%
+  \sbox\sd@boxWait{\tikz[baseline=-0.7ex,line width=.5pt]{%
+    \draw[navy,fill=phaseAfter] (-1mm,1.3mm)--(1mm,1.3mm)--(-1mm,-1.3mm)--(1mm,-1.3mm)--cycle;
+    \draw[navy,line width=.7pt] (-1.2mm,1.3mm)--(1.2mm,1.3mm) (-1.2mm,-1.3mm)--(1.2mm,-1.3mm);}}%
+  \sbox\sd@boxFailX{\tikz[baseline=-0.6ex]{\draw[fail,fill=white,line width=.7pt] (0,0) circle (1.3mm);
+    \draw[fail,line width=.8pt] (-.7mm,-.7mm)--(.7mm,.7mm) (-.7mm,.7mm)--(.7mm,-.7mm);}}%
+  \sbox\sd@boxPhys{\tikz[baseline=-0.6ex,line width=.5pt]{\draw[navy,fill=white] (-1mm,-1.3mm) rectangle (1mm,1.3mm);
+    \draw[navy] (-.6mm,.6mm)--(.6mm,.6mm) (-.6mm,0)--(.6mm,0) (-.6mm,-.6mm)--(.3mm,-.6mm);}}%
+  \sbox\sd@boxDigi{\tikz[baseline=-0.6ex,line width=.5pt]{\draw[navy,fill=touch,rounded corners=.3mm] (-1.5mm,-.6mm) rectangle (1.5mm,1.3mm);
+    \draw[navy] (-.5mm,-1.3mm)--(.5mm,-1.3mm) (0,-.6mm)--(0,-1.3mm);}}%
+  \sbox\sd@boxPhyg{\usebox\sd@boxPhys\kern.4mm\usebox\sd@boxDigi}%
+  \sbox\sd@boxPerson{\tikz[baseline=-0.6ex]{\fill[navy] (0,.75mm) circle (.55mm); \fill[navy] (-.9mm,-1.3mm) arc (180:0:.9mm) -- cycle;}}%
+  \sbox\sd@boxGear{\tikz[baseline=-0.6ex]{\draw[support,line width=.9pt,dash pattern=on .5mm off .45mm] (0,0) circle (1.05mm); \fill[support] (0,0) circle (.75mm); \fill[white] (0,0) circle (.3mm);}}%
+  \sbox\sd@boxFlag{\tikz[baseline=-0.6ex]{\draw[navy,line width=.5pt] (-.8mm,-1.4mm)--(-.8mm,1.4mm); \fill[fail] (-.8mm,1.4mm)--(1.2mm,.8mm)--(-.8mm,.2mm)--cycle;}}%
+  \sbox\sd@boxMarker{\tikz[baseline=-0.6ex]\node[circle,fill=navyMid,draw=white,inner sep=0pt,minimum size=2.4mm]{};}%
+}
+\newcommand\iconTouch{\usebox\sd@boxTouch}
+\newcommand\iconWait{\usebox\sd@boxWait}
+\newcommand\iconFailX{\usebox\sd@boxFailX}
+\newcommand\iconPhysical{\usebox\sd@boxPhys}
+\newcommand\iconDigital{\usebox\sd@boxDigi}
+\newcommand\iconPhygital{\usebox\sd@boxPhyg}
+\newcommand\iconPerson{\usebox\sd@boxPerson}
+\newcommand\iconSystem{\usebox\sd@boxGear}
+\newcommand\iconSPOF{\usebox\sd@boxFlag}
+\newcommand\iconMarker{\usebox\sd@boxMarker}
+
+% ---------- base TikZ styles ----------
+\tikzset{
+  sdbase/.style={font=\sdCellFont, text=ink, align=center, inner sep=1.5pt},
+  sdtitle/.style={font=\sdTitleFont, text=ink, anchor=south west, inner sep=0pt},
+  sdrowlabel/.style={font=\sdLabelFont, text=navy, align=left, anchor=west, inner sep=0pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  linelabel/.style={sdrowlabel, font=\sffamily\bfseries\fontsize{7.5}{8.5}\selectfont},
+  phase/.style={sdbase, font=\sffamily\bfseries\fontsize{8}{9}\selectfont, text=ink},
+  stephead/.style={sdbase, fill=navy, text=white, font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont},
+  cell/.style={sdbase, fill=wants},
+  goal/.style={cell, fill=wants},
+  action/.style={sdbase, signal, signal to=east, signal from=west, fill=actionYellow, signal pointer angle=120},
+  touchcell/.style={cell, fill=touch},
+  thought/.style={cell, fill=says, font=\sdCellFont\itshape},
+  evidencecell/.style={cell, fill=white, draw=cardEdge, dashed},
+  pain/.style={cell, fill=wrongSoft},
+  waitcell/.style={cell, fill=extraGrey},
+  opp/.style={cell, fill=ragGood},
+  frcell/.style={cell, fill=white},
+  hiddencell/.style={cell, fill=hidden},
+  peoplecell/.style={cell, fill=people},
+  extracell/.style={cell, fill=extraGrey},
+  card/.style={sdbase, fill=white, draw=cardEdge, rounded corners=2pt,
+    drop shadow={opacity=.15, shadow xshift=.4mm, shadow yshift=-.4mm}},
+  supportcard/.style={card},
+  nonecard/.style={sdbase, fill=noneFill, draw=fail, dashed, rounded corners=2pt, text=fail, font=\sdCellFont\itshape},
+  proposedcard/.style={card, draw=support, line width=1pt},
+  ghostcard/.style={sdbase, draw=cardEdge, dotted, rounded corners=2pt, text=black!40},
+  ragcell/.style={cell},
+  good/.style={fill=ragGood}, part/.style={fill=ragPart}, bad/.style={fill=ragBad},
+  none/.style={fill=extraGrey},
+  hi/.style={fill=ragGood}, mid/.style={fill=ragPart}, low/.style={fill=ragBad},
+  % lines
+  lineInteraction/.style={draw=lineBlue, densely dotted, line width=.9pt},
+  lineInternal/.style={draw=lineBlue, densely dotted, line width=.9pt},
+  lineVisibility/.style={draw=navy, line width=1.3pt},
+  touchpt/.style={diamond, fill=lineBlue, inner sep=0pt, minimum size=3.2mm},
+  layerletter/.style={circle, draw=lineBlue, line width=.7pt, font=\sffamily\bfseries\fontsize{7.5}{8}\selectfont, text=navy, inner sep=0pt, minimum size=4.2mm},
+  % arrows
+  handoff/.style={-{Stealth[length=2mm]}, line width=.6pt, draw=black!65},
+  handoff2/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=.6pt, draw=black!65},
+  missing/.style={-{Stealth[length=2mm]}, dashed, draw=fail, line width=.9pt},
+  recovery/.style={-{Stealth[length=2.4mm]}, draw=recovery, line width=1.6pt, rounded corners=2mm},
+  uncertain/.style={recovery, dashed},
+  failx/.style={circle, draw=fail, fill=white, line width=.8pt, inner sep=0pt, minimum size=3.2mm,
+    path picture={\draw[fail, line width=.9pt]
+      ($(path picture bounding box.center)+(-.85mm,-.85mm)$) -- +(1.7mm,1.7mm)
+      ($(path picture bounding box.center)+(-.85mm,.85mm)$) -- +(1.7mm,-1.7mm);}},
+  faillabel/.style={font=\sdCodeFont\bfseries, text=fail, fill=white, inner sep=.8pt},
+  failbar/.style={sdbase, fill=fail, text=white, font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont},
+  minorbar/.style={sdbase, fill=failMinor, text=ink, font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont},
+  waitbar/.style={sdbase, fill=phaseAfter, text=ink, font=\sffamily\fontsize{7.5}{9}\selectfont, rounded corners=3pt},
+  neutralbar/.style={sdbase, fill=extraGrey},
+  failcol/.style={draw=fail, line width=1.2pt, rounded corners=3pt},
+  frmark/.style={fill=fail, text=white, font=\sdCodeFont\bfseries, rounded corners=1pt, inner sep=1.2pt},
+  waitmark/.style={font=\sdCodeFont, text=navy, fill=white, inner sep=.8pt},
+  legendbox/.style={fill=legendBg, rounded corners=3pt, inner sep=2.5mm, align=left, font=\sdCellFont, anchor=north west},
+}
+
+% =====================================================================
+% Grid engine shared by \journeymap and \blueprint
+% =====================================================================
+\newdimen\sd@y \newdimen\sd@top \newdimen\sd@lw \newdimen\sd@cw \newdimen\sd@gap
+\newcount\sd@n \newcount\sd@rowno
+\def\sd@pre{jm}
+\def\sd@fails{}
+\pgfkeys{/sd/.cd,
+  cols/.store in=\sd@colsval, cols=6,
+  colw/.store in=\sd@colwval, colw=46mm,
+  labelw/.store in=\sd@labelwval, labelw=40mm,
+  gap/.store in=\sd@gapval, gap=1.4mm}
+\newcommand\sd@setup[1]{%
+  \pgfkeys{/sd/.cd,cols=6,colw=46mm,labelw=40mm,gap=1.4mm,#1}%
+  \global\sd@n=\sd@colsval\relax
+  \global\sd@cw=\sd@colwval\relax \global\sd@lw=\sd@labelwval\relax
+  \global\sd@gap=\sd@gapval\relax
+  \global\sd@y=0pt \global\sd@rowno=0 \gdef\sd@fails{}}
+% x of column centre / left / right
+\def\sd@xc#1{\the\dimexpr\sd@lw+#1\sd@cw-0.5\sd@cw\relax}
+\def\sd@xl#1{\the\dimexpr\sd@lw+#1\sd@cw-\sd@cw\relax}
+\def\sd@xr#1{\the\dimexpr\sd@lw+#1\sd@cw\relax}
+\def\sd@xend{\the\dimexpr\sd@lw+\sd@n\sd@cw\relax}
+% begin a row of height #1: sets \sd@h, \sd@yc
+\def\sd@beginrow#1{%
+  \pgfmathsetlengthmacro\sd@h{#1}%
+  \global\advance\sd@rowno by 1
+  \xdef\sd@yc{\the\dimexpr\sd@y-0.5\dimexpr\sd@h\relax\relax}}
+\def\sd@endrow{\global\advance\sd@y by -\dimexpr\sd@h+\sd@gap\relax}
+% row label in the gutter: {letter}{label}{sub}
+\def\sd@label#1#2#3{%
+  \def\sd@tmp{#1}%
+  \ifx\sd@tmp\@empty
+    \node[sdrowlabel, text width=\sd@lw-4mm] at (0,\sd@yc) {#2\ifx\relax#3\relax\else\\[-1pt]{\sdSubFont\color{tagText}#3}\fi};
+  \else
+    \node[layerletter] at (2.1mm,\sd@yc) {#1};
+    \node[sdrowlabel, text width=\sd@lw-10mm] at (5.6mm,\sd@yc) {#2\ifx\relax#3\relax\else\\[-1pt]{\sdSubFont\color{tagText}#3}\fi};
+  \fi}
+\def\sd@linelabel#1#2{%
+  \node[layerletter] at (2.1mm,\sd@yc) {#1};
+  \node[linelabel, text width=\sd@lw-10mm] at (5.6mm,\sd@yc) {#2};}
+% generic cell row: \sd@row{style}{letter}{label}{sub}{height}{name}{cells}
+\def\sd@nonetok{none}
+\def\sd@row#1#2#3#4#5#6#7{%
+  \sd@beginrow{#5}%
+  \sd@label{#2}{#3}{#4}%
+  \foreach \sd@c [count=\sd@i] in {#7}{%
+    \ifx\sd@c\@empty
+      \coordinate (\sd@pre-#6-\sd@i) at (\sd@xc{\sd@i},\sd@yc);
+    \else\ifx\sd@c\sd@nonetok
+      \node[nonecard, minimum height=\sd@h-0.6mm, minimum width=\sd@cw-2.4mm, text width=\sd@cw-6mm]
+        (\sd@pre-#6-\sd@i) at (\sd@xc{\sd@i},\sd@yc) {Nothing the user can see};
+    \else
+      \node[#1, minimum height=\sd@h, minimum width=\sd@cw-\sd@gap, text width=\sd@cw-\sd@gap-3mm]
+        (\sd@pre-#6-\sd@i) at (\sd@xc{\sd@i},\sd@yc) {\sd@c};
+    \fi\fi}%
+  \sd@endrow}
+% styled-cell row: cells are {style/text}
+\def\sd@styledrow#1#2#3#4#5#6{% letter,label,sub,height,name,cells
+  \sd@beginrow{#4}%
+  \sd@label{#1}{#2}{#3}%
+  \foreach \sd@s/\sd@c [count=\sd@i] in {#6}{%
+    \node[ragcell, \sd@s, minimum height=\sd@h, minimum width=\sd@cw-\sd@gap, text width=\sd@cw-\sd@gap-3mm]
+      (\sd@pre-#5-\sd@i) at (\sd@xc{\sd@i},\sd@yc) {\sd@c};}%
+  \sd@endrow}
+% span row: items {from/to/style/text}
+\def\sd@spanrow#1#2#3#4#5{% letter,label,sub,height,items
+  \sd@beginrow{#4}%
+  \sd@label{#1}{#2}{#3}%
+  \foreach \sd@a/\sd@b/\sd@s/\sd@c [count=\sd@i] in {#5}{%
+    \node[\sd@s, minimum height=\sd@h, minimum width=\sd@b\sd@cw-\sd@a\sd@cw+\sd@cw-\sd@gap,
+      text width=\sd@b\sd@cw-\sd@a\sd@cw+\sd@cw-\sd@gap-3mm, anchor=west]
+      at (\sd@xl{\sd@a}+0.5\sd@gap,\sd@yc) {\sd@c};}%
+  \sd@endrow}
+% phase band: {from/to/label/colour}
+\def\sd@phases#1{%
+  \sd@beginrow{6mm}%
+  \foreach \sd@a/\sd@b/\sd@c/\sd@col in {#1}{%
+    \node[phase, fill=\sd@col, minimum height=\sd@h, minimum width=\sd@b\sd@cw-\sd@a\sd@cw+\sd@cw-\sd@gap, anchor=west]
+      at (\sd@xl{\sd@a}+0.5\sd@gap,\sd@yc) {\MakeUppercase{\sd@c}};}%
+  \sd@endrow}
+\def\sd@steps#1{%
+  \sd@beginrow{8mm}%
+  \global\sd@top=\sd@y
+  \foreach \sd@c [count=\sd@i] in {#1}{%
+    \node[stephead, minimum height=\sd@h, minimum width=\sd@cw-\sd@gap, text width=\sd@cw-\sd@gap-3mm]
+      (\sd@pre-step-\sd@i) at (\sd@xc{\sd@i},\sd@yc) {\sd@c};}%
+  \sd@endrow}
+% failing-column outlines, drawn at the end of the figure
+\def\sd@drawfails{%
+  \ifx\sd@fails\@empty\else
+    \foreach \sd@f in \sd@fails {%
+      \draw[failcol] (\sd@xl{\sd@f}+0.2mm,\sd@top+1mm) rectangle (\sd@xr{\sd@f}-0.2mm,\sd@y+0.4\sd@gap);}%
+  \fi}
+\newcommand\failcols[1]{\gdef\sd@fails{#1}}
+% moment-of-truth shading behind whole columns: \motcols{3,5} (call right after steps)
+\newcommand\motcols[1]{%
+  \begin{scope}[on background layer]
+  \foreach \sd@f in {#1}{\fill[mot] (\sd@xl{\sd@f},\sd@top) rectangle (\sd@xr{\sd@f},-260mm);}
+  \end{scope}}
+% figure title
+\def\sd@title#1{\node[sdtitle] at (0,6mm) {#1};}
+% legend: \sd@legend{items}{provenance}
+\def\sd@legend#1#2{%
+  \node[legendbox, text width=\sd@lw+\sd@n\sd@cw-5mm] at (0,\sd@y-1mm)
+    {{\sffamily\bfseries Legend}\quad #1\ifx\relax#2\relax\else\\[1pt]{\sdSubFont\color{tagText}#2}\fi};}
+\newcommand\legenditem[2]{\mbox{#1\,#2}\hspace{4mm}}
+% clip the moment-of-truth shading to the figure at the end
+
+% =====================================================================
+% (a) Journey map
+% =====================================================================
+% \begin{journeymap}[cols=6,colw=46mm,labelw=40mm]{Title}
+%   \jmphases{{1/2/Before/phaseBefore},{3/5/During/phaseDuring},{6/6/After/phaseAfter}}
+%   \jmsteps{{1. Notice},{2. Search},...}
+%   \jmgoal{h}{cells} \jmactions \jmtouch \jmthoughts \jmevidence \jmpain \jmwait
+%   \jmsignal \jmopp \jmfr ; \failcols{2,4}; \jmlegend{provenance}
+% \end{journeymap}
+\newenvironment{journeymap}[2][]{%
+  \def\sd@pre{jm}\sd@setup{#1}%
+  \begin{tikzpicture}[x=1pt,y=1pt]
+  \sd@title{#2}}{%
+  \sd@drawfails
+  \end{tikzpicture}}
+\newcommand\jmphases[1]{\sd@phases{#1}}
+\newcommand\jmsteps[1]{\sd@steps{#1}}
+\newcommand\jmrow[5][cell]{\sd@row{#1}{}{#2}{#3}{#4}{r\the\sd@rowno}{#5}}
+\newcommand\jmgoal[2]{\sd@row{goal}{}{Stage goal}{what the user wants}{#1}{goal}{#2}}
+\newcommand\jmactions[2]{\sd@row{action}{}{User actions}{}{#1}{act}{#2}}
+\newcommand\jmtouch[2]{\sd@row{touchcell}{}{Touchpoints and channel}{\iconTouch\ touchpoint}{#1}{touch}{#2}}
+\newcommand\jmthoughts[2]{\sd@row{thought}{}{Reported words}{verbatim, with code}{#1}{say}{#2}}
+\newcommand\jmevidence[2]{\sd@row{evidencecell}{}{Evidence}{source IDs per step}{#1}{evid}{#2}}
+\newcommand\jmpeople[2]{\sd@row{peoplecell}{}{People involved}{}{#1}{ppl}{#2}}
+\newcommand\jmhidden[2]{\sd@row{hiddencell}{}{Hidden work}{backstage}{#1}{hid}{#2}}
+\newcommand\jmpain[2]{\sd@row{pain}{}{Pain points}{what can go wrong}{#1}{pain}{#2}}
+\newcommand\jmwait[2]{\sd@row{waitcell}{}{Waits}{\iconWait\ only if evidenced}{#1}{wait}{#2}}
+\newcommand\jmopp[2]{\sd@row{opp}{}{Opportunities}{O- and DC- IDs}{#1}{opp}{#2}}
+\newcommand\jmfr[2]{\sd@row{frcell}{}{Fragmentation}{FR IDs}{#1}{fr}{#2}}
+% evidence-backed experience markers, no curve:
+% \jmsignal{h}{{col/level/text},...}  level -2..2 from self-report or observation only
+\newcommand\jmsignal[3][Experience signal]{%
+  \sd@beginrow{#2}%
+  \sd@label{}{#1}{evidence-backed markers only; no line drawn}%
+  \pgfmathsetlengthmacro\sd@st{0.2*(\sd@h-4mm)}%
+  \foreach \sd@l in {-2,...,2}{%
+    \draw[black!25, dashed, line width=.3pt] (\sd@lw,\sd@yc+\sd@l*\sd@st) -- (\sd@xend,\sd@yc+\sd@l*\sd@st);}%
+  \draw[black!50, line width=.5pt] (\sd@lw,\sd@yc) -- (\sd@xend,\sd@yc);
+  \node[font=\sdCodeFont, text=tagText, anchor=east] at (\sd@lw-0.5mm,\sd@yc+2*\sd@st) {$+2$};
+  \node[font=\sdCodeFont, text=tagText, anchor=east] at (\sd@lw-0.5mm,\sd@yc-2*\sd@st) {$-2$};
+  \foreach \sd@a/\sd@b/\sd@c in {#3}{%
+    \node[circle, fill=navyMid, draw=white, inner sep=0pt, minimum size=2.8mm] (sig) at (\sd@xc{\sd@a}-0.32\sd@cw,\sd@yc+\sd@b*\sd@st) {};
+    \node[font=\sdCodeFont, text=ink, anchor=west, align=left, fill=white, inner sep=.8pt] at ([xshift=.6mm]sig.east) {\sd@c};}%
+  \sd@endrow}
+\newcommand\jmlegend[1]{%
+  \sd@legend{%
+    \legenditem{\tikz[baseline=-.6ex]\node[action,minimum height=3mm,minimum width=6mm,inner sep=0pt]{};}{user action}%
+    \legenditem{\iconTouch}{touchpoint}%
+    \legenditem{\iconWait}{wait}%
+    \legenditem{\iconMarker}{experience marker (self-report or observation)}%
+    \legenditem{\frtag{FR}}{fragmentation}%
+    \legenditem{\tikz[baseline=-.6ex]\draw[failcol](0,-1.2mm) rectangle (5mm,1.4mm);}{failing step}%
+    \legenditem{\evtag{type}}{evidence type}%
+  }{#1}}
+
+% =====================================================================
+% (b) Service blueprint
+% =====================================================================
+% \begin{blueprint}[cols=8,colw=44mm,labelw=42mm]{Title}
+%   \bpsteps{...} (optional)  \bpevidence{h}{cells}  \bpactions{h}{cells}
+%   \bpline{interaction}{1,3}  \bpfront{h}{cells}  \bpline{visibility}{}
+%   \bpback{h}{cells}  \bpline{internal}{}  \bpsupport{h}{cells}
+%   \bpextrahead  \bpextra{label}{h}{cells}  \bprag{label}{h}{{good/Yes},...}
+%   \bpspans{label}{h}{{1/3/failbar/FR-BS-01 text},...}  \bpconfidence{h}{{hi/Seen},...}
+%   \bplegend{provenance}
+% \end{blueprint}
+\newenvironment{blueprint}[2][]{%
+  \def\sd@pre{bp}\sd@setup{#1}%
+  \begin{tikzpicture}[x=1pt,y=1pt]
+  \sd@title{#2}\global\sd@top=\sd@y}{%
+  \sd@drawfails
+  \end{tikzpicture}}
+\newcommand\bpphases[1]{\sd@phases{#1}}
+\newcommand\bpsteps[1]{\sd@steps{#1}}
+\newcommand\bpevidence[2]{\sd@row{card}{A}{Physical and digital evidence}{what the user can see or hold}{#1}{A}{#2}}
+\newcommand\bpactions[2]{\sd@row{action}{B}{User actions}{}{#1}{B}{#2}}
+\newcommand\bpfront[2]{\sd@row{card}{D}{Frontstage}{staff and systems the user meets}{#1}{D}{#2}}
+\newcommand\bpback[2]{\sd@row{card}{F}{Backstage}{work the user does not see}{#1}{F}{#2}}
+\newcommand\bpsupport[2]{\sd@row{card}{H}{Support processes}{systems, rules, other units}{#1}{H}{#2}}
+% lines: \bpline{interaction|visibility|internal}{touchpoint columns}
+\newcommand\bpline[3][6mm]{%
+  \sd@beginrow{#1}%
+  \def\sd@kind{#2}\def\sd@ki{interaction}\def\sd@kv{visibility}%
+  \ifx\sd@kind\sd@ki
+    \sd@linelabel{C}{Line of interaction}%
+    \draw[lineInteraction] (\sd@lw,\sd@yc) -- (\sd@xend,\sd@yc);
+    \ifx\relax#3\relax\else\foreach \sd@f in {#3}{\node[touchpt] (bp-C-\sd@f) at (\sd@xc{\sd@f},\sd@yc) {};}\fi
+  \else\ifx\sd@kind\sd@kv
+    \sd@linelabel{E}{Line of visibility}%
+    \draw[lineVisibility] (\sd@lw,\sd@yc) -- (\sd@xend,\sd@yc);
+  \else
+    \sd@linelabel{G}{Line of internal interaction}%
+    \draw[lineInternal] (\sd@lw,\sd@yc) -- (\sd@xend,\sd@yc);
+  \fi\fi
+  \foreach \sd@i in {1,...,\sd@n}{\coordinate (bp-line-#2-\sd@i) at (\sd@xc{\sd@i},\sd@yc);}%
+  \sd@endrow}
+\newcommand\bpextrahead{%
+  \sd@beginrow{4mm}%
+  \node[layerletter] at (2.1mm,\sd@yc) {I};
+  \node[sdrowlabel, text=tagText] at (5.6mm,\sd@yc) {EXTRA ROWS};
+  \draw[black!30, line width=.4pt] (\sd@lw,\sd@yc) -- (\sd@xend,\sd@yc);
+  \sd@endrow}
+\newcommand\bpextra[4][]{\sd@row{extracell}{}{#2}{#1}{#3}{x\the\sd@rowno}{#4}}
+\newcommand\bprag[4][]{\sd@styledrow{}{#2}{#1}{#3}{x\the\sd@rowno}{#4}}
+\newcommand\bpconfidence[2]{\sd@styledrow{}{Confidence}{evidence type per step}{#1}{conf}{#2}}
+\newcommand\bpspans[4][]{\sd@spanrow{}{#2}{#1}{#3}{#4}}
+\newcommand\bplegend[1]{%
+  \sd@legend{%
+    \legenditem{\tikz[baseline=-.6ex]\draw[handoff](0,0)--(7mm,0);}{handoff}%
+    \legenditem{\tikz[baseline=-.6ex]\draw[handoff2](0,0)--(7mm,0);}{both ways}%
+    \legenditem{\tikz[baseline=-.6ex]{\draw[missing](0,0)--(12mm,0);\node[failx] at (4.5mm,0){};}}{required handoff not happening}%
+    \legenditem{\tikz[baseline=-.6ex]\draw[recovery](0,0)--(8mm,0);}{recovery path}%
+    \legenditem{\iconTouch}{touchpoint}%
+    \legenditem{\iconWait}{wait}%
+    \legenditem{\frtag{FR}}{fail point}%
+    \legenditem{\iconSPOF}{single point of failure}%
+    \legenditem{\iconPhysical}{physical}%
+    \legenditem{\iconDigital}{digital}%
+    \legenditem{\iconPhygital}{phygital}%
+    \legenditem{\evtag{type}}{evidence type}%
+  }{#1}}
+% annotations on named nodes
+% \missinghandoff{(bp-F-2)}{(bp-H-2)}{no record}
+\newcommand\missinghandoff[3]{%
+  \draw[missing] #1 -- node[failx,pos=.5](mx){} #2;
+  \node[faillabel, anchor=west] at ([xshift=1mm]mx.east) {#3};}
+% \waitat{bp-D-3}{2 to 5 days}
+\newcommand\waitat[2]{\node[waitmark, anchor=south east] at ([xshift=-.8mm,yshift=-.6mm]#1.north east) {\iconWait\,#2};}
+% \failat{bp-D-3}{FR-X-03}
+\newcommand\failat[2]{\node[frmark, anchor=south west] at ([xshift=.8mm,yshift=-.8mm]#1.north west) {#2};}
+% \spofat{bp-F-3}
+\newcommand\spofat[1]{\node[anchor=south east,inner sep=0pt] at ([xshift=-.8mm,yshift=-.8mm]#1.north east) {\iconSPOF};}
+
+% =====================================================================
+% (c) Ecosystem map, value flows, fragmentation chains, state diagrams
+% =====================================================================
+\tikzset{
+  ring/.style={draw=black!30, line width=.5pt},
+  ringlabel/.style={font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont, text=navy, fill=white, inner sep=1pt},
+  sectorline/.style={draw=black!20, line width=.4pt, dashed},
+  sectortab/.style={fill=navy, text=white, font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont, rounded corners=2pt, inner sep=2pt, align=center},
+  ecocentre/.style={circle, fill=navy, text=white, font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont, align=center, inner sep=1pt, minimum size=20mm},
+  actor/.style={execute at begin node={\hyphenpenalty=10000}, rounded corners=2pt, font=\sffamily\fontsize{7.5}{9}\selectfont, align=center, inner sep=1.6pt, text width=20mm, draw=ink},
+  eperson/.style={actor, fill=touch},
+  egroup/.style={actor, fill=ragGood},
+  etool/.style={actor, fill=actionYellow},
+  eplace/.style={actor, fill=failMinor},
+  erule/.style={actor, fill=extraGrey},
+  eboundary/.style={actor, fill=white, double, double distance=.6pt},
+  seen/.style={line width=1.2pt},
+  doc/.style={line width=.4pt},
+  inferred/.style={line width=.6pt, dashed},
+  % value flows
+  flow/.style={-{Stealth[length=1.8mm]}, line width=.7pt},
+  finfo/.style={flow, draw=flowInfo},
+  fmaterial/.style={flow, draw=flowMaterial},
+  fmoney/.style={flow, draw=flowMoney},
+  fauthority/.style={flow, draw=flowAuthority},
+  fstatus/.style={flow, draw=flowStatus, dashed},
+  flowlabel/.style={font=\sdCodeFont, fill=white, inner sep=.6pt},
+  % fragmentation chains and dependencies
+  chainbox/.style={sdbase, fill=white, draw=navyMid, rounded corners=2pt, text width=26mm, minimum height=10mm},
+  chainuser/.style={chainbox, fill=touch},
+  chainback/.style={chainbox, fill=hidden},
+  chainarrow/.style={-{Stealth[length=1.8mm]}, line width=.6pt, draw=black!65},
+  chainbreak/.style={missing},
+  gapmark/.style={circle, fill=fail, text=white, font=\sffamily\bfseries\fontsize{7.5}{8}\selectfont, inner sep=0pt, minimum size=4.4mm},
+  causemark/.style={rectangle, fill=navy, text=white, font=\sffamily\bfseries\fontsize{7.5}{8}\selectfont, inner sep=1pt, minimum size=4.4mm},
+  evidenced/.style={-{Stealth[length=1.8mm]}, draw=ink, line width=.8pt},
+  ourreading/.style={-{Stealth[length=1.8mm]}, draw=black!50, line width=.6pt, dashed},
+  dependency/.style={-{Stealth[length=1.8mm]}, draw=navyMid, line width=.6pt, densely dashed},
+  % state diagrams
+  state/.style={sdbase, rounded corners=4pt, draw=navy, fill=touch, line width=.7pt, minimum height=9mm, text width=24mm},
+  stateproposed/.style={state, draw=support, fill=ragGood},
+  statefail/.style={state, draw=fail, fill=wrongSoft},
+  stateinit/.style={circle, fill=ink, inner sep=0pt, minimum size=3mm},
+  statefinal/.style={circle, draw=ink, line width=.7pt, inner sep=0pt, minimum size=3.6mm,
+    path picture={\fill[ink] (path picture bounding box.center) circle (1.1mm);}},
+  transition/.style={-{Stealth[length=2mm]}, line width=.6pt, draw=ink},
+  transfail/.style={transition, draw=fail, dashed},
+  translabel/.style={font=\sdCodeFont, fill=white, inner sep=.8pt, align=center},
+}
+% \ecorings{{r/label},...} concentric circles centred at origin, labels on the vertical axis above
+\newcommand\ecorings[1]{%
+  \foreach \sd@r/\sd@c in {#1}{\draw[ring] (0,0) circle (\sd@r);}
+  \foreach \sd@r/\sd@c in {#1}{\node[ringlabel, anchor=north] at (0,\sd@r-1mm) {\sd@c};}}
+% \ecosectors{outer radius}{{angle/label},...}  radial dividers at angles; tab labels mid-sector
+\newcommand\ecosectors[3][12mm]{%
+  \foreach \sd@a/\sd@c in {#3}{\draw[sectorline] (\sd@a:#1) -- (\sd@a:#2);}}
+\newcommand\ecotab[3]{\node[sectortab] at (#1:#2) {#3};}
+
+% \honestbar[width]{n}{{label/k},...}  each bar shows k against a full-length track of n
+\newcommand\honestbar[3][70mm]{%
+  \begin{tikzpicture}[x=1pt,y=1pt]
+  \pgfmathsetlengthmacro\sd@bw{#1}%
+  \foreach \sd@c/\sd@k [count=\sd@i] in {#3}{%
+    \pgfmathsetmacro\sd@yy{-(\sd@i-1)*7.2}%
+    \node[anchor=east, font=\sdCellFont, text=ink, align=right] at (-1.5mm,\sd@yy mm) {\sd@c};
+    \fill[extraGrey] (0,\sd@yy mm-2.2mm) rectangle (\sd@bw,\sd@yy mm+2.2mm);
+    \pgfmathsetlengthmacro\sd@len{\sd@bw*\sd@k/#2}%
+    \fill[navyMid] (0,\sd@yy mm-2.2mm) rectangle (\sd@len,\sd@yy mm+2.2mm);
+    \node[anchor=west, font=\sdCodeFont, text=ink] at (\sd@bw+1.2mm,\sd@yy mm) {\sd@k\ of #2};}
+  \end{tikzpicture}}
+\makeatother

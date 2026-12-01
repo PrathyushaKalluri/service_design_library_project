@@ -1,0 +1,272 @@
+% Chapter 11
+\chapter{Proposed Blueprints}\label{ch:proposed-blueprints}
+
+% ---------- local helper: handover table after each blueprint ----------
+\newcommand\hotable[2]{%
+  \begin{table}[htbp]\centering\caption{#1}\tablefont
+  \begin{tabularx}{\linewidth}{@{}p{28mm}LLp{22mm}p{20mm}@{}}\toprule
+  \thead{From $\rightarrow$ to} & \thead{What passes} & \thead{Trigger and record} & \thead{Owner} & \thead{Status}\\\midrule
+  #2\bottomrule\end{tabularx}\end{table}}
+
+The seven proposed blueprints (BP-B1 to BP-B7) cover the same service families, layers and lines as the current-state blueprints of \cref{ch:current-blueprints} (BP-A1 to BP-A13): entry and property; finding and borrowing; study space and seat hold; requests; e-access; theses; and facilities readiness. Each keeps the five layers (physical and digital evidence, user actions, frontstage, backstage, support) and the three lines (interaction, visibility, internal interaction). Below the support layer, extra rows name the owner of each step, its status from \cref{tab:dcs} (green selected, amber conditional, grey unchanged), the recovery route when the step fails, and the fragmentation entries the step addresses. Orange arrows are recovery paths. Every card is \evtag{proposed}; ``unknown'' marks a fact the design depends on that has not been verified. A handover table follows each blueprint.
+
+\begin{table}[htbp]
+\centering\caption{What changes between the current and proposed blueprints.}\label{tab:bp-change}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{30mm}LLp{30mm}@{}}
+\toprule
+\thead{Blueprint} & \thead{Removed or replaced} & \thead{New handoffs and records} & \thead{FR addressed}\\
+\midrule
+BP-B1 Entry and property (BP-A1, A2) & Register as routine, biometric reader, laptop book, bag token & One visit record read by desk and security; shelf number on record & FR-FS-01, FR-BS-02\\
+BP-B2 Finding and borrowing (BP-A3, A4) & Code without location; paper loan card & Range table to catalogue, map and labels; shelf read to catalogue; drop to check-in & FR-FS-02, FR-BS-13, FR-BS-05, FR-X-03, FR-FS-06\\
+BP-B3 Study space and seat hold (BP-A5, A6) & Notice with no owner & Clip state to round; round to held-items log; log to security & FR-FS-04, FR-BS-01, FR-BS-07, FR-BS-10\\
+BP-B4 Requests (BP-A7, A8) & Personal inboxes, silent purchase form & Ticket and owner by type; status to member; log to committee & FR-FS-05, FR-X-01, FR-X-02, FR-BS-04, FR-X-10, FR-X-13\\
+BP-B5 E-access (BP-A9, A10) & Email to whoever is known & Diagnosis tree; routed case with ticket to IT or publisher & FR-BS-08, FR-X-07, FR-FS-03\\
+BP-B6 Theses (BP-A11) & Two owners, four counts & Handover sheet at award; one generated count & FR-BS-09, FR-BS-16\\
+BP-B7 Facilities readiness (BP-A12, A13) & Faults lost in other queues & Library fault log; chase; ``fixed'' board; handover note & FR-BS-06, FR-BS-14, FR-BS-15, FR-FS-07\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================= BP-B1
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B1: Entry and property, proposed (member with laptop and bag; PR-01 Tap In)}
+  \bpevidence{20mm}{{\iconPhysical\ Sign stating record purpose and retention; card lane},{\iconPhygital\ Card reader and gate screen},{\iconDigital\ Saved laptop shown on screen},{\iconPhysical\ Shelf number on screen and on shelf},none,{\iconPhygital\ Exit screen; bag shelf}}
+  \bpactions{13mm}{{1. Arrive at door},{2. Tap ID card},{3. Confirm laptop},{4. Bag to numbered shelf},{5. Use the library},{6. Tap out, collect bag}}
+  \bpline{interaction}{1,2,3,4,6}
+  \bpfront{27mm}{{\role{Desk staff}Exceptions desk always open},{\role[support]{\iconSystem\ Reader}Reads card, greets by name},{\role[support]{\iconSystem\ Gate screen}Laptop: Yes or No},{\role{Desk staff}Points to shelf if asked},{},{\role{Security}Sees laptop on exit screen}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{\role{Librarian}Purpose and retention written and posted},{\role[support]{\iconSystem\ Visit record}Opens visit: time, laptop, shelf},{\role{Desk staff}Laptop registered once, first visit},{\role{Desk staff}Reads shelf from record if number lost},{\role{Desk staff}Hourly totals to seat tally (counts only)},{\role[support]{\iconSystem\ Visit record}Closes visit; deleted after retention}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{Paper register}Fallback when reader is down},{\role[support]{IT, LIBSYS}Hosts record; gate module unknown},{\role[support]{Security}Decides if shared record replaces book},{\role[support]{CFS}Shelf furniture},{\role[support]{PR-05}Fault log for reader},{\role[support]{Security}Laptop rule}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Librarian},{Librarian; IT hosts},{Security rule; desk},{Desk staff},{Desk staff},{Security}}
+  \bprag{Status}{10mm}{{part/Conditional DC-01},{part/Conditional DC-01},{part/Conditional DC-02},{good/Selected DC-04},{good/Selected DC-04},{part/Conditional DC-02}}
+  \bpspans{Recovery}{12mm}{{1/2/neutralbar/No card: desk lookup or QR. Reader down: paper register, keyed later},{3/4/neutralbar/Lost shelf number: read from record},{6/6/neutralbar/Mismatch: check by hand}}
+  \bpextra{FR addressed}{10mm}{{\frtag{FR-BS-02}},{\frtag{FR-FS-01}},{\frtag{FR-FS-01}},{\frtag{FR-FS-01}},{},{\frtag{FR-BS-02}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff2] (bp-D-2) -- (bp-F-2);
+  \draw[handoff] (bp-H-2) -- (bp-F-2);
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[handoff] (bp-D-3) -- (bp-F-3);
+  \draw[handoff] (bp-F-2) -- (bp-F-3);
+  \draw[handoff] (bp-F-6) -- (bp-D-6);
+  \draw[recovery] (bp-H-1.east) -- ++(1.8mm,0) |- (bp-F-2.west);
+  \bplegend{Proposed design, desk-based; no part is in operation or tested. Card technology, ILMS gate module and the security agreement are unverified. Current counterparts: BP-A1, BP-A2.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B1, entry and property. One visit record replaces four ways of recording the visit; the paper register remains as the recovery route.}\label{fig:bp-b1}
+\end{foldout}
+
+\hotable{Handovers in BP-B1.\label{tab:ho-b1}}{%
+Reader $\rightarrow$ visit record & Roll number, time, laptop flag, shelf & Card tap; visit record & Librarian & Conditional\\
+Visit record $\rightarrow$ security & Laptop details & Exit tap; exit screen & Security & Conditional\\
+Visit record $\rightarrow$ Hold It tally & Hourly totals, no names & Each hour in exam weeks; tally sheet & Desk staff & Selected\\
+Paper register $\rightarrow$ visit record & Entries made while reader down & Reader restored; keyed by staff & Desk staff & Conditional\\
+}
+
+% ======================================================= BP-B2
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B2: Finding and borrowing, proposed (member looking for a book; PR-02 Find It, PR-08, PR-12, PR-13)}
+  \bpevidence{20mm}{{\iconDigital\ ``Start here'' search box},{\iconDigital\ Result with floor, range, map link},{\iconPhysical\ Entrance map; call-number card},{\iconPhysical\ Shelf-end label in large print and braille},{\iconPhysical\ Due date; account email},{\iconPhysical\ Book drop with rules; ``returned'' on account}}
+  \bpactions{13mm}{{1. Search},{2. Read location},{3. Walk to range},{4. Match label, take copy},{5. Issue at desk},{6. Return at desk or drop}}
+  \bpline{interaction}{1,2,3,4,5,6}
+  \bpfront{27mm}{{\role[support]{\iconSystem\ Catalogue}One search: books, papers, theses},{\role[support]{\iconSystem\ Catalogue}Location note and map link},{\role{Desk staff}Directions; fetch on request},{\role{Desk staff}Fetch if not found; opens missing-copy case},{\role{Circulation}Issue as today},{\role{Circulation}Desk return; drop emptied each morning}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{\role{Reference}Range table kept current},{\role{Reference}Map and labels updated same day},{\role{Stack staff}Shelf read, one range a day},{\role{Stack staff}Fixes false ``on shelf''; PR-08 flow},{\role[support]{\iconSystem\ LIBSYS}One loan record, no paper card},{\role{Circulation}Check-in dated to drop day; reshelve}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{Library web}Start here page},{\role[support]{LIBSYS vendor}Display options unknown},{\role[support]{RFID handheld}Availability unknown},{\role[support]{Committee}Replacement decision},{\role[support]{LIBSYS}Pre-due and hold notices unknown},{\role[support]{CFS}Drop placement and security}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Reference},{Reference},{Stack staff},{Stack and desk staff},{Circulation},{Circulation}}
+  \bprag{Status}{10mm}{{good/Selected DC-21},{part/Conditional DC-06},{good/Selected DC-05},{good/{Selected DC-08, DC-23}},{part/Conditional DC-27},{part/Conditional DC-28}}
+  \bpspans{Recovery}{12mm}{{1/2/neutralbar/No map link: printed map and call-number card},{3/4/neutralbar/Not found: staff fetch, then missing-copy flow},{5/6/neutralbar/Drop date dispute: settled on check-in log}}
+  \bpextra{FR addressed}{10mm}{{\frtag{FR-FS-03}},{\frtag{FR-FS-02}},{\frtag{FR-FS-02}},{\frtag{FR-BS-13}},{\frtag{FR-BS-05} \frtag{FR-X-03}},{\frtag{FR-FS-06}}}
+  \draw[handoff] (bp-F-1) -- (bp-D-2);
+  \draw[handoff] (bp-F-2) -- (bp-F-3);
+  \draw[handoff] (bp-F-3) -- (bp-F-4);
+  \draw[handoff] (bp-F-4) -- (bp-D-2);
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff] (bp-D-6) -- (bp-F-6);
+  \draw[recovery] (bp-F-4.east) -- ++(1.8mm,0) |- (bp-D-5.west);
+  \bplegend{Proposed design, desk-based. LIBSYS display and notice options, the RFID handheld and the floor plan are unverified. Current counterparts: BP-A3, BP-A4.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B2, finding and borrowing. The range table is the one source behind the catalogue note, the map and the labels; a shelf read corrects the catalogue.}\label{fig:bp-b2}
+\end{foldout}
+
+\hotable{Handovers in BP-B2.\label{tab:ho-b2}}{%
+Range table $\rightarrow$ catalogue, map, labels & Range and shelf per call number & Any stock move; same-day update & Reference & Selected\\
+Shelf read $\rightarrow$ catalogue & Items not found & After each read; exception list & Stack staff & Conditional\\
+Desk $\rightarrow$ stack staff & Missing-copy case & Fetch fails; case log & Desk staff & Selected\\
+Book drop $\rightarrow$ circulation & Returned items & Each morning; check-in dated to drop day & Circulation & Conditional\\
+}
+
+% ======================================================= BP-B3
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B3: Study space and seat hold, proposed (student in an exam week; PR-03 Hold It)}
+  \bpevidence{20mm}{{\iconPhysical\ Posted away limit and round times; clip tray},{\iconPhysical\ Flip timer clip on chair back},{\iconPhysical\ Clip green, counting down},{\iconPhysical\ Clip red: time up},{\iconPhysical\ Slip on desk: ``Items: shelf by door''},{\iconPhysical\ Held-items shelf at desk}}
+  \bpactions{13mm}{{1. Enter reading room},{2. Take clip, sit},{3. Twist clip, step away},{4. Away},{5. Seat released at round},{6. Return or collect items}}
+  \bpline{interaction}{1,5,6}
+  \bpfront{27mm}{{\role{Librarian}Dated exam-mode notice},{},{},{},{\role{Desk staff}Round on the half hour; red seat cleared},{\role{Desk staff}Returns items on sight of slip}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{\role{Librarian}Exam-mode checklist run two weeks before},{\role{Desk staff}Clip count per round},{},{\role{Desk staff}Round sheet},{\role{Desk staff}Held-items log: seat, time, items},{\role{Desk staff}Unclaimed items to security with log}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{Academic office}Exam calendar (boundary)},{\role[support]{BP-B1}Hourly entry totals},{\role[support]{Committee}Approves rule and away limit},{},{\role[support]{Committee}Custody and liability},{\role[support]{Security}Lost property at closing}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Librarian},{Desk staff},{Member},{Member},{Desk staff},{Desk staff; security}}
+  \bprag{Status}{10mm}{{good/Selected DC-17},{good/Selected DC-09 (team)},{good/Selected DC-09 (team)},{good/Selected DC-09 (team)},{part/Conditional DC-10},{part/Conditional DC-10}}
+  \bpspans{Recovery}{12mm}{{2/3/neutralbar/No clip: tell desk; seat noted on round sheet},{4/4/neutralbar/Back in time: flip to ``here''},{5/6/neutralbar/Accessible seats exempt; disputes settled on the log}}
+  \bpextra{FR addressed}{10mm}{{\frtag{FR-BS-10}},{\frtag{FR-FS-04}},{\frtag{FR-FS-04}},{\frtag{FR-BS-01}},{\frtag{FR-BS-01}},{\frtag{FR-BS-07}}}
+  \draw[handoff] (bp-F-1) -- (bp-D-1);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[handoff] (bp-D-5) -- (bp-F-5);
+  \draw[handoff] (bp-F-5) -- (bp-F-6);
+  \draw[handoff] (bp-F-6) -- (bp-H-6);
+  \draw[recovery] (bp-F-5.east) -- ++(1.8mm,0) |- (bp-D-6.west);
+  \bplegend{Proposed design, desk-based. Flip timer clip by team decision (T-55); away limit, staff capacity and custody unverified. Steps 2 to 4 are member-only: no staff act until the round. Current counterparts: BP-A5, BP-A6.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B3, study space and seat hold. The clip carries the status the current notice lacks; the round and the log give the rule an owner and a release.}\label{fig:bp-b3}
+\end{foldout}
+
+\hotable{Handovers in BP-B3.\label{tab:ho-b3}}{%
+Member $\rightarrow$ staff (via clip) & Seat status and time left & Clip twisted; visible at round & Member & Selected (team)\\
+Round $\rightarrow$ held-items shelf & Belongings at a red seat & Round time; log line by seat & Desk staff & Conditional\\
+Shift $\rightarrow$ next shift & Open held-items lines & Shift change; handover note & Desk staff & Selected\\
+Library $\rightarrow$ security & Unclaimed items and log & Closing; signed log & Desk staff & Conditional\\
+}
+
+% ======================================================= BP-B4
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B4: Requests, proposed (paper, inter-library loan, purchase, audiobook, braille; PR-04 Ask Once)}
+  \bpevidence{20mm}{{\iconDigital\ ``Can't find or open it? Ask once''},{\iconPhygital\ Form tiles or desk slip},{\iconDigital\ Ticket, expected wait, owner},none,{\iconDigital\ Status email; ``My requests''},{\iconPhygital\ PDF, desk pickup, audiobook, braille copy}}
+  \bpactions{13mm}{{1. Need not met},{2. Ask once},{3. Receive ticket},{4. Wait},{5. Read status},{6. Receive item}}
+  \bpline{interaction}{1,2,3,5,6}
+  \bpfront{27mm}{{\role{Reference}Prompt on catalogue, website, desk},{\role{Desk staff}Logs slip for member},{\role[support]{\iconSystem\ Request log}Issues ticket},{},{\role[support]{\iconSystem\ Request log}Status on each change},{\role{Desk staff}Hands over; listening corner}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{},{\role{Reference}Triage by type},{\role{Reference}Owner set: reference, acquisition, formats, IT},{\role{Owner}Subscriptions; partner library; order; braille press},{\role{Librarian}Flags overdue tickets; chases},{\role{Owner}Closes with reason; counted}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{PR-06}Induction promotes the route},{\role[support]{IT}Help Portal category (conditional)},{},{\role[support]{Partners}Libraries, format providers, braille press: unverified},{\role[support]{Committee}Purchase and licence decisions},{\role[support]{Committee}Semester sheet}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Reference},{Desk staff},{Reference},{Owner by type},{Librarian},{Owner by type}}
+  \bprag{Status}{10mm}{{good/Selected DC-21},{good/Selected DC-14},{good/Selected DC-14},{good/{Selected DC-12, DC-13 (team)}},{good/Selected DC-14},{part/Conditional DC-19}}
+  \bpspans{Recovery}{12mm}{{2/2/neutralbar/Paper slip if no form},{4/5/neutralbar/No update in stated wait: librarian chases, member told},{6/6/neutralbar/Cannot fulfil: reason and alternative}}
+  \bpextra{FR addressed}{10mm}{{\frtag{FR-FS-05}},{\frtag{FR-X-13}},{\frtag{FR-X-01}},{\frtag{FR-X-02} \frtag{FR-BS-04}},{\frtag{FR-X-01}},{\frtag{FR-X-10}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-D-2) -- (bp-F-2);
+  \draw[handoff] (bp-F-2) -- (bp-F-3);
+  \draw[handoff] (bp-F-3) -- (bp-D-3);
+  \draw[handoff2] (bp-F-4) -- (bp-H-4);
+  \draw[handoff] (bp-F-4) -- (bp-D-5);
+  \draw[recovery] (bp-F-5.east) -- ++(1.8mm,0) |- (bp-F-6.north west);
+  \bplegend{Proposed design, desk-based. Request volumes, turnaround, partner libraries, accessible-format providers and the braille press are unverified; audiobooks and braille on request by team decision (T-53). Current counterparts: BP-A7, BP-A8.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B4, requests. Every request type passes one door and one log; the member sees a ticket and each status change.}\label{fig:bp-b4}
+\end{foldout}
+
+\hotable{Handovers in BP-B4.\label{tab:ho-b4}}{%
+Member $\rightarrow$ request log & Need, two details, contact & Form or slip; ticket & Reference & Selected\\
+Reference $\rightarrow$ owner by type & Ticket & Triage; owner field & Reference & Selected\\
+Owner $\rightarrow$ partner (library, provider, press) & Request for copy, file or print & Owner's step; log status & Owner & Unverified partners\\
+Owner $\rightarrow$ member & Status, then item & Each status change; email & Owner & Selected\\
+Log $\rightarrow$ committee & Counts and median days by type & Each semester; semester sheet & Librarian & Conditional\\
+}
+
+% ======================================================= BP-B5
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B5: E-access, proposed (member off campus; PR-04, PR-10)}
+  \bpevidence{20mm}{{\iconDigital\ One access page, last-checked date},{\iconDigital\ VPN guide link},{\iconDigital\ Error page},{\iconDigital\ Ask Once tile: help off campus},{\iconDigital\ Status: who has the case},{\iconDigital\ Working link or PDF by email}}
+  \bpactions{13mm}{{1. Look for a paper},{2. Open off campus},{3. Access fails},{4. Ask once},{5. Case routed},{6. Read the paper}}
+  \bpline{interaction}{1,4,5,6}
+  \bpfront{27mm}{{\role[support]{\iconSystem\ Library web}Access page},{},{},{\role[support]{\iconSystem\ Request log}Ticket issued},{\role{Reference}Tells member the route},{\role{Reference}Confirms it works}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{\role{Rules owner}Keeps access page current},{},{},{\role{Reference}Runs diagnosis tree},{\role{Reference}Fixes link or passes case with ticket},{\role{Reference}Closes; counts by fault type}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{Publishers}Subscriptions},{\role[support]{IT}VPN service},{},{\role[support]{IT}Accepts routed VPN cases},{\role[support]{Publisher}Vendor fault report},{\role[support]{Committee}Usage and fault counts at renewal}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Rules owner},{Member; IT},{(gap)},{Reference},{Reference; IT},{Reference}}
+  \bprag{Status}{10mm}{{good/Selected DC-16},{none/Unchanged},{none/Unchanged},{good/Selected DC-14},{part/Conditional DC-25},{part/Conditional DC-19}}
+  \bpspans{Recovery}{12mm}{{3/4/neutralbar/Failure enters one route, not a personal inbox},{5/6/neutralbar/Publisher fault: copy sent where the licence allows}}
+  \bpextra{FR addressed}{10mm}{{\frtag{FR-FS-03}},{},{\frtag{FR-X-07}},{\frtag{FR-BS-08}},{\frtag{FR-BS-08}},{\frtag{FR-X-04}}}
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff] (bp-D-4) -- (bp-F-4);
+  \draw[handoff] (bp-F-4) -- (bp-F-5);
+  \draw[handoff2] (bp-F-5) -- (bp-H-5);
+  \draw[handoff] (bp-F-5) -- (bp-D-5);
+  \draw[recovery] (bp-H-5.east) -- ++(1.8mm,0) |- (bp-D-6.west);
+  \bplegend{Proposed design, desk-based. No access failure was reported in the survey (S-27); IT acceptance of routed cases is unverified. Current counterparts: BP-A9, BP-A10.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B5, e-access. A failure enters the same request route and is diagnosed once before it is passed on.}\label{fig:bp-b5}
+\end{foldout}
+
+\hotable{Handovers in BP-B5.\label{tab:ho-b5}}{%
+Member $\rightarrow$ reference & Failed link, time, network & Ask Once ticket & Reference & Selected\\
+Reference $\rightarrow$ IT & VPN or login case & Diagnosis result; ticket number shared & IT & Conditional\\
+Reference $\rightarrow$ publisher & Platform fault & Diagnosis result; vendor report & Reference & Conditional\\
+Log $\rightarrow$ committee & Faults by type; usage & Renewal cycle; semester sheet & Librarian & Conditional\\
+}
+
+% ======================================================= BP-B6
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B6: Theses, proposed (from award to consultation; PR-09, PR-11)}
+  \bpevidence{20mm}{none,none,none,{\iconDigital\ One thesis count, generated from the ILMS},{\iconDigital\ ``Start here'' search includes theses},{\iconPhysical\ Copy at desk or repository link}}
+  \bpactions{13mm}{{1. Thesis awarded},{2. Handover to library},{3. Catalogued},{4. Count published},{5. Member finds, requests},{6. Consults copy}}
+  \bpline{interaction}{4,5,6}
+  \bpfront{27mm}{{},{},{},{\role[support]{\iconSystem\ Library web}List without roll numbers},{\role[support]{\iconSystem\ Request log}Consultation ticket},{\role{Reference}Hands copy; reference only}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{\role[support]{Thesis Cell}Award notice},{\role{Librarian}Handover sheet signed by both units},{\role{Cataloguing}One record per thesis},{\role{Librarian}Count regenerated from ILMS},{\role{Reference}Locates copy},{\role{Librarian}Counts reconciled each term}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{Academic office}Award (boundary)},{\role[support]{Thesis Cell}Agreement needed},{\role[support]{LIBSYS}List export unknown},{\role[support]{PR-09}Metadata correction},{\role[support]{Repository}Open copy where permitted},{\role[support]{Committee}Semester sheet}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Thesis Cell},{Thesis Cell; librarian},{Cataloguing},{Librarian},{Reference},{Librarian}}
+  \bprag{Status}{10mm}{{none/Unchanged},{part/Conditional DC-26},{good/Selected DC-24},{good/Selected DC-24},{good/Selected DC-14},{good/Selected DC-19 sheet}}
+  \bpspans{Recovery}{12mm}{{2/3/neutralbar/Missing sheet: chased at term review},{4/5/neutralbar/Error in list: report link to cataloguing}}
+  \bpextra{FR addressed}{10mm}{{},{\frtag{FR-BS-09}},{\frtag{FR-BS-16}},{\frtag{FR-BS-09}},{\frtag{FR-X-05}},{}}
+  \draw[handoff] (bp-F-1) -- (bp-F-2);
+  \draw[handoff] (bp-F-2) -- (bp-F-3);
+  \draw[handoff] (bp-F-3) -- (bp-F-4);
+  \draw[handoff] (bp-F-4) -- (bp-D-4);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[recovery] (bp-H-4.east) -- ++(1.8mm,0) |- (bp-F-5.west);
+  \bplegend{Proposed design, desk-based. Thesis Cell agreement and LIBSYS list export are unverified. Current counterpart: BP-A11.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B6, theses. One signed handover at award and one count generated from the catalogue.}\label{fig:bp-b6}
+\end{foldout}
+
+\hotable{Handovers in BP-B6.\label{tab:ho-b6}}{%
+Thesis Cell $\rightarrow$ library & Copy, file, handover sheet & Award; signed sheet & Thesis Cell & Conditional\\
+Cataloguing $\rightarrow$ published list & Record & Regenerated from ILMS & Librarian & Selected\\
+Member $\rightarrow$ reference & Consultation request & Ask Once ticket & Reference & Selected\\
+}
+
+% ======================================================= BP-B7
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=58mm,labelw=40mm]{BP-B7: Facilities readiness, proposed (desk staff and members; PR-05, PR-15)}
+  \bpevidence{20mm}{{\iconPhysical\ Clean, lit, powered desks},{\iconPhysical\ Handover note at desk},{\iconPhysical\ QR fault label on desk, socket, machine},{\iconDigital\ Acknowledgement with library log number},none,{\iconPhysical\ ``Fixed'' board}}
+  \bpactions{13mm}{{1. Before opening},{2. Shift change},{3. Fault noticed},{4. Logged, passed on},{5. Chased},{6. Fixed and shown}}
+  \bpline{interaction}{1,3,4,6}
+  \bpfront{27mm}{{\role{Desk staff}Readiness checklist},{\role{Desk staff}Reads and signs note},{\role{Desk staff}Takes report in person too},{},{},{\role{Desk staff}Updates board}}
+  \bpline{visibility}{}
+  \bpback{27mm}{{\role{Desk staff}Not-ready items to log},{\role{Desk staff}Open faults handed over},{\role{Desk staff}Library fault log entry},{\role{Desk staff}CFS or IT ticket number noted},{\role{Librarian}Friday chase; escalate after two},{\role{Desk staff}Checks fix; closes entry}}
+  \bpline{internal}{}
+  \bpsupport{23mm}{{\role[support]{CFS}Housekeeping, power},{},{},{\role[support]{CFS, IT}Repair queues; priority theirs},{\role[support]{CFS, IT}Respond to chase},{\role[support]{Committee}Fault counts each semester}}
+  \bpextrahead
+  \bpextra{Owner}{10mm}{{Desk staff},{Desk staff},{Desk staff},{Desk staff},{Librarian},{Desk staff}}
+  \bprag{Status}{10mm}{{good/Selected DC-30},{good/Selected DC-20},{good/Selected DC-18},{good/Selected DC-18},{good/Selected DC-18},{good/Selected DC-18}}
+  \bpspans{Recovery}{12mm}{{1/2/neutralbar/Zone not ready: close part, post notice},{5/5/neutralbar/Escalate after two chases}}
+  \bpextra{FR addressed}{10mm}{{\frtag{FR-BS-14}},{\frtag{FR-BS-15}},{\frtag{FR-FS-07}},{\frtag{FR-BS-06}},{\frtag{FR-BS-06}},{\frtag{FR-X-04}}}
+  \draw[handoff] (bp-D-1) -- (bp-F-1);
+  \draw[handoff] (bp-F-1) -- (bp-F-2);
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[handoff] (bp-D-3) -- (bp-F-3);
+  \draw[handoff2] (bp-F-4) -- (bp-H-4);
+  \draw[handoff] (bp-F-6) -- (bp-D-6);
+  \draw[recovery] (bp-F-5.south) -- (bp-H-5.north);
+  \bplegend{Proposed design, desk-based. All four underlying FR entries are unverified hypotheses; the checklist is also the instrument that would test them. Current counterparts: BP-A12, BP-A13.}
+\end{blueprint}
+\captionof{figure}{Proposed blueprint BP-B7, facilities readiness. The library keeps its own log and chase while repair priority stays with CFS and IT.}\label{fig:bp-b7}
+\end{foldout}
+
+\hotable{Handovers in BP-B7.\label{tab:ho-b7}}{%
+Checklist $\rightarrow$ fault log & Not-ready items & Before opening; log line & Desk staff & Selected\\
+Shift $\rightarrow$ next shift & Open faults, held items, notices & Shift change; signed note & Desk staff & Selected\\
+Fault log $\rightarrow$ CFS or IT & Fault with location & Report; their ticket number noted & Desk staff & Selected\\
+CFS or IT $\rightarrow$ library & Closure & Repair; library checks and closes & CFS, IT & Unverified\\
+}

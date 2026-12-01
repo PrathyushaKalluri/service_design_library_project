@@ -1,0 +1,330 @@
+% Chapter 03
+\chapter{Service Inventory}\label{ch:inventory}
+
+% ---- local layout for service-element cards ----
+\newcommand\svl[1]{\textsf{\bfseries\color{navy}\footnotesize #1}}
+\newcommand\svr[4]{\svl{#1} & #2 & \svl{#3} & #4\\[1pt]}
+\newcommand\svw[2]{\svl{#1} & \multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr\textwidth-17mm-2\tabcolsep\relax}@{}}{#2}\\[1pt]}
+\newenvironment{svcard}[3]{%
+  \par\noindent\minipage{\textwidth}\footnotesize\renewcommand{\arraystretch}{1.08}%
+  \setlength{\fboxsep}{2pt}\colorbox{navy}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\sffamily\bfseries\small\color{white}#1\quad #2\hfill\mdseries\footnotesize #3}}\par\vspace{1pt}%
+  \tabularx{\textwidth}{@{}P{17mm}LP{17mm}L@{}}}
+  {\bottomrule\endtabularx\endminipage\par\vspace{9pt}}
+\newcommand\BDA[3]{\textbf{Before:} #1 \textbf{During:} #2 \textbf{After:} #3}
+\newcommand\FBS[3]{\textbf{Front:} #1 \textbf{Back:} #2 \textbf{Support:} #3}
+
+The inventory describes each service as a sequence with a trigger, an actor, a goal and an end state, and lists the people, technology, physical things, processes, rules and information it needs. It covers member-facing services and the supporting work that keeps them ready. Each entry carries the evidence behind it; where the only evidence is a rule, the entry describes what the rule requires, not what happens. Services are numbered SV-01 to SV-28.
+
+\section{Overview}\label{sec:svoverview}
+
+\Cref{tab:svoverview} lists the services with their main layer and how they are known. Survey use counts come from the service grid answered by all 11 respondents; a single respondent with internally inconsistent answers accounts for every use of purchase requests, paper requests, e-books and off-campus access (\cref{sec:survey}).
+
+\begin{table}[htbp]
+\caption{Services in the inventory. Layer: F = frontstage, B = backstage, S = support. Known from: Doc = library documents, Rep = team accounts, Abs = documents are silent. Survey use: respondents who reported using the service, of 11.}\label{tab:svoverview}
+\tablefont
+\begin{tabularx}{\textwidth}{@{}P{11mm}LP{24mm}P{10mm}P{20mm}P{18mm}@{}}
+\toprule
+\thead{ID} & \thead{Service} & \thead{Family} & \thead{Layer} & \thead{Known from} & \thead{Survey use}\\
+\midrule
+SV-01 & Membership and identification & Access & F, B & Doc & n/a\\
+SV-02 & Entry and exit & Access & F, S & Doc, Rep & 11 (with laptop)\\
+SV-03 & Information on hours, rules and services & Information & F, B & Doc & 3 (website)\\
+SV-04 & Catalogue search and locating a book & Discovery & F, B & Doc, Rep & 2 OPAC, 6 racks\\
+SV-05 & Issue & Circulation & F, B & Doc, Rep & 6\\
+SV-06 & Return and renewal & Circulation & F, B & Doc & 6, 5\\
+SV-07 & Reservation of an issued book & Circulation & F, B & Doc & 1\\
+SV-08 & Overdue notices, fines, lost books & Circulation & F, B, S & Doc & 3\\
+SV-09 & No-dues clearance & Circulation & F, B & Doc & n/a\\
+SV-10 & Reference desk and staff help & Help & F & Doc & 3\\
+SV-11 & Reading room and study seating & Space & F, S & Doc, Rep & 10\\
+SV-12 & Desktops, printing and reprography & Space & F, S & Doc & 1\\
+SV-13 & E-resources on and off campus & Digital & F, B, S & Doc & 0 to 1\\
+SV-14 & Book purchase request & Requests & F, B & Doc, Rep & 1\\
+SV-15 & Paper request, document delivery, loans from other libraries & Requests & B & Rep, Abs & 1\\
+SV-16 & Theses and reference-only collections & Collections & F, B & Doc & 2\\
+SV-17 & New arrivals and book exhibitions & Collections & F, B & Doc & n/a\\
+SV-18 & Print periodicals & Collections & F, B & Doc & n/a\\
+SV-19 & Visitor and study-visit hosting & Partners & F, B & Doc, Rep & n/a\\
+SV-20 & Acquisition and processing & Support & B & Doc & n/a\\
+SV-21 & Shelving, shelf order and stock verification & Support & B & Doc, Abs & n/a\\
+SV-22 & Cleaning and space readiness & Support & S & Abs & n/a\\
+SV-23 & Repairs and equipment readiness & Support & S & Rep, Abs & n/a\\
+SV-24 & Supplies and consumables & Support & S & Abs & n/a\\
+SV-25 & Shift continuity, opening and closing & Support & B & Abs & n/a\\
+SV-26 & Property handling, lost and found, safety & Support & F, S & Doc & n/a\\
+SV-27 & Governance, feedback and the Help Portal & Support & B & Doc & n/a\\
+SV-28 & E-resource licensing and subscriptions & Support & B & Doc & n/a\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Time windows}\label{sec:timewindows}
+
+Several services depend on who is present at a given hour. \Cref{fig:timewindows} sets the published windows against one another. The circulation counter closes four hours before the building and seven hours before the reading room's published closing time, and no document says who is on duty after 8 PM. Returns, holds and help requests that arrive in that period have no documented route.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=5.6mm,y=1mm]
+  \tikzset{twl/.style={font=\sdCellFont, anchor=east, text=ink, align=right}, twb/.style={draw=none, rounded corners=1pt}}
+  \foreach \h/\l in {8/8,10/10,12/12,14/14,16/16,18/18,20/20,22/22,24/24,27/3 AM}{
+    \draw[black!20] (\h-8,4) -- (\h-8,-58);
+    \node[font=\sdCodeFont, text=tagText] at (\h-8,7) {\l};}
+  \node[twl] at (-.3,0) {Building, Mon to Sat}; \fill[navyMid,twb] (1,-2.2) rectangle (16,2.2);
+  \node[twl] at (-.3,-7) {Building, examinations}; \fill[navyMid,twb] (1,-9.2) rectangle (17,-4.8);
+  \node[twl] at (-.3,-14) {Building, Sun and holidays}; \fill[navyMid,twb] (2,-16.2) rectangle (9,-11.8);
+  \node[twl] at (-.3,-21) {Circulation, Mon to Sat}; \fill[support,twb] (2,-23.2) rectangle (12,-18.8);
+  \node[twl] at (-.3,-28) {Circulation, Sun and holidays}; \draw[support,dashed,line width=.8pt] (2,-30.2) rectangle (9,-25.8);
+    \node[font=\sdCodeFont,text=support] at (5.5,-28) {returns, renewals: hours unstated};
+  \node[twl] at (-.3,-35) {Reading room (FAQ, brochure)}; \fill[phaseAfter,twb] (1,-37.2) rectangle (19,-32.8);
+  \node[twl] at (-.3,-42) {Reading room (Working Hours page)}; \fill[phaseAfter,twb] (0,-44.2) rectangle (19,-39.8);
+    \node[font=\sdCodeFont] at (9.5,-42) {``Open 24 X 7''};
+  \node[twl] at (-.3,-49) {Staff on duty}; \fill[support,twb,opacity=.35] (2,-51.2) rectangle (12,-46.8);
+    \draw[fail,dashed,line width=.8pt] (12,-51.2) rectangle (19,-46.8);
+    \node[font=\sdCodeFont,text=fail] at (15.5,-49) {\iconFailX\ not documented};
+  \node[twl] at (-.3,-56) {Online resources}; \fill[navyMid!50,twb] (0,-58.2) rectangle (19,-53.8);
+  \node[legendbox, text width=148mm] at (-8.1,-62) {{\sffamily\bfseries Sources}\quad Working Hours page (LIB20 p1 to p2), FAQ (LIB03 p1), library manual (LIB28 p8), brochure (E-06, E-08); all captured or photographed 26 Nov 2026. Bars show published windows, not observed opening. Staff presence 10 AM to 8 PM is inferred from circulation hours.};
+\end{tikzpicture}
+\caption{Published service windows across a day. The reading room has two published closing times (C-01), Sunday counter hours are unstated (C-03), and no document covers staff presence after the counter closes.}\label{fig:timewindows}
+\end{figure}
+
+\clearpage
+\section{Member-facing services}\label{sec:svmember}
+
+\begin{svcard}{SV-01}{Membership and identification}{\evtag{policy}\ \evtag{self-report}}
+\svr{Trigger}{Joining the institute; a family member or visitor seeking access; a lost ID card.}{Actor}{Member, Front Desk (registration, LIB28 p7), Library Committee Chair for family cards.}
+\svr{Goal}{Be recognised so that every other service can be used.}{Outcome}{Active LIBSYS member record tied to the ID card and a loan category; family card; visitor reference access.}
+\svw{Sequence}{\BDA{Institute admission or appointment creates an ID card (boundary).}{Registration at the Front Desk; family card applied for to the Committee Chair, applicant accepts responsibility (D-02); visitors show an introduction letter, institute ID and Aadhaar (D-03).}{Card used at entry and issue; loss reported and account blocked (D-04).}}
+\svr{People}{Front Desk function (staff not named), Committee Chair, applicant.}{Technology}{LIBSYS member record.}
+\svr{Physical}{ID card, family card form (LIB28 Annexure II).}{Information}{Roll or employee number, member category, family link.}
+\svr{Process}{Registration, approval of family cards, blocking on loss.}{Rules}{ID card mandatory (D-04); entitlements by category (D-09); three different membership definitions (C-11).}
+\svw{Time and handovers}{No time stated for registration or family-card approval. Handover from institute records to the library record is undocumented. Visitor admission step is unwritten (C-24).}
+\svw{Layers}{\FBS{ID shown at desk and entry.}{Record creation, category assignment, blocking.}{Institute ID issuance, LIBSYS.}}
+\svr{Exceptions}{Lost card: report and block. No physical ID card: one respondent's last issue was affected (S-23). Replacement route undocumented.}{Completion}{Record active; for leavers, closed through no-dues (SV-09).}
+\svr{Evidence}{D-01 to D-04, D-09, C-11, C-24, S-23.}{Open questions}{Is the member record created automatically? Who checks visitor documents, and where? How many family cards exist?}
+\end{svcard}
+
+\begin{svcard}{SV-02}{Entry and exit}{\evtag{policy}\ \evtag{observed}\ \evtag{self-report}\ \evtag{team account}}
+\svr{Trigger}{Arrival at, or departure from, the library.}{Actor}{Member; security staff at the gate (T-23); gate reader owned by IT (D-45).}
+\svr{Goal}{Enter quickly with belongings sorted; leave with one's own things.}{Outcome}{Inside with a permitted laptop and a stored bag; out with token returned and bag collected.}
+\svw{Sequence}{\BDA{Decide what to carry; bags and eatables are not allowed inside (D-51).}{Write name in the register (D-51; notice E-01); biometric step, with the reader reported not working (T-49); laptop details written on every visit and a token issued (T-23, T-51); bag left at the property counter or rack.}{Return token and collect bag; items forgotten at closing go to security (D-31).}}
+\svr{People}{Security staff (reported), member.}{Technology}{Biometric reader, glass gate barriers seen in institute images (E-14), RFID described as aiding ``security'' (E-07).}
+\svr{Physical}{Register book, laptop tokens, bag counter and racks, notices.}{Information}{Name, entry record, laptop make or serial (content unknown), token number.}
+\svr{Process}{Register entry, token issue and return, bag deposit.}{Rules}{Register every visit; bags at property counter (D-51); personal books not in stacks (C-12).}
+\svw{Time and handovers}{Last-visit entry under 1 minute for 7 of 11, 1 to 2 minutes for 3, 3 to 5 minutes for 1, none longer (S-20). Queue at register or token for 4 of 11 (S-21). Handovers: member to security (laptop, bag), and back at exit.}
+\svw{Layers}{\FBS{Register, token desk, bag counter, gate.}{Keeping the register and laptop records.}{Security unit, IT for the reader.}}
+\svr{Exceptions}{Reader not working, fallback unknown; token misplaced (1 of 11); bag counter full or unclear (3 of 11); unsure whether to use register or scanner (3 of 11) (S-21). Recovery routes undocumented.}{Completion}{Token returned and bag collected; no completion record known.}
+\svr{Evidence}{S-20, S-21, E-01, D-51, T-23, T-49, T-51, E-14.}{Open questions}{Who owns each record and for what purpose? How long are records kept? Why are laptop details re-entered? Who reports the reader fault?}
+\end{svcard}
+
+\begin{svcard}{SV-03}{Information on hours, rules and services}{\evtag{published}\ \evtag{observed}\ \evtag{self-report}}
+\svr{Trigger}{A member needs to know when, whether or how to do something.}{Actor}{Member; library office as author of pages and notices.}
+\svr{Goal}{A correct answer before acting.}{Outcome}{Member acts on the rule in force.}
+\svw{Sequence}{\BDA{Learns from friends or orientation (S-34).}{Reads website, FAQ, brochure or wall notices; asks staff.}{Acts; some learn by being corrected (3 of 11, S-34).}}
+\svr{People}{Page and notice authors (not named).}{Technology}{Library website, FAQ, Web OPAC, Help Portal.}
+\svr{Physical}{Brochure (E-06 to E-08), wall notices (E-01, E-02).}{Information}{Hours, loan rules, fines, conduct, collections.}
+\svr{Process}{Writing and updating pages and notices; no update record seen.}{Rules}{Spread over LIB03, LIB10, LIB20, LIB28 and the brochure, which conflict in 26 places (C-01 to C-26).}
+\svw{Time and handovers}{Pages carry no date or owner; captured 26 Nov 2026. Beliefs about reading-room closing: 3 AM 6, 24 hours 3, midnight 1, don't know 1 (S-35).}
+\svw{Layers}{\FBS{Pages, notices, staff answers.}{Authoring and updating.}{Web hosting (IT).}}
+\svr{Exceptions}{Conflicting rules; member corrected on the spot.}{Completion}{None defined.}
+\svr{Evidence}{S-01, S-34, S-35, C-01 to C-26, E-01, E-02, E-06.}{Open questions}{Which document is authoritative? Who updates each page? Do all new students get orientation (2 of 11 learnt there)?}
+\end{svcard}
+
+\begin{svcard}{SV-04}{Catalogue search and locating a book}{\evtag{published}\ \evtag{self-report}\ \evtag{team account}}
+\svr{Trigger}{Need for a specific title or topic.}{Actor}{Member, Web OPAC, stacks; a staff helper in the team account (T-13).}
+\svr{Goal}{Get from a title to a copy on the shelf.}{Outcome}{Copy in hand, or knowledge that it is on loan and can be reserved.}
+\svw{Sequence}{\BDA{Chooses where to look: 7 of 11 went first to Google or the open web last time (S-24).}{OPAC search (D-18) gives a DDC call number (D-19); member walks the stacks by range labels (E-13). In one team account the student did not understand the code and a helper found the book (T-13).}{Issue (SV-05) or read in place.}}
+\svr{People}{Member, desk or reference staff.}{Technology}{LIBSYS Web OPAC.}
+\svr{Physical}{Stacks with range labels, spine labels, floor layout over two floors.}{Information}{Call number, availability, location; periodical codes D1 to D4 are unexplained (D-36).}
+\svr{Process}{Cataloguing and shelving (SV-20, SV-21).}{Rules}{Open-access shelving (D-20).}
+\svw{Time and handovers}{Not measured. Handover from screen to shelf relies on the member reading the call number.}
+\svw{Layers}{\FBS{OPAC, stacks, staff.}{Cataloguing, reshelving, shelf reading.}{LIBSYS.}}
+\svr{Exceptions}{Book recorded as available but not on the shelf; full stock check only every five years (D-38). Recovery: ask staff.}{Completion}{Copy found.}
+\svr{Evidence}{S-04 (OPAC used 2, unknown to 4), S-05 (racks hard for 3 of 6 users), S-24, T-13, D-18, D-19, E-13.}{Open questions}{Does the OPAC show floor and shelf? Are there floor maps? How often are shelves read?}
+\end{svcard}
+
+\begin{svcard}{SV-05}{Issue}{\evtag{policy}\ \evtag{self-report}\ \evtag{team account}}
+\svr{Trigger}{Member has a copy to take away.}{Actor}{Member, circulation desk staff.}
+\svr{Goal}{Take the book home.}{Outcome}{Loan recorded with a due date.}
+\svw{Sequence}{\BDA{Find the book (SV-04); carry the ID card.}{In the team account, staff take the book card, the member writes details including roll number, the ID is taken, the loan is entered in software, the card is kept and book and ID are returned (T-13).}{Due date; overdue email after it passes (D-14).}}
+\svr{People}{Desk staff (ST-12).}{Technology}{LIBSYS circulation, RFID (D-17).}
+\svr{Physical}{Book card, ID card, date label.}{Information}{Roll number, accession number, due date.}
+\svr{Process}{Issue transaction; paper and system records.}{Rules}{In person; category limits (D-09); no item leaves without issue (LIB10 p2).}
+\svw{Time and handovers}{Counter 10 AM to 8 PM, Monday to Saturday (D-07). Last issue: under 2 minutes for 3, 2 to 5 minutes for 4, none failed; 4 never issued (S-22).}
+\svw{Layers}{\FBS{Desk.}{Loan record, book card filing.}{LIBSYS, RFID.}}
+\svr{Exceptions}{No ID card (1, S-23); limit reached; reference-only item.}{Completion}{Member leaves with book; loan in LIBSYS and, per T-13, also on paper.}
+\svr{Evidence}{S-07, S-22, S-23, T-13, T-24, D-07, D-09, D-17.}{Open questions}{Which records are kept and why? What does RFID do at the desk? T-13 mentions a biometric step that conflicts with T-49.}
+\end{svcard}
+
+\begin{svcard}{SV-06}{Return and renewal}{\evtag{policy}\ \evtag{self-report}}
+\svr{Trigger}{Due date approaching, or book no longer needed.}{Actor}{Member, circulation desk.}
+\svr{Goal}{Close or extend the loan without a fine.}{Outcome}{Loan closed or renewed; book back on the shelf.}
+\svw{Sequence}{\BDA{No reminder before the due date is documented (D-14).}{Return at the counter; renewal once after the first 14 days (LIB03) or unless reserved with the book brought in (LIB28) (C-07).}{Returned book goes to reshelving (SV-21); late returns raise fines (SV-08).}}
+\svr{People}{Desk staff.}{Technology}{LIBSYS.}
+\svr{Physical}{Book, counter.}{Information}{Loan status, reservation flag.}
+\svr{Process}{Discharge, renewal, sorting for reshelving.}{Rules}{Renewal limits conflict (C-07); Sunday returns and renewals without stated hours (C-03).}
+\svw{Time and handovers}{Counter hours only; no after-hours drop is documented. Handover from counter to shelf is undocumented.}
+\svw{Layers}{\FBS{Counter.}{Discharge, reshelving queue.}{LIBSYS.}}
+\svr{Exceptions}{Lost book: replacement rule conflicts (C-06); reserved book cannot be renewed.}{Completion}{Record closed; copy reshelved (time unknown).}
+\svr{Evidence}{D-07, D-12, C-03, C-06, C-07, S-17 (used 6), S-18 (used 5, all easy).}{Open questions}{Is online renewal possible? Is there a book drop? How long from return to shelf?}
+\end{svcard}
+
+\begin{svcard}{SV-07}{Reservation of an issued book}{\evtag{policy}\ \evtag{self-report}\ \evtag{unverified}}
+\svr{Trigger}{Wanted book is on loan.}{Actor}{Member, Web OPAC, desk staff.}
+\svr{Goal}{Be next in line and know when the copy is ready.}{Outcome}{Member is told and collects within the window.}
+\svw{Sequence}{\BDA{OPAC shows the copy is issued.}{Reserve on the Web OPAC, up to two (LIB03 p3).}{On return the copy is held; staff inform the member (I-02, unverified); collect within 24 hours of intimation or the hold lapses (LIB28 p8).}}
+\svr{People}{Desk staff.}{Technology}{OPAC holds, LIBSYS.}
+\svr{Physical}{Hold shelf (location unknown).}{Information}{Hold queue, intimation.}
+\svr{Process}{Hold placement, trapping on return, notice, expiry.}{Rules}{Only for items on loan (D-13).}
+\svw{Time and handovers}{24-hour window; the channel for intimation is not stated anywhere (C-09). Handover from returning desk to notifying staff undocumented.}
+\svw{Layers}{\FBS{OPAC, desk.}{Trapping, notice.}{LIBSYS notice settings.}}
+\svr{Exceptions}{Notice missed or sent on a Sunday: hold may lapse (inference).}{Completion}{Issue to the requester.}
+\svr{Evidence}{D-13, C-09, S-08 (unknown to 5, used 1), S-23 (1 did not know how), I-02.}{Open questions}{Which channel carries the notice? How is the 24 hours counted over Sundays?}
+\end{svcard}
+
+\begin{svcard}{SV-08}{Overdue notices, fines and lost books}{\evtag{policy}\ \evtag{self-report}}
+\svr{Trigger}{Due date passes; a book is lost.}{Actor}{Member, desk staff, finance (payments).}
+\svr{Goal}{Settle quickly and keep borrowing.}{Outcome}{Fine paid or book replaced; record cleared.}
+\svw{Sequence}{\BDA{No pre-due reminder documented.}{Email for every overdue book (D-14); Rs 1 a day for 15 days, then Rs 2 (D-10), or Rs 5 in an undated summer block (C-05); pay by online link or at the counter (LIB03) or online then submit a signed receipt (LIB28) (C-08).}{Receipt kept; record cleared.}}
+\svr{People}{Desk staff, finance staff.}{Technology}{LIBSYS fines, payment link.}
+\svr{Physical}{Receipt, replacement copy.}{Information}{Amount, receipt, member ID.}
+\svr{Process}{Fine calculation, collection, reconciliation.}{Rules}{Lost book: latest edition plus overdue; out of print: present cost or double the accession cost (C-06).}
+\svw{Time and handovers}{Counter hours for payment at desk. Handover from payment to member record is undocumented when paid online.}
+\svw{Layers}{\FBS{Email, counter.}{Fine record.}{Finance, payment gateway.}}
+\svr{Exceptions}{Disputed amount; online payment not reflected (inference risk).}{Completion}{Zero dues in LIBSYS.}
+\svr{Evidence}{D-10, D-11, D-14, D-15, C-05, C-06, C-08, S-19 (used 3).}{Open questions}{Who matches online payments to records? Is the signed receipt still required?}
+\end{svcard}
+
+\begin{svcard}{SV-09}{No-dues clearance}{\evtag{policy}}
+\svr{Trigger}{Member leaves the institute or graduates.}{Actor}{Member, library office, Help Portal ``No Dues'' category (D-44).}
+\svr{Goal}{Certificate without delay.}{Outcome}{Certificate after all items returned and dues cleared (D-16).}
+\svw{Sequence}{\BDA{Return items, pay dues.}{Request (channel unclear); staff check LIBSYS.}{Certificate passes into the institute's wider clearance (boundary).}}
+\svr{People}{Library office.}{Technology}{LIBSYS, Help Portal.}
+\svr{Physical}{Certificate.}{Information}{Loan and fine status.}
+\svr{Process}{Check and certify.}{Rules}{All dues cleared (D-16).}
+\svw{Time and handovers}{Not documented. Handover from finance (payments) and to the institute clearance is undocumented.}
+\svw{Layers}{\FBS{Ticket or desk.}{Account check.}{Finance, institute clearance.}}
+\svr{Exceptions}{Payment made but not recorded (inference).}{Completion}{Certificate issued.}
+\svr{Evidence}{D-16, D-44, LIB19 p6.}{Open questions}{Which channel is used in practice? How long does it take at peak (graduation)?}
+\end{svcard}
+
+\begin{svcard}{SV-10}{Reference desk and staff help}{\evtag{policy}\ \evtag{self-report}}
+\svr{Trigger}{A question the member cannot answer alone.}{Actor}{Member, reference desk or any staff member.}
+\svr{Goal}{An answer or a referral.}{Outcome}{Answered, referred, or followed up.}
+\svw{Sequence}{\BDA{Decides whom to ask: for a hypothetical e-resource failure, 4 of 11 would ask library staff, 3 do not know whom, 2 friends, 2 nobody (S-28).}{Asks in person, by email, by phone (extension 1305 shared by four staff, D-27) or through the Help Portal.}{No record of questions known.}}
+\svr{People}{Reference desk (D-20); staff not assigned.}{Technology}{Email, phone, Help Portal (0 tickets at capture, D-44).}
+\svr{Physical}{Desk.}{Information}{Question, answer.}
+\svr{Process}{Enquiry handling.}{Rules}{None on response times.}
+\svw{Time and handovers}{Unknown; handover between staff on a shared extension undocumented.}
+\svw{Layers}{\FBS{Desk, phone, email.}{Follow-up.}{Help Portal.}}
+\svr{Exceptions}{Question outside library (IT, facilities) passed on; route unknown.}{Completion}{None defined.}
+\svr{Evidence}{D-20, D-27, D-44, S-06 (used 3, all easy), S-28.}{Open questions}{Is the reference desk staffed separately? Are enquiries logged?}
+\end{svcard}
+
+\begin{svcard}{SV-11}{Reading room and study seating}{\evtag{published}\ \evtag{observed}\ \evtag{self-report}\ \evtag{team account}}
+\svr{Trigger}{Need to study, alone or quietly in a group.}{Actor}{Member; reading room (first floor, 54 seats, D-28); seating near the racks (T-40).}
+\svr{Goal}{A seat, quiet, and the ability to step away and come back.}{Outcome}{Study session completed at one seat.}
+\svw{Sequence}{\BDA{Arrives; own books allowed only in the reading room (D-29).}{Studies; steps away leaving items (10 of 11 leave something, S-31); time away 15 to 60 minutes for 5, over an hour for 2 (S-32).}{Leaves; belongings left are the member's responsibility (E-01, E-02).}}
+\svr{People}{No one named to act on the seat rule; no staff or student was seen acting on unattended seats (T-33).}{Technology}{Power sockets, lighting, Wi-Fi.}
+\svr{Physical}{Carrels and tables (E-03), notices (E-02).}{Information}{Hours (conflicting), seat rules.}
+\svr{Process}{None documented for seats or unattended items.}{Rules}{Do not reserve seats or leave belongings unattended (E-02); silence (E-01).}
+\svw{Time and handovers}{Used by 10 of 11 (S-09). During the last examinations 4 of 9 who went sometimes or often found no seat (S-29). Noise: rarely or never for 9 of 11, often for none (S-33).}
+\svw{Layers}{\FBS{Seats, notices.}{None documented.}{Housekeeping, electrical (boundary).}}
+\svr{Exceptions}{Seat held by belongings; members go elsewhere on campus (2 of 4) or to the hostel (1) (S-30).}{Completion}{Not defined.}
+\svr{Evidence}{D-28, D-29, E-02, E-03, S-09, S-29 to S-33, T-33, T-44, T-50.}{Open questions}{Who, if anyone, acts on unattended items? Examination-week occupancy? Cleaning times?}
+\end{svcard}
+
+\begin{svcard}{SV-12}{Desktops, printing and reprography}{\evtag{policy}\ \evtag{self-report}}
+\svr{Trigger}{Need a computer for e-resources, or a print or copy.}{Actor}{Member, staff, IT (faults).}
+\svr{Goal}{Working machine or copy.}{Outcome}{Task done and work saved elsewhere.}
+\svw{Sequence}{\BDA{Arrives with storage or cloud account.}{Uses desktop for academic work only; no installs or setting changes (D-30); reprography ``as per copyright'' (D-40).}{Saves to own storage; library not liable for data (D-30).}}
+\svr{People}{Staff receive fault reports (D-30).}{Technology}{Desktops, printers, copier.}
+\svr{Physical}{Desks, paper, toner.}{Information}{Fault reports.}
+\svr{Process}{Fault report to staff, then IT ticket (D-45).}{Rules}{Personal accessories prohibited yet personal storage advised (C-13).}
+\svw{Time and handovers}{Unknown. Handover from staff to IT undocumented.}
+\svw{Layers}{\FBS{Desktops.}{Fault intake.}{IT services, supplies.}}
+\svr{Exceptions}{Machine down; consumables out (SV-24).}{Completion}{None defined.}
+\svr{Evidence}{D-30, D-40, D-45, C-13, S-10 (used 1, known but unused 9), T-14, T-38.}{Open questions}{How are copies paid for? Who replenishes paper and toner?}
+\end{svcard}
+
+\begin{svcard}{SV-13}{E-resources on and off campus}{\evtag{published}\ \evtag{observed}\ \evtag{self-report}\ \evtag{unverified}}
+\svr{Trigger}{Need for a paper, e-book or database.}{Actor}{Member, publisher platform, VPN (IT), library staff on failure.}
+\svr{Goal}{Read the full text, wherever the member is.}{Outcome}{Access, or a copy obtained another way.}
+\svw{Sequence}{\BDA{Finds the reference, often through Google (S-24).}{On campus the platform recognises the institute by IP (E-10); off campus through VPN for current members (D-08).}{On failure, email staff, who download and send (I-02 unverified; T-39).}}
+\svr{People}{E-resource administration (ST-16), IT.}{Technology}{Publisher platforms, VPN, Edzter, OPAC links.}
+\svr{Physical}{None.}{Information}{Licences, IP ranges, VPN credentials, usage statistics.}
+\svr{Process}{Licensing (SV-28), access set-up, failure handling.}{Rules}{Academic use only, no systematic download; breach may block the whole institute (D-32).}
+\svw{Time and handovers}{Published as 24x7 (D-08). Failure handover between library, IT and publisher undocumented.}
+\svw{Layers}{\FBS{Platform, VPN.}{Access management.}{Publishers, IT.}}
+\svr{Exceptions}{No respondent reported a technical failure; 8 of 11 never needed e-resources and 3 did not know they or VPN existed (S-27).}{Completion}{Full text read.}
+\svr{Evidence}{D-08, D-32 to D-34, E-09, E-10, S-11 to S-13, S-27, S-28, T-12.}{Open questions}{Where does a failure go first? How do research scholars, the likely main users, experience access?}
+\end{svcard}
+
+\begin{svcard}{SV-14}{Book purchase request}{\evtag{policy}\ \evtag{team account}\ \evtag{unverified}}
+\svr{Trigger}{Needed book not held.}{Actor}{Member, library office, Library Committee, vendor.}
+\svr{Goal}{Book bought and available, and knowing when.}{Outcome}{Copy on the shelf or issued to the requester.}
+\svw{Sequence}{\BDA{Finds the form or emails (D-22).}{Form: login, up to 5 titles, at most Rs 2000 each (LIB01); duplication check, list to committee, order after approval (D-23).}{Receipt, accession and processing, 2 to 3 days (I-02, unverified), then shelf.}}
+\svr{People}{Acquisition staff, committee, vendor.}{Technology}{Web form, email, LIBSYS acquisition.}
+\svr{Physical}{Book, invoice.}{Information}{Request, approval list, order, invoice.}
+\svr{Process}{Requisition, approval, order, receipt, processing.}{Rules}{Supply 4 weeks Indian, 6 to 8 weeks foreign (LIB01); committee meets at least three times per semester (D-25).}
+\svw{Time and handovers}{Approval waits for a committee meeting (inference from D-23, D-25). Requester status updates are not documented. One team request by email was answered and the book bought (T-36).}
+\svw{Layers}{\FBS{Form, email.}{Approval, ordering, processing.}{Finance, vendors.}}
+\svr{Exceptions}{Over Rs 2000; urgent faculty purchase after a non-availability certificate (D-24).}{Completion}{Requester told and book issued (notice step undocumented).}
+\svr{Evidence}{D-22 to D-24, LIB01, T-36, S-15 (unknown to 4), S-25 (0 requested), I-02.}{Open questions}{Is the request acknowledged? Is there a log? Who tells the requester?}
+\end{svcard}
+
+\begin{svcard}{SV-15}{Paper request, document delivery and loans from other libraries}{\evtag{team account}\ \evtag{unverified}}
+\svr{Trigger}{Paper or book not accessible through holdings or licences.}{Actor}{Member, library staff, partner library.}
+\svr{Goal}{A lawful copy in time to use it.}{Outcome}{Copy delivered by email or print.}
+\svw{Sequence}{\BDA{Fails to access; decides whether to ask.}{Emails librarians, who download and send (T-39); otherwise the library consults other institutions (T-46).}{Copy delivered; copyright terms apply (D-40).}}
+\svr{People}{Library staff (unnamed), partner library staff.}{Technology}{Personal and office email.}
+\svr{Physical}{Printed copy where needed.}{Information}{Citation, requester, partner, status.}
+\svr{Process}{Search, request to partner, delivery.}{Rules}{None in any library document (D-52).}
+\svw{Time and handovers}{About 10 to 20 loans a semester (I-02, unverified). No turnaround recorded. Survey routing gave no data on follow-ups (S-26).}
+\svw{Layers}{\FBS{Email.}{Search and partner contact.}{Partner libraries.}}
+\svr{Exceptions}{Unknown whether a request can be lost when a staff member is away.}{Completion}{Copy received.}
+\svr{Evidence}{T-39, T-46, I-02, D-52, S-16 (unknown to 6), S-25 (4 found elsewhere, 1 did not know to ask).}{Open questions}{Which partners and agreements? Any log? Turnaround?}
+\end{svcard}
+
+\begin{svcard}{SV-16}{Theses and reference-only collections}{\evtag{policy}\ \evtag{published}\ \evtag{self-report}}
+\svr{Trigger}{Need to consult a thesis or reference work.}{Actor}{Member, library, Thesis Cell (upload, D-46).}
+\svr{Goal}{Consult in the library or online.}{Outcome}{Consulted, photocopied where allowed.}
+\svw{Sequence}{\BDA{Finds the thesis list (public, with names and roll numbers, D-47).}{Consults in place; reference only, photocopy allowed (D-21).}{PhD scholars may borrow reference books on faculty recommendation (D-20).}}
+\svr{People}{Library staff, Thesis Cell.}{Technology}{Thesis portal (LIB06), Shodhganga.}
+\svr{Physical}{Bound theses, reference shelves.}{Information}{Thesis records; counts 1,749, 1,877, 1,917 (C-17).}
+\svr{Process}{Thesis deposit and listing.}{Rules}{Reference only.}
+\svw{Time and handovers}{Handover of theses from Thesis Cell to library is undocumented.}
+\svw{Layers}{\FBS{List, shelves.}{Deposit, cataloguing.}{Thesis Cell.}}
+\svr{Exceptions}{Thesis listed but not found (inference).}{Completion}{Consulted.}
+\svr{Evidence}{D-20, D-21, D-46, D-47, C-17, S-14 (unknown to 6 of 11).}{Open questions}{How do theses reach the library list? Which count is right?}
+\end{svcard}
+
+\section{Collections, partners and supporting work}\label{sec:svsupport}
+
+The remaining services are mostly backstage or support work. \Cref{tab:svsupport} describes them in the same fields in condensed form. For several of them the library documents are silent; the entries then describe what the service must achieve and name the role that could confirm how it runs, so that absence of a record is not read as absence of the work.
+
+\begin{widepage}
+\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}P{22mm}P{34mm}P{44mm}P{38mm}P{21mm}P{32mm}P{31mm}@{}}
+\caption{Collections, partner and supporting services. Each row gives trigger, actor, goal and outcome; sequence and elements; time and handovers; layers; exceptions and completion; evidence and open questions.}\label{tab:svsupport}\\
+\toprule
+\thead{Service} & \thead{Trigger, actor, goal, outcome} & \thead{Sequence and elements} & \thead{Time, waits, handovers} & \thead{Layers} & \thead{Exceptions, recovery, completion} & \thead{Evidence; open questions}\\
+\midrule\endfirsthead
+\toprule
+\thead{Service} & \thead{Trigger, actor, goal, outcome} & \thead{Sequence and elements} & \thead{Time, waits, handovers} & \thead{Layers} & \thead{Exceptions, recovery, completion} & \thead{Evidence; open questions}\\
+\midrule\endhead
+\midrule\multicolumn{7}{r}{\footnotesize\itshape continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+SV-17 New arrivals and book exhibitions & New stock; staff announce; members learn what arrived; vendors display books for selection & Monthly lists by DDC class (LIB15); new-additions space (D-37); exhibitions as an acquisition channel (D-41) & ``Monthly'' lists are combined or missing (C-22); exhibitions stated every semester, shown 2022 and 2026 (C-15) & F: lists, display. B: list compilation. S: vendors & Errors in lists (LIB15 typos); completion: list published & D-37, D-41, C-15, C-22, E-16; who compiles lists, do recommendations from exhibitions get tracked?\\
+SV-18 Print periodicals & Issue due; periodicals section; issues on shelf, back volumes kept & 52 journals, 51 magazines, shelf codes D1 to D4 (D-36); subscriptions, reminders for missing issues, binding of back volumes (D-39) & Missing-issue chasing interval unknown & F: racks. B: subscription, claims. S: vendors, finance & Same title listed at two locations; one ``undefined'' row (C-25) & D-36, D-39, C-25; what D1 to D4 mean; usage of print titles\\
+SV-19 Visitor and study-visit hosting & Visit request; librarian and staff; outside readers or library-science students learn; IIIT-H staff also visit others & External readers: letter, ID, Aadhaar, reference only (D-03); MLISc visit with briefing and counter demo (D-43, E-14) & Admission step for visitors is unwritten (C-24); learning from visits not recorded (T-52) & F: entrance, briefing. B: arranging visits. S: partner institutions & Visitor without papers: unknown & D-03, D-43, T-52, E-14, C-24; how often, what changed after visits\\
+SV-20 Acquisition and processing & Approved request or requisition; acquisition staff; book on shelf with record & Duplication check, committee list, order, receipt, invoice certification to finance, accession register, DDC and AACR2 cataloguing, labels (D-19, D-23) & Processing 2 to 3 days (I-02, unverified); approval wait tied to meetings (D-25, inference); handover to finance & B: ordering, cataloguing. S: committee, finance, vendors & Metadata errors in published lists (LIB15: ``Publihsers'', ``COMPUTR''); urgent faculty route (D-24) & D-19, D-23 to D-25, LIB15; who corrects catalogue errors?\\
+SV-21 Shelving, shelf order and stock verification & Return or new stock; shelving staff (candidate ST-19); book findable at its call number & Reshelving after return, shelf reading (not documented); full stock verification every five years by a committee-appointed team; loss of 5 per 1,000 used per year treated as reasonable (D-38) & Return-to-shelf time unknown; next verification date unknown & B: shelving. S: committee & Missing copy found only at verification (inference); completion: book on shelf & D-38, D-20, S-05; who reshelves and when; date of last verification\\
+SV-22 Cleaning and space readiness & Daily opening and use; housekeeping (CFS, candidate ST-23); clean, usable rooms & Cleaning of stacks, reading room, desks and washrooms; clearing waste (no library document) & Schedule relative to a reading room open to 3 AM or 24 hours unknown; handover between housekeeping and library unknown & S: housekeeping & Who decides about items left on seats during cleaning? & D-45 (Help Portal category), D-52; cleaning schedule; who to ask: housekeeping supervisor\\
+SV-23 Repairs and equipment readiness & Fault in gate reader, desktop, light, socket, AC, furniture; library staff raise ticket; IT or CFS repair & Report to staff (D-30); Help Portal ticket to IT or Campus Facilities (D-45); repairs by ticket (I-02, unverified) & Biometric reader reported not working, duration unknown (T-49); no feedback route to library documented & F: equipment. B: fault intake. S: IT, CFS & Manual fallback for reader unknown; completion: fixed and known to be fixed & D-30, D-45, T-49, I-02; fault log; who owns the reader?\\
+SV-24 Supplies and consumables & Stock runs low; owner unknown; printer paper, toner, book labels, book cards, register books, tokens available & Ordering and storage not documented (inference that these items are needed from D-40, T-13, T-23) & Stock-out path unknown & B: stores. S: purchase, finance & Running out stops printing or labelling (inference) & No evidence beyond need; who orders, who notices first?\\
+SV-25 Shift continuity, opening and closing & Start and end of each shift; on-duty staff; open, staffed, safe building & Opening at 9 AM, counter 10 AM to 8 PM, building to midnight, reading room to 3 AM or 24 hours (D-05 to D-07, C-01) & Who is on duty after 8 PM is not documented; how a pending hold, complaint or fault passes between shifts unknown (\cref{fig:timewindows}) & B: rosters, handover. S: security at night & Incident at night: route unknown; completion: building closed and secured & D-05 to D-07, C-01, S-35; roster; handover notes\\
+SV-26 Property handling, lost and found, safety & Bag deposit, forgotten item, emergency; security and staff; property safe, people safe & Bags at property counter (D-51); items left at closing go to security, ownership confirmed (D-31); fire poster with emergency numbers (E-04); first-aid box (E-05) & No daytime lost-property route; evacuation lead and night cover unknown & F: counter, notices. B: lost-property log. S: security, fire safety & Library ``not responsible'' for items (D-31); accessible evacuation unknown & D-31, D-51, E-04, E-05; who leads evacuation; is the first-aid kit stocked?\\
+SV-27 Governance, feedback and the Help Portal & Policy, budget, purchase approval, member feedback; committee and Librarian & Committee appointed by the Director, faculty chair, at least three meetings per semester, minutes within 8 days (D-25); Help Portal Library Office project (D-44) & Two compositions and two secretaries (C-14); team account says four faculty meet quarterly (T-28); 0 tickets at capture & B: committee, office. S: Director, Help Portal & No student member is documented; feedback closure route not documented & D-25, D-26, D-44, C-14, T-28; minutes; how feedback reaches decisions\\
+SV-28 E-resource licensing and subscriptions & Renewal cycle; e-resource administration; licensed access with usage data & Purchases through publishers and aggregators at eSS consortium prices; negotiate usage statistics and training (D-33); lists of packages (D-34) & Renewal dates unknown; usage reviewed yearly (I-02, unverified) & B: licensing. S: publishers, consortium, finance & Breach can block the institute (D-32); package lists differ (C-20, C-21) & D-32 to D-34, C-20, C-21; usage data; who updates the lists\\
+\end{longtable}
+\end{widepage}

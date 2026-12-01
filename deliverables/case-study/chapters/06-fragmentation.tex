@@ -1,0 +1,942 @@
+% Chapter 06
+\chapter{Fragmentation Analysis}\label{ch:fragmentation}
+
+% ---------- local layout helpers (no colours or styles defined here) ----------
+\newenvironment{frcard}[4]{%
+  \par\addvspace{6pt}\noindent\minipage{\linewidth}%
+  \phantomsection\label{fr:#1}%
+  {\sffamily\frtag{#1}\enspace{\bfseries\color{navy}#2}\hfill\evtag{#3}\,\evtag{confidence #4}}\par\vspace{2pt}%
+  \footnotesize\renewcommand{\arraystretch}{1.08}%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-27mm-2\tabcolsep\relax}@{}}\toprule}
+  {\bottomrule\end{tabular}\endminipage\par}
+\newcommand\frf[2]{{\sffamily\bfseries\scriptsize\textcolor{navy}{#1}} & #2\\}
+\newcommand\frl[1]{\hyperref[fr:#1]{\id{#1}}}
+
+The library's problems rarely sit inside a single step. They appear where one part of the service hands something to another part and the handoff does not happen, happens late, or arrives in a form the receiver cannot use. This chapter records those discontinuities as fragmentation entries (FR), the central analytical layer of the case study. Each entry names a sender and an intended receiver, what should pass between them, the trigger that ought to start the transfer, and what the evidence shows about the break. Later chapters cite these identifiers: the current blueprints in \cref{ch:current-blueprints} place them on blueprint nodes, and the opportunities in \cref{ch:opportunities} answer them.
+
+\section{Three kinds of discontinuity}\label{sec:fr-kinds}
+
+\textbf{Within the frontstage (FR-FS).} The break lies between touchpoints the user meets directly: a door, a notice, a catalogue screen, a shelf, a desk, a member of staff. The user carries information from one touchpoint to the next and finds that it does not fit. Typical signs are repeated data entry, conflicting instructions, and a result that cannot be acted on at the next step.
+
+\textbf{Within the backstage (FR-BS).} The break lies between people, units, records or systems that the user does not see: library staff and the committee, the library and the units that run gates, networks and facilities, one shift and the next. The typical sign is work or responsibility that has no named owner, no shared record, or no trigger.
+
+\textbf{Between frontstage and backstage (FR-X).} The break lies on the line of visibility. A request or report crosses from the user into backstage work and nothing comes back: no status, no notice, no closure. Or backstage knowledge (demand, usage, faults, decisions) never reaches the touchpoints that would let users act on it.
+
+Every entry carries one of three statuses, chosen strictly from the evidence and not from how plausible the problem seems.
+\begin{itemize}
+  \item \evtag{demonstrated mismatch}: the evidence itself shows the break, for example two published rules that contradict each other, or survey respondents reporting the confusion.
+  \item \evtag{supported risk}: the conditions for the break are evidenced (a missing owner, a missing record, a one-way channel), but no instance of the break in practice has been observed or reported.
+  \item \evtag{unverified hypothesis}: the entry rests on absence of documentation or on reasoning only. Absence of a record does not prove absence of practice, so these entries are primarily evidence gaps.
+\end{itemize}
+Confidence (high, medium, low) states how firmly the cited evidence supports the status, not how severe the problem is. Severity is a separate analytical judgement used only for the overview in \cref{fig:fr-matrix}.
+
+The register holds 37 entries: 8 within the frontstage, 16 within the backstage and 13 across the line of visibility. Nine are demonstrated mismatches, sixteen supported risks and twelve unverified hypotheses (\cref{tab:fr-status}). Six fragments raised in earlier project work were retired after team decisions or re-testing: seat finding as such (\id{T-50}), the lack of an alternative place when the library is full (\id{T-50}), workspace clearing by another unit (boundary only, \id{T-34}), the after-midnight route and closing warnings (\id{T-54}), and noise (\id{T-48}). Library hours are not treated as a fragment; the conflicting publication of hours remains part of \frl{FR-FS-03} as an information problem.
+
+\begin{table}[htbp]
+\centering\caption{Fragmentation entries by kind and evidential status.}\label{tab:fr-status}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}lCCCC@{}}
+\toprule
+\thead{Kind} & \thead{Demonstrated mismatch} & \thead{Supported risk} & \thead{Unverified hypothesis} & \thead{Total}\\
+\midrule
+Within frontstage (FR-FS) & 4 & 2 & 2 & 8\\
+Within backstage (FR-BS) & 3 & 7 & 6 & 16\\
+Between front- and backstage (FR-X) & 2 & 7 & 4 & 13\\
+\midrule
+Total & 9 & 16 & 12 & 37\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The evidence base is thin in predictable places. The survey has eleven self-selected student respondents and no research scholars, faculty, staff or disabled users (\cref{ch:findings}); there was no timed observation, no exam-week visit, no request log, no fault ticket history and no traceable interview record for the librarian account \id{I-02}. Entries that depend on these sources are marked accordingly.
+
+% ------------------------------------------------------------------ overview matrix
+\section{Overview}\label{sec:fr-overview}
+
+\Cref{fig:fr-matrix} places every entry against six service families. The filled cell marks the family where the fragment does most of its damage; dots mark other families it touches. Severity combines the number of users plausibly affected, the cost to them when the break occurs, and whether a workaround exists. It is an analytical judgement by the team, not a measurement, and it is shown next to the evidential status and confidence so that a severe but unverified entry is not mistaken for a demonstrated one.
+
+Three clusters stand out. Entry and space (seat holding and the door records) combines high severity with demonstrated or supported status. Information and help is the most cross-cutting family: inconsistent published rules and a weak induction touch almost every other family. Requests and acquisition holds the clearest service gap that users cannot see at all, paper requests and inter-library loan, alongside several entries that remain evidence gaps because no request log exists.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \def\cw{9}
+  \foreach \lab [count=\c] in {Entry\\space, Discov.\\loans, Requests\\acquis., Digital\\access, Inform.\\help, Govern.\\readiness}{
+    \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy, align=center, anchor=south] at (80+\c*\cw-\cw/2, 1.2) {\lab};}
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy, anchor=south west] at (0,1.2) {ID};
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy, anchor=south west] at (17,1.2) {Fragment};
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy, align=center, anchor=south] at (141,1.2) {Status};
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy, align=center, anchor=south] at (152,1.2) {Conf.};
+  \draw[navy, line width=.5pt] (0,1) -- (157,1);
+  \foreach \fid/\fname/\fcode/\fst/\fcf [count=\r] in {
+    FR-FS-01/One visit recorded several ways at the door/H-----/DM/M,
+    FR-FS-02/Catalogue result does not lead to the shelf/-H----/DM/M,
+    FR-FS-03/Same rule gives a different answer by channel/oo--M-/DM/H,
+    FR-FS-04/Stepping away has no shared signal/H-----/DM/M,
+    FR-FS-05/Many contacts and no single place to ask/--ooM-/SR/M,
+    FR-FS-06/Hold collection clock vs counter window/-L----/UH/L,
+    FR-FS-07/Desks without working power/L----o/UH/L,
+    FR-FS-08/Renewal requires the physical book/-L----/SR/L,
+    FR-BS-01/Seat rule with no owner or custody/H----o/SR/M,
+    FR-BS-02/Entry records owned by three units/H----o/SR/M,
+    FR-BS-03/No owned single source for rules and counts/oo--Ho/DM/H,
+    FR-BS-04/Acquisition chain held in inboxes/-oM---/SR/M,
+    FR-BS-05/Loan kept several ways and reshelving unwritten/-M----/SR/L,
+    FR-BS-06/Facility and equipment faults leave the view/o--o-M/UH/L,
+    FR-BS-07/Lost property has a closing-time route only/L-----/SR/L,
+    FR-BS-08/Digital failure between library and IT and publisher/---Mo-/SR/L,
+    FR-BS-09/Theses with two owners and four counts/-L-o--/DM/H,
+    FR-BS-10/Exam-period arrangements without one owner/M---o-/UH/L,
+    FR-BS-11/Decisions taken without a user channel/--o--M/SR/M,
+    FR-BS-12/Emergency and accessibility roles unnamed/o----M/SR/L,
+    FR-BS-13/Catalogue may show available when shelf is empty/-M----/UH/L,
+    FR-BS-14/Cleaning and space readiness in opening hours/o----L/UH/L,
+    FR-BS-15/Shift handover and continuity/o----M/UH/L,
+    FR-BS-16/Metadata and list quality/-L-o--/DM/H,
+    FR-X-01/Purchase request without status/--M---/SR/M,
+    FR-X-02/Paper request and inter-library loan invisible/--Ho--/DM/M,
+    FR-X-03/Reservation ready notice on an unknown channel/-M----/SR/L,
+    FR-X-04/Demand and usage do not reach decisions/o-o--M/UH/L,
+    FR-X-05/Induction weak but not absent/oo-oH-/DM/M,
+    FR-X-06/Account notices and fine receipt and no-dues/-L----/SR/L,
+    FR-X-07/Desktop and publisher faults without status/---L--/UH/L,
+    FR-X-08/Course reading lists not matched to holdings/-oM---/UH/L,
+    FR-X-09/Visitor admission step unwritten/L-----/SR/L,
+    FR-X-10/No route to accessible formats or audiobooks/-oM---/SR/L,
+    FR-X-11/Study-visit learning not captured/-----L/UH/L,
+    FR-X-12/Donations without a route/--L---/UH/L,
+    FR-X-13/Help intake with one portal and many categories/--ooMo/SR/L}{
+    \pgfmathsetmacro\yy{-\r*4.3}
+    \node[anchor=west, font=\sdCodeFont\bfseries, text=fail] at (0,\yy) {\fid};
+    \node[anchor=west, font=\sdCodeFont, text=ink] at (17,\yy) {\fname};
+    \foreach \c in {1,...,6}{
+      \StrChar{\fcode}{\c}[\ch]
+      \pgfmathsetmacro\xx{80+\c*\cw-\cw/2}
+      \draw[cardEdge, line width=.2pt] (\xx-\cw/2+.3,\yy-2) rectangle (\xx+\cw/2-.3,\yy+2);
+      \IfStrEq{\ch}{H}{\fill[ragBad] (\xx-\cw/2+.3,\yy-2) rectangle (\xx+\cw/2-.3,\yy+2); \node[font=\sdCodeFont\bfseries, text=fail] at (\xx,\yy) {H};}{}
+      \IfStrEq{\ch}{M}{\fill[ragPart] (\xx-\cw/2+.3,\yy-2) rectangle (\xx+\cw/2-.3,\yy+2); \node[font=\sdCodeFont\bfseries, text=ink] at (\xx,\yy) {M};}{}
+      \IfStrEq{\ch}{L}{\fill[extraGrey] (\xx-\cw/2+.3,\yy-2) rectangle (\xx+\cw/2-.3,\yy+2); \node[font=\sdCodeFont, text=ink] at (\xx,\yy) {L};}{}
+      \IfStrEq{\ch}{o}{\fill[navyMid] (\xx,\yy) circle (.7);}{}
+    }
+    \node[font=\sdCodeFont, text=ink] at (141,\yy) {\fst};
+    \node[font=\sdCodeFont, text=ink] at (152,\yy) {\fcf};
+  }
+  \draw[navy, line width=.4pt] (0,-36.55) -- (157,-36.55);
+  \draw[navy, line width=.4pt] (0,-105.35) -- (157,-105.35);
+  \draw[navy, line width=.5pt] (0,-161.2) -- (157,-161.2);
+  \node[anchor=north west, text width=155mm, font=\sdCodeFont, text=ink, align=left] at (0,-163) {%
+    \textbf{Legend.} Filled cell: family most affected, with severity H high, M medium, L low (team judgement). \tikz\fill[navyMid] (0,0) circle (.7mm);\ other family touched. Status: DM demonstrated mismatch, SR supported risk, UH unverified hypothesis. Confidence: H high, M medium, L low support for the status. Provenance: document review LIB01 to LIB28 (26 Nov 2026), team photos and accounts (24 to 29 Nov 2026), student survey n=11 (27 to 28 Nov 2026).};
+\end{tikzpicture}
+\caption{Fragmentation overview: each entry against six service families, with analytical severity, evidential status and confidence. Severity is the team's judgement and is not derived from measured frequency.}\label{fig:fr-matrix}
+\end{figure}
+
+% ------------------------------------------------------------------ chains
+\section{Fragmentation chains}\label{sec:fr-chains}
+
+Individual entries combine into chains in which one break sets up the next. The five chains below are the ones that recur across journeys and blueprints. In each diagram the upper row holds what users and frontstage staff see and the lower row holds backstage work and support. Solid arrows are transfers supported by evidence; dashed grey arrows are our reading of how the parts connect; red dashed arrows with \iconFailX\ are required transfers that the evidence shows are missing or unassigned. Lettered red marks are explained under each diagram.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm, every node/.append style={}]
+  \tikzset{x=.95mm, cb/.style={text width=25mm, font=\sffamily\fontsize{7.5}{9}\selectfont}}
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,0) {User and frontstage};
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,-30) {Backstage and support};
+  \node[chainuser, cb] (u1) at (0,0) {Student steps away and leaves items \eid{S-31}};
+  \node[chainuser, cb] (u2) at (32,0) {Away 15 to 60 min or longer \eid{S-32}};
+  \node[chainuser, cb] (u3) at (64,0) {Others see an occupied seat with no return time \eid{E-03}};
+  \node[chainuser, cb] (u4) at (96,0) {In exams some find no seat; one sat at a held seat \eid{S-29} \eid{S-30}};
+  \node[chainuser, cb] (u5) at (128,0) {Items left unattended; library disclaims loss \eid{E-02}};
+  \node[chainback, cb] (b1) at (0,-30) {Notice: do not reserve seats \eid{E-02}};
+  \node[chainback, cb] (b4) at (32,-30) {Exam arrangements split across units \eid{I-03}};
+  \node[chainback, cb] (b2) at (64,-30) {No owner acts on held seats \eid{T-33} \eid{D-52}};
+  \node[chainback, cb] (b5) at (96,-30) {Seat demand not visible to decisions};
+  \node[chainback, cb] (b3) at (128,-30) {No custody route for items in the day \eid{D-31}};
+  \draw[evidenced] (u1) -- (u2);
+  \draw[ourreading] (u2) -- (u3);
+  \draw[ourreading] (u3) -- (u4);
+  \draw[ourreading] (u4) -- (u5);
+  \draw[missing] (b1) -- node[failx, pos=.5]{} node[gapmark, right=1.5mm, pos=.5]{A} (u1);
+  \draw[missing] (b2) -- node[failx, pos=.5]{} node[gapmark, right=1.5mm, pos=.5]{B} (u3);
+  \draw[missing] (b3) -- node[failx, pos=.5]{} node[gapmark, right=1.5mm, pos=.5]{C} (u5);
+  \draw[missing] (u4) -- node[failx, pos=.5]{} node[gapmark, right=1.5mm, pos=.5]{D} (b5);
+  \draw[dependency] (b1.south) to[bend right=14] (b2.south);
+  \draw[dependency] (b2.south) to[bend right=14] (b3.south);
+  \draw[dependency] (b4.south) to[bend right=14] (b5.south);
+\end{tikzpicture}
+\par\smallskip
+{\sdCodeFont\raggedright
+\textcolor{fail}{\textbf{A}} \frtag{FR-FS-04} the rule exists but gives no signal for a short absence; \textcolor{fail}{\textbf{B}} \frtag{FR-BS-01} no staff role, round or release step; \textcolor{fail}{\textbf{C}} \frtag{FR-BS-07} custody only at closing; \textcolor{fail}{\textbf{D}} \frtag{FR-X-04} \frtag{FR-BS-10} exam demand reaches nobody who owns the response. Survey n=11 (27 to 28 Nov 2026), one notice and one photo (26 Nov 2026); no exam-week observation.\par}
+\caption{Seat-holding chain. Finding a seat is not treated as the problem (\id{T-50}); the chain concerns holding one while away.}\label{fig:chain-seat}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \tikzset{x=.95mm, cb/.style={text width=25mm, font=\sffamily\fontsize{7.5}{9}\selectfont}}
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,0) {User and frontstage};
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,-30) {Backstage and support};
+  \node[chainuser, cb] (u1) at (0,0) {Arrive with ID and laptop \eid{S-03}};
+  \node[chainuser, cb] (u2) at (32,0) {Sign visitor register \eid{E-01} \eid{D-51}};
+  \node[chainuser, cb] (u3) at (64,0) {Biometric step; reader not working \eid{T-49}};
+  \node[chainuser, cb] (u4) at (96,0) {Laptop details written again, token issued \eid{T-51} \eid{T-23}};
+  \node[chainuser, cb] (u5) at (128,0) {Queue, bag rack, token at exit \eid{S-21}};
+  \node[chainback, cb] (b1) at (16,-30) {Register kept by library or gate (owner unclear)};
+  \node[chainback, cb] (b2) at (64,-30) {Biometric and RFID: IT ticket category \eid{D-45}};
+  \node[chainback, cb] (b3) at (112,-30) {Laptop log held by security \eid{T-23}};
+  \draw[evidenced] (u1) -- (u2);
+  \draw[evidenced] (u2) -- (u3);
+  \draw[evidenced] (u3) -- (u4);
+  \draw[evidenced] (u4) -- (u5);
+  \draw[ourreading] (u2) -- (b1);
+  \draw[ourreading] (u3) -- (b2);
+  \draw[ourreading] (u4) -- (b3);
+  \draw[missing] (b1) -- node[failx]{} node[gapmark, below=1.5mm]{A} (b2);
+  \draw[missing] (b2) -- node[failx]{} node[gapmark, below=1.5mm]{B} (b3);
+  \draw[missing] (b3.south) -- ++(0,-6) -| node[failx, pos=.25]{} node[gapmark, pos=.25, above=1.5mm]{C} (b1.south);
+\end{tikzpicture}
+\par\smallskip
+{\sdCodeFont\raggedright
+\textcolor{fail}{\textbf{A}} \textcolor{fail}{\textbf{B}} \frtag{FR-BS-02} three records, three owners, no stated purpose for each; \textcolor{fail}{\textbf{C}} \frtag{FR-FS-01} no record is reused, so the user supplies the same facts at every visit. Survey: 7 of 11 respondents reported at least one entry issue, 7 of 11 entered in under one minute. Team accounts T-23, T-49, T-51 are unobserved by a third party.\par}
+\caption{Entry-record chain: one visit is recorded by several instruments owned by different units.}\label{fig:chain-entry}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \tikzset{x=.95mm, cb/.style={text width=25mm, font=\sffamily\fontsize{7.5}{9}\selectfont}}
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,0) {User and frontstage};
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,-30) {Backstage and support};
+  \node[chainuser, cb] (u1) at (0,0) {Need for a paper, book or accessible copy \eid{S-25}};
+  \node[chainuser, cb] (u2) at (32,0) {Choose a channel: form, email, staff, portal \eid{D-22} \eid{D-44}};
+  \node[chainuser, cb] (u3) at (64,0) {Wait with no status or date \eid{S-26}};
+  \node[chainuser, cb] (u4) at (96,0) {Use elsewhere or give up \eid{S-25}};
+  \node[chainuser, cb] (u5) at (128,0) {Copy arrives by email or counter \eid{T-36} \eid{T-39}};
+  \node[chainback, cb] (b1) at (32,-30) {Request lands in a personal inbox \eid{I-02}\,\evtag{unverified}};
+  \node[chainback, cb] (b2) at (64,-30) {Duplication check, committee approval, order \eid{D-23}};
+  \node[chainback, cb] (b3) at (96,-30) {Partner library or publisher (no written route) \eid{T-46} \eid{D-52}};
+  \node[chainback, cb] (b4) at (128,-30) {Accession and processing 2 to 3 days \eid{T-36}};
+  \draw[evidenced] (u1) -- (u2);
+  \draw[ourreading] (u2) -- (u3);
+  \draw[evidenced] (u3) -- (u4);
+  \draw[evidenced] (u2) -- (b1);
+  \draw[ourreading] (b1) -- (b2);
+  \draw[ourreading] (b1.south) to[bend right=18] (b3.south);
+  \draw[ourreading] (b2) -- (b4);
+  \draw[evidenced] (b4) -- (u5);
+  \draw[missing] (b2) -- node[failx]{} node[gapmark, right=1.5mm]{A} (u3);
+  \draw[missing] (b3) -- node[failx, pos=.45]{} node[gapmark, right=1.5mm, pos=.45]{B} (u4);
+  \draw[missing] (u1.south) -- ++(0,-9) node[failx]{} node[gapmark, left=2mm]{C};
+\end{tikzpicture}
+\par\smallskip
+{\sdCodeFont\raggedright
+\textcolor{fail}{\textbf{A}} \frtag{FR-X-01} \frtag{FR-BS-04} no status between intake, approval and order; \textcolor{fail}{\textbf{B}} \frtag{FR-X-02} paper and inter-library supply exists by account but not as a published route (6 of 11 did not know they could ask for a paper); \textcolor{fail}{\textbf{C}} \frtag{FR-X-10} \frtag{FR-FS-05} no route for accessible formats and no single place to ask. Survey: 5 of 11 needed something not held, none asked the library, so turnaround is unmeasured.\par}
+\caption{Request-handling chain for material the library does not hold or cannot supply at once.}\label{fig:chain-request}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \tikzset{x=.95mm, cb/.style={text width=25mm, font=\sffamily\fontsize{7.5}{9}\selectfont}}
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,0) {User and frontstage};
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,-30) {Backstage and support};
+  \node[chainback, cb] (b1) at (0,-30) {Order received, accession register \eid{D-19}};
+  \node[chainback, cb] (b2) at (32,-30) {Catalogue record in LIBSYS (DDC, AACR2) \eid{D-17}};
+  \node[chainback, cb] (b3) at (64,-30) {New-arrival lists with errors \eid{D-36} \eid{C-22}};
+  \node[chainback, cb] (b4) at (96,-30) {Return and reshelving routine unwritten \eid{D-52}};
+  \node[chainback, cb] (b5) at (128,-30) {Stock check every five years \eid{D-38}};
+  \node[chainuser, cb] (u1) at (16,0) {OPAC search gives a call number \eid{D-18}};
+  \node[chainuser, cb] (u2) at (56,0) {Code not understood; no floor or range map \eid{T-13}};
+  \node[chainuser, cb] (u3) at (96,0) {Racks hard for 3 of 6 users \eid{S-05}};
+  \node[chainuser, cb] (u4) at (128,0) {Helper or staff fetch the book \eid{T-13}};
+  \draw[evidenced] (b1) -- (b2);
+  \draw[ourreading] (b2) -- (b3);
+  \draw[evidenced] (b2) -- (u1);
+  \draw[evidenced] (u1) -- (u2);
+  \draw[evidenced] (u2) -- (u3);
+  \draw[evidenced] (u3) -- (u4);
+  \draw[missing] (b2.north east) -- node[failx]{} node[gapmark, right=1.5mm]{A} (u2.south);
+  \draw[missing] (b4) -- node[failx]{} node[gapmark, left=1.5mm]{B} (u3);
+  \draw[missing] (b5) -- node[failx]{} node[gapmark, right=1.5mm]{C} (u4);
+\end{tikzpicture}
+\par\smallskip
+{\sdCodeFont\raggedright
+\textcolor{fail}{\textbf{A}} \frtag{FR-FS-02} the record holds a location the user cannot translate to a place; \textcolor{fail}{\textbf{B}} \frtag{FR-BS-05} \frtag{FR-BS-16} shelf order and list quality depend on routines that are not written down; \textcolor{fail}{\textbf{C}} \frtag{FR-BS-13} no trigger between ``available'' and an empty shelf. Survey n=11; document review LIB15, LIB18, LIB28; no shelf audit or observed search.\par}
+\caption{Acquisition-to-shelf chain: from a new copy entering the collection to a user holding it.}\label{fig:chain-shelf}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \tikzset{x=.95mm, cb/.style={text width=25mm, font=\sffamily\fontsize{7.5}{9}\selectfont}}
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,0) {User and frontstage};
+  \node[rotate=90, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=navy] at (-18,-30) {Backstage and support};
+  \node[chainuser, cb] (u1) at (0,0) {Does not know e-resources or VPN exist \eid{S-27} \eid{S-13}};
+  \node[chainuser, cb] (u2) at (32,0) {Off campus: VPN needed \eid{D-08} \eid{E-10}};
+  \node[chainuser, cb] (u3) at (64,0) {Access fails (not yet reported in data)};
+  \node[chainuser, cb] (u4) at (96,0) {Whom to ask? 3 of 11 do not know, 2 nobody \eid{S-28}};
+  \node[chainuser, cb] (u5) at (128,0) {Staff download and email the paper \eid{T-39}};
+  \node[chainback, cb] (b1) at (32,-30) {VPN and network: IT tickets \eid{D-45}};
+  \node[chainback, cb] (b2) at (64,-30) {Publisher may block the whole campus \eid{D-32}};
+  \node[chainback, cb] (b3) at (96,-30) {Library staff inbox \eid{I-02}\,\evtag{unverified}};
+  \node[chainback, cb] (b4) at (128,-30) {No shared fault record or status};
+  \draw[evidenced] (u1) -- (u2);
+  \draw[ourreading] (u2) -- (u3);
+  \draw[ourreading] (u3) -- (u4);
+  \draw[ourreading] (u4) -- (u5);
+  \draw[evidenced] (u2) -- (b1);
+  \draw[ourreading] (b2) -- (u3);
+  \draw[ourreading] (u4) -- (b3);
+  \draw[missing] (b1) -- node[failx]{} node[gapmark, below=1.5mm]{A} (b2);
+  \draw[missing] (b2) -- node[failx]{} node[gapmark, below=1.5mm]{B} (b3);
+  \draw[missing] (b3) -- node[failx]{} node[gapmark, below=1.5mm]{C} (b4);
+  \draw[missing] (u1.south) -- ++(0,-9) node[failx]{} node[gapmark, left=2mm]{D};
+\end{tikzpicture}
+\par\smallskip
+{\sdCodeFont\raggedright
+\textcolor{fail}{\textbf{A}} \textcolor{fail}{\textbf{B}} \frtag{FR-BS-08} library, IT and publisher hold separate parts of one fault; \textcolor{fail}{\textbf{C}} \frtag{FR-X-07} no status returns to the user; \textcolor{fail}{\textbf{D}} \frtag{FR-X-05} the failure point most visible in the data is unawareness, not a technical fault. No respondent reported an access failure (S-27); this chain is a supported risk, not an observed one.\par}
+\caption{E-access failure chain, from awareness to recovery.}\label{fig:chain-eaccess}
+\end{figure}
+
+\subsection{Shared causes and dependencies}
+
+The chains share a small number of underlying conditions. \Cref{fig:fr-causes} links six such conditions to the entries they produce. Only four links are shown as evidenced, where the documents themselves display the mechanism (conflicting pages, conflicting thesis counts, an unworking reader that remains a required step, reminders that start only after the due date). All other links are our analytical reading and are drawn dashed. The diagram explains why single fixes at one touchpoint tend to fail: most entries depend on an ownership or record decision upstream of the place where users feel the break.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \tikzset{cause/.style={chainback, anchor=west, text width=46mm, align=left, font=\sffamily\fontsize{7.5}{9}\selectfont, minimum height=8mm},
+    frt/.style={anchor=west, inner sep=.6pt, font=\sdCodeFont}}
+  \foreach \fid/\fname [count=\i] in {
+    FR-FS-03/Same rule different answer by channel,
+    FR-X-05/Induction weak but not absent,
+    FR-BS-09/Theses two owners four counts,
+    FR-BS-16/Metadata and list quality,
+    FR-FS-05/Many contacts no single place to ask,
+    FR-X-13/Help intake one portal many categories,
+    FR-BS-15/Shift handover and continuity,
+    FR-X-02/Paper request and ILL invisible,
+    FR-BS-04/Acquisition chain held in inboxes,
+    FR-X-01/Purchase request without status,
+    FR-X-03/Reservation ready notice channel,
+    FR-X-06/Account notices and no-dues,
+    FR-FS-06/Hold collection clock,
+    FR-X-07/Desktop and publisher faults no status,
+    FR-BS-08/Digital failure across three parties,
+    FR-BS-06/Facility faults leave the view,
+    FR-BS-02/Entry records owned by three units,
+    FR-FS-01/One visit recorded several ways,
+    FR-BS-01/Seat rule with no owner,
+    FR-FS-04/Stepping away has no shared signal,
+    FR-BS-07/Lost property closing route only,
+    FR-BS-10/Exam period without one owner,
+    FR-BS-12/Emergency and accessibility roles,
+    FR-X-04/Demand and usage do not reach decisions,
+    FR-BS-11/Decisions without a user channel,
+    FR-X-11/Study-visit learning not captured,
+    FR-X-08/Reading lists not matched}{
+    \node[frt] (t\i) at (78,-\i*5.4) {\frtag{\fid}\ \fname};
+  }
+  \node[cause] (k1) at (0,-16.2) {\tikz[baseline=-.6ex]\node[causemark]{K1};\ No owned single source of service information};
+  \node[cause] (k2) at (0,-43.2) {\tikz[baseline=-.6ex]\node[causemark]{K2};\ Work held in personal channels without a shared log};
+  \node[cause] (k5) at (0,-67.5) {\tikz[baseline=-.6ex]\node[causemark]{K3};\ No status message back to the user};
+  \node[cause] (k4) at (0,-91.8) {\tikz[baseline=-.6ex]\node[causemark]{K4};\ Records and devices owned by other units};
+  \node[cause] (k3) at (0,-118.8) {\tikz[baseline=-.6ex]\node[causemark]{K5};\ Rules issued without an operating owner};
+  \node[cause] (k6) at (0,-140.4) {\tikz[baseline=-.6ex]\node[causemark]{K6};\ No route from use data and feedback to decisions};
+  \foreach \t in {2,4,5}{\draw[ourreading] (k1.east) -- (t\t.west);}
+  \foreach \t in {1,3}{\draw[evidenced] (k1.east) -- (t\t.west);}
+  \foreach \t in {6,7,8,9,10}{\draw[ourreading] (k2.east) -- (t\t.west);}
+  \foreach \t in {10,11,13,14}{\draw[ourreading] (k5.east) -- (t\t.west);}
+  \draw[evidenced] (k5.east) -- (t12.west);
+  \foreach \t in {14,15,16,17}{\draw[ourreading] (k4.east) -- (t\t.west);}
+  \draw[evidenced] (k4.east) -- (t18.west);
+  \foreach \t in {19,20,21,22,23}{\draw[ourreading] (k3.east) -- (t\t.west);}
+  \foreach \t in {24,25,26,27}{\draw[ourreading] (k6.east) -- (t\t.west);}
+  \draw[dependency] (k1.south west) ++(3,0) -- ++(0,-4) -| ([xshift=3mm]k2.north west);
+  \node[anchor=north west, text width=155mm, font=\sdCodeFont, align=left] at (0,-150) {%
+    \textbf{Legend.} \tikz[baseline=-.6ex]\draw[evidenced](0,0)--(8mm,0);\ link shown by the documents themselves \quad \tikz[baseline=-.6ex]\draw[ourreading](0,0)--(8mm,0);\ our reading \quad \tikz[baseline=-.6ex]\draw[dependency](0,0)--(8mm,0);\ K1 also feeds K2: without a single source, staff answer from memory and inbox. Evidence: document review LIB01 to LIB28 with contradictions C-01 to C-26; team accounts; survey n=11.};
+\end{tikzpicture}
+\caption{Shared causes (K1 to K6) and the fragmentation entries that depend on them.}\label{fig:fr-causes}
+\end{figure}
+
+% ------------------------------------------------------------------ cards
+\section{Within the frontstage}\label{sec:fr-fs}
+
+\begin{frcard}{FR-FS-01}{One visit recorded several ways at the door}{demonstrated mismatch}{medium}
+\frf{Scenario}{A student enters with a laptop. The brochure and a wall notice require a register signature; a biometric step exists; security records laptop details and issues a token; the bag goes to a rack.}
+\frf{Stakeholders}{Students, visitors, security staff, library desk, IT (reader maintenance).}
+\frf{Sender $\to$ receiver}{User $\to$ visitor register, biometric reader, security laptop log.}
+\frf{Transferred}{Information: identity, visit, laptop make and serial.}
+\frf{Required handoff}{On entry, one record of the visit and the device, reused on later visits; trigger is passing the gate.}
+\frf{Actual}{Mismatch reported: 7 of 11 respondents met at least one issue, 3 were unsure whether to use register or scanner, 4 queued at the register or token (\id{S-21}; self-report, n=11). The reader is reported not working (\id{T-49}) and laptop details are re-entered each visit (\id{T-51}).}
+\frf{Evidence}{\id{S-20}, \id{S-21}, \id{E-01}, \id{D-51} (policy), \id{T-23}, \id{T-49}, \id{T-51} (team account). Counterevidence: 7 of 11 entered in under a minute (\id{S-20}).}
+\frf{Consequences}{User: small, repeated delay and uncertainty at each visit. Provider: security re-records known devices; nobody can say which record is authoritative.}
+\frf{Workaround}{Users copy what others do; staff wave people through when the reader fails (inference).}
+\frf{Dependencies, rival explanations}{Depends on \frl{FR-BS-02}. Rival: the friction may be peak-time queueing only, not record duplication.}
+\frf{Design implication}{One identity tap and a saved device record, with the purpose of each remaining record stated.}
+\frf{Verification}{Timed entry observation at peak and off-peak; ask security and IT which records are used and for what.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-02}{Catalogue result does not lead to the shelf}{demonstrated mismatch}{medium}
+\frf{Scenario}{A student finds a title in the Web OPAC or is given a call number at the counter and must locate it on two floors of open-access racks.}
+\frf{Stakeholders}{Students, desk staff, informal helpers.}
+\frf{Sender $\to$ receiver}{OPAC record or staff $\to$ user at the racks.}
+\frf{Transferred}{Information: call number, floor, range, availability.}
+\frf{Required handoff}{Search result translated into a place; trigger is a found record.}
+\frf{Actual}{Mismatch reported: racks rated hard by 3 of 6 respondents who used them (\id{S-05}; self-report); a team account describes a code that was not understood and a helper who found the book (\id{T-13}).}
+\frf{Evidence}{\id{S-05}, \id{T-13}, \id{D-18}, \id{D-19} (policy), \id{E-13} (published images show range labels).}
+\frf{Consequences}{User: time lost, reliance on staff, possible abandonment. Provider: repeated fetching.}
+\frf{Workaround}{Ask a helper or staff; browse by sight.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-05}, \frl{FR-BS-13}. Rival: unfamiliarity with Dewey order rather than missing signage.}
+\frf{Design implication}{Record-to-place wayfinding: floor and range on the result, matching range labels, an accessible fetch route.}
+\frf{Verification}{Observed search-to-shelf tasks with first-year and returning users; check range labels against catalogue ranges.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-03}{Same rule gives a different answer by channel}{demonstrated mismatch}{high}
+\frf{Scenario}{A member checks a rule (reading-room hours, renewal, personal books, loan limit, reservation) on the website, FAQ, manual, brochure or a wall sign.}
+\frf{Stakeholders}{All members, desk staff who answer questions, the committee that issues rules.}
+\frf{Sender $\to$ receiver}{Web pages, FAQ, manual, brochure, signs $\to$ user.}
+\frf{Transferred}{Information: rules, entitlements, published hours.}
+\frf{Required handoff}{One current rule published identically on every channel; trigger is any rule change.}
+\frf{Actual}{Demonstrated in the documents: 26 contradictions, including reading-room hours (\id{C-01}), renewal (\id{C-07}), reservations (\id{C-09}), personal books (\id{C-12}). Student beliefs about reading-room closing differ: 6 said 3 AM, 3 said 24 hours, 1 midnight, 1 did not know (\id{S-35}; self-report, n=11).}
+\frf{Evidence}{\id{C-01} to \id{C-13}, \id{C-24}, \id{S-34}, \id{S-35}.}
+\frf{Consequences}{User: acts on whichever channel they saw; may break a rule unknowingly. Provider: corrections at the desk (3 of 11 learnt rules by staff correction, \id{S-34}).}
+\frf{Workaround}{Ask friends or staff; follow signs.}
+\frf{Dependencies, rival explanations}{Caused by \frl{FR-BS-03}. Rival: some differences may be intended (e.g. stack versus reading room) but are not explained.}
+\frf{Design implication}{One owned rule source from which all channels are generated, with a visible date.}
+\frf{Verification}{Confirm with the librarian which version is current for each conflict.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-04}{Stepping away has no shared signal}{demonstrated mismatch}{medium}
+\frf{Scenario}{A student leaves a reading-room seat for a meal or class and leaves belongings on it.}
+\frf{Stakeholders}{Seat holders, students looking for a seat, desk staff.}
+\frf{Sender $\to$ receiver}{User leaving $\to$ other users and staff.}
+\frf{Transferred}{Status: seat in use, expected return.}
+\frf{Required handoff}{A visible signal of a temporary absence and its limit; trigger is leaving the seat.}
+\frf{Actual}{Mismatch between rule and practice: a notice says not to reserve seats (\id{E-02}), yet 10 of 11 leave items when stepping away (\id{S-31}), 5 for 15 to 60 minutes and 2 for over an hour (\id{S-32}); one respondent without a seat sat at a held seat (\id{S-30}).}
+\frf{Evidence}{\id{S-30}, \id{S-31}, \id{S-32} (self-report, n=11), \id{E-02}, \id{E-03} (one photo, frequency unknown), \id{T-33}. Counterevidence: \id{T-44}, most do not see held seats as a big problem.}
+\frf{Consequences}{User: uncertainty whether a seat is free; risk to unattended items. Provider: no basis to act.}
+\frf{Workaround}{Others choose another seat or place; one sat at the held seat.}
+\frf{Dependencies, rival explanations}{Depends on \frl{FR-BS-01}. Rival: held seats matter only in exam weeks.}
+\frf{Design implication}{A low-tech, non-punitive away signal with a time limit (the team's flip timer clip, \id{T-55}).}
+\frf{Verification}{Exam-week and normal-week seat counts of held versus occupied seats; test the limit value with users.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-05}{Many contacts and no single place to ask}{supported risk}{medium}
+\frf{Scenario}{A member has a question or problem that is not a loan at the counter.}
+\frf{Stakeholders}{Members, six staff on a largely shared extension, Help Portal administrators.}
+\frf{Sender $\to$ receiver}{User $\to$ library staff.}
+\frf{Transferred}{Information and responsibility for a query.}
+\frf{Required handoff}{One known entry point that routes to the right person; trigger is any question.}
+\frf{Actual}{Conditions evidenced: team page lists roles without duties, four staff share one extension (\id{D-27}); email, reference desk and portal coexist (\id{D-44}). In a hypothetical e-access failure 3 of 11 did not know whom to ask and 2 would ask nobody (\id{S-28}).}
+\frf{Evidence}{\id{D-27}, \id{D-44}, \id{S-06}, \id{S-28}, \id{T-20}.}
+\frf{Consequences}{User: delay or silence. Provider: queries arrive through many channels without a record.}
+\frf{Workaround}{Ask a known staff member in person.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-X-13}, \frl{FR-BS-04}. Rival: a small staff may handle this well informally (\id{T-20}).}
+\frf{Design implication}{One ``ask here'' entry point with routing and a reference number.}
+\frf{Verification}{Staff session on how queries arrive and are routed; count by channel for two weeks.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-06}{Hold collection clock versus counter window}{unverified hypothesis}{low}
+\frf{Scenario}{A reserved book becomes available and must be collected within 24 hours of intimation, while issue runs only at the counter on set hours.}
+\frf{Stakeholders}{Reserving member, circulation staff.}
+\frf{Sender $\to$ receiver}{Circulation $\to$ member collecting.}
+\frf{Transferred}{Material and status: book ready.}
+\frf{Required handoff}{Collection window that runs on counter time; trigger is the intimation.}
+\frf{Actual}{Rules only: 24-hour collection (\id{D-13}), counter 10 AM to 8 PM with returns-only Sundays (\id{D-07}, \id{C-03}). No lapsed hold is recorded. The opening hours themselves are not a problem (\id{T-54}).}
+\frf{Evidence}{\id{D-07}, \id{D-13}, \id{C-03}, \id{C-09} (policy).}
+\frf{Consequences}{User: a hold may lapse when notified late in the day (hypothesis). Provider: re-shelving and re-holds.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Depends on \frl{FR-X-03}. Rival: staff may extend holds informally.}
+\frf{Design implication}{State the clock in counter hours on the notice.}
+\frf{Verification}{LIBSYS hold settings and lapse counts.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-07}{Desks without working power}{unverified hypothesis}{low}
+\frf{Scenario}{A student with a laptop looks for a desk with a working socket.}
+\frf{Stakeholders}{Laptop users, Campus Facilities (CFS).}
+\frf{Sender $\to$ receiver}{Facilities $\to$ user at a desk.}
+\frf{Transferred}{Material: power.}
+\frf{Required handoff}{Sockets maintained and faults reported; trigger is a dead socket.}
+\frf{Actual}{Raised in earlier project work as a team account without a dated record; one photo shows a socket strip (\id{E-05}). No count of desks with power exists.}
+\frf{Evidence}{\id{E-05}; (gap).}
+\frf{Consequences}{User: may hold a powered seat longer (inference). Provider: none recorded.}
+\frf{Workaround}{Extension strips (\id{E-05}, inference).}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-06}, \frl{FR-FS-04}.}
+\frf{Design implication}{Include sockets in the space readiness check if confirmed.}
+\frf{Verification}{Socket audit by floor.}
+\end{frcard}
+
+\begin{frcard}{FR-FS-08}{Renewal requires the physical book}{supported risk}{low}
+\frf{Scenario}{A member wants to extend a loan while away from campus or without the book at hand.}
+\frf{Stakeholders}{Borrowers, circulation staff.}
+\frf{Sender $\to$ receiver}{User (OPAC or counter) $\to$ circulation.}
+\frf{Transferred}{Material and status: loan extended.}
+\frf{Required handoff}{A renewal route that matches the stated rule; trigger is the approaching due date.}
+\frf{Actual}{Rules conflict: renewal once after 14 days (FAQ) versus renewal with the book brought to the counter (manual) (\id{C-07}, \id{D-12}). No failed renewal is reported; 5 of 5 respondents who renewed rated it easy (\id{S-18}).}
+\frf{Evidence}{\id{D-12}, \id{C-07} (policy); counterevidence \id{S-18}.}
+\frf{Consequences}{User: extra trip or fine when away (risk). Provider: none recorded.}
+\frf{Workaround}{Return and re-issue.}
+\frf{Dependencies, rival explanations}{Depends on \frl{FR-BS-03}, \frl{FR-X-06}.}
+\frf{Design implication}{Resolve the rule; allow renewal without the copy unless reserved.}
+\frf{Verification}{Confirm practice at the counter and OPAC renewal setting.}
+\end{frcard}
+
+\section{Within the backstage}\label{sec:fr-bs}
+
+\begin{frcard}{FR-BS-01}{Seat rule with no owner, custody or release}{supported risk}{medium}
+\frf{Scenario}{The notice forbids reserving seats, but no role is described that checks, releases or safeguards held seats.}
+\frf{Stakeholders}{Library staff, security, students, the committee.}
+\frf{Sender $\to$ receiver}{Library notice $\to$ staff acting on held seats.}
+\frf{Transferred}{Authority to release a seat; responsibility for items.}
+\frf{Required handoff}{A named role and a routine (round, release, custody); trigger is a seat held beyond a limit.}
+\frf{Actual}{Absence is documented: no seat rule or owner in any library document (\id{D-52}); a team member saw nobody act on unattended seats at end-semester (\id{T-33}).}
+\frf{Evidence}{\id{E-02}, \id{D-28}, \id{D-31}, \id{D-52}, \id{T-33}.}
+\frf{Consequences}{User: rule seems unenforced; uncertainty. Provider: any action is improvised and contestable.}
+\frf{Workaround}{None documented.}
+\frf{Dependencies, rival explanations}{Feeds \frl{FR-FS-04}, \frl{FR-BS-07}. Rival: staff may act verbally and unrecorded.}
+\frf{Design implication}{Assign an owner, a fixed round and a held-items shelf before any signal is introduced.}
+\frf{Verification}{Staff session on current practice and capacity for rounds.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-02}{Entry records owned by three units, purpose unknown}{supported risk}{medium}
+\frf{Scenario}{Register, biometric/RFID equipment and laptop log are kept or maintained by library, IT and security respectively.}
+\frf{Stakeholders}{Library, security, IT Services, students.}
+\frf{Sender $\to$ receiver}{Each unit $\to$ the others.}
+\frf{Transferred}{Responsibility for records; information on who entered.}
+\frf{Required handoff}{An agreed purpose and owner for each record and a rule for dropping redundant ones; trigger is a device fault or rule change.}
+\frf{Actual}{Biometric/RFID is an IT ticket category (\id{D-45}); register is a brochure rule (\id{D-51}); laptop tokens are a security step (\id{T-23}); no document describes entry (\id{D-52}, \id{C-24}). A reader reportedly not working stays a step (\id{T-49}).}
+\frf{Evidence}{\id{D-45}, \id{D-51}, \id{D-52}, \id{C-24}, \id{T-23}, \id{T-49}.}
+\frf{Consequences}{User: duplicate steps persist. Provider: no single unit can remove a step.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Produces \frl{FR-FS-01}. Rival: records may serve audit or security needs not visible to the team.}
+\frf{Design implication}{Record-purpose agreement across the three units before redesigning the door.}
+\frf{Verification}{Ask each unit what it records, why, and for how long.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-03}{No owned single source for rules and counts}{demonstrated mismatch}{high}
+\frf{Scenario}{Rules, hours and collection counts are maintained separately on web pages, FAQ, manual and brochure.}
+\frf{Stakeholders}{Library staff, Library Advisory Committee, web maintainers.}
+\frf{Sender $\to$ receiver}{Committee and staff $\to$ every published channel.}
+\frf{Transferred}{Authority (current rule) and information.}
+\frf{Required handoff}{A change made once and propagated; trigger is a committee decision or count update.}
+\frf{Actual}{Demonstrated: 26 contradictions across 28 documents (\id{C-01} to \id{C-26}), including counts of theses and books (\id{C-17}, \id{C-19}).}
+\frf{Evidence}{\id{C-01} to \id{C-26}, \id{D-35}, \id{D-52}.}
+\frf{Consequences}{User: conflicting answers. Provider: staff correct users case by case.}
+\frf{Workaround}{Staff correction (\id{S-34}).}
+\frf{Dependencies, rival explanations}{Cause K1 in \cref{fig:fr-causes}; produces \frl{FR-FS-03}. Rival: stale pages rather than missing ownership.}
+\frf{Design implication}{Name an owner and a dated master list for rules and counts.}
+\frf{Verification}{Ask who edits each page and how changes are triggered.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-04}{Acquisition chain held in inboxes, approval wait unstated}{supported risk}{medium}
+\frf{Scenario}{A purchase request passes from intake to duplication check, committee approval, order, receipt and processing.}
+\frf{Stakeholders}{Requesters, acquisition staff, committee, vendors, finance.}
+\frf{Sender $\to$ receiver}{Intake $\to$ committee $\to$ vendor $\to$ processing.}
+\frf{Transferred}{Information, authority (approval), material.}
+\frf{Required handoff}{A shared log with stage and owner; trigger is each stage completion.}
+\frf{Actual}{The library's Help Portal tracker showed zero tickets at capture (\id{LIB17}) while form and email are the stated channels (\id{D-22}); the unverified librarian account says both reach email (\id{I-02}). The promised 4 or 6 to 8 weeks (\id{D-22}) does not mention approval (\id{D-23}). One team request succeeded (\id{T-36}).}
+\frf{Evidence}{\id{D-22}, \id{D-23}, \id{D-44}, \id{I-02} (unverified), \id{T-36}.}
+\frf{Consequences}{User: wait without stage information. Provider: continuity depends on one person.}
+\frf{Workaround}{Requesters email again or ask in person (inference).}
+\frf{Dependencies, rival explanations}{Feeds \frl{FR-X-01}; cause K2. Rival: volume may be small enough to manage by memory.}
+\frf{Design implication}{A shared request log with stages, owners and dates.}
+\frf{Verification}{Count and age of open requests in staff inboxes for one term.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-05}{Loan kept several ways; reshelving routine unwritten}{supported risk}{low}
+\frf{Scenario}{An issue is described as LIBSYS entry plus a book card, written details, ID handling and a biometric step; returns go back to shelves by an unstated routine.}
+\frf{Stakeholders}{Circulation staff, shelving staff, borrowers.}
+\frf{Sender $\to$ receiver}{Counter $\to$ LIBSYS, paper card $\to$ shelving.}
+\frf{Transferred}{Information (loan) and material (returned copy).}
+\frf{Required handoff}{One loan record; returned copy reshelved and status updated; trigger is issue or return.}
+\frf{Actual}{Team accounts describe a multi-record issue (\id{T-13}, \id{T-24}) against a published fully automated RFID system (\id{D-17}); no reshelving routine is documented (\id{D-52}). Issue took 5 minutes or less for all 7 who issued (\id{S-22}).}
+\frf{Evidence}{\id{T-13}, \id{T-24}, \id{D-17}, \id{D-52}; counterevidence \id{S-22}.}
+\frf{Consequences}{User: little delay reported. Provider: duplicated recording (inference); shelf accuracy depends on routine.}
+\frf{Workaround}{Not applicable.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-FS-02}, \frl{FR-BS-13}. Rival: paper card may be a deliberate backup.}
+\frf{Design implication}{Confirm which records are needed; write the return-to-shelf routine.}
+\frf{Verification}{Observe one counter session; staff session on reshelving.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-06}{Facility and equipment faults leave the library's view}{unverified hypothesis}{low}
+\frf{Scenario}{A light, fan, chair, socket, desktop or reader fails inside the library.}
+\frf{Stakeholders}{Library staff, CFS, IT Services, users.}
+\frf{Sender $\to$ receiver}{Library $\to$ CFS and IT ticket queues.}
+\frf{Transferred}{Responsibility and status of the fix.}
+\frf{Required handoff}{Ticket raised and closed with the library informed; trigger is a reported fault.}
+\frf{Actual}{Categories exist in separate units (\id{D-45}); no library repair procedure is documented (\id{D-52}); the unverified account says repairs go by ticket (\id{I-02}).}
+\frf{Evidence}{\id{D-30}, \id{D-45}, \id{D-52}, \id{I-02} (unverified).}
+\frf{Consequences}{Unknown; possible long-lived faults (hypothesis).}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Cause K4. Rival: portal tickets may already close the loop.}
+\frf{Design implication}{A library view of open facility and equipment tickets, if the gap is confirmed.}
+\frf{Verification}{Ticket history for the library location.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-07}{Lost property has a closing-time route only}{supported risk}{low}
+\frf{Scenario}{Items left at a seat during the day.}
+\frf{Stakeholders}{Owners, library staff, security.}
+\frf{Sender $\to$ receiver}{Library $\to$ security $\to$ owner.}
+\frf{Transferred}{Material and responsibility.}
+\frf{Required handoff}{Custody at any time with a record; trigger is an item found or a seat released.}
+\frf{Actual}{Policy describes forgotten items going to security at closing, with ownership confirmed there (\id{D-31}); no daytime route; notices disclaim loss (\id{E-01}, \id{E-02}).}
+\frf{Evidence}{\id{D-31}, \id{E-01}, \id{E-02}.}
+\frf{Consequences}{User: risk to belongings. Provider: any daytime handling is improvised.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Required by any seat-release design (\frl{FR-BS-01}).}
+\frf{Design implication}{Held-items shelf with a slip and a hand-over to security at closing.}
+\frf{Verification}{Security and desk practice for found items.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-08}{Digital failure falls between library, IT and publisher}{supported risk}{low}
+\frf{Scenario}{A member cannot open a subscribed article on or off campus.}
+\frf{Stakeholders}{Members, library e-resource staff, IT (VPN, network), publishers.}
+\frf{Sender $\to$ receiver}{User report $\to$ library $\to$ IT or publisher.}
+\frf{Transferred}{Information, responsibility, status.}
+\frf{Required handoff}{Diagnosis routed to the right party and status returned; trigger is a failed access.}
+\frf{Actual}{VPN is an IT ticket category (\id{D-45}); publishers can block the whole campus (\id{D-32}); staff download and email papers (\id{T-39}). No respondent reported a failure (\id{S-27}).}
+\frf{Evidence}{\id{D-08}, \id{D-32}, \id{D-45}, \id{T-39}, \id{I-02} (unverified); counterevidence \id{S-27}.}
+\frf{Consequences}{User: unclear owner (risk). Provider: diagnosis without a shared record.}
+\frf{Workaround}{Staff send the paper by email (\id{T-39}).}
+\frf{Dependencies, rival explanations}{See \cref{fig:chain-eaccess}. Rival: low use (0 of 11 used e-journals, \id{S-12}) means few failures arise.}
+\frf{Design implication}{A short diagnosis path with one owner and a reply.}
+\frf{Verification}{Research-scholar and faculty sessions; library inbox count of access problems.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-09}{Theses: two owners, four counts}{demonstrated mismatch}{high}
+\frf{Scenario}{A member looks for a thesis; the Thesis Cell handles plagiarism checks and upload, the library holds print copies and lists.}
+\frf{Stakeholders}{Researchers, Thesis Cell, library.}
+\frf{Sender $\to$ receiver}{Thesis Cell $\to$ library $\to$ user.}
+\frf{Transferred}{Information (holdings), material (copy), responsibility.}
+\frf{Required handoff}{One holdings count and an access rule; trigger is thesis submission.}
+\frf{Actual}{Counts of 1,749, 1,917, 1,877 and 1,497 are published (\id{C-17}); 6 of 11 respondents did not know theses could be used (\id{S-14}); the list publishes student names and roll numbers (\id{D-47}).}
+\frf{Evidence}{\id{C-17}, \id{D-21}, \id{D-46}, \id{D-47}, \id{S-14}.}
+\frf{Consequences}{User: unclear what exists. Provider: two lists to maintain; privacy exposure.}
+\frf{Workaround}{Use Shodhganga or ask staff.}
+\frf{Dependencies, rival explanations}{Cause K1. Rival: counts may refer to different scopes.}
+\frf{Design implication}{One shared count with a stated scope; review personal data on the list.}
+\frf{Verification}{Confirm scopes with the Thesis Cell and library.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-10}{Exam-period arrangements have no single owner}{unverified hypothesis}{low}
+\frf{Scenario}{In end-semester exams the library extends hours, the academic office opens classrooms when the workspace is full, and seat demand peaks.}
+\frf{Stakeholders}{Library, academic office, security, students.}
+\frf{Sender $\to$ receiver}{Library, academic office, security $\to$ users.}
+\frf{Transferred}{Authority and information about extra places and rules.}
+\frf{Required handoff}{One dated exam-period notice and owner; trigger is the exam timetable.}
+\frf{Actual}{Exam extension is published (\id{D-05}); the academic office opens rooms (\id{I-03}); a dated exam notice was not found (\id{T-25}); 4 of 9 exam attendees sometimes or often found no seat (\id{S-29}).}
+\frf{Evidence}{\id{D-05}, \id{I-03}, \id{T-25}, \id{S-29}.}
+\frf{Consequences}{Unknown beyond seat difficulty.}
+\frf{Workaround}{Students go elsewhere (\id{S-30}).}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-01}, \frl{FR-X-04}. Rival: coordination may exist unrecorded.}
+\frf{Design implication}{A dated exam-period notice naming owners, if confirmed.}
+\frf{Verification}{Exam-week observation and a joint session with the academic office.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-11}{Decisions taken without a user channel}{supported risk}{medium}
+\frf{Scenario}{The Library Advisory Committee plans procurement, budgets and new services.}
+\frf{Stakeholders}{Committee (faculty chair and members), librarian, students, research scholars.}
+\frf{Sender $\to$ receiver}{Users $\to$ committee.}
+\frf{Transferred}{Information (feedback, needs) and authority.}
+\frf{Required handoff}{A route from feedback to agenda and back to users; trigger is each meeting.}
+\frf{Actual}{Membership is faculty only (\id{D-26}); meeting frequency conflicts (\id{D-25}, \id{T-28}, \id{C-14}); no complaints log or response record is published. The librarian reported that everything is fine (\id{I-01}).}
+\frf{Evidence}{\id{D-25}, \id{D-26}, \id{C-14}, \id{T-28}, \id{I-01}.}
+\frf{Consequences}{User: problems may not reach decisions. Provider: decisions without demand data.}
+\frf{Workaround}{Direct email to staff.}
+\frf{Dependencies, rival explanations}{Cause K6; links to \frl{FR-X-04}. Rival: faculty may relay student needs.}
+\frf{Design implication}{A visible feedback record with responses, including ``we did not''.}
+\frf{Verification}{Committee minutes; ask how feedback reaches the agenda.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-12}{Emergency and accessibility roles unnamed}{supported risk}{low}
+\frf{Scenario}{A fire alarm, a medical event, or a member who needs physical assistance during opening hours, including late evening.}
+\frf{Stakeholders}{Staff on shift, security, users with disabilities.}
+\frf{Sender $\to$ receiver}{Library $\to$ staff on shift and users needing help.}
+\frf{Transferred}{Responsibility.}
+\frf{Required handoff}{Named roles per shift; trigger is an incident or request.}
+\frf{Actual}{A fire poster with numbers is displayed (\id{E-04}); no document names roles or accessible arrangements (\id{D-52}).}
+\frf{Evidence}{\id{E-04}, \id{D-27}, \id{D-52} (absence).}
+\frf{Consequences}{Unknown; possible delay in an incident (hypothesis).}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-15}. Rival: institute-level procedures may cover this.}
+\frf{Design implication}{Name roles per shift; publish an accessible assistance route.}
+\frf{Verification}{Security and staff sessions; check institute procedures.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-13}{Catalogue may say available when the shelf is empty}{unverified hypothesis}{low}
+\frf{Scenario}{A record shows a copy on shelf; the copy is missing or misplaced.}
+\frf{Stakeholders}{Members, circulation and shelving staff.}
+\frf{Sender $\to$ receiver}{Stock check $\to$ OPAC status $\to$ user.}
+\frf{Transferred}{Information and status.}
+\frf{Required handoff}{A missing-copy report that updates status; trigger is a failed search.}
+\frf{Actual}{Full stock verification every five years (\id{D-38}); no missing-copy route documented. No failed search is recorded.}
+\frf{Evidence}{\id{D-18}, \id{D-38}.}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Ask staff.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-FS-02}, \frl{FR-BS-05}. Rival: RFID reads may already flag missing items.}
+\frf{Design implication}{A missing-copy report and search routine.}
+\frf{Verification}{Sample shelf check against OPAC status.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-14}{Cleaning and space readiness during opening hours}{unverified hypothesis}{low}
+\frf{Scenario}{Tables, floors and washrooms are cleaned and furniture reset while the library is open.}
+\frf{Stakeholders}{CFS housekeeping, library staff, users.}
+\frf{Sender $\to$ receiver}{Housekeeping $\to$ library $\to$ users.}
+\frf{Transferred}{Responsibility and status of readiness.}
+\frf{Required handoff}{An agreed schedule and a fault route; trigger is opening or a reported mess.}
+\frf{Actual}{Housekeeping is a CFS ticket category (\id{D-45}); no cleaning arrangement is documented (\id{D-52}). This is an evidence gap, not a demonstrated service gap.}
+\frf{Evidence}{\id{D-45}, \id{D-52} (absence).}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-06}. Rival: arrangements work well and are simply unwritten.}
+\frf{Design implication}{None until verified.}
+\frf{Verification}{Housekeeping and staff sessions; walk-through at opening.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-15}{Shift handover and continuity}{unverified hypothesis}{low}
+\frf{Scenario}{Day staff hand over to evening or late cover; open requests and incidents carry over.}
+\frf{Stakeholders}{Library staff, security, users with open requests.}
+\frf{Sender $\to$ receiver}{Staff on one shift $\to$ next shift.}
+\frf{Transferred}{Information and responsibility.}
+\frf{Required handoff}{A handover note or shared log; trigger is shift change.}
+\frf{Actual}{No shift pattern or handover is documented (\id{D-52}); staff list gives roles only (\id{D-27}). Evidence gap.}
+\frf{Evidence}{\id{D-27}, \id{D-52} (absence).}
+\frf{Consequences}{Unknown; open requests may stall when one person is absent (hypothesis).}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Cause K2; links to \frl{FR-BS-04}.}
+\frf{Design implication}{Shared log under any request redesign.}
+\frf{Verification}{Staff session on shifts and cover.}
+\end{frcard}
+
+\begin{frcard}{FR-BS-16}{Metadata and list quality}{demonstrated mismatch}{high}
+\frf{Scenario}{Published lists (new arrivals, periodicals, e-books) carry typing, encoding and location errors.}
+\frf{Stakeholders}{Cataloguing staff, web maintainers, users.}
+\frf{Sender $\to$ receiver}{Cataloguing $\to$ published lists $\to$ user.}
+\frf{Transferred}{Information.}
+\frf{Required handoff}{Checked records before publication; trigger is a list export.}
+\frf{Actual}{Demonstrated: misspelt fields in the new-arrivals list (\id{LIB15}), an ``undefined'' location and the same title at two locations (\id{D-36}, \id{C-25}), encoding defects (\id{LIB21}), irregular ``monthly'' lists (\id{C-22}).}
+\frf{Evidence}{\id{D-36}, \id{C-22}, \id{C-25}; LIB15, LIB18, LIB21.}
+\frf{Consequences}{User: wrong location or unfindable title. Provider: corrections by request.}
+\frf{Workaround}{Ask staff.}
+\frf{Dependencies, rival explanations}{Cause K1; feeds \frl{FR-FS-02}.}
+\frf{Design implication}{A metadata correction route and a pre-publication check.}
+\frf{Verification}{Sample error rate in LIBSYS against lists.}
+\end{frcard}
+
+\section{Between frontstage and backstage}\label{sec:fr-x}
+
+\begin{frcard}{FR-X-01}{Purchase request without status}{supported risk}{medium}
+\frf{Scenario}{A member submits a book request by form or email and waits.}
+\frf{Stakeholders}{Requesters, acquisition staff, committee.}
+\frf{Sender $\to$ receiver}{Requester $\to$ acquisition, and status back.}
+\frf{Transferred}{Information and status (received, approved, ordered, arrived, rejected).}
+\frf{Required handoff}{Acknowledgement and stage notices; trigger is each stage.}
+\frf{Actual}{No acknowledgement, status or rejection notice is described (\id{D-22}, \id{D-23}). The survey has no requesters, so turnaround and notice are unmeasured (\id{S-26}). One team request was answered and bought (\id{T-36}).}
+\frf{Evidence}{\id{D-22}, \id{D-23}, \id{S-15}, \id{S-26}; counterevidence \id{T-36}.}
+\frf{Consequences}{User: silent wait; may buy elsewhere. Provider: repeat enquiries.}
+\frf{Workaround}{Email again.}
+\frf{Dependencies, rival explanations}{Depends on \frl{FR-BS-04}; cause K3.}
+\frf{Design implication}{Request number with stage notices.}
+\frf{Verification}{Request log and requester follow-up.}
+\end{frcard}
+
+\begin{frcard}{FR-X-02}{Paper request and inter-library loan invisible}{demonstrated mismatch}{medium}
+\frf{Scenario}{A member needs an article or book the library cannot supply directly.}
+\frf{Stakeholders}{Researchers, faculty, students, librarian, partner libraries.}
+\frf{Sender $\to$ receiver}{Requester $\to$ librarian $\to$ partner library or publisher.}
+\frf{Transferred}{Information, material (copy), responsibility.}
+\frf{Required handoff}{A published route, an owner and a reply; trigger is a request.}
+\frf{Actual}{The service exists by account (\id{T-39}, \id{T-46}; \id{I-02} unverified) but is absent from every library document (\id{D-52}). 6 of 11 respondents did not know they could ask for an inaccessible paper (\id{S-16}); of 5 who needed something not held, none asked the library (\id{S-25}).}
+\frf{Evidence}{\id{T-39}, \id{T-46}, \id{I-02}, \id{D-52}, \id{S-16}, \id{S-25}.}
+\frf{Consequences}{User: does not ask; finds elsewhere or goes without. Provider: informal work invisible to planning.}
+\frf{Workaround}{Personal networks, open web (\id{S-24}: Google first for 7 of 11).}
+\frf{Dependencies, rival explanations}{Cause K2; links to \frl{FR-FS-05}. Rival: students genuinely need little that is not online.}
+\frf{Design implication}{Publish one request route covering paper, loan, purchase and accessible format.}
+\frf{Verification}{Request counts from staff inboxes; research-scholar sessions.}
+\end{frcard}
+
+\begin{frcard}{FR-X-03}{Reservation ready notice: channel unknown}{supported risk}{low}
+\frf{Scenario}{A member reserves a book on loan through the OPAC and waits for it.}
+\frf{Stakeholders}{Reserving member, circulation, LIBSYS.}
+\frf{Sender $\to$ receiver}{LIBSYS or circulation $\to$ member.}
+\frf{Transferred}{Status: copy ready, deadline.}
+\frf{Required handoff}{A notice on a known channel with a collection deadline; trigger is the return of the copy.}
+\frf{Actual}{The intimation channel and sender are not stated anywhere (\id{C-09}, \id{D-13}). 5 of 11 did not know reservation exists; 1 had used it (\id{S-08}).}
+\frf{Evidence}{\id{D-13}, \id{C-09}, \id{S-08}, \id{S-23}.}
+\frf{Consequences}{User: may miss the 24-hour window (risk). Provider: re-holds.}
+\frf{Workaround}{Check at the counter.}
+\frf{Dependencies, rival explanations}{Feeds \frl{FR-FS-06}; cause K3. Rival: staff may phone or tell the member in person (\id{I-02}, unverified).}
+\frf{Design implication}{State the channel and deadline in the notice.}
+\frf{Verification}{LIBSYS notice settings; reservation counts.}
+\end{frcard}
+
+\begin{frcard}{FR-X-04}{Demand and usage do not reach decisions}{unverified hypothesis}{low}
+\frf{Scenario}{Borrowing, e-resource use and seat demand could inform purchases, space and staffing.}
+\frf{Stakeholders}{Committee, librarian, faculty, students.}
+\frf{Sender $\to$ receiver}{LIBSYS, e-resource statistics, users $\to$ committee.}
+\frf{Transferred}{Information.}
+\frf{Required handoff}{Periodic summary to the committee and back to users; trigger is a meeting or budget cycle.}
+\frf{Actual}{Usage statistics can be negotiated with publishers (\id{D-33}); a yearly review is claimed only in the unverified account (\id{I-02}); a faculty anecdote on low borrowing (\id{T-17}); seat difficulty in exams (\id{S-29}).}
+\frf{Evidence}{\id{D-25}, \id{D-33}, \id{T-17}, \id{S-29}, \id{I-02} (unverified).}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Cause K6. Rival: data may already be reviewed in meetings.}
+\frf{Design implication}{A short demand summary per term, if confirmed.}
+\frf{Verification}{Committee minutes; LIBSYS reports available.}
+\end{frcard}
+
+\begin{frcard}{FR-X-05}{Induction weak, not absent}{demonstrated mismatch}{medium}
+\frf{Scenario}{New members learn what the library offers and its rules.}
+\frf{Stakeholders}{New students, research scholars, library staff.}
+\frf{Sender $\to$ receiver}{Library $\to$ new members.}
+\frf{Transferred}{Information: services, rules, routes.}
+\frf{Required handoff}{An induction that covers the whole service; trigger is joining.}
+\frf{Actual}{Awareness gaps: did not know theses 6 of 11, paper request 6, reservation 5, OPAC 4, VPN 4, purchase 4 (\id{S-01} to \id{S-19}). Rules learnt from signs 6, friends 4, staff correction 3, orientation 2 (\id{S-34}). FAQ and brochure exist, so induction is weak rather than absent.}
+\frf{Evidence}{\id{S-01} to \id{S-19}, \id{S-34}, \id{T-12}, \id{T-37}, \id{T-41}.}
+\frf{Consequences}{User: services unused. Provider: low uptake of subscribed resources (inference).}
+\frf{Workaround}{Friends and seniors.}
+\frf{Dependencies, rival explanations}{Cause K1. Rival: some services are not needed by taught students.}
+\frf{Design implication}{A whole-visit induction and a findable ``what you can ask for'' page.}
+\frf{Verification}{First-year and research-scholar sessions.}
+\end{frcard}
+
+\begin{frcard}{FR-X-06}{Account notices, fine receipt and no-dues}{supported risk}{low}
+\frf{Scenario}{A loan becomes overdue, a fine is paid, and a no-dues certificate is needed at exit.}
+\frf{Stakeholders}{Borrowers, circulation, finance, academic clearance.}
+\frf{Sender $\to$ receiver}{LIBSYS, payment gateway, counter $\to$ borrower, clearance.}
+\frf{Transferred}{Information, money, status.}
+\frf{Required handoff}{Pre-due reminder; payment recorded without user effort; no-dues linked to the account.}
+\frf{Actual}{Email reminders start after the due date (\id{D-14}); the manual asks the payer to submit a signed receipt (\id{D-15}, \id{C-08}); no-dues is both a counter certificate and a portal category (\id{D-16}).}
+\frf{Evidence}{\id{D-14}, \id{D-15}, \id{D-16}, \id{C-08}, \id{D-44}.}
+\frf{Consequences}{User: avoidable fines, extra step. Provider: manual reconciliation.}
+\frf{Workaround}{Carry the receipt.}
+\frf{Dependencies, rival explanations}{Cause K3. Rival: the receipt step may be obsolete.}
+\frf{Design implication}{Pre-due reminder and automatic payment reconciliation.}
+\frf{Verification}{Counter and finance practice; LIBSYS reminder settings.}
+\end{frcard}
+
+\begin{frcard}{FR-X-07}{Desktop and publisher faults without status}{unverified hypothesis}{low}
+\frf{Scenario}{A library desktop fails, or a publisher blocks access after bulk downloading.}
+\frf{Stakeholders}{Users, library staff, IT, publishers.}
+\frf{Sender $\to$ receiver}{User $\to$ staff $\to$ IT or publisher $\to$ user.}
+\frf{Transferred}{Status.}
+\frf{Required handoff}{A notice of the fault and its fix; trigger is a report or block.}
+\frf{Actual}{Users must report malfunctions to staff (\id{D-30}); a block can affect the whole campus (\id{D-32}); no status channel described. Only 1 of 11 used the desktops (\id{S-10}).}
+\frf{Evidence}{\id{D-30}, \id{D-32}, \id{D-45}, \id{S-10}.}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Use own laptop.}
+\frf{Dependencies, rival explanations}{Depends on \frl{FR-BS-08}, \frl{FR-BS-06}.}
+\frf{Design implication}{Status notice at the desk and online, if confirmed.}
+\frf{Verification}{IT ticket history; any recorded publisher block.}
+\end{frcard}
+
+\begin{frcard}{FR-X-08}{Course reading lists not matched to holdings}{unverified hypothesis}{low}
+\frf{Scenario}{Before term, course readings should be available in enough copies.}
+\frf{Stakeholders}{Faculty, acquisition, students.}
+\frf{Sender $\to$ receiver}{Faculty $\to$ acquisition $\to$ shelf.}
+\frf{Transferred}{Information.}
+\frf{Required handoff}{List checked against holdings before term; trigger is the course schedule.}
+\frf{Actual}{Core course textbooks are procured as e-books (\id{LIB22}); faculty can buy urgent books (\id{D-24}); no list-matching step is described.}
+\frf{Evidence}{\id{D-22}, \id{D-24}; (gap) for lists.}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Faculty urgent purchase.}
+\frf{Dependencies, rival explanations}{Cause K6.}
+\frf{Design implication}{Course-resource readiness check, if confirmed.}
+\frf{Verification}{Faculty session; sample of course lists.}
+\end{frcard}
+
+\begin{frcard}{FR-X-09}{Visitor admission step unwritten}{supported risk}{low}
+\frf{Scenario}{An external researcher arrives with an introduction letter.}
+\frf{Stakeholders}{Visitors, library office, security.}
+\frf{Sender $\to$ receiver}{Visitor letter $\to$ library office $\to$ gate.}
+\frf{Transferred}{Authority and information.}
+\frf{Required handoff}{Approval passed to the gate; trigger is arrival.}
+\frf{Actual}{Eligibility is published (\id{D-03}); membership statements conflict (\id{C-11}); the approval and gate step is not described (\id{D-52}).}
+\frf{Evidence}{\id{D-03}, \id{C-11}, \id{D-52}.}
+\frf{Consequences}{Visitor: possible delay (risk).}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-02}.}
+\frf{Design implication}{Write the visitor step.}
+\frf{Verification}{Security and library office practice.}
+\end{frcard}
+
+\begin{frcard}{FR-X-10}{No route to accessible formats or audiobooks}{supported risk}{low}
+\frf{Scenario}{A member with a print disability needs material in an accessible format.}
+\frf{Stakeholders}{Disabled users (not researched), library staff, institute research groups.}
+\frf{Sender $\to$ receiver}{User $\to$ library.}
+\frf{Transferred}{Information, material, responsibility.}
+\frf{Required handoff}{A stated route and owner; trigger is a request.}
+\frf{Actual}{No document mentions accessibility (\id{D-52}). Demand is unknown; the team has decided to include audiobooks and braille on request (\id{T-53}).}
+\frf{Evidence}{\id{D-52}, \id{T-53}, \id{X-15}, \id{X-21}.}
+\frf{Consequences}{User: no known route. Provider: ad hoc handling.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-X-02}, \frl{FR-BS-12}.}
+\frf{Design implication}{Include accessible formats in the single request route.}
+\frf{Verification}{Sessions with disabled users and the institute's support office.}
+\end{frcard}
+
+\begin{frcard}{FR-X-11}{Study-visit learning not captured}{unverified hypothesis}{low}
+\frf{Scenario}{Library staff visit other libraries and host visitors.}
+\frf{Stakeholders}{Librarian, staff, committee.}
+\frf{Sender $\to$ receiver}{Visits $\to$ library practice.}
+\frf{Transferred}{Information.}
+\frf{Required handoff}{Visit notes reaching the committee; trigger is a visit.}
+\frf{Actual}{Visits occur (\id{T-52}, \id{D-43}, \id{E-14}); no record of what is learnt.}
+\frf{Evidence}{\id{T-52}, \id{D-43}, \id{E-14}.}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Not applicable.}
+\frf{Dependencies, rival explanations}{Cause K6. Rival: RFID adoption in 2018 shows learning does travel (\id{I-04}).}
+\frf{Design implication}{Short visit notes to the committee.}
+\frf{Verification}{Ask the librarian.}
+\end{frcard}
+
+\begin{frcard}{FR-X-12}{Donations without a route}{unverified hypothesis}{low}
+\frf{Scenario}{A member or alumnus offers books or equipment.}
+\frf{Stakeholders}{Donors, acquisition, cataloguing.}
+\frf{Sender $\to$ receiver}{Donor $\to$ acquisition.}
+\frf{Transferred}{Material and responsibility.}
+\frf{Required handoff}{An acceptance rule and route; trigger is an offer.}
+\frf{Actual}{No document describes donations. Evidence gap only.}
+\frf{Evidence}{(gap).}
+\frf{Consequences}{Unknown.}
+\frf{Workaround}{Unknown.}
+\frf{Dependencies, rival explanations}{Links to \frl{FR-BS-04}.}
+\frf{Design implication}{None until verified.}
+\frf{Verification}{Ask acquisition staff.}
+\end{frcard}
+
+\begin{frcard}{FR-X-13}{Help intake: one portal, many categories}{supported risk}{low}
+\frf{Scenario}{A member uses the institute Help Portal for a library-related problem.}
+\frf{Stakeholders}{Members, library office, IT, CFS.}
+\frf{Sender $\to$ receiver}{User $\to$ Help Portal $\to$ library office, IT or CFS.}
+\frf{Transferred}{Information and responsibility.}
+\frf{Required handoff}{A category the user can choose correctly and a reply; trigger is a ticket.}
+\frf{Actual}{Library office categories cover books, journals, magazines and no-dues (\id{D-44}); readers, VPN and desktops sit under IT, housekeeping under CFS (\id{D-45}); the library tracker showed zero tickets (\id{LIB17}).}
+\frf{Evidence}{\id{D-16}, \id{D-44}, \id{D-45}.}
+\frf{Consequences}{User: misrouted or unused tickets (risk).}
+\frf{Workaround}{Email or in person.}
+\frf{Dependencies, rival explanations}{Cause K2; links to \frl{FR-FS-05}. Rival: zero tickets reflects preference for email, not misrouting.}
+\frf{Design implication}{A single library entry point that routes on the user's behalf.}
+\frf{Verification}{Portal ticket history by category.}
+\end{frcard}
+
+% ------------------------------------------------------------------ gaps
+\section{Evidence gaps and demonstrated service gaps}\label{sec:fr-gaps}
+
+The register separates two different kinds of absence. A demonstrated service gap is visible in the evidence itself: contradictory published rules, four thesis counts, survey respondents unaware of a service that exists by account, a rule that respondents report breaking. An evidence gap is a place where the team has no record either way; it calls for verification, not for design. \Cref{tab:fr-gaps} groups the entries on this basis. Design work in later chapters starts from the first two groups; entries in the third group enter the redesign only as verification steps or as conditional choices.
+
+\begin{table}[htbp]
+\centering\caption{Entries grouped by what the evidence can carry.}\label{tab:fr-gaps}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}P{38mm}LP{40mm}@{}}
+\toprule
+\thead{Group} & \thead{Entries} & \thead{Main missing evidence}\\
+\midrule
+Demonstrated service gap & \frl{FR-FS-01}, \frl{FR-FS-02}, \frl{FR-FS-03}, \frl{FR-FS-04}, \frl{FR-BS-03}, \frl{FR-BS-09}, \frl{FR-BS-16}, \frl{FR-X-02}, \frl{FR-X-05} & Timed observation; staff view; non-student users.\\
+Supported risk (conditions shown, break not observed) & \frl{FR-FS-05}, \frl{FR-FS-08}, \frl{FR-BS-01}, \frl{FR-BS-02}, \frl{FR-BS-04}, \frl{FR-BS-05}, \frl{FR-BS-07}, \frl{FR-BS-08}, \frl{FR-BS-11}, \frl{FR-BS-12}, \frl{FR-X-01}, \frl{FR-X-03}, \frl{FR-X-06}, \frl{FR-X-09}, \frl{FR-X-10}, \frl{FR-X-13} & Request and ticket logs; staff, security and IT sessions; LIBSYS settings.\\
+Evidence gap (hypothesis) & \frl{FR-FS-06}, \frl{FR-FS-07}, \frl{FR-BS-06}, \frl{FR-BS-10}, \frl{FR-BS-13}, \frl{FR-BS-14}, \frl{FR-BS-15}, \frl{FR-X-04}, \frl{FR-X-07}, \frl{FR-X-08}, \frl{FR-X-11}, \frl{FR-X-12} & Any direct record; exam-week observation; housekeeping and shift sessions.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The strongest evidence concentrates on the door, the seat and published information, which is where the team and the survey could look. The weakest lies in backstage routines (shift handover, cleaning, reshelving, fault closure) and in the experience of groups the research did not reach. The pattern reflects access as much as the service: a backstage entry marked as a hypothesis is unexamined, not cleared.

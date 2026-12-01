@@ -1,0 +1,244 @@
+% Chapter 02
+\chapter{The Existing Service Ecosystem}\label{ch:ecosystem}
+
+\tikzset{
+  fresp/.style={flow, draw=navyMid, dash pattern=on 3pt off 1.2pt on .6pt off 1.2pt},
+  ecoa/.style={text width=16mm},
+  vfnode/.style={text width=22mm, minimum height=10mm},
+}
+% \eca{angle}{radius}{styles}{text}: actor placed on a ring
+\newcommand\eca[4]{\node[text width=17mm,#3] at (#1:#2) {#4};}
+
+The library's services are produced by more people and units than the six named on its team page. This chapter maps who takes part, what passes between them and where the library's responsibility ends. It separates roles that are documented from roles that are inferred, because a published function (for example ``Front Desk'' in the manual) does not tell us which person performs it, in which hours, or whether one person performs several functions.
+
+\section{Ecosystem map}\label{sec:ecomap}
+
+\Cref{fig:ecomap} places actors in rings by their distance from the member: members themselves, the library frontline they meet, the library backstage they do not see, institute units the library depends on, and external partners. Fill shows the kind of actor and the border shows how the team knows it exists.
+
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \r in {27,44,58,70,81}{\draw[ring] (0,0) circle (\r);}
+  \foreach \r/\l in {27/Members,44/Library frontline,58/Library backstage,70/Institute units (boundary),81/External partners}{
+    \node[ringlabel, anchor=south] at (0,-\r+.6) {\l};}
+  \node[ecocentre, minimum size=19mm] at (0,0) {Library\\service};
+  % members
+  \eca{90}{19}{eperson,ecoa,seen}{Students: UG, PG, PGSSP}
+  \eca{162}{19}{eperson,ecoa,doc}{Research scholars}
+  \eca{234}{18}{eperson,ecoa,doc}{Faculty}
+  \eca{306}{18}{eperson,ecoa,doc}{Non-teaching staff}
+  \eca{18}{19}{eperson,ecoa,doc}{Family card, visitors}
+  % frontline
+  \eca{90}{35.5}{eplace,seen}{Circulation desk}
+  \eca{141}{35.5}{eplace,seen}{Entry register, gate, bag counter}
+  \eca{193}{35.5}{eplace,seen,text width=13mm}{Reading room, 54 seats}
+  \eca{244}{35}{eplace,doc}{Stacks and Web OPAC}
+  \eca{296}{35}{eplace,doc}{Reference desk}
+  \eca{347}{35.5}{etool,doc,text width=13mm}{Desktops, printing}
+  \eca{39}{35.5}{erule,seen}{Website, FAQ, brochure, notices}
+  % backstage
+  \eca{90}{51}{eperson,doc}{Librarian}
+  \eca{130}{51}{eperson,doc}{Assistant Librarians (3)}
+  \eca{170}{51}{eperson,doc,text width=13mm}{Library Assistant, Intern}
+  \eca{210}{51}{egroup,doc,text width=14mm}{Acquisition, cataloguing}
+  \eca{250}{51}{egroup,doc}{Periodicals, e-resources}
+  \eca{290}{51}{egroup,inferred}{Shelving, stock check}
+  \eca{330}{51}{etool,doc}{LIBSYS 10, RFID}
+  \eca{10}{51}{etool,inferred,text width=13mm}{Request inboxes (email)}
+  \eca{50}{51}{erule,doc}{Library manual, rules}
+  % institute units
+  \eca{72}{64}{egroup,doc}{Library Advisory Committee}
+  \eca{108}{64}{eperson,doc}{Director, Registrar}
+  \eca{144}{64}{egroup,doc,text width=14mm}{Finance and accounts}
+  \eca{180}{64}{egroup,inferred,text width=11mm}{Security staff}
+  \eca{216}{64}{egroup,inferred}{Housekeeping (CFS)}
+  \eca{252}{64}{egroup,inferred}{Electrical, carpentry, AC}
+  \eca{288}{64}{egroup,doc}{IT services}
+  \eca{324}{64}{etool,doc}{Help Portal}
+  \eca{0}{64}{egroup,doc,text width=12mm}{Thesis Cell (RnD)}
+  \eca{30}{64}{eboundary,seen,text width=13mm}{Academic office}
+  % external
+  \eca{342}{75.5}{egroup,doc,text width=14mm}{Book vendors, publishers}
+  \eca{54}{75.5}{egroup,doc}{E-resource publishers, eSS}
+  \eca{126}{75.5}{egroup,inferred}{Partner libraries (loan)}
+  \eca{162}{75.5}{egroup,doc,text width=13mm}{Visiting libraries, MLISc}
+  \eca{198}{75.5}{egroup,inferred,text width=12mm}{LIBSYS vendor}
+  \eca{234}{75.5}{etool,doc}{Edzter, IRINS, open access}
+  \eca{306}{75.5}{erule,doc}{Licences, copyright}
+  % legend
+  \node[legendbox, text width=153mm] at (-79,-86) {{\sffamily\bfseries Legend}\quad
+    \legenditem{\tikz[baseline=-.6ex]\node[eperson,text width=4mm,minimum height=3mm]{};}{person or role}%
+    \legenditem{\tikz[baseline=-.6ex]\node[egroup,text width=4mm,minimum height=3mm]{};}{group or unit}%
+    \legenditem{\tikz[baseline=-.6ex]\node[etool,text width=4mm,minimum height=3mm]{};}{system or channel}%
+    \legenditem{\tikz[baseline=-.6ex]\node[eplace,text width=4mm,minimum height=3mm]{};}{place or counter}%
+    \legenditem{\tikz[baseline=-.6ex]\node[erule,text width=4mm,minimum height=3mm]{};}{rule or document}%
+    \legenditem{\tikz[baseline=-.6ex]\node[eboundary,text width=4mm,minimum height=3mm]{};}{outside scope}\\[2pt]
+    Border:\hspace{2mm}\legenditem{\tikz[baseline=-.6ex]\draw[seen](0,0)--(6mm,0);}{seen or surveyed by the team}%
+    \legenditem{\tikz[baseline=-.6ex]\draw[doc](0,0)--(6mm,0);}{documented by the institute}%
+    \legenditem{\tikz[baseline=-.6ex]\draw[inferred](0,0)--(6mm,0);}{team account or inference}\\[1pt]
+    {\sdSubFont\color{tagText}Sources: library documents LIB01 to LIB28 and Help Portal categories (captured 26 Nov 2026), team visit 26 Nov 2026, survey n=11, team accounts T-11 to T-55. Positions show distance from the member, not importance.}};
+\end{tikzpicture}}
+\caption{Ecosystem of library services. Members sit at the centre; frontline places and channels, backstage roles and systems, institute units and external partners follow outwards. Dashed borders mark actors known only from team accounts or inference.}\label{fig:ecomap}
+\end{figure}
+
+Three features of the map matter for the rest of the study. First, the frontline ring is made of places and channels rather than named roles: no document says who staffs the circulation desk, the reference desk, the entry register or the reading room at a given hour. Second, the institute ring holds several units that act inside the library building (security at the entrance and property counter, housekeeping in the reading halls, IT at the gate reader and desktops), yet each is reached only through the Help Portal or an unrecorded personal route \evref{D-45}{LIB19, published}. Third, the request inboxes, a channel through which purchase and paper requests are reported to travel \evref{T-39}{T-42, team account}, appear in no document and have no stated owner.
+
+\section{Value flows}\label{sec:flows}
+
+The same actors exchange six kinds of value. \Cref{fig:flowinfo,fig:flowmaterial,fig:flowauth} draw them on one fixed layout so that a reader can compare figures position by position. Each arrow carries the evidence ID that supports it; grey dashed arrows mark exchanges that must happen for a documented rule to work but whose mechanism no document describes.
+
+\newcommand\vfnodes{%
+  \node[egroup,vfnode,doc] (LAC) at (0,70) {Library Advisory Committee, Director};
+  \node[eperson,vfnode,doc] (LO) at (45,70) {Library office: Librarian, assistants};
+  \node[egroup,vfnode,doc] (FIN) at (90,70) {Finance and accounts};
+  \node[egroup,vfnode,doc] (V) at (135,70) {Vendors, publishers, consortium};
+  \node[eperson,vfnode,seen] (M) at (0,32) {Members};
+  \node[eplace,vfnode,seen] (FD) at (45,32) {Circulation and reference desks};
+  \node[etool,vfnode,doc] (SYS) at (90,32) {LIBSYS, OPAC, e-resource platforms};
+  \node[egroup,vfnode,inferred] (PL) at (135,32) {Partner and visiting libraries};
+  \node[egroup,vfnode,inferred] (G) at (0,-6) {Security: gate, property counter};
+  \node[egroup,vfnode,doc,text width=34mm] (FAC) at (67.5,-6) {Campus facilities, IT services (via Help Portal)};
+  \node[egroup,vfnode,doc] (TC) at (135,-6) {Thesis Cell (RnD)};}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.93mm,y=1mm]
+  \vfnodes
+  \draw[finfo,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (M.north east) -- node[flowlabel,pos=.42,anchor=east,align=right,xshift=-1mm]{requests by form or email \eid{D-22} \eid{T-39}\\overdue email \eid{D-14}\\hold notice: channel unknown \eid{C-09}} (LO.south west);
+  \draw[finfo] ([yshift=2mm]M.east) -- node[flowlabel,above=.3mm]{ID card, roll no. \eid{T-13}} ([yshift=2mm]FD.west);
+  \draw[finfo] (M.south) -- node[flowlabel,pos=.5,align=center]{register entry, laptop\\details each visit \eid{T-51}} (G.north);
+  \draw[finfo] ([yshift=2mm]FD.east) -- node[flowlabel,above=.3mm]{loan record \eid{D-17}} ([yshift=2mm]SYS.west);
+  \draw[finfo] (SYS.south west) to[out=210,in=-30] node[flowlabel,pos=.5]{OPAC search, My Account \eid{D-18}} (M.south east);
+  \draw[finfo] ([yshift=2mm]LO.west) -- node[flowlabel,above=.3mm]{list for approval \eid{D-23}} ([yshift=2mm]LAC.east);
+  \draw[finfo] ([yshift=2mm]LO.east) -- node[flowlabel,above=.3mm]{invoice certified \eid{D-23}} ([yshift=2mm]FIN.west);
+  \draw[finfo] (LO.north) to[out=25,in=155] node[flowlabel,pos=.5]{order to vendor \eid{D-23}} (V.north);
+  \draw[finfo] (LO.south east) -- node[flowlabel,pos=.8,align=center]{fault tickets\\\eid{D-45}} (FAC.north);
+  \draw[finfo] ([yshift=-2mm]LO.east) -- node[flowlabel,pos=.72,align=center]{loan request \eid{T-46}} (PL.north west);
+  \draw[fstatus] (TC.north west) -- node[flowlabel,pos=.5,align=center]{thesis records?\\counts differ \eid{C-17}} (SYS.south east);
+\end{tikzpicture}
+\caption{Information flows. Requests and faults leave the library through email and Help Portal tickets; the route back to the member is documented only for overdue reminders. The grey arrow from the Thesis Cell marks a handover that no document describes. Sources: library documents (captured 26 Nov 2026), team accounts.}\label{fig:flowinfo}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.93mm,y=1mm]
+  \vfnodes
+  \draw[fmaterial] ([yshift=2mm]V.west) -- node[flowlabel,above=.3mm]{books, invoices \eid{D-23}} ([yshift=2mm]FIN.east);
+  \draw[fmoney] ([yshift=-2mm]FIN.east) -- node[flowlabel,below=.3mm]{payment \eid{D-23}} ([yshift=-2mm]V.west);
+  \draw[fmaterial] (V.north) to[out=155,in=25] node[flowlabel,pos=.5]{books to processing} (LO.north);
+  \draw[fmaterial] ([xshift=-3mm]LO.south) -- node[flowlabel,pos=.5,align=center]{processed copies\\\eid{I-02} \evtag{unverified}} ([xshift=-3mm]FD.north);
+  \draw[fmaterial,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] ([yshift=2mm]M.east) -- node[flowlabel,above=.3mm]{book issued, returned \eid{D-07}} ([yshift=2mm]FD.west);
+  \draw[fmoney] ([yshift=-2.5mm]M.east) -- node[flowlabel,below=.3mm,align=center]{fines: counter or\\online link \eid{D-15}} ([yshift=-2.5mm]FD.west);
+  \draw[fstatus] (FD.north east) -- node[flowlabel,pos=.5,align=center]{matching payments\\to records? \eid{C-08}} (FIN.south west);
+  \draw[fmaterial] ([xshift=-4mm]M.south) -- node[flowlabel,pos=.5,left=.5mm,align=center]{bag, laptop\\token \eid{T-23}} ([xshift=-4mm]G.north);
+  \draw[fmaterial] ([xshift=4mm]G.north) -- node[flowlabel,pos=.5,right=.5mm,align=center]{items left, at\\closing \eid{D-31}} ([xshift=4mm]M.south);
+  \draw[fmaterial] (PL.north west) -- node[flowlabel,pos=.25,align=center]{copy \eid{T-46}} (LO.south east);
+  \draw[fmaterial] (LO.south west) -- node[flowlabel,pos=.5,anchor=east,xshift=-1mm,align=right]{paper copy by\\email \eid{T-39}} (M.north east);
+  \draw[fmoney] ([xshift=6mm]FIN.south) -- node[flowlabel,pos=.4,align=center]{subscriptions\\\eid{D-33}} ([xshift=6mm]SYS.north);
+\end{tikzpicture}
+\caption{Material (brown) and money (green) flows. Fines are documented as paid either online or at the counter, with a signed receipt in one version of the rules (C-08); how payments are matched to member records is not documented (grey). Sources: library documents (captured 26 Nov 2026), team accounts.}\label{fig:flowmaterial}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.93mm,y=1mm]
+  \vfnodes
+  \draw[fauthority] ([yshift=2mm]LAC.east) -- node[flowlabel,above=.3mm]{approves orders, budget \eid{D-25}} ([yshift=2mm]LO.west);
+  \draw[fresp] ([yshift=-2mm]LAC.east) -- node[flowlabel,below=.3mm,align=center]{appoints stock\\check team \eid{D-38}} ([yshift=-2mm]LO.west);
+  \draw[fauthority] ([xshift=-4mm]LAC.south) -- node[flowlabel,pos=.5,left=.5mm,align=center]{family card\\approval \eid{D-02}} ([xshift=-4mm]M.north);
+  \draw[fauthority] (LO.south west) -- node[flowlabel,pos=.45,anchor=west,xshift=1mm,align=left]{rules, fines, disciplinary\\action \eid{D-30}} (M.north east);
+  \draw[fauthority] (V.south west) -- node[flowlabel,pos=.5,align=center]{licence terms; may\\block access \eid{D-32}} (SYS.north east);
+  \draw[fresp] (LO.south east) -- node[flowlabel,pos=.8,align=center]{repairs \eid{T-26}} (FAC.north);
+  \draw[fresp] (FD.south west) -- node[flowlabel,pos=.5,align=center]{lost items at\\closing \eid{D-31}} (G.north east);
+  \draw[fresp] ([yshift=-2.5mm]FD.west) -- node[flowlabel,below=.3mm,align=center]{belongings: ``not\\responsible'' \eid{D-31}} ([yshift=-2.5mm]M.east);
+  \draw[fstatus] ([yshift=2.5mm]FD.west) -- node[flowlabel,above=.3mm]{no-dues \eid{D-16}} ([yshift=2.5mm]M.east);
+  \draw[fstatus] ([yshift=-2mm]PL.north west) -- node[flowlabel,pos=.15,below=.5mm]{exchange visits \eid{T-52}} ([yshift=-2mm]LO.south east);
+\end{tikzpicture}
+\caption{Authority (navy), responsibility (dash-dot) and status (grey dashed) flows. The committee holds purchase and budget authority; responsibility for belongings is placed on the member by notice and passes to security only at closing. Sources: library documents (captured 26 Nov 2026), team accounts.}\label{fig:flowauth}
+\end{figure}
+
+\section{Roles: documented and candidate}\label{sec:roles}
+
+\Cref{tab:roles} lists the stakeholders and roles with an identifier. A \emph{documented} role is named in an institutional source; a \emph{reported} role comes from a team account or conversation; a \emph{candidate} role is a function that a documented rule requires but no source assigns to anyone. Functions and people are listed separately because the documents name five or six people and at least ten functions, and give no duty list, desk assignment or shift for any person \evref{D-27}{LIB12, published}; \evref{C-26}{six people vs five}.
+
+\begingroup\tablefont
+\begin{longtable}{@{}P{10mm}P{33mm}P{42mm}P{15mm}P{43mm}@{}}
+\caption{Stakeholders and roles. Status: Doc = documented, Rep = reported, Cand = candidate. Open questions name what would confirm the role.}\label{tab:roles}\\
+\toprule
+\thead{ID} & \thead{Role or function} & \thead{What the sources say} & \thead{Status} & \thead{Open question}\\
+\midrule\endfirsthead
+\toprule
+\thead{ID} & \thead{Role or function} & \thead{What the sources say} & \thead{Status} & \thead{Open question}\\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\footnotesize\itshape continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Members and visitors}}\\
+ST-01 & Undergraduate students (B.Tech, dual degree) & Members; loan 4 items, 14 days (D-09); 6 survey respondents & Doc & First-year experience not separable in data\\
+ST-02 & Postgraduate students (M.Tech, MS, PGSSP) & Loan 5 or 2 items (D-09); 5 M.Tech respondents, no MS or PGSSP & Doc & MS and PGSSP experience\\
+ST-03 & Research scholars & Loan 10 or 5 items, two months (C-04); reference loans on faculty recommendation (D-20) & Doc & Not researched; likely heaviest users of e-resources and paper requests\\
+ST-04 & Faculty & Loan 15 items per semester; requisition books (D-09, D-23) & Doc & Not researched; dual role as user and requisitioner\\
+ST-05 & Non-teaching staff & Loan 2 items, one month (D-09) & Doc & Not researched\\
+ST-06 & Family-card holders & Two items, one month; applicant is responsible (D-02) & Doc & Number of cards; who checks eligibility\\
+ST-07 & External visitors & Reference only with introduction letter, ID and Aadhaar (D-03) & Doc & Who checks documents at entry (C-24)\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Library people (as listed)}}\\
+ST-08 & Librarian & Listed with own extension; committee secretary in one manual section (D-27, C-14) & Doc & Duties, decision rights, cover when absent\\
+ST-09 & Assistant Librarians (3) & Listed; share extension 1305 with two others (D-27) & Doc & Which functions each covers; shift pattern\\
+ST-10 & Library Assistant & Listed (D-27) & Doc & As above\\
+ST-11 & Intern & Listed on team page, not in manual (C-26) & Doc & Tenure, tasks, access rights\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Library functions (who performs them is not documented)}}\\
+ST-12 & Circulation, ``Front Desk'' & Registration, issue, return, overdue notices, fines, no-dues; 10 AM to 8 PM (LIB28 p7, D-07) & Doc & Who staffs it; how many people at peak\\
+ST-13 & Reference desk & Assistance to members (D-20) & Doc & Whether it is a separate desk or the same people\\
+ST-14 & Acquisition and cataloguing & Duplication check, orders, accession register, DDC and AACR2 (D-19, D-23) & Doc & Request-to-shelf time; who answers requesters\\
+ST-15 & Periodicals & Subscriptions, reminders for missing issues, back volumes (D-39) & Doc & Current workload with 103 print titles\\
+ST-16 & E-resource administration & Licences, consortium pricing, usage statistics (D-33) & Doc & Who diagnoses access failures\\
+ST-17 & Request handling (purchase, paper, loan from partner libraries) & Form and email (D-22); staff download and send papers (T-39); loans from partner libraries (T-46) & Rep & Whose inbox; any log; reply standard\\
+ST-18 & Seat-rule operator & Notice forbids reserving seats (E-02); no one is named to act on it & Cand & Whether anyone acts, when, with what authority\\
+ST-19 & Shelving and shelf order & Implied by open-access stacks and returns (D-20) & Cand & Who reshelves, how often, how misplaced books are found\\
+ST-20 & Stock verification team & Committee-appointed; 100\% every five years (D-38) & Doc & Date of last verification\\
+ST-21 & Opening, closing and night cover & Building to midnight, reading room to 3 AM or 24 hours (D-05, C-01) & Cand & Who is present after 8 PM; handover between shifts\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Institute units (boundary)}}\\
+ST-22 & Security staff & Laptop token, bag counter (T-23); lost items at closing (D-31) & Rep & Who keeps the register and laptop records; retention\\
+ST-23 & Housekeeping (Campus Facilities) & Help Portal category (D-45); facilities by CFS (T-26) & Cand & Cleaning schedule relative to opening hours\\
+ST-24 & Electrical, carpentry, plumbing, AC (Campus Facilities) & Help Portal categories (D-45) & Cand & Fault route and feedback to the library\\
+ST-25 & IT services & Biometric and RFID, desktops, VPN, printers, Wi-Fi (D-45) & Doc & Owner of the gate reader fault (T-49)\\
+ST-26 & Finance and accounts & Receives certified invoices (D-23); fines path unclear (C-08) & Doc & How fines are reconciled\\
+ST-27 & Thesis Cell (RnD) & Plagiarism check, Shodhganga and thesis upload (D-46) & Doc & Handover of theses to the library list\\
+ST-28 & Academic office & Workspace and examination classrooms, no library authority (I-03) & Rep & Boundary only\\
+ST-29 & Help Portal administrators & Library Office project: books, journals, magazines, no dues; 0 tickets at capture (D-44) & Doc & Whether staff use it or email instead\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize Decision makers}}\\
+ST-30 & Library Advisory Committee or Library Committee & Faculty chair and members; at least three meetings per semester; approves purchases (D-25, D-26) & Doc & Two compositions and two secretaries (C-14); four members, quarterly (T-28)\\
+ST-31 & Director & Appoints the committee (D-25) & Doc & None for this study\\
+\multicolumn{5}{@{}l}{\textsf{\bfseries\footnotesize External partners}}\\
+ST-32 & Book vendors and publishers & Annual review, discounts up to 20\% and 25\% (D-23) & Doc & Supply times against the published 4 and 6 to 8 weeks\\
+ST-33 & E-resource publishers, aggregators, eSS consortium & Licences, pricing, may block access (D-32, D-33) & Doc & Fault contact per platform\\
+ST-34 & Partner libraries & Loans and copies (T-46) & Rep & Which libraries, what agreement, volume\\
+ST-35 & LIBSYS vendor & System in use (D-17) & Cand & Support contract, who changes settings\\
+ST-36 & Platform providers (Edzter, IRINS, open access) & Listed (D-48 to D-50) & Doc & Access method per platform\\
+ST-37 & Visiting libraries and MLISc programmes & Visits in both directions (D-43, T-52) & Doc & How learning from visits is recorded\\
+\end{longtable}
+\endgroup
+
+\section{Boundaries and dependencies}\label{sec:boundaries}
+
+Most member-facing services depend on work that crosses the library's boundary. \Cref{tab:boundaries} records each crossing, the side that is documented and the side that is unknown. The pattern is consistent: the library documents its own rule, and the step on the other side of the boundary has no documented owner, response time or return path to the library.
+
+\begin{table}[htbp]
+\caption{Boundary crossings that member-facing services depend on.}\label{tab:boundaries}
+\tablefont
+\begin{tabularx}{\textwidth}{@{}P{27mm}P{30mm}LP{34mm}@{}}
+\toprule
+\thead{Dependency} & \thead{What crosses} & \thead{Documented on the library side} & \thead{Unknown on the other side}\\
+\midrule
+Entry and exit (security, IT) & Register entry, laptop details, bag, token, gate reader & Brochure: visitor's register, property counter (D-51) & Owner and purpose of each record; reader fault status (T-49)\\
+Loans (LIBSYS, RFID, vendor) & Loan, hold and fine records & Loan rules and periods (D-09 to D-13) & Notice settings, hold intimation channel (C-09)\\
+Acquisition (committee, finance, vendors) & Request lists, approvals, orders, invoices, payment & Steps and approval (D-23) & Approval cadence; status sent to requester\\
+Digital access (publishers, IT) & Licence, IP recognition, VPN & Licence rules, VPN for members (D-08, D-32) & Failure diagnosis and contact path\\
+Space readiness (campus facilities) & Cleaning, repairs, power, AC & Help Portal categories only (D-45) & Schedules, fault turnaround, report back\\
+Property and safety (security) & Items left behind, emergencies & Items go to security at closing (D-31); fire poster (E-04) & Daytime route; who leads evacuation at night\\
+Fines and clearance (finance) & Payments, receipts, no-dues & Rates and receipt rule (D-10, D-15, D-16) & Reconciliation between finance and library\\
+Theses (Thesis Cell) & Thesis copies and records & Reference-only rule (D-21) & Handover; three different counts (C-17)\\
+Partner libraries & Loan requests, copies & None in documents (D-52) & Agreements, volume, turnaround\\
+\bottomrule
+\end{tabularx}
+\end{table}

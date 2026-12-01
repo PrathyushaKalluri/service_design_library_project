@@ -1,0 +1,235 @@
+% Chapter 10
+\chapter{Additional Service Design Work}\label{ch:additional-services}
+
+The five propositions cover the visit. Several fragmentation entries sit in work that no single visit shows: preparing for a course, investigating a missing copy, correcting records, diagnosing access failures, depositing theses, closing a loan, accepting returns out of hours, assisting a member who needs help, and keeping spaces ready. This chapter gives each a concrete artefact (PR-06 to PR-15) and ends with the tensions between stakeholders and a matrix of decision rights. All artefacts are \evtag{proposed}. Each is a desk design checked by the team against the library's documents and the evidence register; none has been walked through with staff or members, and each names the session that would test it (\cref{ch:evaluation}).
+
+\section{PR-06 Induction pathway}\label{sec:pr06}
+
+Induction exists but is weak (\id{FR-X-05}): members learnt rules from signs (6 of 11), friends (4), staff correction (3) and orientation (2) \evref{S-34}{self-report, multi-select, n=11}, and many services were unknown to large shares of respondents (theses 6, paper request 6, reservation 5, catalogue 4, VPN 4, purchase 4 of 11) \evref{S-01 to S-19}{self-report}. The pathway spreads induction over the moments when each service becomes useful, rather than adding one longer talk.
+
+\begin{table}[htbp]
+\centering\caption{Induction pathway (PR-06, DC-21): moments, channel, content and owner.}\label{tab:pr06}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{30mm}p{30mm}Lp{24mm}@{}}
+\toprule
+\thead{Moment} & \thead{Channel} & \thead{Content (one screen or card each)} & \thead{Owner}\\
+\midrule
+Before the first visit & Welcome email, ``start here'' page & What the library offers in five lines; where the one rules page is; how to ask once & Librarian\\
+First entry & Rules card at the gate & Five rules that matter on the floor: entry, laptops, bags, seat away limit, quiet & Desk staff\\
+First week & Ten-minute floor walk at fixed times & Map, ranges, request desk, accessible corner, theses & Reference\\
+First assignment & Catalogue result and map (PR-02) & Call number explained; staff fetch & Reference\\
+First unmet need & Ask Once tile (PR-04) & Papers, purchases, formats, off-campus help & Reference\\
+Before exams & Exam-mode notice (DC-17) & Away limit, rounds, held-items shelf, hours as published & Librarian\\
+Research students, first term & Short session with reference & Inter-library requests, databases, theses, off-campus access & Reference\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The pathway depends on an orientation slot from the academic office (boundary) only for the floor walk. Research scholars, faculty and disabled members were not surveyed (\id{RQ-10}); their part of the pathway is a hypothesis to test.
+
+\section{PR-07 Course-resource readiness checklist}\label{sec:pr07}
+
+Whether course reading lists are matched to holdings is not documented (\id{FR-X-08}, unverified). The checklist puts the match before the course starts and makes the outcome visible to the instructor.
+
+\begin{table}[htbp]
+\centering\caption{Course-resource readiness checklist (PR-07, DC-22, conditional on faculty supplying lists). Lead times are proposals to test.}\label{tab:pr07}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{8mm}p{28mm}Lp{25mm}@{}}
+\toprule
+\thead{\#} & \thead{When} & \thead{Check} & \thead{Owner}\\
+\midrule
+1 & Before term & Reading list received from the instructor (any format) & Acquisition\\
+2 & On receipt & Each title checked: held, copies, on shelf by last shelf read, e-access & Acquisition\\
+3 & On receipt & Gaps ordered through Ask Once with the course code; e-book preferred where licensed & Acquisition\\
+4 & Before week 1 & Core titles placed on short loan or reference; shelf labels checked & Circulation\\
+5 & Before week 1 & Instructor sent one line: ready, ordered with expected date, or not obtainable & Acquisition\\
+6 & Week 3 & Loans and requests for listed titles counted; extra copies requested if holds queue & Circulation\\
+7 & End of term & Count to semester sheet (PR-05) & Librarian\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{PR-08 Missing-copy investigation flow}\label{sec:pr08}
+
+When the catalogue says available and the shelf does not hold the copy (\id{FR-BS-13}, unverified, and \id{FR-FS-02}), the member today has no next step. The flow in \cref{fig:pr08} gives one, and closes the record either way.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=6mm and 7mm,
+  q/.style={sdbase,diamond,aspect=2.2,draw=navy,fill=touch,text width=22mm,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.8}\selectfont}]
+  \node[chainuser] (a) {Member reports copy not on shelf};
+  \node[chainbox, right=of a] (b) {Desk logs case: item, time};
+  \node[q, right=of b] (c) {Found nearby, on trolley or in returns?};
+  \node[chainbox, right=of c] (d) {Hold for member; notify};
+  \node[chainback, below=10mm of c] (e) {Loan record and last shelf read checked};
+  \node[q, below=10mm of e] (g) {Found within search period?};
+  \node[chainbox, right=of g] (h) {Hold for member; reshelve correctly};
+  \node[chainback, below=10mm of g] (i) {Marked missing in catalogue};
+  \node[chainbox, left=of i] (j) {Member offered reservation of another copy or Ask Once purchase};
+  \node[chainback, right=of i] (k) {Replacement decision; count to semester sheet};
+  \draw[chainarrow] (a)--(b); \draw[chainarrow] (b)--(c);
+  \draw[chainarrow] (c)--node[translabel,above]{yes}(d);
+  \draw[chainarrow] (c)--node[translabel,right]{no}(e);
+  \draw[chainarrow] (e)--(g);
+  \draw[chainarrow] (g)--node[translabel,above]{yes}(h);
+  \draw[chainarrow] (g)--node[translabel,right]{no}(i);
+  \draw[chainarrow] (i)--(j); \draw[chainarrow] (i)--(k);
+\end{tikzpicture}
+\caption{Missing-copy investigation flow (PR-08, DC-23). Blue: member step; white: desk; grey: backstage. The search period is a parameter for the library to set.}\label{fig:pr08}
+\end{figure}
+
+\section{PR-09 Metadata correction loop}\label{sec:pr09}
+
+Published lists carry encoding errors, typos and ``undefined'' values (\id{FR-BS-16}, demonstrated: \id{D-36}, \id{C-25}). The loop adds a ``report an error in this record'' link on catalogue and list pages, a correction queue owned by cataloguing, and a fix date. Its steps are: report (link or desk) $\rightarrow$ cataloguing queue with record ID $\rightarrow$ correction in the ILMS $\rightarrow$ published lists regenerated from the ILMS rather than edited by hand $\rightarrow$ reporter told, if they left an address $\rightarrow$ monthly count of corrections by type. The structural fix is the fourth step: lists generated from one record cannot drift from it. Whether LIBSYS can export lists directly is unknown.
+
+\section{PR-10 E-access diagnosis decision tree}\label{sec:pr10}
+
+A digital failure falls between the library, IT and the publisher (\id{FR-BS-08}, supported risk). No respondent reported a failure (\id{S-27}: 8 never needed e-resources, 3 did not know they exist), so the tree is designed ahead of demand and is conditional on IT accepting routed cases (DC-25).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm,
+  q/.style={sdbase,diamond,aspect=2.4,draw=navy,fill=touch,text width=23mm,inner sep=0pt,font=\sffamily\fontsize{7.5}{8.8}\selectfont},
+  outc/.style={chainbox,text width=27mm}]
+  \node[chainuser] (s) {Member cannot open a resource (Ask Once tile)};
+  \node[q, below=6mm of s] (q1) {On campus network or VPN?};
+  \node[outc, left=12mm of q1] (o1) {Send VPN guide; if VPN fails: IT ticket, member told};
+  \node[q, below=6mm of q1] (q2) {Title in subscriptions?};
+  \node[outc, left=12mm of q2] (o2) {Not subscribed: paper request route (PR-04)};
+  \node[q, below=6mm of q2] (q3) {Opens for staff on campus?};
+  \node[outc, left=12mm of q3] (o3) {Staff check link and login; fix link or proxy entry};
+  \node[outc, right=12mm of q3] (o4) {Publisher fault: report to vendor, staff send copy meanwhile where allowed};
+  \node[chainback, below=8mm of q3] (c) {Reference closes ticket; type counted for semester sheet};
+  \draw[chainarrow] (s)--(q1);
+  \draw[chainarrow] (q1)--node[translabel,above]{no}(o1);
+  \draw[chainarrow] (q1)--node[translabel,right]{yes}(q2);
+  \draw[chainarrow] (q2)--node[translabel,above]{no}(o2);
+  \draw[chainarrow] (q2)--node[translabel,right]{yes}(q3);
+  \draw[chainarrow] (q3)--node[translabel,above]{yes}(o3);
+  \draw[chainarrow] (q3)--node[translabel,above]{no}(o4);
+  \draw[chainarrow] (q3)--(c);
+  \draw[chainarrow] (o4) |- (c);
+  \draw[chainarrow] (o3) |- (c);
+\end{tikzpicture}
+\caption{E-access diagnosis decision tree (PR-10, DC-25). Every branch ends with the member told who holds the case.}\label{fig:pr10}
+\end{figure}
+
+\section{PR-11 Thesis pathway}\label{sec:pr11}
+
+Theses have two owners and four published counts \evref{C-17}{published}, \evref{D-46}{published}, \evref{D-47}{published}; 6 of 11 did not know theses were available \evref{S-14}{self-report} (\id{FR-BS-09}). The pathway sets one handoff at award and one count.
+
+\begin{table}[htbp]
+\centering\caption{Thesis pathway (PR-11, DC-26, conditional on the Thesis Cell).}\label{tab:pr11}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{26mm}LLp{22mm}@{}}
+\toprule
+\thead{Step} & \thead{What passes} & \thead{Trigger and record} & \thead{Owner}\\
+\midrule
+Award & Print copy and file, with a handover sheet & Award notice; sheet signed by both units & Thesis Cell to library\\
+Cataloguing & One record per thesis, no roll number in public lists & Within the cataloguing queue & Cataloguing\\
+Count & One published count, generated from the ILMS & Each update of the list & Librarian\\
+Access & Consultation on request through Ask Once; open repository link where permitted & Request ticket & Reference\\
+Review & Counts reconciled each term & Semester sheet & Librarian\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{PR-12 Renewal, payment and clearance flow}\label{sec:pr12}
+
+Reservation notices use an unknown channel (\id{FR-X-03}); renewal is tied to the physical book in one version of the rules \evref{D-12}{policy}, \evref{C-07}{published}; fine receipts and no-dues clearance are not linked (\id{FR-X-06}). The flow closes a loan in five visible steps: (1) pre-due reminder from the ILMS, if it can send one; (2) renewal online or at the desk without the book, unless reserved by another member; (3) hold-ready notice with a collection deadline counted in counter hours; (4) fines paid online or at the desk and matched to the account by staff each day, so the member does not carry a receipt; (5) leaver list received a month before term end, each leaver emailed their status, and clearance confirmed to the academic office in one batch. Steps 1 and 3 depend on LIBSYS notice settings; step 4 depends on payment data from finance (boundary). Conditional (DC-27).
+
+\section{PR-13 After-hours returns, distinct from self-issue}\label{sec:pr13}
+
+Returning a book outside counter hours and borrowing one are separate services with separate evidence. Issue is fast in counter hours (\id{S-22}) and the library held back kiosks because there is no queue \evref{I-04}{reported}, so self-issue stays deferred (DC-33). A return, by contrast, needs no decision by staff at the moment it happens.
+
+\begin{table}[htbp]
+\centering\caption{After-hours returns (PR-13, DC-28) compared with self-issue (DC-33).}\label{tab:pr13}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{30mm}LL@{}}
+\toprule
+\thead{Aspect} & \thead{Book drop for returns (conditional)} & \thead{Self-issue kiosk (deferred)}\\
+\midrule
+Member need shown & Return outside counter hours; demand not measured & No queue reported (\id{I-04}, \id{S-22})\\
+Equipment & Locked box at the entrance & Kiosk, RFID integration, maintenance\\
+Staff routine & Check in each morning, back-dated to the drop day; sort to shelving trolley & Exception handling, kiosk faults\\
+Member sees & ``Returned'' on the account after check-in; drop rules on the box & Receipt at the kiosk\\
+Risk & Damage or loss in the box; disputes on date & Under-use after investment\\
+Evidence that would change it & Drop rarely used after a term & After-hours transaction counts from the ILMS\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{PR-14 Accessible assistance route}\label{sec:pr14}
+
+Emergency and accessibility roles are unnamed (\id{FR-BS-12}), and no route to accessible formats exists (\id{FR-X-10}). The route names one person on each shift as the accessibility contact, shown on the rules page and at the desk. That person can fetch items (DC-08), book the listening corner, take an Ask Once format request on the member's behalf, and assist during evacuation according to the fire procedure \evref{E-04}{observed poster}. Whether a step-free route reaches the first floor is unknown; until it is known, staff fetch from the first floor to the ground floor corner. The institute's disability support contact, if one exists, is a boundary partner to confirm. Selected (DC-29).
+
+\section{PR-15 Space, cleaning and equipment readiness checklist}\label{sec:pr15}
+
+Cleaning during opening hours, power at desks and equipment faults are undocumented (\id{FR-BS-14}, \id{FR-FS-07}, \id{FR-BS-06}, all unverified). The checklist makes readiness a routine the library owns, while repair stays with CFS and IT.
+
+\begin{table}[htbp]
+\centering\caption{Daily readiness checklist (PR-15, DC-30). One line per zone; faults go to the fault log (PR-05).}\label{tab:pr15}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{30mm}Lp{25mm}@{}}
+\toprule
+\thead{Item} & \thead{Check before opening and at shift change} & \thead{If not ready}\\
+\midrule
+Reading rooms & Desks clear of items left overnight; chairs; lights; clips in tray (exam weeks) & Fault log; held-items shelf\\
+Power & Sockets at a sample of desks (full socket audit once, then rotating) & QR fault label; CFS\\
+Cleaning & Floors and washrooms done before opening or in a posted slot & Note to CFS housekeeping\\
+Equipment & Gate reader, desk PCs, screen-reader PC, printer, scanner & Fault log; IT or vendor\\
+Accessible route & Ramp, doors, accessible seats free and marked & Clear at once; fault log\\
+Safety & Fire exits clear; first-aid box stocked; poster visible & Librarian, same day\\
+Notices & Rules page date matches the printed notices & Rules owner\\
+Handover & Handover note read and signed (DC-20) & Librarian\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Stakeholder tensions and decision rights}\label{sec:tensions}
+
+The propositions shift work and authority. The tensions below are analytical; none has been discussed with the parties named.
+
+\begin{table}[htbp]
+\centering\caption{Stakeholder tensions raised by the redesign, and the proposed resolution.}\label{tab:tensions}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{34mm}LL@{}}
+\toprule
+\thead{Tension} & \thead{Interests on each side} & \thead{Proposed resolution}\\
+\midrule
+Security record vs single visit record & Security keeps its own laptop check; members want one step & Shared record with security reading it at exit; security decides whether its book goes\\
+Seat release vs belongings safety & Members want the seat freed; the owner wants belongings safe & Logged shelf, slip on desk, no names; committee accepts custody\\
+Rounds vs a sense of policing & Staff need a rule to act; members may feel watched & Fixed times, posted; staff release on clip state only; accessible seats exempt\\
+Staff time vs new routines & Rounds, logs, statuses and fetches add work & Only logs that reach the semester sheet are kept; counts show load\\
+Committee control vs speed of purchase & Committee holds budget authority; requesters wait & Status to requester at each step; delegation is a committee choice\\
+Library log vs CFS and IT queues & Units own repair priority; the library loses sight of faults & Library logs and chases, does not direct repair\\
+Accessible service vs unknown demand & Equity of access; cost of unused provision & Route and partners first, equipment later; counts decide scale\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\caption{Decision rights matrix for the redesign. D decides, C consulted, I informed, X carries out. Roles are documented or candidate roles from \cref{ch:ecosystem}; none has accepted them.}\label{tab:rights}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}L*{7}{>{\centering\arraybackslash}p{12.5mm}}@{}}
+\toprule
+\thead{Decision} & \thead{Libra\-rian} & \thead{Desk and stack staff} & \thead{Commit\-tee} & \thead{Secu\-rity} & \thead{IT} & \thead{CFS} & \thead{Mem\-bers}\\
+\midrule
+Visit record purpose and retention (DC-01) & D & X & I & C & C & & I\\
+Laptop rule at exit (DC-02) & C & X & & D & & & I\\
+Retire biometric reader (DC-03) & C & & I & D & C & & I\\
+Range table, labels, map (DC-05) & D & X & & & & & C\\
+Away limit value (DC-09) & D & X & C & & & & C\\
+Held-items custody and liability (DC-10) & C & X & D & C & & & I\\
+Audiobook licence (DC-12) & C & & D & & C & & C\\
+Request route and owners (DC-14) & D & X & I & & C & & I\\
+Rules page and exam mode (DC-16, 17) & D & X & I & C & & & I\\
+Fault log and chase (DC-18) & D & X & I & & C & C & I\\
+Semester sheet and reply (DC-19) & X & X & D & & & & I\\
+Thesis handoff (DC-26) & C & X & I & & & & I\\
+Book drop placement (DC-28) & D & X & I & C & & C & I\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Thesis Cell holds D for the thesis handoff (DC-26) and the academic office for the clearance batch (DC-27); both are boundary units not shown as columns.

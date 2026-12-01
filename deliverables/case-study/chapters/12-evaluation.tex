@@ -1,0 +1,168 @@
+% Chapter 12
+\chapter{Evaluation and Implementation}\label{ch:evaluation}
+
+No proposition in this case study has been tested with members or staff. This chapter separates the little evaluation that has been completed, which is desk review by the team, from the evaluation that is proposed. It then sets out baselines, a staged implementation with owners, maintenance and fallback, the conditions under which a pilot should stop, the questions still open, and the trace from each research question to its evaluation.
+
+\section{Completed evaluation}\label{sec:ev-done}
+
+\begin{table}[htbp]
+\centering\caption{Completed evaluation. Both items are desk-based reviews by the project team; no member, staff or other unit took part.}\label{tab:ev-done}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{11mm}p{34mm}LL@{}}
+\toprule
+\thead{ID} & \thead{Method and scope} & \thead{What it found} & \thead{What it cannot show}\\
+\midrule
+EV-01 & Self-review walkthrough of the prototype site (\id{P-01} to \id{P-06}): every page clicked through in a desktop and a phone-width browser window; repeated on 1 December 2026 for the four prototypes & First review: physical changes described rather than shown; the 3D page overloaded and failing without graphics acceleration; inconsistencies (four or five interventions, ``no app'' beside phone screens, a kiosk shown as live although deferred); Hold It the clearest physical depiction. Second pass: prototypes now ordered by the visit (Tap In, Find It, Hold It, Ask Once), each with ``Before'' and ``After'' lines and a ``Behind the scenes'' panel; Hold It shows the flip timer clip & Whether members understand or would use any proposition; any timing, comprehension or outcome\\
+EV-02 & Check of every number and claim on the prototype pages against the evidence register & Four discrepancies found and corrected on the pages: entry baseline now 7 of 11 (\id{S-21}); racks baseline now 3 of the 6 users (\id{S-05}); away limit now ``to be agreed with students''; accessible-format baseline now ``no record''. The accessible mode recorded for \id{P-02} is no longer on the page & Whether corrected pages communicate better\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Baselines: supported and unknown}\label{sec:baselines}
+
+Baselines come from the recomputed survey (11 respondents, 6 B.Tech and 5 M.Tech, a convenience sample; \cref{ch:findings}). They are counts of self-reports, not rates for the student population, and a later re-ask with a different sample cannot show change by itself. Where no record exists, the baseline is stated as unknown rather than zero.
+
+\begin{figure}[htbp]
+\centering
+\honestbar[70mm]{11}{{At least one entry issue (S-21)/7},{Leave belongings to step away (S-31)/10},{Away for over an hour (S-32)/2},{Did not know: paper request (S-16)/6},{Did not know: theses (S-14)/6},{Did not know: reservation (S-08)/5},{Looked on Google first (S-24)/7},{Learnt rules at orientation (S-34)/2}}
+
+\vspace{5mm}
+\honestbar[70mm]{9}{{Sometimes or often no seat in exams (S-29)/4}}
+
+\vspace{3mm}
+\honestbar[70mm]{6}{{Finding a book on the racks hard (S-05)/3}}
+\caption{Supported baselines from the recomputed survey. Bars show $k$ of $n$: $n=11$ respondents; $n=9$ who attended in exam periods; $n=6$ who had used the racks. S-21 and S-34 are multi-select items; counts are of respondents.}\label{fig:baselines}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\caption{Measures with no baseline today, and how one would be obtained before a pilot.}\label{tab:nobaseline}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}LL@{}}
+\toprule
+\thead{Unknown} & \thead{How to obtain a baseline}\\
+\midrule
+Entry time at the door (only self-reported bands exist, \id{S-20}) & Timed observation of entries on two ordinary evenings, totals only\\
+Requests per month by type, and days to fill & Count the librarian's inbox and form for one month, with consent of staff\\
+Accessible-format, audiobook and braille demand & Ask the institute's disability contact; count requests after the route is published\\
+Shelf accuracy (catalogue ``available'' vs on shelf) & Sample audit of catalogue records against shelves\\
+Held seats and their duration in exam weeks & Headcount of unattended seats at fixed times, totals only\\
+Faults, cleaning gaps and days to fix & Readiness checklist and fault log for four weeks\\
+After-hours returns and transactions & ILMS transaction counts by hour, if the system reports them\\
+Rules contradictions across channels & 26 recorded (\id{C-01} to \id{C-26}); re-audit with the same list\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Proposed tests}\label{sec:ev-proposed}
+
+Participant numbers are proposals sized for formative tests, not for statistical inference. Success conditions are thresholds to decide whether to continue; meeting one does not show that the service has improved for the wider population.
+
+\begingroup\tablefont
+\begin{longtable}{@{}P{10mm}P{35mm}P{29mm}P{35mm}P{33mm}@{}}
+\caption{Proposed evaluation (EV-03 to EV-19).}\label{tab:ev-proposed}\\
+\toprule
+\thead{ID, for} & \thead{Task} & \thead{Participants} & \thead{Continue if} & \thead{Measures; baseline}\\
+\midrule\endfirsthead
+\toprule
+\thead{ID, for} & \thead{Task} & \thead{Participants} & \thead{Continue if} & \thead{Measures; baseline}\\
+\midrule\endhead
+\bottomrule\endfoot
+EV-03 PR-01 & Enter with a laptop and bag using a card-tap mock-up at the desk; exit & 8 to 10 students, mixed programmes & No entry needs the register except by choice; no laptop record missed at exit & Entry time; issues re-asked; S-20, S-21 (7 of 11)\\
+EV-04 PR-01 & Walk through the shared visit record with security staff, including reader-down and mismatch cases & Security staff on two shifts & Security states what its book provides that the record does not, or agrees it does not & Agreement and stated gaps; none\\
+EV-05 PR-02 & Find three titles from catalogue to shelf unaided, using the printed map, labels and call-number card & 8 students incl. first-years; 2 members who use large print or braille, if reachable & Each finds at least two of three without asking; fetch used when needed & Success, help asked; S-05 (3 of 6)\\
+EV-06 PR-02 & Check a sample of ``available'' records against shelves & Stack staff & Mismatch rate known; process for flags agreed & Mismatches per range; unknown\\
+EV-07 PR-03 & One exam week with flip timer clips in one reading room, rounds on the half hour, logged shelf & Members of that room; desk staff & No item lost; no accessible seat swept; staff keep rounds; complaints reviewed & Held items per round; clips in use; exit question on seats; S-29 (4 of 9), S-32\\
+EV-08 PR-03 & Set the clip, read others' clips from a distance, choose between two away limits & 6 to 8 students; 1 member with low vision, if reachable & State read correctly without explanation; one limit preferred & Correct reads; preference; none\\
+EV-09 PR-04 & Run the form, slip and shared log for one month & All requesters; reference, acquisition & Every request has an owner and at least one status sent & Requests by type, median days, statuses sent; unknown; S-16, S-25\\
+EV-10 PR-04, 14 & Fulfil one braille or e-text request and one audiobook request end to end & Librarian; a member with a print disability through the disability contact & Item delivered with a date stated up front & Days by step; partner response; none\\
+EV-11 PR-04 & Two-semester trial of the audiobook service & All members & Uptake reported to committee either way & Loans per month; none\\
+EV-12 PR-05 & Re-audit all channels against the one rules page & Rules owner & No contradiction outstanding after one term & Contradictions; 26 recorded\\
+EV-13 PR-06 & Five-question check after the induction pathway & 10 new members & Each can name the request route and the away rule & Correct answers; S-01 to S-19, S-34\\
+EV-14 PR-10 & Run six scripted access-failure scenarios through the tree & Reference and IT & Every scenario reaches an owner and a member message & Scenarios routed; S-27 (no failures reported)\\
+EV-15 PR-12, 13 & Book drop for one term; hold-ready and pre-due notices if the ILMS can send them & Circulation & Drop items checked in next working day; no date disputes unresolved & Drop items per day, lapsed holds; unknown\\
+EV-16 PR-15, 05 & Readiness checklist and fault log for four weeks & Desk staff on all shifts & Checklist completed each opening; each fault closed or escalated & Faults, days to close; unknown\\
+EV-17 PR-11 & Reconcile thesis counts across the four published sources & Librarian, Thesis Cell & One count published & Counts; four differing (\id{C-17})\\
+EV-18 PR-05 & Present one semester sheet to the committee & Librarian, committee & Committee records a response to each item & Items answered; none\\
+EV-19 RQ-10 & Short sessions before scaling Ask Once and the accessible route & Research scholars, faculty, disabled members (not yet reached) & Needs heard directly inform scale & Themes; none\\
+\end{longtable}
+\endgroup
+
+\section{Staged implementation, ownership and fallback}\label{sec:stages}
+
+\begin{table}[htbp]
+\centering\caption{Staged implementation. Each stage starts only when the gate of the previous one is met.}\label{tab:stages}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{24mm}LLp{30mm}@{}}
+\toprule
+\thead{Stage} & \thead{Scope} & \thead{Gate to next stage} & \thead{Owner}\\
+\midrule
+0 Verify & Answer the open questions that decide conditional options (\cref{sec:questions}); obtain baselines (\cref{tab:nobaseline}) & Each conditional option has a named owner who has said yes or no & Librarian; team\\
+1 Library-only pilots & Selected options: bag shelves, printed map and labels, staff fetch, flip timer clip week, one request route and log, rules page, exam-mode checklist, fault log, handover note, induction pathway, readiness checklist & Continue conditions of EV-05, EV-07, EV-09, EV-12, EV-16 met; no stop condition hit & Librarian, desk and stack staff\\
+2 Conditional options & Card-tap record and laptop (with security and IT), catalogue map link (vendor), shelf reads, held-items custody (committee), notices and clearance, book drop, thesis handoff, e-access routing & Owner agreement in writing; one semester of counts & Librarian with named units; committee\\
+3 Deferred options & Kiosk, federated login, network ILL, lockers, occupancy display, opt-in face entry & Demand evidence named in \cref{tab:dcs} & Committee\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\caption{Ownership, maintenance and fallback by proposition.}\label{tab:owners}
+\tablefont
+\begin{tabularx}{\linewidth}{@{}p{22mm}p{26mm}LL@{}}
+\toprule
+\thead{Proposition} & \thead{Owner} & \thead{Maintenance} & \thead{Fallback if it fails}\\
+\midrule
+PR-01 Tap In & Librarian; security for laptop rule & Reader faults through fault log; shelf numbers renewed; retention deletion & Paper register at the desk\\
+PR-02 Find It & Reference; stack staff & Range table and labels updated with every stock move; shelf reads & Staff directions and fetch\\
+PR-03 Hold It & Librarian; desk staff & Clip count, cleaning and replacement; round rota & Rule paused; held items to security at closing as today\\
+PR-04 Ask Once & Reference; owners by type & Statuses kept current; partners reviewed yearly & Desk slip and email to the librarian\\
+PR-05 Backstage Loop & Librarian & Owner per loop named each term & The semester sheet is reduced, never the logs that members depend on\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Stop conditions}\label{sec:stop}
+
+A pilot stops, and the previous arrangement returns, if any of the following occurs: an item is lost from the held-items shelf; an accessible seat is swept; members report rounds as intimidating and the report is upheld on review; staff cannot keep rounds, statuses or fetches without dropping counter work; a visit or request record is used for a purpose beyond the one posted; a status is promised and not sent for more than a week across several tickets; a change makes any member depend on a phone or app with no staffed alternative; or security, IT or the committee withdraws agreement for a conditional step. Stopping is recorded on the ``you said, we did'' board with the reason.
+
+\section{Remaining questions}\label{sec:questions}
+
+\begin{enumerate}
+  \item What is each entry record used for, who reads it, how long is it kept, and why did the biometric reader stop working (\id{FR-BS-02})?
+  \item Is the institute ID card RFID, barcode or both, and does the LIBSYS licence include a gate module, location notes, pre-due and hold-ready notices and list export?
+  \item Did the 2018 RFID package include a handheld reader?
+  \item Will the committee accept custody of held items, and what away limit do members find fair?
+  \item How many paper, inter-library and purchase requests arrive each month, and how long do they take?
+  \item Has any member asked for an accessible format, and which accessible-format libraries and braille presses would serve the institute?
+  \item Is there a step-free route to the first floor?
+  \item How do research scholars, faculty and disabled members use the library (none were surveyed)?
+  \item How do print theses reach the library from the Thesis Cell?
+\end{enumerate}
+
+\section{Traceability}\label{sec:trace}
+
+\Cref{tab:trace-full} extends the trace in \cref{app:trace} from the fragmentation entries to the opportunities, design choices, blueprints, propositions and evaluation items of \cref{ch:opportunities,ch:redesign,ch:additional-services,ch:proposed-blueprints}.
+
+\begingroup\tablefont
+\begin{longtable}{@{}P{10mm}P{32mm}P{14mm}P{28mm}P{12mm}P{19mm}P{19mm}@{}}
+\caption{Traceability from research question to evaluation.}\label{tab:trace-full}\\
+\toprule
+\thead{RQ} & \thead{FR} & \thead{O} & \thead{DC} & \thead{BP} & \thead{PR} & \thead{EV}\\
+\midrule\endfirsthead
+\toprule
+\thead{RQ} & \thead{FR} & \thead{O} & \thead{DC} & \thead{BP} & \thead{PR} & \thead{EV}\\
+\midrule\endhead
+\bottomrule\endfoot
+RQ-01 & FR-X-02, FR-X-10 & O-04, O-05 & DC-12 to DC-14 & B4 & PR-04 & EV-09, EV-10\\
+RQ-02 & FR-FS-03, FR-BS-03, FR-BS-10, FR-X-05 & O-06, O-07 & DC-16, DC-17, DC-21 & B2, B5 & PR-05, PR-06 & EV-12, EV-13\\
+RQ-03 & FR-FS-01, FR-BS-02 & O-01 & DC-01 to DC-04 & B1 & PR-01 & EV-03, EV-04\\
+RQ-04 & FR-FS-02, FR-BS-13, FR-BS-05, FR-X-03, FR-X-06, FR-FS-06, FR-FS-08 & O-02, O-09 & DC-05 to DC-08, DC-23, DC-27, DC-28 & B2 & PR-02, PR-08, PR-12, PR-13 & EV-05, EV-06, EV-15\\
+RQ-05 & FR-X-01, FR-X-02, FR-BS-04, FR-X-10, FR-X-08, FR-X-12, FR-X-13 & O-04, O-05, O-13 & DC-12 to DC-15, DC-22, DC-32 & B4 & PR-04, PR-07 & EV-09 to EV-11\\
+RQ-06 & FR-BS-08, FR-X-07 & O-08 & DC-14, DC-25 & B5 & PR-04, PR-10 & EV-14\\
+RQ-07 & FR-FS-04, FR-BS-01, FR-BS-07, FR-BS-10 & O-03 & DC-09 to DC-11, DC-17 & B3 & PR-03 & EV-07, EV-08\\
+RQ-08 & FR-BS-06, FR-BS-14, FR-BS-15, FR-FS-07, FR-BS-09, FR-BS-16 & O-10, O-11 & DC-18, DC-20, DC-24, DC-26, DC-30 & B6, B7 & PR-05, PR-09, PR-11, PR-15 & EV-16, EV-17\\
+RQ-09 & FR-BS-11, FR-X-04, FR-X-11 & O-12 & DC-19, DC-31 & B4, B7 & PR-05 & EV-18\\
+RQ-10 & FR-X-10, FR-BS-12, FR-X-09 & O-05, O-14 & DC-11, DC-13, DC-15, DC-29, DC-31 & B3, B4 & PR-04, PR-14 & EV-10, EV-19\\
+RQ-11 & (gap): no FR & (gap) & all selected and conditional & B1 to B7 & PR-01 to PR-05 & EV-01, EV-02 (done); EV-03 to EV-19\\
+\end{longtable}
+\endgroup
+BP column: proposed blueprints BP-B1 to BP-B7; their current counterparts are B1: BP-A1, A2; B2: A3, A4; B3: A5, A6; B4: A7, A8; B5: A9, A10; B6: A11; B7: A12, A13 (\cref{tab:bp-change}). Fragmentation entries not listed against any opportunity: none; \id{FR-X-11} (study-visit learning) is answered only by a template (DC-31) and has no evaluation of its own beyond EV-18.

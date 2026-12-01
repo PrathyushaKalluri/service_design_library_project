@@ -1,0 +1,668 @@
+% Chapter 07
+\chapter{Current-State Blueprints}\label{ch:current-blueprints}
+
+\providecommand\jto{\,$\rightarrow$\,}
+
+The journeys of \cref{ch:journeys} show what people meet. The blueprints in this chapter show what has to happen behind each step for it to work, and where that chain is broken today. There are thirteen current-state blueprints, BP-A1 to BP-A13, grouped into seven service families. Each follows one focal actor along one route; a second route through the same family (a visitor rather than a member, a return after hours rather than at the counter) is a separate blueprint rather than a branch.
+
+Every blueprint uses the same five layers and three lines: physical and digital evidence (A), user actions (B), the line of interaction (C) with a diamond at each touchpoint, frontstage (D), the line of visibility (E), backstage (F), the line of internal interaction (G) and support processes (H), followed by extra rows for where the record lives, whether the user receives news, who owns the step now, time and waits, fail points, confidence and fragmentation links. A node is referred to as BP-A\textit{n}-\textit{step}\,\textit{layer}, so BP-A1-3F is the backstage card under step 3 of blueprint A1. Each card names its role and carries the evidence ID and type behind it; cards marked \evtag{inference} or \evtag{unverified} are our reading and are kept visibly apart from documented and observed steps. Times appear only where the survey, a document or a team account gives one. A policy shown on a support card states what should happen, not that it does.
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Current-state blueprints by service family.}\label{tab:bp-index}
+\begin{tabularx}{\textwidth}{@{}llL>{\raggedright\arraybackslash}p{38mm}@{}}
+\toprule
+\thead{Map} & \thead{Family} & \thead{Focal actor and route} & \thead{Main fragmentation}\\
+\midrule
+BP-A1 & Entry and property & Member with a laptop, through the door and out & FR-FS-01, FR-BS-02\\
+BP-A2 & Entry and property & External visitor, admission and reference use & FR-X-09\\
+BP-A3 & Finding and borrowing & Borrower, catalogue to shelf to counter issue & FR-FS-02, FR-BS-05, FR-BS-13\\
+BP-A4 & Finding and borrowing & Borrower, reservation, renewal, return after hours, fines & FR-X-03, FR-FS-06, FR-FS-08, FR-X-06\\
+BP-A5 & Study space & Student holding a seat in an exam period & FR-FS-04, FR-BS-01\\
+BP-A6 & Study space & Belongings left at a seat until closing, and reclaim & FR-BS-07\\
+BP-A7 & Requests & Paper or inter-library request by email & FR-X-02, FR-BS-04\\
+BP-A8 & Requests & Purchase request by form, to shelf and issue & FR-X-01, FR-BS-04\\
+BP-A9 & E-resource access & Member off campus through VPN, including failure & FR-BS-08, FR-X-07\\
+BP-A10 & E-resource access & Library desktop use and a desktop fault & FR-X-07\\
+BP-A11 & Theses and archives & Consulting a thesis or reference-only item & FR-BS-09\\
+BP-A12 & Facilities readiness & A fault noticed in the library, to repair & FR-BS-06, FR-FS-07\\
+BP-A13 & Facilities readiness & Late reader through cleaning, closing and an emergency & FR-BS-12, FR-BS-14, FR-BS-15\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Entry and property handling}\label{sec:bp-entry}
+
+\subsection*{BP-A1: member with a laptop, door route}
+
+\textbf{Scope.} A member arriving with an ID card, a bag and a laptop, from the entrance to the exit, on an ordinary day.
+\textbf{What it shows.} Five records or objects change hands at the door (register, reader, bag rack, laptop entry, token) and each belongs to a different holder: the register to an owner not named, the reader to IT, the bag rack and laptop log to security. Entry is quick (7 of 11 in under a minute, \id{S-20}) but confusing (7 of 11 met at least one issue, \id{S-21}), and the reader is not working \evref{T-49}{team account; start date and duration unknown}.
+\textbf{Key fragmentation.} \id{FR-FS-01} one visit recorded several ways; \id{FR-BS-02} entry records owned by three units with no stated purpose. The missing handoffs are behind the line of visibility: nothing states what the register or laptop log is for or who reads it.
+
+\begin{foldout}
+\begin{blueprint}[cols=7,colw=50mm,labelw=40mm]{BP-A1. Entry and property handling: member with a laptop, door route \textmd{\itshape (self-reported, team accounts, documents)}}
+  \bpevidence{17mm}{{\iconPhysical\ signboard, glass gate barriers \eid{E-14}},{\iconPhysical\ visitor's register \eid{D-51}},{\iconPhysical\ biometric reader \eid{T-49}},{\iconPhysical\ bag rack beside first-aid box \eid{E-05}},{\iconPhysical\ laptop token, laptop log},{\iconPhysical\ notice: take your laptop \eid{E-01}},{\iconPhysical\ token, bag rack}}
+  \bpactions{12mm}{{1. Arrive with ID, bag, laptop},{2. Write name in register},{3. Unsure whether to use reader},{4. Leave bag at the rack},{5. Give laptop details, take token},{6. Study inside},{7. Return token, collect bag}}
+  \bpline{interaction}{2,3,4,5,7}
+  \bpfront{21mm}{{},{\role{Security}Watches the register \ev{T-23}{team account}},{\role[support]{\iconSystem\ Reader}Not working; recovery: register only \ev{T-49}{team account}},{\role{Security}Bag rack; full for 3 of 11 \ev{S-21}{self-report}},{\role{Security}Laptop entry written each visit \ev{T-51}{team account}},{},{\role{Security}Matches token to laptop, returns bag \ev{T-23}{team account}}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{},{\role{Owner not named}Register kept; reader and purpose unknown \evtag{unverified}},{\role{IT}Device fault; log and duration unknown \ev{D-45}{published}},{\role{Security}No bag record known \evtag{inference}},{\role{Security}Laptop log kept; retention unknown \evtag{unverified}},{},{\role{Security}Token reconciled at exit \evtag{inference}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{Rule}ID card essential \ev{D-04}{policy}},{\role[support]{Rule}Register every visit (brochure) \ev{D-51}{policy}},{\role[support]{\iconSystem\ IT Services}Biometric and RFID category \ev{D-45}{published}},{\role[support]{Rule}Bags at property counter \ev{D-51}{policy}},{\role[support]{Security agency}Boundary unit; roster unknown},{\role[support]{Rule}Library not responsible for loss \ev{E-01}{observed}},{}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{None},{Paper register},{Reader store, if working},{None known},{Laptop log},{None},{Token and log}}
+  \bprag{User told why}{8mm}{{none/n.a.},{bad/No},{bad/No},{part/Brochure rule},{bad/No},{good/Notices},{none/Unknown}}
+  \bpextra{Owner now}{8mm}{{User},{(gap)},{IT},{Security},{Security},{Library},{Security}}
+  \bpspans{Time and waits}{9mm}{{1/5/waitbar/\iconWait\ whole entry under 1 min for 7 of 11, 1 to 2 min for 3, 3 to 5 min for 1 (S-20); queue at register or token for 4 (S-21)},{6/6/neutralbar/stay unmeasured},{7/7/neutralbar/exit unmeasured}}
+  \bpspans{Fail points}{9mm}{{2/3/failbar/FR-FS-01 one visit, several records; 3 of 11 unsure which counts},{4/4/minorbar/rack full (S-21)},{5/5/failbar/FR-FS-01 laptop re-entered},{7/7/minorbar/token misplaced, 1 of 11}}
+  \bpconfidence{7mm}{{mid/Published image},{mid/Policy, self-report},{mid/Team account},{mid/Self-report},{mid/Team account},{hi/Observed notice},{low/Inference}}
+  \bpextra{FR and evidence}{8mm}{{},{\frtag{FR-FS-01}},{\frtag{FR-BS-02}},{\eid{S-21}},{\frtag{FR-FS-01} \frtag{FR-BS-02}},{\frtag{FR-BS-07}},{\eid{S-21}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[handoff] (bp-B-7) -- (bp-D-7);
+  \draw[handoff] (bp-D-2) -- (bp-F-2);
+  \draw[handoff] (bp-D-5) -- (bp-F-5);
+  \draw[handoff2] (bp-D-7) -- (bp-F-7);
+  \draw[handoff] (bp-F-5.east) -- (bp-F-7.west);
+  \draw[handoff] (bp-F-3) -- (bp-H-3);
+  \missinghandoff{(bp-F-2.south)}{(bp-H-2.north)}{purpose not stated}
+  \missinghandoff{(bp-F-5.south)}{(bp-H-5.north)}{retention not stated}
+  \draw[recovery] (bp-D-3.south) -- ++(0,-2.6mm) -| (bp-D-2.south);
+  \waitat{bp-D-5}{queue}
+  \failat{bp-D-3}{FR-BS-02}
+  \failat{bp-F-5}{FR-FS-01}
+  \spofat{bp-H-3}
+  \bplegend{Basis: survey self-report ($n=11$, 27 to 28 Nov 2026), team accounts T-23, T-49, T-51, brochure and team photographs of 26 Nov 2026. No timed observation of entry.}
+\end{blueprint}
+\captionof{figure}{BP-A1: entry and property handling for a member with a laptop. Each record at the door has a different holder and no stated purpose.}\label{fig:bp-a1}
+\end{foldout}
+
+\subsection*{BP-A2: external visitor, admission and reference use}
+
+\textbf{Scope.} An individual from another institution who may consult print material on site under the FAQ rule, from reading the rule to leaving.
+\textbf{What it shows.} The rule is published; the step that turns a letter into admission is not. Membership statements differ across pages (\id{C-11}).
+\textbf{Key fragmentation.} \id{FR-X-09}: the admission step between the library office and the gate is unwritten.
+
+\begin{widepage}
+\begin{blueprint}[cols=5,colw=40mm,labelw=34mm,gap=1mm]{BP-A2. External visitor, admission and reference use \textmd{\itshape (documented; admission reconstructed)}}
+  \bpevidence{11mm}{{\iconDigital\ FAQ visitor answer},{\iconPhysical\ letter, institute ID, Aadhaar},none,{\iconPhysical\ stacks, reading tables},{\iconPhysical\ gate}}
+  \bpactions{9mm}{{1. Read the rule},{2. Show papers},{3. Wait to be let in},{4. Read print},{5. Leave}}
+  \bpline[4mm]{interaction}{2,4,5}
+  \bpfront{12mm}{{},{\role{Security}Checks papers \evtag{inference}},{\role{Security or office}Lets in \evtag{unverified}},{\role{Staff}Reference help \ev{D-20}{policy}},{\role{Security}Exit}}
+  \bpline[4mm]{visibility}{}
+  \bpback{12mm}{{\role{Library}Pages differ on who may enter \ev{C-11}{documents}},{},{\role{Library office}Approval step not written \ev{D-52}{absence}},{},{}}
+  \bpline[4mm]{internal}{}
+  \bpsupport{11mm}{{\role[support]{Rule}Print only, no borrowing \ev{D-03}{policy}},{\role[support]{Rule}Register every visit \ev{D-51}{policy}},{\role[support]{Security agency}Boundary unit},{\role[support]{Rule}Copies as per copyright \ev{D-40}{published}},{}}
+  \bpextrahead
+  \bpextra{Owner now}{6mm}{{Library},{Security},{(gap)},{Library},{Security}}
+  \bpspans{Fail points}{6mm}{{1/1/minorbar/FR-FS-03 rules differ},{3/3/failbar/FR-X-09 let-in unwritten}}
+  \bpconfidence{6mm}{{hi/Policy},{mid/Policy},{low/Absence},{hi/Policy},{low/Inference}}
+  \bpextra{FR and evidence}{6.5mm}{{\frtag{FR-FS-03}},{\frtag{FR-BS-02}},{\frtag{FR-X-09}},{\eid{D-03}},{}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \missinghandoff{(bp-F-3.north)}{(bp-D-3.south)}{not written}
+  \bplegend{Basis: FAQ (D-03), brochure (D-51), conflicting membership pages (C-11). No visitor or gate session.}
+\end{blueprint}
+\captionof{figure}{BP-A2: admission of an external visitor for reference use.}\label{fig:bp-a2}
+\end{widepage}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in entry and property handling.}\label{tab:ho-entry}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+User\jto register (A1-2B\jto 2F) & Name and ID, every visit & Purpose, reader and retention not stated & A queue; unsure which record counts & FR-FS-01, S-21\\
+Reader\jto IT (A1-3F\jto 3H) & Fault & No fault log or duration seen & A device that does nothing & FR-BS-02, T-49\\
+User\jto laptop log (A1-5B\jto 5F) & Laptop details, every visit & Written again each time & Repeated writing & FR-FS-01, T-51\\
+Office\jto gate (A2-3F\jto 3D) & Admission decision & Step unwritten & Wait at the gate (unmeasured) & FR-X-09, D-52\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Finding and borrowing}\label{sec:bp-borrow}
+
+\subsection*{BP-A3: borrower, catalogue to shelf to counter issue}
+
+\textbf{Scope.} A student who knows a title, searches the Web OPAC, goes to the racks, asks for help if needed and issues the book at the counter between 10 AM and 8 PM.
+\textbf{What it shows.} The frontstage at the counter is fast (all 7 recent issues within five minutes, \id{S-22}); the weak link is between the catalogue result and the shelf, where nothing explains the call number and nothing feeds the shelf's actual state back to the catalogue. Behind the counter one loan is recorded in LIBSYS, on a paper card and by holding the ID \evref{T-13}{team account}.
+\textbf{Key fragmentation.} \id{FR-FS-02} catalogue result does not lead to the shelf; \id{FR-BS-13} catalogue may show available when the shelf is empty (hypothesis, no shelf audit); \id{FR-BS-05} loan kept several ways.
+
+\begin{foldout}
+\begin{blueprint}[cols=7,colw=50mm,labelw=40mm]{BP-A3. Finding and borrowing: catalogue to shelf to counter issue \textmd{\itshape (self-reported, team accounts, documents)}}
+  \bpevidence{17mm}{{\iconDigital\ Web OPAC search screen \eid{D-18}},{\iconDigital\ call number in the result},{\iconPhysical\ steel stacks, range labels \eid{E-13}},{\iconPerson\ staff, reference desk},{\iconPhysical\ ``Circulation desk, check-out'' sign \eid{E-08}},{\iconPhysical\ book card, ID card},{\iconPhysical\ book; due date}}
+  \bpactions{12mm}{{1. Search the title},{2. Note the call number},{3. Walk to the range},{4. Ask for help},{5. Hand over book and ID},{6. Fill card, wait},{7. Leave with the book}}
+  \bpline{interaction}{1,4,5,6,7}
+  \bpfront{21mm}{{\role[support]{\iconSystem\ Web OPAC}Self-service search \ev{D-18}{published}},{},{},{\role{Staff, helper}Searches; a helper fetches the book \ev{T-13}{team account}},{\role{Circulation staff}Takes book and ID \ev{T-24}{team account}},{\role{Circulation staff}Enters loan in LIBSYS; RFID read \ev{T-13}{team account}},{\role{Circulation staff}Returns ID and book \ev{T-13}{team account}}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{\role{Cataloguing}Record, call number, status \ev{D-19}{policy}},{},{\role{Shelving}Reshelving and shelf order not documented \ev{D-52}{absence}},{},{},{\role{Circulation}Paper card filed; ID held during issue \ev{T-13}{team account}},{}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{\iconSystem\ LIBSYS10}OPAC and circulation \ev{D-17}{published}},{\role[support]{Rule}Dewey and AACR2 \ev{D-19}{policy}},{\role[support]{Rule}Stock check every 5 years \ev{D-38}{policy}},{},{\role[support]{Rule}ID card essential \ev{D-04}{policy}},{\role[support]{\iconSystem\ IT Services}RFID category \ev{D-45}{published}},{\role[support]{Rule}Loan limits by category \ev{D-09}{policy}}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{LIBSYS},{LIBSYS},{None (the shelf)},{None},{},{LIBSYS, card, ID held},{LIBSYS}}
+  \bprag{User gets status}{8mm}{{part/Status shown},{bad/Not explained},{bad/No},{good/Spoken},{good/Yes},{good/Due date},{good/Yes}}
+  \bpextra{Owner now}{8mm}{{Cataloguing},{(gap)},{(gap)},{Staff on duty},{Circulation},{Circulation},{Circulation}}
+  \bpspans{Time and waits}{9mm}{{1/3/neutralbar/search and shelf time unmeasured},{4/4/waitbar/\iconWait\ helper: unmeasured},{5/7/waitbar/\iconWait\ issue under 2 min for 3, 2 to 5 min for 4 of 7 (S-22)}}
+  \bpspans{Fail points}{9mm}{{2/3/failbar/FR-FS-02 call number does not lead to the shelf; racks hard for 3 of 6 users (S-05)},{6/6/minorbar/FR-BS-05 several records}}
+  \bpconfidence{7mm}{{hi/Published},{mid/Team account},{mid/Self-report},{mid/Team account},{mid/Team account},{mid/Team account},{hi/Self-report}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-FS-03} \eid{S-04}},{\frtag{FR-FS-02}},{\frtag{FR-FS-02} \frtag{FR-BS-13}},{\frtag{FR-FS-05}},{\eid{S-22}},{\frtag{FR-BS-05}},{\eid{S-17}}}
+  \draw[handoff] (bp-B-1) -- (bp-D-1);
+  \draw[handoff2] (bp-D-1) -- (bp-F-1);
+  \draw[handoff] (bp-F-1) -- (bp-H-1);
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[handoff] (bp-B-6) -- (bp-D-6);
+  \draw[handoff] (bp-D-6) -- (bp-F-6);
+  \draw[handoff] (bp-F-6) -- (bp-H-6);
+  \draw[handoff] (bp-B-7) -- (bp-D-7);
+  \draw[recovery] (bp-D-4.north west) to[bend left=25] (bp-B-3.south);
+  \draw[missing] (bp-F-3.west) -- node[failx,pos=.5](sx){} (bp-F-1.east);
+  \node[faillabel,anchor=north] at ([yshift=-1.2mm]sx.south) {shelf state not fed back};
+  \waitat{bp-D-4}{unmeasured}
+  \failat{bp-F-3}{FR-BS-13}
+  \failat{bp-D-6}{FR-BS-05}
+  \bplegend{Basis: survey self-report ($n=11$; 7 recent issuers, 6 rack users), team accounts T-13 and T-24, OPAC capture and manual. No counter session or shelf audit observed. Orange arrow: a helper finds the book for the user.}
+\end{blueprint}
+\captionof{figure}{BP-A3: from catalogue search to a counter issue. The counter works; the call number and the shelf state do not connect.}\label{fig:bp-a3}
+\end{foldout}
+
+\subsection*{BP-A4: borrower, reservation, renewal, return after hours and fines}
+
+\textbf{Scope.} The rest of the loan cycle for a student: reserving a copy that is out, collecting it, renewing, the overdue notice, returning after the counter closes or on a Sunday, and paying a fine to obtain no-dues.
+\textbf{What it shows.} Each step depends on a notice or a rule the borrower cannot see. The intimation channel for a ready reservation is stated nowhere (\id{C-09}); renewal needs the book and the two renewal rules conflict (\id{C-07}); the reminder comes only after the due date (\id{D-14}); and the counter closes at 8 PM while the building stays open \evref{D-07}{policy}. Opening hours themselves are not treated as a problem (\id{T-54}); the issue is the gap between the counter window and the collection and return windows.
+\textbf{Key fragmentation.} \id{FR-X-03} ready notice channel unknown; \id{FR-FS-06} collection clock against the counter window (hypothesis); \id{FR-FS-08} renewal needs the physical book; \id{FR-X-06} account notices, fine receipt and no-dues.
+
+\begin{foldout}
+\begin{blueprint}[cols=8,colw=43.5mm,labelw=39mm]{BP-A4. Finding and borrowing: reservation, renewal, return after hours and fines \textmd{\itshape (documented, with reconstructed steps)}}
+  \bpevidence{17mm}{{\iconDigital\ OPAC reserve, items on loan only},none,{\iconDigital\ notice channel not stated},{\iconPhysical\ counter, 10 AM to 8 PM},{\iconPhysical\ the book at the counter},{\iconDigital\ overdue email \eid{D-14}},{\iconPhysical\ counter shut, building open},{\iconDigital\ payment link \iconPhysical\ receipt}}
+  \bpactions{12mm}{{1. Reserve},{2. Wait},{3. Learn it is ready},{4. Collect},{5. Renew},{6. Read overdue email},{7. Try to return},{8. Pay, submit receipt}}
+  \bpline{interaction}{1,3,4,5,6,8}
+  \bpfront{21mm}{{\role[support]{\iconSystem\ Web OPAC}Up to 2 reservations \ev{D-13}{policy}},{},{\role{Circulation staff}Inform the student \ev{I-02}{unverified}},{\role{Circulation staff}Issue the held copy \ev{D-13}{policy}},{\role{Circulation staff}Renew unless reserved \ev{D-12}{policy}},{\role[support]{\iconSystem\ LIBSYS email}After due date only \ev{D-14}{published}},{\role{Nobody}No drop or counter documented \ev{D-07}{policy}},{\role{Circulation staff}Take payment or receipt \ev{D-15}{policy}}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{\role{LIBSYS}Reservation queued on the loan \ev{D-17}{published}},{\role{Circulation}Returned copy held aside \evtag{inference}},{\role{Circulation}24 h clock starts \ev{C-09}{documents}},{\role{Circulation}Cancel if not collected \ev{D-13}{policy}},{\role{Circulation}Check the queue \evtag{inference}},{\role{LIBSYS}Fine Rs 1, then Rs 2 a day \ev{D-10}{policy}},{\role{Circulation}Discharge next counter day \evtag{inference}},{\role{Circulation}Match receipt; issue no-dues \ev{D-16}{policy}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{\iconSystem\ LIBSYS10}Reservation module \ev{D-17}{published}},{},{\role[support]{Rule}Channel unstated \ev{C-09}{documents}},{\role[support]{Rule}Collect in 24 h \ev{D-13}{policy}},{\role[support]{Rule}Once after 14 days, or unless reserved \ev{C-07}{documents}},{\role[support]{Rule}No pre-due reminder \ev{D-14}{published}},{\role[support]{Rule}Sunday hours unstated \ev{C-03}{documents}},{\role[support]{Finance, Help Portal}Payment; ``No Dues'' \ev{D-44}{published}}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{LIBSYS},{LIBSYS},{Unknown},{LIBSYS},{LIBSYS},{LIBSYS, email},{None until discharge},{Receipt, LIBSYS}}
+  \bprag{User gets news}{8mm}{{good/Hold placed},{bad/No},{none/Unknown},{part/Window if told},{good/Due date},{part/After due},{bad/No},{part/Receipt}}
+  \bpextra{Owner now}{8mm}{{User},{Circulation},{(gap)},{Circulation},{Circulation},{LIBSYS settings},{(gap)},{Circulation, finance}}
+  \bpspans{Time and waits}{9mm}{{1/2/waitbar/\iconWait\ until the borrower returns: unknown},{3/4/waitbar/\iconWait\ collect within 24 h (D-13)},{5/6/neutralbar/loan 14 days for B.Tech and M.Tech (D-09)},{7/7/waitbar/\iconWait\ next counter day},{8/8/neutralbar/unmeasured}}
+  \bpspans{Fail points}{9mm}{{3/3/failbar/FR-X-03 notice channel},{4/4/minorbar/FR-FS-06 window},{5/5/minorbar/FR-FS-08 book needed},{6/6/minorbar/FR-X-06 late notice},{7/7/failbar/FR-FS-06 no return},{8/8/minorbar/FR-X-06 receipt}}
+  \bpconfidence{7mm}{{hi/Policy},{low/Inference},{low/Unverified},{hi/Policy},{hi/Policy},{hi/Published},{mid/Policy, absence},{hi/Policy}}
+  \bpextra{FR and evidence}{8mm}{{\eid{S-08}},{},{\frtag{FR-X-03}},{\frtag{FR-FS-06}},{\frtag{FR-FS-08} \eid{S-18}},{\frtag{FR-X-06}},{\frtag{FR-FS-06}},{\frtag{FR-X-06} \eid{C-08}}}
+  \draw[handoff] (bp-B-1) -- (bp-D-1);
+  \draw[handoff] (bp-D-1) -- (bp-F-1);
+  \draw[handoff] (bp-F-1.east) -- (bp-F-2.west);
+  \draw[handoff] (bp-F-2.east) -- (bp-F-3.west);
+  \draw[handoff] (bp-F-3) -- (bp-D-3);
+  \missinghandoff{(bp-D-3.north)}{(bp-B-3.south)}{channel unknown}
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff] (bp-D-4) -- (bp-F-4);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[handoff2] (bp-D-5) -- (bp-F-5);
+  \draw[handoff] (bp-F-6) -- (bp-D-6);
+  \draw[handoff] (bp-D-6) -- (bp-B-6);
+  \missinghandoff{(bp-B-7.south)}{(bp-D-7.north)}{no counter}
+  \draw[handoff] (bp-B-8) -- (bp-D-8);
+  \draw[handoff] (bp-D-8) -- (bp-F-8);
+  \draw[handoff] (bp-F-8) -- (bp-H-8);
+  \draw[uncertain] (bp-F-4.south) -- ++(0,-3mm) -| (bp-F-1.south);
+  \waitat{bp-F-4}{24 h}
+  \waitat{bp-D-7}{next day}
+  \failat{bp-D-3}{FR-X-03}
+  \failat{bp-D-5}{FR-FS-08}
+  \failat{bp-D-7}{FR-FS-06}
+  \bplegend{Basis: loan rules in FAQ, rules page and manual (policy; conflicts C-03, C-07, C-09), survey self-report ($n=11$; 1 had reserved, 5 had renewed), undated account I-02 (unverified). Dashed orange: a cancelled reservation can only be placed again.}
+\end{blueprint}
+\captionof{figure}{BP-A4: reservation, renewal, return after hours and fines. Every step relies on a notice or rule the borrower cannot see.}\label{fig:bp-a4}
+\end{foldout}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in finding and borrowing.}\label{tab:ho-borrow}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+OPAC\jto user at the racks (A3-1D\jto 3B) & Call number, status & Number not explained; floor and range not shown & Racks hard for 3 of 6 users & FR-FS-02, S-05\\
+Shelf\jto catalogue (A3-3F\jto 1F) & Actual shelf state & No feedback between stock checks every 5 years & ``Available'' but not found (unverified) & FR-BS-13, D-38\\
+Counter\jto records (A3-6D\jto 6F) & One loan & Kept in LIBSYS, on a card and by holding the ID & Writing a card at the counter & FR-BS-05, T-13\\
+Circulation\jto reserver (A4-3F\jto 3B) & Ready notice & Channel not stated; 24 h window & Unknown & FR-X-03, C-09\\
+Borrower\jto counter after 8 PM (A4-7B\jto 7D) & The returned book & No return point documented & Closed counter & FR-FS-06, D-07\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Study space and seat holding}\label{sec:bp-space}
+
+\subsection*{BP-A5: student holding a seat in an exam period}
+
+\textbf{Scope.} A student using the first-floor reading room (54 seats, \id{D-28}) in an exam period, from choosing a seat to stepping away and coming back, and what another student meets in the meantime.
+\textbf{What it shows.} A printed notice asks readers not to reserve seats (\id{E-02}) but no role, round, time limit or release stands behind it, and the only signal that a seat is held is the belongings left on it (\id{E-03}). Leaving something is near universal in the sample (10 of 11, \id{S-31}); 5 of 11 are away 15 to 60 minutes and 2 for over an hour (\id{S-32}). Finding a seat is not treated as the problem (\id{T-50}), although 4 of 9 exam-time visitors had sometimes or often found none (\id{S-29}); counterevidence is that most respondents saw held seats as minor (\id{T-44}).
+\textbf{Key fragmentation.} \id{FR-FS-04} stepping away has no shared signal; \id{FR-BS-01} seat rule with no owner, custody or release; \id{FR-BS-10} exam-period arrangements have no single owner.
+
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=57mm,labelw=39mm]{BP-A5. Study space: holding a seat in an exam period \textmd{\itshape (self-reported, observed, team accounts)}}
+  \bpevidence{17mm}{{\iconPhysical\ reading room, 54 seats \eid{D-28}},{\iconPhysical\ ``do not reserve seats'' notice \eid{E-02}},{\iconPhysical\ carrels; reading-room rules notice \eid{E-01}},{\iconPhysical\ books, laptop, bottle on empty desks \eid{E-03}},{\iconPhysical\ desks that look taken},{\iconPhysical\ belongings; notice disclaims loss}}
+  \bpactions{12mm}{{1. Enter the reading room},{2. Pick a free carrel},{3. Study own material},{4. Leave items, go out},{5. Another student searches},{6. Return, or leave items behind}}
+  \bpline{interaction}{1,2,3,6}
+  \bpfront{21mm}{{\role{Nobody}No staff in the room documented \ev{T-33}{team account}},{\role{Notice}Do not reserve seats \ev{E-02}{observed}},{\role{Staff}Ask for quiet on the spot \ev{T-48}{team decision}},none,{\role{Nobody}No one acts on held seats \ev{T-33}{team account}},none}
+  \bpline{visibility}{}
+  \bpback{21mm}{{\role{Library}No seat count or occupancy record \ev{D-52}{absence}},{\role{Library}Notice author and date unknown \evtag{unverified}},{\role{Campus facilities}Cleaning around readers; schedule unknown \ev{D-52}{absence}},{\role{Library}No time limit, round or release \ev{D-52}{absence}},{\role{Library}Demand not seen: ``everything is fine'' \ev{I-01}{interview}},{\role{Security}Collects items at closing \ev{D-31}{policy}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{Rule}Reading room 24x7 or 9 AM to 3 AM \ev{C-01}{documents}},{\role[support]{Rule}Own books allowed here \ev{D-29}{policy}},{\role[support]{Campus facilities}Furniture, power, cleaning \ev{D-45}{published}},{\role[support]{Rule}Library not responsible for loss \ev{E-01}{observed}},{\role[support]{Academic office}Opens classrooms when space is full \ev{I-03}{interview}},{\role[support]{Security agency}Item store}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{None},{The notice},{None},{None},{None},{Security store}}
+  \bprag{Others can tell if in use}{8mm}{{none/n.a.},{part/Notice only},{good/Occupied},{bad/No},{bad/No},{bad/No}}
+  \bpextra{Owner now}{8mm}{{(gap)},{(gap)},{User},{(gap)},{(gap)},{Security}}
+  \bpspans{Time and waits}{9mm}{{1/3/neutralbar/length of stay unmeasured},{4/5/waitbar/\iconWait\ away 15 to 60 min for 5 of 11, over 1 h for 2 (S-32); seat unavailable meanwhile},{6/6/waitbar/\iconWait\ until closing, claim later}}
+  \bpspans{Fail points}{9mm}{{2/2/minorbar/FR-BS-01 rule without owner},{4/5/failbar/FR-FS-04 no shared away signal: 10 of 11 leave items (S-31); 4 of 9 sometimes without a seat (S-29)},{6/6/minorbar/FR-BS-07 closing-only route}}
+  \bpconfidence{7mm}{{hi/Published},{hi/Observed},{mid/Self-report},{hi/Observed, self-report},{mid/Self-report},{hi/Policy}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-BS-10}},{\frtag{FR-BS-01}},{\eid{S-33}},{\frtag{FR-FS-04} \frtag{FR-BS-01}},{\frtag{FR-X-04} \eid{S-30}},{\frtag{FR-BS-07}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \missinghandoff{(bp-D-2.south)}{(bp-F-2.north)}{no owner acts}
+  \missinghandoff{(bp-B-4.south)}{(bp-D-4.north)}{no away signal}
+  \missinghandoff{(bp-F-5.south)}{(bp-H-5.north)}{demand not passed on}
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[recovery] (bp-F-6.east) -- ++(2.5mm,0) |- (bp-B-6.east);
+  \failat{bp-F-4}{FR-BS-01}
+  \bplegend{Basis: survey self-report ($n=11$, 9 attended in the last exam period), team photographs E-01 to E-03 (26 Nov 2026; one moment each), team accounts T-33, T-44, T-48, T-50, academic office conversation I-03. No exam week observed. Orange: items return to the owner only via security.}
+\end{blueprint}
+\captionof{figure}{BP-A5: holding a seat in an exam period. The notice is the only actor, and no backstage process stands behind it.}\label{fig:bp-a5}
+\end{foldout}
+
+\subsection*{BP-A6: belongings left at a seat until closing, and reclaim}
+
+\textbf{Scope.} Belongings left on a desk that are still there when the library closes, from being left to being claimed back.
+\textbf{What it shows.} The only stated route runs through security at closing (\id{D-31}); there is no daytime point, no stated rule for what housekeeping does with items found on desks, and no stated log or retention period.
+\textbf{Key fragmentation.} \id{FR-BS-07} lost property has a closing-time route only; \id{FR-BS-14} cleaning and readiness during opening hours.
+
+\begin{widepage}
+\begin{blueprint}[cols=5,colw=40mm,labelw=34mm,gap=1mm]{BP-A6. Study space: belongings left until closing, and reclaim \textmd{\itshape (documented; reconstructed steps)}}
+  \bpevidence{11mm}{{\iconPhysical\ belongings on a desk \eid{E-03}},{\iconPhysical\ closing; hours conflict},none,none,{\iconPhysical\ security desk}}
+  \bpactions{9mm}{{1. Leave items},{2. Do not return},{},{4. Notice the loss},{5. Ask security}}
+  \bpline[4mm]{interaction}{5}
+  \bpfront{12mm}{{},{},{},{\role{Nobody}No daytime point named \ev{D-31}{policy}},{\role{Security}Confirms ownership, returns \ev{D-31}{policy}}}
+  \bpline[4mm]{visibility}{}
+  \bpback{12mm}{{},{\role{Housekeeping}Rule for found items unknown \ev{D-52}{absence}},{\role{Security}Collects at closing \ev{D-31}{policy}},{\role{Security}Store; log and retention unknown \evtag{unverified}},{}}
+  \bpline[4mm]{internal}{}
+  \bpsupport{11mm}{{\role[support]{Rule}Not responsible for loss \ev{E-01}{observed}},{\role[support]{Rule}Hours conflict \ev{C-01}{documents}},{\role[support]{Security agency}Boundary unit},{},{}}
+  \bpextrahead
+  \bpextra{Owner now}{6mm}{{User},{(gap)},{Security},{(gap)},{Security}}
+  \bpspans{Fail points}{6mm}{{2/2/minorbar/FR-BS-14},{4/4/failbar/FR-BS-07 no daytime route}}
+  \bpconfidence{6mm}{{hi/Observed},{mid/Documents},{hi/Policy},{low/Inference},{hi/Policy}}
+  \bpextra{FR and evidence}{6.5mm}{{\eid{S-31}},{\frtag{FR-BS-14}},{\frtag{FR-BS-07}},{\frtag{FR-BS-07}},{\eid{D-31}}}
+  \draw[handoff] (bp-F-3.east) -- (bp-F-4.west);
+  \draw[handoff] (bp-F-4) -- (bp-D-5);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \missinghandoff{(bp-B-4.south)}{(bp-D-4.north)}{where to ask?}
+  \waitat{bp-F-4}{unknown}
+  \bplegend{Basis: FAQ (D-31), team photographs E-01, E-03, documents' silence (D-52). No security or housekeeping session.}
+\end{blueprint}
+\captionof{figure}{BP-A6: belongings left until closing and reclaimed through security.}\label{fig:bp-a6}
+\end{widepage}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in study space and seat holding.}\label{tab:ho-space}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+Notice\jto staff (A5-2D\jto 2F) & The seat rule & No role, round, limit or release behind it & A notice and held seats & FR-BS-01, E-02\\
+User away\jto other users (A5-4B\jto 4D) & Status: in use or free & Only belongings signal; no return time & Desks that look taken & FR-FS-04, S-31\\
+Reading room\jto decisions (A5-5F\jto 5H) & Seat demand & Not counted; ``everything is fine'' & Nothing & FR-X-04, I-01\\
+Security\jto owner (A6-4F\jto 5D) & Forgotten item & Closing-only route; log and retention unknown & No daytime point & FR-BS-07, D-31\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Requests: papers, inter-library loan and purchase}\label{sec:bp-requests}
+
+\subsection*{BP-A7: paper or inter-library request by email}
+
+\textbf{Scope.} A student or faculty member who cannot reach a paper emails a librarian and receives a copy, either downloaded from the library's own subscriptions or obtained from another institution.
+\textbf{What it shows.} A working service with no published route and no frontstage between the email and the delivered file: the request lives in one person's inbox, the requester receives no acknowledgement or status, and nothing is logged or counted (\id{D-44}: the library's portal tracker held 0 tickets at capture). The evidence is two team accounts (\id{T-39}, \id{T-46}, the second with no stated source) and the undated, unverified account \id{I-02}; the step order is reconstructed.
+\textbf{Key fragmentation.} \id{FR-X-02} paper request and inter-library loan invisible; \id{FR-BS-04} requests held in inboxes; \id{FR-X-04} demand does not reach decisions.
+
+\begin{foldout}
+\begin{blueprint}[cols=7,colw=50mm,labelw=40mm]{BP-A7. Requests: paper or inter-library request by email \textmd{\itshape (team accounts, unverified account; reconstructed order)}}
+  \bpevidence{17mm}{{\iconDigital\ publisher paywall},{\iconDigital\ email to librarian@},none,none,none,{\iconDigital\ email with PDF\\ \iconPhysical\ or a print copy},none}
+  \bpactions{12mm}{{1. Hit a paywall},{2. Email the citation},{3. Wait},{4. Wait},{5. Wait},{6. Receive a copy},{7. Use it}}
+  \bpline{interaction}{2,6}
+  \bpfront{21mm}{{},{\role{Librarian}Receives in own inbox \ev{T-39}{team account}},{},{},{},{\role{Librarian}Emails a file or hands a print \ev{T-46}{team account}},{}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{},{},{\role{Librarian}Reads and triages; rules unwritten \ev{I-02}{unverified}},{\role{Librarian}Downloads from own subscription \ev{T-39}{team account}},{\role{Librarian}Consults another institution \ev{T-46}{team account}},{\role{Librarian}Copyright decides digital or print \ev{T-46}{team account}},{\role{Nobody}No log, count or closure \ev{D-52}{absence}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{Publisher}Recognises campus address \ev{E-10}{observed}},{\role[support]{Rule}No published paper or loan route \ev{D-52}{absence}},{},{\role[support]{\iconSystem\ Subscriptions}Publishers, eSS \ev{D-33}{policy}},{\role[support]{Partner libraries}Not named; no network documented},{\role[support]{Rule}Fair use \ev{D-32}{policy}},{\role[support]{Help Portal}Library tracker at 0 tickets \ev{D-44}{published}}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{},{Personal inbox},{Inbox},{Inbox},{Inbox},{Email},{None}}
+  \bprag{User gets news}{8mm}{{none/n.a.},{part/Own sent mail},{bad/No},{bad/No},{bad/No},{good/Yes},{bad/No}}
+  \bpextra{Owner now}{8mm}{{User},{Librarian},{Librarian},{Librarian},{Librarian},{Librarian},{(gap)}}
+  \bpspans{Time and waits}{9mm}{{2/6/waitbar/\iconWait\ turnaround not recorded anywhere; the survey has no data (S-26)}}
+  \bpspans{Fail points}{9mm}{{2/2/minorbar/FR-FS-05 one inbox},{3/5/failbar/FR-X-02 request invisible to the requester; held by one person (FR-BS-04)},{7/7/minorbar/FR-X-04 demand unseen}}
+  \bpconfidence{7mm}{{mid/Self-report},{mid/Team account},{low/Unverified},{mid/Team account},{mid/Team account},{mid/Team account},{low/Absence}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-X-05} \eid{S-25}},{\frtag{FR-FS-05} \eid{S-16}},{\frtag{FR-X-02}},{\frtag{FR-BS-04}},{\frtag{FR-X-02}},{},{\frtag{FR-X-04}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-D-2.south east) -- (bp-F-3.north west);
+  \draw[handoff] (bp-F-3.east) -- (bp-F-4.west);
+  \draw[handoff] (bp-F-4.east) -- (bp-F-5.west);
+  \draw[handoff] (bp-F-5.east) -- (bp-F-6.west);
+  \draw[handoff2] (bp-F-5) -- (bp-H-5);
+  \draw[handoff] (bp-F-6) -- (bp-D-6);
+  \draw[handoff] (bp-D-6) -- (bp-B-6);
+  \missinghandoff{(bp-F-3.north)}{(bp-B-3.south)}{no acknowledgement}
+  \missinghandoff{(bp-F-7.south)}{(bp-H-7.north)}{not logged}
+  \waitat{bp-F-5}{unknown}
+  \spofat{bp-D-2}
+  \failat{bp-F-3}{FR-X-02}
+  \bplegend{Basis: team accounts T-39, T-46 (source not stated), undated librarian account I-02 (unverified), documents' silence D-52, portal capture D-44 (26 Nov 2026). Survey: 6 of 11 did not know papers can be requested (S-16).}
+\end{blueprint}
+\captionof{figure}{BP-A7: a paper or inter-library request by email. The service runs entirely behind the line of visibility, through one inbox.}\label{fig:bp-a7}
+\end{foldout}
+
+\subsection*{BP-A8: purchase request by form, to shelf and issue}
+
+\textbf{Scope.} A member who submits the Book Request Form (up to five titles, Rs 2000 per book), through acquisition, committee approval, order, processing and issue of the new book.
+\textbf{What it shows.} The backstage chain is the best documented in the library (\id{D-22} to \id{D-24}; policy). Nothing in it reaches the requester: the form says nothing about acknowledgement or status, and the stated supply time of 4 weeks (Indian) or 6 to 8 weeks (foreign) begins after an approval whose timing is not stated. The one evidenced case worked after an email \evref{T-36}{team account}.
+\textbf{Key fragmentation.} \id{FR-X-01} purchase request without status; \id{FR-BS-04} acquisition chain in inboxes, approval wait unstated; \id{FR-BS-16} metadata quality in published lists.
+
+\begin{foldout}
+\begin{blueprint}[cols=8,colw=43.5mm,labelw=39mm]{BP-A8. Requests: purchase by form, to shelf and issue \textmd{\itshape (documented procedure, one team case)}}
+  \bpevidence{17mm}{{\iconDigital\ Book Request Form, institute login \eid{D-22}},{\iconDigital\ form: 5 titles, Rs 2000 cap},none,none,none,none,{\iconDigital\ new-arrivals list \eid{D-37}},{\iconPhysical\ shelf, counter}}
+  \bpactions{12mm}{{1. Log in},{2. Submit titles},{3. Wait},{4. Wait},{5. Wait},{6. Wait},{7. Wait},{8. Find and issue}}
+  \bpline{interaction}{1,2,8}
+  \bpfront{21mm}{{\role[support]{\iconSystem\ Web form}Institute login \ev{C-10}{documents}},{\role[support]{\iconSystem\ Web form}Accepts entry; reply not described \ev{D-22}{policy}},{},{},{},{},{},{\role{Circulation staff}Issues the book \ev{T-36}{team account}}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{},{},{\role{Acquisition}Form and email reach email \ev{I-02}{unverified}},{\role{Acquisition}Duplication check; list \ev{D-23}{policy}},{\role{Library Committee}Approves list \ev{D-23}{policy}},{\role{Acquisition}Vendor order; invoice to finance \ev{D-23}{policy}},{\role{Cataloguing}Accession, Dewey, labels \ev{T-36}{team account}},{}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{IT}Institute login},{\role[support]{Rule}4, or 6 to 8 weeks \ev{D-22}{policy}},{\role[support]{Help Portal}Tracker at 0 tickets \ev{D-44}{published}},{\role[support]{\iconSystem\ LIBSYS}Acquisition module \ev{D-17}{published}},{\role[support]{Rule}At least 3 meetings a semester \ev{D-25}{policy}},{\role[support]{Vendors, finance}Reviewed yearly \ev{D-23}{policy}},{\role[support]{\iconSystem\ LIBSYS}Cataloguing; OPAC record},{}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{},{Form store},{Email},{LIBSYS, list},{Minutes},{LIBSYS, invoice},{Accession register},{LIBSYS}}
+  \bprag{User gets news}{8mm}{{good/Login},{bad/No reply},{bad/No},{bad/No},{bad/No},{bad/No},{bad/No},{part/If they look}}
+  \bpextra{Owner now}{8mm}{{IT},{Acquisition},{(gap)},{Acquisition},{Committee},{Acquisition},{Cataloguing},{Circulation}}
+  \bpspans{Time and waits}{9mm}{{3/5/waitbar/\iconWait\ approval wait not stated},{6/6/waitbar/\iconWait\ 4 or 6 to 8 wk (D-22)},{7/7/waitbar/\iconWait\ 2 to 3 days (T-36)},{8/8/neutralbar/issue within 5 min (S-22)}}
+  \bpspans{Fail points}{9mm}{{2/5/failbar/FR-X-01 no acknowledgement or status after submission; promised time excludes approval (FR-BS-04)},{7/7/minorbar/FR-BS-16 list errors},{8/8/minorbar/FR-X-01 no notice}}
+  \bpconfidence{7mm}{{hi/Published},{hi/Policy},{low/Unverified},{hi/Policy},{hi/Policy},{hi/Policy},{mid/Team account},{mid/Team account}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-FS-03}},{\frtag{FR-X-01} \eid{S-15}},{\frtag{FR-BS-04}},{\frtag{FR-X-08}},{\frtag{FR-BS-04}},{\eid{D-24}},{\frtag{FR-BS-16}},{\frtag{FR-X-01}}}
+  \draw[handoff] (bp-B-1) -- (bp-D-1);
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-D-2.south east) -- (bp-F-3.north west);
+  \draw[handoff] (bp-F-3.east) -- (bp-F-4.west);
+  \draw[handoff] (bp-F-4.east) -- (bp-F-5.west);
+  \draw[handoff] (bp-F-5.east) -- (bp-F-6.west);
+  \draw[handoff] (bp-F-6.east) -- (bp-F-7.west);
+  \draw[handoff] (bp-F-7.north east) -- (bp-D-8.south west);
+  \draw[handoff] (bp-B-8) -- (bp-D-8);
+  \missinghandoff{(bp-F-5.north)}{(bp-B-5.south)}{no status}
+  \missinghandoff{(bp-F-7.north)}{(bp-B-7.south)}{no ``book is in''}
+  \waitat{bp-F-5}{unstated}
+  \waitat{bp-F-6}{4 to 8 wk}
+  \failat{bp-D-2}{FR-X-01}
+  \bplegend{Basis: request form and manual LIB28 pp.\,4 to 7 (policy), portal capture D-44, team purchase case T-36, undated account I-02 (unverified). Survey: 0 of 11 had requested; 4 of 11 did not know the service (S-15).}
+\end{blueprint}
+\captionof{figure}{BP-A8: a purchase request by form. A documented chain behind the line, with no step that tells the requester anything.}\label{fig:bp-a8}
+\end{foldout}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in requests.}\label{tab:ho-requests}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+Requester\jto librarian (A7-2B\jto 2D) & Citation & One inbox; cover not documented & Own sent email & FR-BS-04, T-39\\
+Librarian\jto requester (A7-3F\jto 3B) & Acknowledgement, status & None stated & Silence until the file arrives & FR-X-02, D-52\\
+Librarian\jto partner (A7-5F\jto 5H) & Request and copy & Partners not named; no log & Nothing & FR-X-02, T-46\\
+Form\jto acquisition (A8-2D\jto 3F) & Titles & Reaches email; no reference & No reply described & FR-X-01, D-22\\
+Committee\jto requester (A8-5F\jto 5B) & Approval & Timing not stated & Nothing & FR-BS-04, D-25\\
+Cataloguing \jto\ requester (A8-7F\jto 7B) & ``Book is in'' & Not documented & Finds it by chance, or not & FR-X-01, T-36\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{E-resource access}\label{sec:bp-eaccess}
+
+\subsection*{BP-A9: member off campus through VPN, including failure}
+
+\textbf{Scope.} A member reaching a subscribed platform from off campus through the institute VPN, and what happens when access fails. On campus, steps 2 and 3 disappear because the platform recognises the institute address (\id{E-10}).
+\textbf{What it shows.} The frontstage is almost entirely self-service systems owned by three parties: library pages, IT's VPN and the publisher's platform. When access fails, the error reaches none of them in a form the library sees; recovery depends on the user asking someone, and \id{I-02} (undated, unverified) describes staff downloading and emailing the item. No respondent reported a failure (\id{S-27}), so steps 6 and 7 are reconstructed.
+\textbf{Key fragmentation.} \id{FR-BS-08} digital failure falls between library, IT and publisher; \id{FR-X-07} faults without status; \id{FR-FS-03} lists that differ across pages.
+
+\begin{foldout}
+\begin{blueprint}[cols=7,colw=49mm,labelw=40mm]{BP-A9. E-resource access: member off campus through VPN, including failure \textmd{\itshape (documented; failure steps reconstructed)}}
+  \bpevidence{17mm}{{\iconDigital\ e-journals page and guides \eid{D-34}},{\iconDigital\ ``Get VPN details'' link},{\iconDigital\ VPN client},{\iconDigital\ banner ``logged in to IIIT Hyderabad'' \eid{E-10}},{\iconDigital\ ``Read'' button \eid{E-09}},{\iconDigital\ error or paywall},{\iconDigital\ email or portal form}}
+  \bpactions{12mm}{{1. Pick a platform},{2. Follow VPN link},{3. Connect},{4. Open the platform},{5. Read},{6. Hit an error},{7. Ask someone}}
+  \bpline{interaction}{1,2,3,4,5,6,7}
+  \bpfront{21mm}{{\role[support]{\iconSystem\ Library pages}Lists and user guides \ev{D-34}{published}},{\role[support]{\iconSystem\ IT page}VPN instructions \ev{D-08}{published}},{\role[support]{\iconSystem\ VPN}Authenticates member \evtag{inference}},{\role[support]{\iconSystem\ Platform}Recognises institute address \ev{E-10}{observed}},{\role[support]{\iconSystem\ Platform}Full text \ev{E-09}{observed}},{\role[support]{\iconSystem\ Platform}Error; no library message \evtag{inference}},{\role{Librarian or IT}Whoever is asked \ev{S-28}{self-report}}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{\role{Library}Lists kept separately; they differ \ev{C-21}{documents}},{},{\role{IT}VPN accounts \ev{D-45}{published}},{\role{Publisher}Address ranges per licence \evtag{inference}},{\role{Publisher}Monitors downloads \ev{D-32}{policy}},{\role{Nobody}Failure not logged by the library \ev{D-52}{absence}},{\role{Librarian}Downloads and emails \ev{I-02}{unverified}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{Consortium}eSS and publishers \ev{D-33}{policy}},{\role[support]{IT Services}VPN category \ev{D-45}{published}},{\role[support]{IT Services}Network},{\role[support]{Rule}Fair use; institute block \ev{D-32}{policy}},{\role[support]{Rule}Academic use only \ev{D-32}{policy}},{\role[support]{IT, publisher}Separate queues},{\role[support]{Help Portal}IT ticket}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{Web pages},{IT page},{VPN log},{Publisher},{Publisher statistics},{None},{Email or IT ticket}}
+  \bprag{User gets news}{8mm}{{good/Lists},{good/Instructions},{part/Connected or not},{good/Banner},{good/Text},{bad/Error only},{none/Unknown}}
+  \bpextra{Owner now}{8mm}{{Library},{IT},{IT},{Publisher},{Publisher},{(gap)},{(gap)}}
+  \bpspans{Time and waits}{9mm}{{1/5/neutralbar/on campus no step is needed; off-campus setup time unmeasured},{6/7/waitbar/\iconWait\ reply time unknown}}
+  \bpspans{Fail points}{9mm}{{2/2/minorbar/4 of 11 unaware (S-13)},{6/7/failbar/FR-BS-08 failure between library, IT and publisher; FR-X-07 no status}}
+  \bpconfidence{7mm}{{hi/Published},{hi/Published},{low/Inference},{hi/Observed},{hi/Observed},{low/Reconstructed},{low/Unverified}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-FS-03}},{\frtag{FR-X-05} \eid{S-13}},{\frtag{FR-BS-08}},{},{\eid{S-12}},{\frtag{FR-BS-08} \frtag{FR-X-07}},{\frtag{FR-FS-05} \eid{S-28}}}
+  \draw[handoff] (bp-B-1) -- (bp-D-1);
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[handoff2] (bp-D-3) -- (bp-F-3);
+  \draw[handoff] (bp-F-3) -- (bp-H-3);
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \draw[handoff2] (bp-D-4) -- (bp-F-4);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[handoff] (bp-B-6) -- (bp-D-6);
+  \missinghandoff{(bp-D-6.south)}{(bp-F-6.north)}{not reported}
+  \draw[handoff] (bp-B-7) -- (bp-D-7);
+  \draw[handoff] (bp-D-7) -- (bp-F-7);
+  \draw[uncertain] (bp-F-7.east) -- ++(2.5mm,0) |- (bp-B-7.east);
+  \spofat{bp-H-3}
+  \failat{bp-F-6}{FR-BS-08}
+  \bplegend{Basis: access pages and lists (published), screenshots E-09, E-10 (on campus), survey self-report ($n=11$; no failures reported, S-27), undated account I-02 (unverified). Dashed orange: informal delivery by email.}
+\end{blueprint}
+\captionof{figure}{BP-A9: subscribed e-resources from off campus. Three owners share the frontstage and none receives the failure.}\label{fig:bp-a9}
+\end{foldout}
+
+\subsection*{BP-A10: library desktop use and a desktop fault}
+
+\textbf{Scope.} A member using a library desktop for e-resources and meeting a fault. Desktops are little used in the sample (1 of 11 had used one, \id{S-10}).
+\textbf{What it shows.} The desktop rules contradict each other on personal storage (\id{C-13}), and a reported fault passes from library staff to IT with no stated status back.
+\textbf{Key fragmentation.} \id{FR-X-07} desktop faults without status; \id{FR-BS-06} faults leave the library's view.
+
+\begin{widepage}
+\begin{blueprint}[cols=5,colw=40mm,labelw=34mm,gap=1mm]{BP-A10. E-resource access: library desktop use and a fault \textmd{\itshape (documented; fault steps reconstructed)}}
+  \bpevidence{11mm}{{\iconPhysical\ desktop area \eid{E-13}},{\iconDigital\ desktop session},{\iconDigital\ save to own storage or cloud},{\iconDigital\ malfunction},{\iconPerson\ staff}}
+  \bpactions{9mm}{{1. Sit down},{2. Use e-resources},{3. Save work},{4. Meet a fault},{5. Tell staff}}
+  \bpline[4mm]{interaction}{1,2,3,5}
+  \bpfront{12mm}{{},{\role[support]{\iconSystem\ Desktop}Academic use only \ev{D-30}{policy}},{\role[support]{Rule}Accessories banned vs own storage \ev{C-13}{documents}},{},{\role{Library staff}Receive report \ev{D-30}{policy}}}
+  \bpline[4mm]{visibility}{}
+  \bpback{12mm}{{},{\role{IT}Desktop image; no installs \ev{D-30}{policy}},{},{},{\role{Library staff}Raise IT ticket \evtag{unverified}}}
+  \bpline[4mm]{internal}{}
+  \bpsupport{11mm}{{\role[support]{Rule}Desktops for e-resources \ev{D-30}{policy}},{\role[support]{IT Services}Desktop category \ev{D-45}{published}},{\role[support]{Rule}Not liable for data \ev{D-30}{policy}},{},{\role[support]{IT Services}Ticket queue}}
+  \bpextrahead
+  \bpextra{Owner now}{6mm}{{Library},{IT},{User},{(gap)},{Library, IT}}
+  \bpspans{Fail points}{6mm}{{3/3/minorbar/C-13 rules conflict},{5/5/failbar/FR-X-07 no status}}
+  \bpconfidence{6mm}{{mid/Published image},{hi/Policy},{hi/Policy},{low/Inference},{low/Unverified}}
+  \bpextra{FR and evidence}{6.5mm}{{\eid{S-10}},{},{\frtag{FR-FS-03}},{},{\frtag{FR-X-07} \frtag{FR-BS-06}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[handoff] (bp-D-5) -- (bp-F-5);
+  \draw[handoff] (bp-F-5) -- (bp-H-5);
+  \missinghandoff{(bp-H-5.west)}{(bp-B-4.south east)}{no status back}
+  \bplegend{Basis: desktop policy LIB11 (D-30, C-13), ticket categories D-45, published image E-13, survey S-10. No IT session; steps 4 and 5 reconstructed.}
+\end{blueprint}
+\captionof{figure}{BP-A10: library desktop use and a reported fault.}\label{fig:bp-a10}
+\end{widepage}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in e-resource access.}\label{tab:ho-eaccess}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+Library pages\jto IT VPN (A9-1D\jto 2D) & The user, via a link & Two owners; step not explained on library pages & 4 of 11 unaware & FR-X-05, S-13\\
+Platform\jto library (A9-6D\jto 6F) & An access failure & Not reported to anyone the library hears from & An error only & FR-BS-08, D-52\\
+User\jto librarian (A9-7D\jto 7F) & Citation & Informal, unlogged recovery & A file, sometimes & FR-X-02, I-02\\
+Staff\jto IT\jto user (A10-5F\jto 5H\jto 4B) & Desktop fault and status & No status back & Nothing & FR-X-07, D-45\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Theses and archives}\label{sec:bp-theses}
+
+\subsection*{BP-A11: consulting a thesis or reference-only item}
+
+\textbf{Scope.} A student looking for an earlier MS or PhD thesis: searching the library's theses list, trying the publications portal for a PDF, asking for the print copy, reading it on site and photocopying pages.
+\textbf{What it shows.} Theses have two owners, the library for print copies and the RnD Thesis Cell for upload and plagiarism checks (\id{D-46}), and the published counts disagree: 1,749, 1,877, 1,917 and 1,497 (\id{C-17}). The library's list publicly shows student names and roll numbers (\id{D-47}). Theses were the least known service in the sample (6 of 11 did not know, \id{S-14}). How staff locate a print copy is not documented.
+\textbf{Key fragmentation.} \id{FR-BS-09} theses: two owners, four counts.
+
+\begin{widepage}
+\begin{blueprint}[cols=5,colw=40mm,labelw=34mm,gap=1mm]{BP-A11. Theses and archives: consulting a thesis or reference-only item \textmd{\itshape (published; location step reconstructed)}}
+  \bpevidence{11mm}{{\iconDigital\ MS and PhD theses list \eid{D-47}},{\iconDigital\ publications portal, Abs and PDF links},{\iconPhysical\ reference shelf},{\iconPhysical\ reading tables},{\iconPhysical\ print and photocopy \eid{D-40}}}
+  \bpactions{9mm}{{1. Search the list},{2. Try for a PDF},{3. Ask for the copy},{4. Read on site},{5. Copy pages}}
+  \bpline[4mm]{interaction}{1,2,3,5}
+  \bpfront{12mm}{{\role[support]{\iconSystem\ Library page}200 of 1,917 rows a page \ev{D-47}{published}},{\role[support]{\iconSystem\ Portal}1,877 theses \ev{C-17}{documents}},{\role{Staff}Locates the copy \evtag{inference}},{},{\role{Staff}Copies as per copyright \ev{D-40}{published}}}
+  \bpline[4mm]{visibility}{}
+  \bpback{12mm}{{\role{Library}Accession T-numbers \ev{D-19}{policy}},{\role{Thesis Cell}Upload, Shodhganga \ev{D-46}{published}},{\role{Library}Print copy, reference only \ev{D-21}{policy}},{},{}}
+  \bpline[4mm]{internal}{}
+  \bpsupport{11mm}{{\role[support]{Rule}Four published counts \ev{C-17}{documents}},{\role[support]{RnD Thesis Cell}Boundary unit \ev{D-46}{published}},{\role[support]{Rule}Reference only; copy allowed \ev{D-21}{policy}},{},{\role[support]{Rule}Copyright}}
+  \bpextrahead
+  \bpextra{Owner now}{6mm}{{Library},{Thesis Cell},{Library},{User},{Library}}
+  \bpspans{Fail points}{6mm}{{1/2/failbar/FR-BS-09 two owners, four counts},{3/3/minorbar/location step unstated}}
+  \bpconfidence{6mm}{{hi/Published},{hi/Published},{low/Inference},{hi/Policy},{hi/Published}}
+  \bpextra{FR and evidence}{6.5mm}{{\frtag{FR-BS-09} \eid{S-14}},{\frtag{FR-BS-09}},{\eid{D-21}},{},{\eid{D-40}}}
+  \draw[handoff] (bp-B-1) -- (bp-D-1);
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[handoff] (bp-D-3) -- (bp-F-3);
+  \draw[handoff] (bp-B-5) -- (bp-D-5);
+  \draw[missing] (bp-F-2.south) -- ++(0,-2mm) -| node[failx,pos=.25](tx){} (bp-F-1.south);
+  \node[faillabel,anchor=north] at ([yshift=-1.8mm]tx.south) {counts not reconciled};
+  \bplegend{Basis: theses list LIB13 (partial view, 200 of 1,917 rows), portal LIB06, Help Portal categories LIB19, FAQ (D-21), survey S-14 ($n=11$). No session with staff or the Thesis Cell.}
+\end{blueprint}
+\captionof{figure}{BP-A11: consulting a thesis. Two owners hold the record and the published counts do not agree.}\label{fig:bp-a11}
+\end{widepage}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in theses and archives.}\label{tab:ho-theses}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+Thesis Cell\jto library (A11-2F\jto 1F) & Thesis record & Counts differ across four pages & Different totals & FR-BS-09, C-17\\
+User\jto staff (A11-3B\jto 3D) & Request for a print copy & Location step not described & Depends on who is asked & FR-FS-05, D-52\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Facilities readiness: cleaning, repairs, safety and closing}\label{sec:bp-facilities}
+
+\subsection*{BP-A12: a fault noticed in the library, to repair}
+
+\textbf{Scope.} A reader notices a fault (a socket, light, fan or chair) and tells staff; the library raises a ticket that campus facilities assigns and closes.
+\textbf{What it shows.} The library is a requester in another unit's queue. The report route for users is not stated, the ticket's progress is not visible to the library in any document, and nothing returns to the person who noticed the fault. Ticketing rests on the undated, unverified account \id{I-02}; the categories are published (\id{D-45}).
+\textbf{Key fragmentation.} \id{FR-BS-06} faults leave the library's view; \id{FR-FS-07} desks without working power (unverified); \id{FR-X-13} one portal with many categories.
+
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=57mm,labelw=39mm]{BP-A12. Facilities readiness: a fault noticed in the library, to repair \textmd{\itshape (published categories; steps reconstructed)}}
+  \bpevidence{17mm}{{\iconPhysical\ socket strip, desk \eid{E-05}},{\iconPerson\ staff at the counter},none,none,{\iconPerson\ technician on the floor},none}
+  \bpactions{12mm}{{1. Notice a fault},{2. Tell staff},{3. Carry on},{4. Wait},{5. See work done},{6. Check if fixed}}
+  \bpline{interaction}{2,5}
+  \bpfront{21mm}{{},{\role{Library staff}Receive the report \ev{D-30}{policy}},{},{},{\role{Technician}Works in the room \evtag{inference}},{}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{},{},{\role{Library staff}Raise a Help Portal ticket \ev{I-02}{unverified}},{\role{Library}Ticket progress not visible \ev{D-52}{absence}},{\role{Library staff}Arrange access \evtag{inference}},{\role{Library}Learns of closure: not documented \ev{D-52}{absence}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{Rule}No user report route stated \ev{D-52}{absence}},{},{\role[support]{Help Portal}Facilities and IT categories \ev{D-45}{published}},{\role[support]{Campus facilities}Assigns trade \ev{D-45}{published}},{\role[support]{Campus facilities}Parts, schedule \evtag{inference}},{\role[support]{Campus facilities}Closes the ticket \evtag{inference}}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{None},{None},{Ticket},{Ticket},{Ticket},{Ticket}}
+  \bprag{User gets news}{8mm}{{none/n.a.},{part/Spoken},{bad/No},{bad/No},{part/Sees work},{bad/No}}
+  \bpextra{Owner now}{8mm}{{User},{Library},{Library},{Facilities},{Facilities},{Facilities}}
+  \bpspans{Time and waits}{9mm}{{3/6/waitbar/\iconWait\ repair time unknown; no ticket history seen}}
+  \bpspans{Fail points}{9mm}{{1/2/minorbar/FR-FS-07 report route unstated},{4/4/failbar/FR-BS-06 out of view},{6/6/failbar/FR-BS-06 reporter not told}}
+  \bpconfidence{7mm}{{mid/Observed},{hi/Policy},{low/Unverified},{hi/Published},{low/Inference},{low/Inference}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-FS-07}},{\frtag{FR-X-13}},{\frtag{FR-X-13}},{\frtag{FR-BS-06}},{\frtag{FR-BS-14}},{\frtag{FR-BS-06}}}
+  \draw[handoff] (bp-B-2) -- (bp-D-2);
+  \draw[handoff] (bp-D-2.south east) -- (bp-F-3.north west);
+  \draw[handoff] (bp-F-3) -- (bp-H-3);
+  \draw[handoff] (bp-H-3.east) -- (bp-H-4.west);
+  \draw[handoff] (bp-H-4.east) -- (bp-H-5.west);
+  \draw[handoff] ([xshift=24mm]bp-H-5.north) -- ([xshift=24mm]bp-D-5.south);
+  \draw[handoff] (bp-H-5.east) -- (bp-H-6.west);
+  \missinghandoff{(bp-H-6.north)}{(bp-F-6.south)}{closure not passed}
+  \missinghandoff{(bp-F-6.north)}{(bp-B-6.south)}{reporter not told}
+  \missinghandoff{(bp-H-4.north)}{(bp-F-4.south)}{no status}
+  \failat{bp-F-4}{FR-BS-06}
+  \bplegend{Basis: Help Portal categories LIB19 (D-45), desktop rule (D-30), photograph E-05, documents' silence (D-52), undated account I-02 (unverified). No facilities or housekeeping session.}
+\end{blueprint}
+\captionof{figure}{BP-A12: a fault in the library, from notice to repair. The work leaves the library's view once a ticket is raised.}\label{fig:bp-a12}
+\end{foldout}
+
+\subsection*{BP-A13: a late reader through cleaning, closing and an emergency}
+
+\textbf{Scope.} A reader who stays from the afternoon until closing, meeting housekeeping during opening hours, the counter closing at 8 PM, late study (to midnight, or 1 AM in exams, \id{D-05}), a fire alarm as the exception, and the closing round. Opening hours are not treated as a problem (\id{T-54}); the blueprint concerns who is responsible at each point.
+\textbf{What it shows.} The physical safety evidence exists (fire poster with three numbers, \id{E-04}; first-aid box, \id{E-05}), but no document names who leads an evacuation, who is on duty at night, how cleaning fits long hours, or how one shift hands over to the next.
+\textbf{Key fragmentation.} \id{FR-BS-12} emergency and accessibility roles unnamed; \id{FR-BS-14} cleaning during opening hours; \id{FR-BS-15} shift handover; \id{FR-BS-10} exam-period arrangements without one owner.
+
+\begin{foldout}
+\begin{blueprint}[cols=6,colw=57mm,labelw=39mm]{BP-A13. Facilities readiness: a late reader through cleaning, closing and an emergency \textmd{\itshape (observed posters, documents; roles reconstructed)}}
+  \bpevidence{17mm}{{\iconPhysical\ cleaning around desks},{\iconPhysical\ counter shut, building open},{\iconPhysical\ reading room at night},{\iconPhysical\ ``In case of fire'' poster, three numbers \eid{E-04}},none,{\iconPhysical\ gate, token, bag rack}}
+  \bpactions{12mm}{{1. Keep studying},{2. Miss the counter},{3. Study late},{4. Alarm: follow the poster},{5. Pack up},{6. Exit}}
+  \bpline{interaction}{1,3,4,6}
+  \bpfront{21mm}{{\role{Housekeeping}Cleans around readers \evtag{inference}},{\role{Nobody}No counter after 8 PM \ev{D-07}{policy}},{\role{Security}On duty; library staff presence unknown \ev{D-52}{absence}},{\role{Not named}Who leads evacuation not stated \ev{E-04}{observed}},{\role{Security}Clears the room \evtag{inference}},{\role{Security}Token back, bag returned \ev{T-23}{team account}}}
+  \bpline{visibility}{}
+  \bpback{21mm}{{\role{Campus facilities}Schedule not published \ev{D-52}{absence}},{\role{Circulation}Closes; open items to next day \evtag{inference}},{\role{Library}Exam-hours notice \ev{D-05}{published}},{\role{Library}Assistance roles unnamed \ev{D-52}{absence}},{\role{Security}Sweeps; collects items \ev{D-31}{policy}},{\role{Security}Handover to next shift undocumented \ev{D-52}{absence}}}
+  \bpline{internal}{}
+  \bpsupport{18mm}{{\role[support]{Campus facilities}Housekeeping \ev{D-45}{published}},{\role[support]{Rule}Counter 10 AM to 8 PM \ev{D-07}{policy}},{\role[support]{Rule}Midnight; 1 AM in exams; reading room conflict \ev{C-01}{documents}},{\role[support]{Emergency services}Numbers on poster; first-aid box \eid{E-04} \eid{E-05}},{\role[support]{Rule}Not responsible for items \ev{E-01}{observed}},{\role[support]{Security agency}Boundary unit}}
+  \bpextrahead
+  \bpextra[where the record lives]{Record}{8mm}{{None published},{LIBSYS},{None},{None},{Item store},{Register, log}}
+  \bprag{Reader knows who is in charge}{8mm}{{bad/No},{part/Hours published},{bad/No},{bad/No},{part/Times conflict},{good/Gate staff}}
+  \bpextra{Owner now}{8mm}{{Facilities},{(gap)},{Security},{(gap)},{Security},{Security}}
+  \bpspans{Time and waits}{9mm}{{1/1/neutralbar/cleaning times unknown},{2/3/neutralbar/8 PM to midnight; to 1 AM in exams (D-05)},{4/4/neutralbar/no drill record seen},{5/6/neutralbar/closing duration unmeasured}}
+  \bpspans{Fail points}{9mm}{{1/1/minorbar/FR-BS-14 unscheduled},{4/4/failbar/FR-BS-12 roles unnamed},{5/6/minorbar/FR-BS-07 and FR-BS-15}}
+  \bpconfidence{7mm}{{low/Absence},{hi/Policy},{low/Absence},{hi/Observed poster},{hi/Policy},{mid/Team account}}
+  \bpextra{FR and evidence}{8mm}{{\frtag{FR-BS-14}},{\frtag{FR-FS-06}},{\frtag{FR-BS-10}},{\frtag{FR-BS-12}},{\frtag{FR-BS-07}},{\frtag{FR-BS-15}}}
+  \draw[handoff] (bp-B-1) -- (bp-D-1);
+  \draw[handoff] (bp-B-3) -- (bp-D-3);
+  \draw[handoff] (bp-B-4) -- (bp-D-4);
+  \missinghandoff{(bp-D-4.south)}{(bp-F-4.north)}{no named role}
+  \draw[handoff] (bp-H-4.north) -- (bp-F-4.south);
+  \draw[handoff] (bp-D-5) -- (bp-F-5);
+  \draw[handoff] (bp-F-5.east) -- (bp-F-6.west);
+  \draw[handoff] (bp-B-6) -- (bp-D-6);
+  \missinghandoff{(bp-F-6.south)}{(bp-H-6.north)}{no handover}
+  \missinghandoff{(bp-F-1.north)}{(bp-D-1.south)}{times not shared}
+  \spofat{bp-D-3}
+  \failat{bp-D-4}{FR-BS-12}
+  \bplegend{Basis: team photographs E-04, E-05 (26 Nov 2026), published hours (D-05, D-07), FAQ (D-31), team account T-23, documents' silence (D-52). No night, drill or housekeeping observation.}
+\end{blueprint}
+\captionof{figure}{BP-A13: a late reader through cleaning, closing and an emergency. The safety equipment is visible; the roles behind it are not.}\label{fig:bp-a13}
+\end{foldout}
+
+\begin{table}[ht]
+\centering\tablefont
+\caption{Key handovers in facilities readiness.}\label{tab:ho-facilities}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}LLL>{\raggedright\arraybackslash}p{22mm}@{}}
+\toprule
+\thead{Handover (nodes)} & \thead{What passes} & \thead{What goes wrong} & \thead{What the user sees} & \thead{FR, evidence}\\
+\midrule
+Library\jto facilities (A12-3F\jto 3H) & Fault ticket & Progress not visible to the library & Nothing until fixed & FR-BS-06, D-45\\
+Facilities\jto reporter (A12-6H\jto 6B) & ``Fixed'' & No return path & The same fault, or not & FR-BS-06, D-52\\
+Poster\jto staff on shift (A13-4D\jto 4F) & Who acts in an emergency & No named role; night presence unknown & Phone numbers only & FR-BS-12, E-04\\
+Shift\jto next shift (A13-6F\jto 6H) & Open items, incidents & Handover undocumented & Nothing & FR-BS-15, D-52\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{What the blueprints show together}\label{sec:bp-summary}
+
+Across the thirteen blueprints the frontstage is thin and mostly works where it exists: the counter issue (BP-A3), on-campus access (BP-A9, steps 4 and 5) and the librarian's personal reply (BP-A7, step 6). The breaks sit at three recurring places. First, \emph{between backstage and the user}: a step happens but nothing tells the user, so the ``user gets news'' row is red for most of BP-A4, BP-A7, BP-A8 and BP-A12 (\id{FR-X-01}, \id{FR-X-02}, \id{FR-X-03}, \id{FR-BS-06}). Second, \emph{within the backstage}: records are kept several ways at the door and the counter with no stated purpose (BP-A1, BP-A3; \id{FR-FS-01}, \id{FR-BS-02}, \id{FR-BS-05}), and counts and rules differ by source (BP-A11; \id{FR-BS-03}, \id{FR-BS-09}). Third, \emph{where no backstage exists at all}: the seat rule (BP-A5), emergency roles and shift handover (BP-A13) and the paper and inter-library route (BP-A7) have an empty owner cell, marked (gap). The confidence row is the necessary qualification: the steps that fail most visibly are also those most often resting on inference, an absence of documents or the unverified \id{I-02}, so each is a point to verify with the people concerned before it is redesigned.
